@@ -1,6 +1,7 @@
 var dir_48ac836d35dfc7283652fe223055f975 =
 [
     [ "asm.h", "asm_8h.html", "asm_8h" ],
+    [ "close.h", "close_8h.html", "close_8h" ],
     [ "emit.h", "mach_2emit_8h.html", "mach_2emit_8h" ],
     [ "gen.h", "mach_2gen_8h.html", "mach_2gen_8h" ],
     [ "isel.h", "isel_8h.html", "isel_8h" ],

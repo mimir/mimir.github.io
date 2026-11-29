@@ -1,7 +1,8 @@
 var dir_d6b2f13be54e44741d74f0a9c57c7bda =
 [
-    [ "color.cpp", "color_8cpp.html", null ],
-    [ "constrain.cpp", "constrain_8cpp.html", null ],
+    [ "close.cpp", "close_8cpp.html", null ],
+    [ "color.cpp", "color_8cpp.html", "color_8cpp" ],
+    [ "constrain.cpp", "constrain_8cpp.html", "constrain_8cpp" ],
     [ "emit.cpp", "plug_2mach_2emit_8cpp.html", "plug_2mach_2emit_8cpp" ],
     [ "gen.cpp", "mach_2gen_8cpp.html", "mach_2gen_8cpp" ],
     [ "isel.cpp", "isel_8cpp.html", "isel_8cpp" ],
@@ -12,6 +13,6 @@ var dir_d6b2f13be54e44741d74f0a9c57c7bda =
     [ "mach.cpp", "mach_8cpp.html", "mach_8cpp" ],
     [ "normalizers.cpp", "mach_2normalizers_8cpp.html", "mach_2normalizers_8cpp" ],
     [ "schedule.cpp", "plug_2mach_2schedule_8cpp.html", null ],
-    [ "spilling.cpp", "spilling_8cpp.html", null ],
+    [ "spilling.cpp", "spilling_8cpp.html", "spilling_8cpp" ],
     [ "subst.cpp", "subst_8cpp.html", null ]
 ];

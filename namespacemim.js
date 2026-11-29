@@ -84,6 +84,7 @@ var namespacemim =
     [ "TExt", "classmim_1_1TExt.html", "classmim_1_1TExt" ],
     [ "Tuple", "classmim_1_1Tuple.html", "classmim_1_1Tuple" ],
     [ "Type", "classmim_1_1Type.html", "classmim_1_1Type" ],
+    [ "Units", "classmim_1_1Units.html", "classmim_1_1Units" ],
     [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
     [ "UseEq", "structmim_1_1UseEq.html", "structmim_1_1UseEq" ],
     [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],

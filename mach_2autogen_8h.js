@@ -1,7 +1,7 @@
 var mach_2autogen_8h =
 [
     [ "MIM_mach_NORMALIZER_IMPL", "mach_2autogen_8h.html#afd4486a193148bb87449ac618fbda425", null ],
-    [ "mim::plug::mach::color", "namespacemim_1_1plug_1_1mach.html#adbd4b0281f10770d8170d27b0973550b", null ],
+    [ "mim::plug::mach::close", "namespacemim_1_1plug_1_1mach.html#a310532f1dd45ceaf76e8669d5948c9d3", null ],
     [ "mim::plug::mach::constrain", "namespacemim_1_1plug_1_1mach.html#a9c2a8dc140250adf77c50ef6e651d913", null ],
     [ "mim::plug::mach::Flags", "namespacemim_1_1plug_1_1mach.html#a35a7a735f07fa6c47aae78ea91a89650", null ],
     [ "mim::plug::mach::float_", "namespacemim_1_1plug_1_1mach.html#a4e2fd2208f307caa1ebc8fdbaac310a6", [
@@ -16,6 +16,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::lit", "namespacemim_1_1plug_1_1mach.html#a1bc4060dec157b2c36bb3b185cc66009", null ],
     [ "mim::plug::mach::live", "namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43", null ],
     [ "mim::plug::mach::load", "namespacemim_1_1plug_1_1mach.html#ad94ad94536fa5f4e107501a9f3e8778c", null ],
+    [ "mim::plug::mach::regalloc", "namespacemim_1_1plug_1_1mach.html#adc4ce865e847df61c10e9fad1c15ed88", null ],
     [ "mim::plug::mach::reload", "namespacemim_1_1plug_1_1mach.html#a03146f3bc9c8e22ebbc36ab62c2ad98e", null ],
     [ "mim::plug::mach::sched", "namespacemim_1_1plug_1_1mach.html#aefd43e5487ae4962b7a537709f62cc9e", null ],
     [ "mim::plug::mach::schedule", "namespacemim_1_1plug_1_1mach.html#a697bf45b3d90d453ae495d037094adb1", null ],

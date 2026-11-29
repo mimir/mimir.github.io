@@ -153,11 +153,13 @@ var annotated_dup =
             [ "Table", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Table_dup" ]
           ] ],
           [ "Alt", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Alt_dup" ],
+          [ "ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1ArgLoc_dup" ],
           [ "AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", "classmim_1_1plug_1_1mach_1_1AsmEmit" ],
           [ "Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
-          [ "Color", "classmim_1_1plug_1_1mach_1_1Color.html", "classmim_1_1plug_1_1mach_1_1Color" ],
+          [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
+          [ "Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
           [ "Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cover_dup" ],
           [ "Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", "structmim_1_1plug_1_1mach_1_1Demand" ],
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
@@ -169,18 +171,21 @@ var annotated_dup =
           [ "Live", "classmim_1_1plug_1_1mach_1_1Live.html", "classmim_1_1plug_1_1mach_1_1Live" ],
           [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html", "classmim_1_1plug_1_1mach_1_1Liveness" ],
           [ "Reg", "structmim_1_1plug_1_1mach_1_1Reg.html", "structmim_1_1plug_1_1mach_1_1Reg" ],
+          [ "RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", "classmim_1_1plug_1_1mach_1_1RegAlloc" ],
           [ "Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", "classmim_1_1plug_1_1mach_1_1Schedule" ],
           [ "Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", "classmim_1_1plug_1_1mach_1_1Spilling" ],
           [ "Src", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Src_dup" ],
           [ "Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", "classmim_1_1plug_1_1mach_1_1Subst" ],
-          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ]
+          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
+          [ "UnitPhase", "classmim_1_1plug_1_1mach_1_1UnitPhase.html", "classmim_1_1plug_1_1mach_1_1UnitPhase" ]
         ] ],
         [ "mem", "namespacemim_1_1plug_1_1mem.html", [
           [ "phase", "namespacemim_1_1plug_1_1mem_1_1phase.html", [
             [ "AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem" ],
             [ "FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals" ],
             [ "Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack" ],
-            [ "SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO" ]
+            [ "SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO" ],
+            [ "SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs" ]
           ] ],
           [ "EscapeAnalysis", "classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html", "classmim_1_1plug_1_1mem_1_1EscapeAnalysis" ]
         ] ],
@@ -305,6 +310,7 @@ var annotated_dup =
       [ "TExt", "classmim_1_1TExt.html", "classmim_1_1TExt" ],
       [ "Tuple", "classmim_1_1Tuple.html", "classmim_1_1Tuple" ],
       [ "Type", "classmim_1_1Type.html", "classmim_1_1Type" ],
+      [ "Units", "classmim_1_1Units.html", "classmim_1_1Units" ],
       [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
       [ "UseEq", "structmim_1_1UseEq.html", "structmim_1_1UseEq" ],
       [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],

@@ -5,7 +5,7 @@ var classmim_1_1Nest_1_1Node =
     [ "SCC", "classmim_1_1Nest_1_1Node.html#a43327e99b78b144e43380438b31e945c", null ],
     [ "children", "classmim_1_1Nest_1_1Node.html#aabfd78eeaa88bfaa0ce7f9dbb08b751a", null ],
     [ "gid", "classmim_1_1Nest_1_1Node.html#af8ef137435359d0e0c6d14d9b7d4e9c9", null ],
-    [ "idom", "classmim_1_1Nest_1_1Node.html#a1395c4a36c2b2fad0266b08ff64205d2", null ],
+    [ "in_loop", "classmim_1_1Nest_1_1Node.html#abe2498c90846b8b252eb7cf1b25031ac", null ],
     [ "inest", "classmim_1_1Nest_1_1Node.html#af0dd6fc13e1e752eb7864b6c346fe985", null ],
     [ "is_directly_recursive", "classmim_1_1Nest_1_1Node.html#ae2e265b880bc9c14348f8eeb3c38eec1", null ],
     [ "is_mutually_recursive", "classmim_1_1Nest_1_1Node.html#ae7bc3d2bb2a18017ff6a9a18ca529f0c", null ],
@@ -18,5 +18,6 @@ var classmim_1_1Nest_1_1Node =
     [ "nest", "classmim_1_1Nest_1_1Node.html#ae1c9f7727e8b614745014e839656825c", null ],
     [ "scc", "classmim_1_1Nest_1_1Node.html#ac0400d41a60df95e90994e6b3769d321", null ],
     [ "sibl_deps", "classmim_1_1Nest_1_1Node.html#a228346b558d1045c98c1b0eaad55a5a5", null ],
+    [ "topo", "classmim_1_1Nest_1_1Node.html#acc9b1a95929c76ea4a03e8b9a75e9c5c", null ],
     [ "Nest", "classmim_1_1Nest_1_1Node.html#a835cdf64395521c736b393399a1dddbd", null ]
 ];

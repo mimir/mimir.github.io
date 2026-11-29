@@ -8,5 +8,6 @@ var plug_2mach_2target_8h =
       [ "tied", "namespacemim_1_1plug_1_1mach.html#a8f3db36f09ea1478c54d4a61977f3f9b", null ]
     ] ],
     [ "mim::plug::mach::Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
+    [ "mim::plug::mach::ParamRegs", "namespacemim_1_1plug_1_1mach.html#a2239f1cff3a92e8e6e88ea7f0808e9c6", null ],
     [ "mim::plug::mach::copies", "namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946", null ]
 ];

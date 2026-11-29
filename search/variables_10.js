@@ -11,7 +11,7 @@ var searchData=
   ['reeval_5fbreakpoints_8',['reeval_breakpoints',['../structmim_1_1Flags.html#aa3d3421bf85526b22938b6f5d289af22',1,'mim::Flags']]],
   ['ref_9',['ref',['../namespacemim_1_1plug_1_1mach_1_1rules.html#ae8f9d0bf7991ca440f0409ca9dc02546',1,'mim::plug::mach::rules::Use']]],
   ['refs_10',['refs',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a8b5cc388056a98340923773a0781e1f2',1,'mim::plug::mach::rules::Matcher::refs'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5d283e34b2abcbb9672c9cf3dc718747',1,'mim::plug::mach::rules::Table::refs']]],
-  ['reg_11',['reg',['../namespacemim_1_1plug_1_1mach.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::mach::Src::reg'],['../namespacemim_1_1plug_1_1arm.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::arm::Src::reg'],['../namespacemim_1_1plug_1_1x86.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::x86::Src::reg']]],
+  ['reg_11',['reg',['../namespacemim_1_1plug_1_1mach.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::mach::Src::reg'],['../namespacemim_1_1plug_1_1mach.html#a568bc69b65cf8d7f803909d3480a93aa',1,'mim::plug::mach::ArgLoc::reg'],['../namespacemim_1_1plug_1_1arm.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::arm::Src::reg'],['../namespacemim_1_1plug_1_1x86.html#a923bbf047d924eeb0e89bb0fc5eb483b',1,'mim::plug::x86::Src::reg']]],
   ['reg_5fimm_12',['reg_imm',['../classmim_1_1plug_1_1mach_1_1Gen.html#a724473b41affe5ff4f5c247f1026e6ed',1,'mim::plug::mach::Gen::Annexes']]],
   ['reg_5fsh_13',['reg_sh',['../classmim_1_1plug_1_1mach_1_1Gen.html#a1ba1fec705f61906e61e0388759405e0',1,'mim::plug::mach::Gen::Annexes']]],
   ['register_5fnormalizers_14',['register_normalizers',['../structmim_1_1Plugin.html#ac0ac5f34a6a6931800afd5e96409e759',1,'mim::Plugin']]],

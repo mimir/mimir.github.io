@@ -181,7 +181,7 @@ Design in a Nutshell</h1>
 <li><b>SSA until the very end.</b> Register allocation runs on SSA form (Hack and Braun style); SSA destruction happens only in the emitter, which turns each jump into a parallel copy.</li>
 <li><b>PBQP twice.</b> Both instruction selection and register assignment are posed as partitioned boolean quadratic problems and solved by the in-tree solver <span class="tt">libpbqp</span> (<span class="tt">src/pbqp/</span>).</li>
 <li><b>Rules are data.</b> The instruction-selection rules are written in <a class="el" href="namespaceMim.html">Mim</a>, as <span class="tt">rule</span>s in the plugins <span class="tt">x86_isel</span> and <span class="tt">arm_isel</span>, and compiled into C++ tables at build time.</li>
-<li><b>No CFG in the IR.</b> The schedule is an explicit edge in the graph: the <span class="tt">mem.M</span> chain. Liveness, dominators, and loops are side tables computed per function by the phases that need them, never stored in the IR.</li>
+<li><b>No CFG in the IR.</b> The schedule is an explicit edge in the graph: the <span class="tt">mem.M</span> chain. After <span class="tt">mach.close</span>, every join is closed over its values, so liveness is a local sweep; loops and nesting come from the <a class="el" href="classmim_1_1Nest.html" title="mim::Nest"><span class="tt">Nest</span></a>. Whatever a phase derives (liveness, next-use distances, conventions) is a side table within that phase; what a later phase needs is in the IR.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="backend_usage"></a>
 Usage</h1>
@@ -246,7 +246,7 @@ Code Organization</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">include/mim/target.h</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">mim::Target</a></span>: the name and pointer size of the loaded backend, which is all that libmim (<span class="tt">Driver::target</span>, <span class="tt">core.trait</span>) needs.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/mach/</span>, <span class="tt">include/mim/plug/mach/</span>  </td><td class="markdownTableBodyNone">Everything target-independent: the axioms (<span class="tt">mach.Flags</span>, <span class="tt">mach.Spill</span>, <span class="tt">mach.in</span>, <span class="tt">mach.sched</span>, <span class="tt">mach.slot</span>, <span class="tt">mach.load</span>/<span class="tt">store</span>, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, the float format checks <span class="tt">fpe</span>/<span class="tt">fok</span>); the phases <span class="tt">mach::Legalize</span>, <span class="tt">mach::Schedule</span>, <span class="tt">mach::ISel</span>, <span class="tt">mach::Spilling</span>, <span class="tt">mach::Constrain</span>, <span class="tt">mach::Color</span>, and <span class="tt">mach::Live</span>; <span class="tt">mach::Liveness</span>; the bases <span class="tt">mach::Emitter</span> and <span class="tt">mach::AsmEmit</span>; the rule generator <span class="tt">mach::Gen</span>; and <span class="tt">mach::Target</span>, the register classes, the register file and ABI per class, and fixed-register constraints.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/mach/</span>, <span class="tt">include/mim/plug/mach/</span>  </td><td class="markdownTableBodyNone">Everything target-independent: the axioms (<span class="tt">mach.Flags</span>, <span class="tt">mach.Spill</span>, <span class="tt">mach.in</span>, <span class="tt">mach.sched</span>, <span class="tt">mach.slot</span>, <span class="tt">mach.load</span>/<span class="tt">store</span>, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, the float format checks <span class="tt">fpe</span>/<span class="tt">fok</span>); the phases <span class="tt">mach::Legalize</span>, <span class="tt">mach::Schedule</span>, <span class="tt">mach::ISel</span>, <span class="tt">mach::Close</span>, <span class="tt">mach::RegAlloc</span> (with <span class="tt">mach::Spilling</span> and <span class="tt">mach::Constrain</span> as single steps), and <span class="tt">mach::Live</span>; <span class="tt">mach::Liveness</span>; the bases <span class="tt">mach::Emitter</span> and <span class="tt">mach::AsmEmit</span>; the rule generator <span class="tt">mach::Gen</span>; and <span class="tt">mach::Target</span>, the register classes, the register file and ABI per class, and fixed-register constraints.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">src/mim/plug/x86/</span>, <span class="tt">src/mim/plug/arm/</span>  </td><td class="markdownTableBodyNone">Registers, instructions, and condition codes as axioms; the target description (<span class="tt">target.h</span>: memory instructions, register file, ABI, constraints); instruction costs (<span class="tt">insn.h</span>); the phases <span class="tt">&lt;backend&gt;.isel</span> and <span class="tt">&lt;backend&gt;.emit</span>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -274,15 +274,13 @@ Pipeline</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">mach.schedule</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Places every instruction and threads it onto its block's <span class="tt">mem.M</span> chain.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">mach.spilling</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Brings register pressure down to <span class="tt">k</span> per register class.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mach.close</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Closes every join over the values it uses, so liveness is local to a tree of nested blocks.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">mach.constrain</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Splits live ranges around fixed-register and two-address instructions (x86 only; AArch64 has none).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mach.regalloc</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Per unit, callees first: spills, splits live ranges, and assigns registers by PBQP.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">mach.color</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Assigns registers by PBQP and checks the result.  </td></tr>
-<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">&lt;backend&gt;.emit</span>  </td><td class="markdownTableBodyNone">output  </td><td class="markdownTableBodyNone">Writes the assembly.  </td></tr>
 </table>
-<p>Only <span class="tt">core.legalize_dyn_idx</span>, <span class="tt">mach.legalize</span>, and isel change types; the later phases rewrite each function in place and create a new continuation only where a block's signature changes.</p>
+<p>Only <span class="tt">core.legalize_dyn_idx</span>, <span class="tt">mach.legalize</span>, and isel change types; the later phases rewrite each unit (see <a class="el" href="#backend_units" title="Closed Blocks and Units">Closed Blocks and Units</a>) in place and create a new continuation only where a block's signature changes or a live range is split.</p>
 <h1 class="doxsection"><a class="anchor" id="backend_insns"></a>
 Instructions as Axioms</h1>
 <p>A machine instruction is an axiom typed over plain integers and floats, e.g.</p>
@@ -341,50 +339,73 @@ Scheduling</h1>
 <li>Flags are no register value: each consumer of a <span class="tt">cmp</span>/<span class="tt">test</span> gets its own copy right before it, so at most one flags value is live and nothing clobbers it before its consumer.</li>
 <li>Every block and function takes an <span class="tt">M</span>, and every jump and call passes the current one; a continuation without one is an error.</li>
 </ul>
+<h1 class="doxsection"><a class="anchor" id="backend_units"></a>
+Closed Blocks and Units</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Closed Blocks</h2>
+<p><span class="tt">mach.close</span> turns the scheduled program into a form in the spirit of Appel's <em>Compiling with Continuations</em>, where no analysis needs to propagate values across jumps:</p>
+<ul>
+<li>A <em>join</em>, a block that several jumps reach or a loop header, takes every value it uses but does not define as a parameter, and every jump to it passes them.</li>
+<li>Every other block (a branch target, a return continuation, a split-off segment) has a single predecessor and stays nested in it, so its live-in values come from the end of that one block.</li>
+<li>A return continuation with live-ins forwards its parameters and live-ins to a closed block, so a value's life, and with it the restriction to registers that survive the call, ends at the call.</li>
+<li>A join's tuple parameters are split into values, and its parameters are sorted by register class, the <span class="tt">mem.M</span> first.</li>
+</ul>
+<p><span class="tt">mach.close</span> is the one place that computes liveness to a fixed point; afterwards, liveness is one backward sweep over each tree of nested blocks.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Units of Compilation</h2>
+<p>The backend phases do not work per function but per <em>unit</em> (<a class="el" href="classmim_1_1Units.html" title="mim::Units"><span class="tt">mim::Units</span></a>): a root child of the late <a class="el" href="classmim_1_1Nest.html" title="mim::Nest"><span class="tt">Nest</span></a> (<span class="tt">Nest::Place::Late</span>) of all functions.</p>
+<ul>
+<li>Each closed function is a unit; a closed <span class="tt">Cn</span> without a return continuation sinks into the only unit that jumps to it, or is a unit of its own if several units do.</li>
+<li>After <span class="tt">mach.close</span>, a join has no free variables of its function, so only its users say which unit it belongs to; that is why the partition comes from the whole World.</li>
+<li><span class="tt">mach::UnitPhase</span> computes the units and the known units once per phase; the partition stays valid while each unit only changes within itself (see <a class="el" href="phases.html#phases_nest_phase" title="NestPhase">NestPhase</a>). Its subclass <span class="tt">mach::FunPhase</span> visits the units bottom-up, each before the units that call or jump to it; <span class="tt">mach::AsmEmit</span> emits them in the same order.</li>
+<li>A jump to another unit or to a bodyless <span class="tt">Cn</span> passes its arguments like a call, drops the frame, and jumps to the symbol.</li>
+<li>A unit that is neither external nor recursive and is only ever called or jumped to is <em>known</em>: it has no ABI but a convention of its own (<span class="tt">mach::Conv</span>). Its parameters arrive where it computes on them, in caller-saved registers, and a call of it clobbers only the registers it actually writes (interprocedural register allocation). Its callers, handled after it, pass its arguments in those registers and keep values across a call of it in any register outside its clobber set. The emitter reads the parameter registers back from the callee's <span class="tt">mach.in</span>s, so nothing but the IR crosses from register allocation to emission.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="backend_ra"></a>
 Register Allocation</h1>
 <p>Allocation is SSA-based: spill until the register pressure fits, then assign registers to the still chordal interference graph, then destroy SSA while emitting.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<p><span class="tt">mach.regalloc</span> runs three steps for one unit after the other, bottom-up: spilling, constraints, and coloring. So when it reaches a caller, every known callee is already colored, and both the spiller and the colorer of the caller see the callee's actual clobber set. The conventions of the known units are a table within this one phase. The steps replace and add blocks within the unit, and each <span class="tt">mach::Liveness</span> orders them by the unit's own late Nest as it is now, <span class="tt">Nest(units, unit)</span>. <span class="tt">mach.spilling</span> and <span class="tt">mach.constrain</span> run a single step on their own, with the ABI at every call, which is useful to inspect a step in a test.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Liveness</h2>
-<p><span class="tt">mach::Liveness</span> is a side table over one scheduled function: its blocks with their chains, predecessors and successors, live-in and live-out sets, and the maximal pressure (MaxLive) per register class. A value's class comes from its type: <span class="tt">math.F pe</span> is floating-point, <span class="tt">mach.Spill T</span> a stack slot, <span class="tt">mach.Flags</span> the flags, everything else general-purpose. A block parameter is defined at the block's entry and a jump uses its arguments, so parameters are the φs.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<p><span class="tt">mach::Liveness</span> is a side table over one unit: its blocks with their chains and the blocks their terminators jump to, live-in and live-out sets, and the maximal pressure (MaxLive) per register class. The blocks come in pre-order of <span class="tt">Nest(units, unit)</span>, the unit's own late Nest as it is now, so a block comes after the block it is nested in and one backward pass is exact; there are no predecessor lists. Its loop depths and loop headers are what the spiller works with. A value's class comes from its type: <span class="tt">math.F pe</span> is floating-point, <span class="tt">mach.Spill T</span> a stack slot, <span class="tt">mach.Flags</span> the flags, everything else general-purpose. A block parameter is defined at the block's entry and a jump uses its arguments, so parameters are the φs.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Spilling</h2>
-<p><span class="tt">mach.spilling</span> implements Braun &amp; Hack, <em>Register Spilling and Live-Range Splitting for SSA-Form Programs</em> (CC 2009), once per register class:</p>
+<p>The first step of <span class="tt">mach.regalloc</span> (or <span class="tt">mach.spilling</span> alone, which assumes the ABI at every call) implements Braun &amp; Hack, <em>Register Spilling and Live-Range Splitting for SSA-Form Programs</em> (CC 2009), once per register class:</p>
 <ul>
-<li>Global next-use distances, with a large penalty across a loop exit, decide which values to evict.</li>
-<li>At a block's entry, the values in registers at the end of all predecessors come first; at a loop header, the values used in the loop.</li>
+<li>Next-use distances, summarized per block along the Nest with a large penalty across a loop exit, decide which values to evict.</li>
+<li>A nested block starts with what its one predecessor holds in registers. At a join, the parameters that all jumps seen so far pass in registers come first, then those that some do; at a loop header, the values used in the loop.</li>
 <li>Per instruction, missing operands are reloaded and values are evicted until the operands, the results, and the fixed-register copies of the instruction fit into <span class="tt">k</span>.</li>
-<li>A call keeps only callee-saved registers' worth of values live across it.</li>
+<li>A call keeps only as many values in registers across it as its callee leaves alone: the callee-saved registers for an ABI call, everything outside the clobber set for a call of a unit with a convention of its own.</li>
 <li>A spilled block parameter becomes a <em>memory φ</em> of type <span class="tt">mach.Spill T</span>.</li>
 <li><span class="tt">mach.spill</span> and <span class="tt">mach.reload</span> are pure instructions on the chain; a closed instruction is recomputed instead of reloaded.</li>
-<li>A reload gives a value a second definition; SSA reconstruction (Braun et al., <em>Simple and Efficient Construction of Static Single Assignment Form</em>, CC 2013) adds the necessary block parameters, so each block whose signature changes is rebuilt once.</li>
+<li>A reload is a new version of the value within its block, and a jump passes the current one, so no SSA reconstruction is needed; only a block that gets a memory φ is rebuilt.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Constraints</h2>
-<p><span class="tt">mach.constrain</span> (x86 only) isolates fixed registers and two-address forms by live-range splits:</p>
+<p>The second step (or <span class="tt">mach.constrain</span> alone) isolates fixed registers and two-address forms by live-range splits; AArch64 has none:</p>
 <ul>
 <li>Right before an instruction with a fixed operand (<span class="tt">div</span>'s dividend in <span class="tt">rax</span>, a shift count in <span class="tt">cl</span>) or a tied operand that stays live, the block jumps to a fresh continuation that takes these operands.</li>
 <li>Right after an instruction with fixed results (<span class="tt">div</span>'s quotient in <span class="tt">rax</span> and remainder in <span class="tt">rdx</span>), the live ones go to a fresh continuation.</li>
 </ul>
 <p>So a precolored live range ends at once and the interference graph stays chordal. There is no copy instruction: a live-range split is a jump, and a jump is a parallel copy.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Coloring</h2>
-<p><span class="tt">mach.color</span> builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
+<p>The last step builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
 <ul>
 <li>Each value is a node with one option per register; reserved registers (<span class="tt">rsp</span>, <span class="tt">rbp</span>, <span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span>) cost ∞, callee-saved ones a little.</li>
 <li>Interfering values get ∞ on the diagonal, a two-address result and its tied operand ∞ off it.</li>
 <li>Fixed operands and results are precolored, clobbers and values live across a call cost ∞ on the affected registers.</li>
-<li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register, a returned value and the result register.</li>
+<li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register (a known unit has none), a call argument and its callee's parameter register, a returned value and the result register.</li>
 <li>The RN heuristic eliminates nodes in definition order of a dominator-first block order, a perfect elimination order of the chordal graph, so it never fails for unconstrained values.</li>
 </ul>
 <p>The result lives in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <span class="tt">mach.in r v</span>. All uses of one value share one hash-consed <span class="tt">mach.in</span>, since each value is a distinct Def. <span class="tt">mach.in</span> is no instruction and sits on no chain; literals, memory tokens, flags, and spill slots are not wrapped.</p>
-<p>A checker then recomputes <span class="tt">Liveness</span> and verifies the result: every use is wrapped with one agreeing register, simultaneously live values differ, ties and fixed registers hold, nothing live across a call is in a caller-saved register, and no instruction is off the chain. Any violation is an error naming the values.</p>
+<p>A checker then recomputes <span class="tt">Liveness</span> and verifies the result: every use is wrapped with one agreeing register, simultaneously live values differ, ties and fixed registers hold, nothing live across a call is in a register the callee clobbers, and no instruction is off the chain. Then a known unit gets its convention: its parameter registers and its clobber set, including what the units it calls clobber. Any violation is an error naming the values.</p>
 <h1 class="doxsection"><a class="anchor" id="backend_emit"></a>
 Emission</h1>
 <p><span class="tt">mach::Emitter</span> handles everything that is not an instruction, and <span class="tt">x86.emit</span>/<span class="tt">arm.emit</span> print the instructions:</p>
 <ul>
 <li><b>Blocks</b> are laid out by chasing each block's last jump, so a block falls through to its successor where possible.</li>
-<li><b>Jumps, calls, returns, and the entry are parallel copies</b>, which is where SSA destruction happens: spill slots first, then register moves in dependency order, breaking cycles with <span class="tt">xchg</span> (x86) or a scratch register (AArch64), then immediates. A call copies its arguments into the ABI registers, and its return continuation's parameter out of the result register.</li>
+<li><b>Jumps, calls, returns, and the entry are parallel copies</b>, which is where SSA destruction happens: spill slots first, then register moves in dependency order, breaking cycles with <span class="tt">xchg</span> (x86) or a scratch register (AArch64), then immediates. A call copies its arguments into the ABI registers or a known callee's parameter registers, and its return continuation's parameter out of the result register.</li>
 <li><b>The frame</b> holds the callee-saved registers in use, one slot per <span class="tt">mach.Spill</span> value, and the <span class="tt">mach.slot</span> areas, keeping the stack 16-byte aligned at calls.</li>
 <li><b>Flags</b> are emitted where <span class="tt">mach.schedule</span> placed the comparison; the emitter tracks which result the flags hold and rejects a consumer whose flags something clobbered.</li>
 <li><b>Float literals</b> come from a <span class="tt">.rodata</span> constant pool (x86) or an <span class="tt">fmov</span> immediate or a general-purpose register (AArch64).</li>
@@ -401,7 +422,7 @@ x86-64 and AArch64 Compared</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Registers  </td><td class="markdownTableBodyNone">14 general-purpose (<span class="tt">rsp</span>, <span class="tt">rbp</span> reserved), 16 XMM, all caller-saved  </td><td class="markdownTableBodyNone">26 general-purpose (<span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span> reserved), <span class="tt">d0</span>–<span class="tt">d30</span> (<span class="tt">d31</span> reserved)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Operand form  </td><td class="markdownTableBodyNone">two-address, so <span class="tt">mach.constrain</span> ties results  </td><td class="markdownTableBodyNone">three-address, so no constraints  </td></tr>
+<td class="markdownTableBodyNone">Operand form  </td><td class="markdownTableBodyNone">two-address, so the constraint step ties results  </td><td class="markdownTableBodyNone">three-address, so no constraints  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Immediates  </td><td class="markdownTableBodyNone">chosen by isel per use (<span class="tt">Imm</span>, <span class="tt">x86.mov</span>)  </td><td class="markdownTableBodyNone">materialized by the emitter (<span class="tt">ldr x17, =imm</span>)  </td></tr>
 <tr class="markdownTableRowEven">

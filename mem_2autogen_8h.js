@@ -20,6 +20,7 @@ var mem_2autogen_8h =
     [ "mim::plug::mem::mslot", "namespacemim_1_1plug_1_1mem.html#a966b87ce8236f82e10a5c87dc544b9c9", null ],
     [ "mim::plug::mem::Ptr0", "namespacemim_1_1plug_1_1mem.html#ace46b7b29a70a8a286dd0a1fc74855f3", null ],
     [ "mim::plug::mem::seo", "namespacemim_1_1plug_1_1mem.html#a145c0289fe1e8b476c2753d14eb16010", null ],
+    [ "mim::plug::mem::sink_args", "namespacemim_1_1plug_1_1mem.html#a9a2b8396a40849a92e11bc741034aafc", null ],
     [ "mim::plug::mem::slot", "namespacemim_1_1plug_1_1mem.html#ae34ad21e9af0dc16eaaba90794a316f4", null ],
     [ "mim::plug::mem::store", "namespacemim_1_1plug_1_1mem.html#a0accf352be5afdd02647f035fc72cb3c", null ],
     [ "mim::plug::mem::Str", "namespacemim_1_1plug_1_1mem.html#aea4fdd135841002b9c425f241909a50d", null ],

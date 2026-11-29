@@ -172,8 +172,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plug_2mach_2ph
   <div class="headertitle"><div class="title">phase.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="nest_8h_source.html">mim/nest.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="phase_8h_source.html">mim/phase.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="world_8h_source.html">mim/world.h</a>&gt;</code><br />
 <code>#include &quot;<a class="el" href="plug_2mach_2target_8h_source.html">mim/plug/mach/target.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for phase.h:</div>
@@ -183,15 +187,17 @@ Include dependency graph for phase.h:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="plug_2mach_2phase_8h__dep__incl.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="plug_2mach_2phase_8h__dep__incl.svg" width="100%" height="537"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="plug_2mach_2phase_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AUnitPhase" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AUnitPhase"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1UnitPhase.html">mim::plug::mach::UnitPhase</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classmim_1_1Phase.html" title="A Phase performs one self-contained task over the whole World.">Phase</a> over the <a class="el" href="classmim_1_1plug_1_1mach_1_1UnitPhase.html#acd93a881f6291fe7579d01547a634179" title="The units of the World; a jump to another one leaves the current unit.">units()</a> of a scheduled world for one <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html" title="The machine facts of a native backend that the phases of mach need.">Target</a>.  <a href="classmim_1_1plug_1_1mach_1_1UnitPhase.html#details">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AFunPhase" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AFunPhase"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1FunPhase.html">mim::plug::mach::FunPhase</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classmim_1_1ClosedMutPhase.html" title="Transitively visits all reachable, closed mutables in the World.">ClosedMutPhase</a> over the functions of a scheduled world for one <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html" title="The machine facts of a native backend that the phases of mach need.">Target</a>.  <a href="classmim_1_1plug_1_1mach_1_1FunPhase.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classmim_1_1plug_1_1mach_1_1UnitPhase.html" title="A Phase over the units() of a scheduled world for one Target.">UnitPhase</a> that visits the units bottom-up.  <a href="classmim_1_1plug_1_1mach_1_1FunPhase.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -205,6 +211,10 @@ Functions</h2></td></tr>
 <tr class="memitem:ae11c44d2b79dd859ec603b22045de96b" id="r_ae11c44d2b79dd859ec603b22045de96b"><td class="memTemplParams" colspan="2">template&lt;class A, class P&gt; </td></tr>
 <tr class="memitem:ae11c44d2b79dd859ec603b22045de96b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae11c44d2b79dd859ec603b22045de96b">mim::plug::mach::hook</a> (<a class="el" href="namespacemim.html#af732126e419c1fc8a783e1ad804a5e9b">Flags2Phases</a> &amp;phases)</td></tr>
 <tr class="memdesc:ae11c44d2b79dd859ec603b22045de96b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the <a class="el" href="classmim_1_1Phase.html" title="A Phase performs one self-contained task over the whole World.">Phase</a> <code class="param">P</code> for the annex <code class="param">A</code>, constructed with the <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html" title="The machine facts of a native backend that the phases of mach need.">Target</a> of the one loaded backend.  <br /></td></tr>
+<tr class="memitem:a5ceeed40a8c1e71c5169e22cc2f8b2ce" id="r_a5ceeed40a8c1e71c5169e22cc2f8b2ce"><td class="memItemLeft">fe::Vector&lt; const <a class="el" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5ceeed40a8c1e71c5169e22cc2f8b2ce">mim::plug::mach::sorted</a> (const <a class="el" href="classmim_1_1Nest_1_1Node.html#a43327e99b78b144e43380438b31e945c">Nest::Node::SCC</a> &amp;scc)</td></tr>
+<tr class="memdesc:a5ceeed40a8c1e71c5169e22cc2f8b2ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256d">Node</a>s of <code class="param">scc</code> in a deterministic order.  <br /></td></tr>
+<tr class="memitem:ada38a3fb4df4fdc84b944de2b9cc980f" id="r_ada38a3fb4df4fdc84b944de2b9cc980f"><td class="memItemLeft"><a class="el" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ada38a3fb4df4fdc84b944de2b9cc980f">mim::plug::mach::known</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world, const <a class="el" href="classmim_1_1Units.html">Units</a> &amp;units)</td></tr>
+<tr class="memdesc:ada38a3fb4df4fdc84b944de2b9cc980f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The units that get a convention of their own instead of the ABI.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

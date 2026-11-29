@@ -6,7 +6,7 @@ var searchData=
   ['nat_3',['Nat',['../classmim_1_1Nat.html',1,'mim']]],
   ['nest_4',['Nest',['../classmim_1_1Nest.html',1,'mim']]],
   ['nestphase_5',['NestPhase',['../classmim_1_1NestPhase.html',1,'mim']]],
-  ['nestphase_3c_20lam_20_3e_6',['NestPhase&lt; Lam &gt;',['../classmim_1_1NestPhase.html',1,'mim']]],
+  ['nestphase_3c_20nest_3a_3aplace_3a_3alate_2c_20lam_20_3e_6',['NestPhase&lt; Nest::Place::Late, Lam &gt;',['../classmim_1_1NestPhase.html',1,'mim']]],
   ['nfa_7',['NFA',['../classautomaton_1_1NFA.html',1,'automaton']]],
   ['nfanode_8',['NFANode',['../classautomaton_1_1NFANode.html',1,'automaton']]],
   ['node_9',['Node',['../classmim_1_1ast_1_1Node.html',1,'mim::ast::Node'],['../classmim_1_1Nest_1_1Node.html',1,'mim::Nest::Node']]],

@@ -9,6 +9,7 @@ var hierarchy =
     [ "mim::World::Annexes", "classmim_1_1World_1_1Annexes.html", null ],
     [ "mim::ast::AnnexInfo", "structmim_1_1ast_1_1AnnexInfo.html", null ],
     [ "mim::plug::regex::app_range", "structmim_1_1plug_1_1regex_1_1app__range.html", null ],
+    [ "mim::plug::mach::ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", null ],
     [ "mim::ast::AST", "classmim_1_1ast_1_1AST.html", null ],
     [ "automaton::AutomatonBase&lt; NodeType &gt;", "classautomaton_1_1AutomatonBase.html", null ],
     [ "automaton::AutomatonBase&lt; DFANode &gt;", "classautomaton_1_1AutomatonBase.html", [
@@ -36,6 +37,7 @@ var hierarchy =
       [ "mim::Diag", "classmim_1_1Diag.html", null ]
     ] ],
     [ "mim::plug::mach::Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", null ],
+    [ "mim::plug::mach::Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", null ],
     [ "mim::plug::mach::rules::Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", null ],
     [ "pbqp::Cost", "classpbqp_1_1Cost.html", null ],
     [ "mim::plug::mach::Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", null ],
@@ -159,6 +161,7 @@ var hierarchy =
         [ "mim::plug::mem::phase::FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", null ],
         [ "mim::plug::mem::phase::Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", null ],
         [ "mim::plug::mem::phase::SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", null ],
+        [ "mim::plug::mem::phase::SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", null ],
         [ "mim::plug::regex::LowerRegex", "classmim_1_1plug_1_1regex_1_1LowerRegex.html", null ],
         [ "mim::plug::tensor::phase::Fuse", "classmim_1_1plug_1_1tensor_1_1phase_1_1Fuse.html", null ],
         [ "mim::plug::tensor::phase::Lower", "classmim_1_1plug_1_1tensor_1_1phase_1_1Lower.html", null ],
@@ -218,36 +221,38 @@ var hierarchy =
       ] ],
       [ "mim::Phase", "classmim_1_1Phase.html", [
         [ "mim::ClosedMutPhase< Def >", "classmim_1_1ClosedMutPhase.html", [
-          [ "mim::NestPhase< M >", "classmim_1_1NestPhase.html", null ]
+          [ "mim::NestPhase< P, M >", "classmim_1_1NestPhase.html", null ]
         ] ],
-        [ "mim::ClosedMutPhase< Lam >", "classmim_1_1ClosedMutPhase.html", [
-          [ "mim::NestPhase< Lam >", "classmim_1_1NestPhase.html", [
+        [ "Named", "classNamed.html", null ],
+        [ "mim::Analysis", "classmim_1_1Analysis.html", null ],
+        [ "mim::ClosedMutPhase< M >", "classmim_1_1ClosedMutPhase.html", [
+          [ "mim::NestPhase< Nest::Place::Late, Lam >", "classmim_1_1NestPhase.html", [
             [ "mim::plug::ll::Emitter", "classmim_1_1plug_1_1ll_1_1Emitter.html", [
               [ "mim::plug::nvptx::DeviceEmitter", "classmim_1_1plug_1_1nvptx_1_1DeviceEmitter.html", null ],
               [ "mim::plug::nvptx::HostEmitter", "classmim_1_1plug_1_1nvptx_1_1HostEmitter.html", null ]
             ] ],
             [ "mim::plug::mach::Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", null ]
-          ] ],
-          [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
-            [ "mim::plug::mach::Color", "classmim_1_1plug_1_1mach_1_1Color.html", null ],
-            [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
-            [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ],
-            [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
           ] ]
         ] ],
-        [ "Named", "classNamed.html", null ],
-        [ "mim::Analysis", "classmim_1_1Analysis.html", null ],
-        [ "mim::ClosedMutPhase< M >", "classmim_1_1ClosedMutPhase.html", null ],
         [ "mim::PhaseMan", "classmim_1_1PhaseMan.html", null ],
         [ "mim::RWPhase", "classmim_1_1RWPhase.html", null ],
         [ "mim::plug::ll::Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", null ],
-        [ "mim::plug::mach::AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", [
-          [ "mim::plug::arm::Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", null ],
-          [ "mim::plug::x86::Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", null ]
-        ] ],
         [ "mim::plug::mach::Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", [
           [ "mim::plug::arm_isel::Gen", "classmim_1_1plug_1_1arm__isel_1_1Gen.html", null ],
           [ "mim::plug::x86_isel::Gen", "classmim_1_1plug_1_1x86__isel_1_1Gen.html", null ]
+        ] ],
+        [ "mim::plug::mach::UnitPhase", "classmim_1_1plug_1_1mach_1_1UnitPhase.html", [
+          [ "mim::plug::mach::AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", [
+            [ "mim::plug::arm::Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", null ],
+            [ "mim::plug::x86::Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", null ]
+          ] ],
+          [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
+            [ "mim::plug::mach::Close", "classmim_1_1plug_1_1mach_1_1Close.html", null ],
+            [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
+            [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ],
+            [ "mim::plug::mach::RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", null ],
+            [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
+          ] ]
         ] ],
         [ "mim::plug::nvptx::Emit", "classmim_1_1plug_1_1nvptx_1_1Emit.html", null ]
       ] ],
@@ -447,6 +452,7 @@ var hierarchy =
     [ "mim::plug::tensor::TensorType", "structmim_1_1plug_1_1tensor_1_1TensorType.html", null ],
     [ "mim::ast::Tok", "classmim_1_1ast_1_1Tok.html", null ],
     [ "mim::manifest::Tok", "classmim_1_1manifest_1_1Tok.html", null ],
+    [ "mim::Units", "classmim_1_1Units.html", null ],
     [ "std::unordered_map", null, [
       [ "mim::ast::AST::Files", "structmim_1_1ast_1_1AST_1_1Files.html", null ]
     ] ],
