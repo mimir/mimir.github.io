@@ -1130,7 +1130,7 @@ axm null: Phase;
 ///
 /// ### ret_wrap
 ///
-/// Prepares return continuations for the backend (mim::RetWrap).
+/// Prepares return continuations for the LLVM-based backends `ll` and `nvptx` (mim::RetWrap); `mach` handles them itself.
 ///
 axm ret_wrap: Phase;
 ///
@@ -2535,6 +2535,12 @@ axm heap2stack: compile.Phase;
 ///
 axm seo: compile.Phase;
 ///
+/// ### sink_args
+///
+/// Lets every dispatch pass nothing but memory: each target becomes a wrapper that takes the memory and jumps to it with the other arguments (see mim::plug::mem::phase::SinkArgs).
+///
+axm sink_args: compile.Phase;
+///
 /// ### alloc2malloc_repl
 ///
 /// Rewrites `mem.alloc` / `mem.slot` into `mem.malloc` / `mem.mslot`.
@@ -2597,6 +2603,7 @@ extern lam _default_compile (): compile.Phase =
             compile.phases tt (
                 compile.beta_red,
                 compile.eta_conv,
+                mem.sink_args,
             ),
             mem.heap2stack,
             mem.seo,
@@ -2668,7 +2675,8 @@ extern lam _default_compile (): compile.Phase =
         // prepare codegen
         optimize,
         compile.dispatch_normalize,
-        compile.ret_wrap,
+        compile.cond "ll" compile.ret_wrap,
+        compile.cond "nvptx" compile.ret_wrap,
         mem.free_locals,
         mem.alloc2malloc_repl,
         compile.named "refly.remove_dbg_repl",
@@ -2686,9 +2694,8 @@ extern lam _default_compile (): compile.Phase =
         compile.cond "x86" (compile.named "mach.legalize"),
         compile.named "x86.isel",
         compile.cond "x86" (compile.named "mach.schedule"),
-        compile.cond "x86" (compile.named "mach.spilling"),
-        compile.cond "x86" (compile.named "mach.constrain"),
-        compile.cond "x86" (compile.named "mach.color"),
+        compile.cond "x86" (compile.named "mach.close"),
+        compile.cond "x86" (compile.named "mach.regalloc"),
         compile.named "x86.emit",
 
         // arm
@@ -2699,8 +2706,8 @@ extern lam _default_compile (): compile.Phase =
         compile.cond "arm" (compile.named "mach.legalize"),
         compile.named "arm.isel",
         compile.cond "arm" (compile.named "mach.schedule"),
-        compile.cond "arm" (compile.named "mach.spilling"),
-        compile.cond "arm" (compile.named "mach.color"),
+        compile.cond "arm" (compile.named "mach.close"),
+        compile.cond "arm" (compile.named "mach.regalloc"),
         compile.named "arm.emit",
     );
 /// # The option Plugin {#option}
