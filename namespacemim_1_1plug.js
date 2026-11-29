@@ -225,6 +225,7 @@ var namespacemim_1_1plug =
         [ "atanh", "namespacemim_1_1plug_1_1math.html#a2ed29920a6ee618bffa2224415faaf72a03d734a4901930676367606890a5db51", null ],
         [ "AHFF", "namespacemim_1_1plug_1_1math.html#a2ed29920a6ee618bffa2224415faaf72a80683b7d6491167971c381efc466c11a", null ]
       ] ],
+      [ "converse", "namespacemim_1_1plug_1_1math.html#a2d266e10db09a1800fe468f7fb9845c8", null ],
       [ "isa_f", "namespacemim_1_1plug_1_1math.html#a9f9256bc3c1cc75b278560fd4c2f3c0a", null ],
       [ "lit_f", "namespacemim_1_1plug_1_1math.html#a0ac6940e5fc2baa2a025f12066c91db2", null ],
       [ "lit_f", "namespacemim_1_1plug_1_1math.html#a9391b28e90d68f497dd4a78650d6c5ba", null ],

@@ -167,7 +167,7 @@ var annotated_dup =
           [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
           [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", "classmim_1_1plug_1_1mach_1_1Legalize" ],
-          [ "Libm", "classmim_1_1plug_1_1mach_1_1Libm.html", "classmim_1_1plug_1_1mach_1_1Libm" ],
+          [ "LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", "classmim_1_1plug_1_1mach_1_1LibCall" ],
           [ "Live", "classmim_1_1plug_1_1mach_1_1Live.html", "classmim_1_1plug_1_1mach_1_1Live" ],
           [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html", "classmim_1_1plug_1_1mach_1_1Liveness" ],
           [ "Reg", "structmim_1_1plug_1_1mach_1_1Reg.html", "structmim_1_1plug_1_1mach_1_1Reg" ],

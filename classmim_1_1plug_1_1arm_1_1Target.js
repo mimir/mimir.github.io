@@ -7,6 +7,7 @@ var classmim_1_1plug_1_1arm_1_1Target =
     [ "is_mem_insn", "classmim_1_1plug_1_1arm_1_1Target.html#a8267671d1401fb35884d95e1a8d13cea", null ],
     [ "is_removable", "classmim_1_1plug_1_1arm_1_1Target.html#a345a3cd6a9093f2e50370675bfd12a82", null ],
     [ "is_sched_cc", "classmim_1_1plug_1_1arm_1_1Target.html#a03e6d0aaafc5590658e688e0357f8d17", null ],
+    [ "negate_cc", "classmim_1_1plug_1_1arm_1_1Target.html#ae4d765ad037fa1b864b9611c5e695247", null ],
     [ "num_arg_regs", "classmim_1_1plug_1_1arm_1_1Target.html#aa57d787e562b38f98033cc5145fa63f2", null ],
     [ "num_regs", "classmim_1_1plug_1_1arm_1_1Target.html#ac0e32fba28e45efc9d3427ce6863b62a", null ],
     [ "reserved", "classmim_1_1plug_1_1arm_1_1Target.html#a8ee8ea046367e2e9fb229ec4428ec5de", null ],

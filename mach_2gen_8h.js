@@ -10,7 +10,8 @@ var mach_2gen_8h =
       [ "reg_imm", "classmim_1_1plug_1_1mach_1_1Gen.html#a724473b41affe5ff4f5c247f1026e6ed", null ],
       [ "reg_sh", "classmim_1_1plug_1_1mach_1_1Gen.html#a1ba1fec705f61906e61e0388759405e0", null ],
       [ "scaled", "classmim_1_1plug_1_1mach_1_1Gen.html#ad39b195c1e7bbb7431a9be95f2f3fb78", null ],
-      [ "sizes", "classmim_1_1plug_1_1mach_1_1Gen.html#a0c33183167b7ea9a1b8c66dba8d07490", null ]
+      [ "sizes", "classmim_1_1plug_1_1mach_1_1Gen.html#a0c33183167b7ea9a1b8c66dba8d07490", null ],
+      [ "zx", "classmim_1_1plug_1_1mach_1_1Gen.html#ac5bfada3f559fd7f141b241b619aae24", null ]
     ] ],
     [ "mim::plug::mach::mim_mach_gen", "namespacemim_1_1plug_1_1mach.html#a1bcc4cdee0370936239314e935543f0c", null ]
 ];

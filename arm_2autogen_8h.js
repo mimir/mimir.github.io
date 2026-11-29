@@ -156,9 +156,12 @@ var arm_2autogen_8h =
     [ "mim::plug::arm::u2f", "namespacemim_1_1plug_1_1arm.html#a86f0f6356143518502a15c900169dc35", null ],
     [ "mim::plug::arm::udiv", "namespacemim_1_1plug_1_1arm.html#a8dad854f7aaa77427f57dc906944a6ae", null ],
     [ "mim::plug::arm::xor_", "namespacemim_1_1plug_1_1arm.html#a734162d4f123198c9c318591faed508f", null ],
-    [ "mim::plug::arm::zext", "namespacemim_1_1plug_1_1arm.html#adf0602711a69db0b315b1fbfe70ef300", null ],
+    [ "mim::plug::arm::zero", "namespacemim_1_1plug_1_1arm.html#ab7a8fbe043066b1da63d7d33d5d67126", null ],
     [ "mim::plug::arm::normalize_csel", "namespacemim_1_1plug_1_1arm.html#a8ad0cce9b2a71f673f9ce5df2a9ac8d3", null ],
     [ "mim::plug::arm::normalize_fcsel", "namespacemim_1_1plug_1_1arm.html#adc5741776032500d32c471a16fd7fb7f", null ],
+    [ "mim::plug::arm::normalize_sext", "namespacemim_1_1plug_1_1arm.html#aaca8b681ac105ab4b2ebf0e71fa39273", null ],
+    [ "mim::plug::arm::normalize_trunc", "namespacemim_1_1plug_1_1arm.html#a9aafe3e66666154e9fbf4c01ae7acb11", null ],
+    [ "mim::plug::arm::normalize_zero", "namespacemim_1_1plug_1_1arm.html#a302ad34be308d91f69d293df71540fcf", null ],
     [ "mim::plug::arm::register_normalizers", "namespacemim_1_1plug_1_1arm.html#a4862cf6027ebde88eb447ef75bc39955", null ],
     [ "mim::plug::arm::Plugin_Id", "namespacemim_1_1plug_1_1arm.html#a96fa08b7da86896fff9917aa7abbe5b1", null ]
 ];

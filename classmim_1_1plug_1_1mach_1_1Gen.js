@@ -9,7 +9,8 @@ var classmim_1_1plug_1_1mach_1_1Gen =
       [ "reg_imm", "classmim_1_1plug_1_1mach_1_1Gen.html#a724473b41affe5ff4f5c247f1026e6ed", null ],
       [ "reg_sh", "classmim_1_1plug_1_1mach_1_1Gen.html#a1ba1fec705f61906e61e0388759405e0", null ],
       [ "scaled", "classmim_1_1plug_1_1mach_1_1Gen.html#ad39b195c1e7bbb7431a9be95f2f3fb78", null ],
-      [ "sizes", "classmim_1_1plug_1_1mach_1_1Gen.html#a0c33183167b7ea9a1b8c66dba8d07490", null ]
+      [ "sizes", "classmim_1_1plug_1_1mach_1_1Gen.html#a0c33183167b7ea9a1b8c66dba8d07490", null ],
+      [ "zx", "classmim_1_1plug_1_1mach_1_1Gen.html#ac5bfada3f559fd7f141b241b619aae24", null ]
     ] ],
     [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html#acc00675b1ed6bb1b499d5fa2b0fb6831", null ],
     [ "annexes", "classmim_1_1plug_1_1mach_1_1Gen.html#af3b8fabb653ef5c8cbf7dfb2331a3f5e", null ],

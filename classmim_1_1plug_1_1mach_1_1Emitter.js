@@ -6,7 +6,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "backend", "classmim_1_1plug_1_1mach_1_1Emitter.html#af0071d03ac8ae86c75e5691ecef1021f", null ],
     [ "body", "classmim_1_1plug_1_1mach_1_1Emitter.html#a2cb0c6a5dd7469fb91d404c68b52c29c", null ],
     [ "branch_cc", "classmim_1_1plug_1_1mach_1_1Emitter.html#a9194e7c5a585dadd6e686d0dfe7b10b1", null ],
-    [ "branch_if", "classmim_1_1plug_1_1mach_1_1Emitter.html#a8e5edfa59c9f412480cd20a404720018", null ],
+    [ "branch_if", "classmim_1_1plug_1_1mach_1_1Emitter.html#a2372d9221c5da6c49cd4702d29ba65ca", null ],
     [ "call_insn", "classmim_1_1plug_1_1mach_1_1Emitter.html#acffa8f5df959a54815499a2e8c910c09", null ],
     [ "clobber_flags", "classmim_1_1plug_1_1mach_1_1Emitter.html#a332196d2d51041603f453baadcc73af8", null ],
     [ "def_reg", "classmim_1_1plug_1_1mach_1_1Emitter.html#acdbfb2180c7204005250e158e5e4a7a9", null ],

@@ -1,8 +1,8 @@
 var namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Rewrite_dup =
 [
     [ "build", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3cfbd52a7f21993d3fd596f60d668994", null ],
+    [ "copy_swaps", "namespacemim_1_1plug_1_1mach_1_1rules.html#aabc74ad3beb5ba4937556f4ef308daae", null ],
     [ "cost", "namespacemim_1_1plug_1_1mach_1_1rules.html#a350705c727abb1299d455e5e2e724d33", null ],
-    [ "imm_swaps", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa0c4bebd28ab613295992a2de77abc4e", null ],
     [ "maps", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad8bc22693b5254f90e5e2df3022cf3bf", null ],
     [ "match", "namespacemim_1_1plug_1_1mach_1_1rules.html#a46a8a7bc68aeff0c3fff923eab078a6f", null ],
     [ "name", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3b43ed84089064a9bec8170914cfe532", null ],

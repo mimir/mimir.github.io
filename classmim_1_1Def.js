@@ -27,6 +27,7 @@ var classmim_1_1Def =
     [ "check", "classmim_1_1Def.html#af5de4f9dcbade5ac5a60f7a50e76e69f", null ],
     [ "cmp", "classmim_1_1Def.html#aca2d44a9fbceeb56fbffda6003ef26bc", null ],
     [ "collect_locals", "classmim_1_1Def.html#acb5dc73c0fedbed31c9d61e36950a3d4", null ],
+    [ "commute", "classmim_1_1Def.html#a23956f1efe4c0eec4532fbda986e5d4b", null ],
     [ "dbg", "classmim_1_1Def.html#aefa7b1a57b3a67d30070c9aa9d3b20b3", null ],
     [ "dbg_key", "classmim_1_1Def.html#a6c19d4a2aa950438bc27e389dbd20e17", null ],
     [ "debug_prefix", "classmim_1_1Def.html#a66978d46660dbc8222365432fae2568a", null ],

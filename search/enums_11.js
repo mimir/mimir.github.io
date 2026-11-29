@@ -32,6 +32,7 @@ var searchData=
   ['rm1_29',['rm1',['../namespacemim_1_1plug_1_1x86.html#aadbfa3144bff05f59d42f6ab9e545827',1,'mim::plug::x86']]],
   ['round_30',['round',['../namespacemim_1_1plug_1_1math.html#aaf7502aae7bb9f2d1d1a1b56cc65f87a',1,'mim::plug::math']]],
   ['rrt_31',['rrt',['../namespacemim_1_1plug_1_1math.html#a33b0046022fadb834f2a7afd00da34a0',1,'mim::plug::math']]],
-  ['rt_32',['Rt',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64',1,'mim::plug::ll::Emitter']]],
-  ['rt_33',['rt',['../namespacemim_1_1plug_1_1math.html#a57a9fbfdbd3e0df3260236539c3c3598',1,'mim::plug::math']]]
+  ['rsub_32',['rsub',['../namespacemim_1_1plug_1_1x86.html#a5c32f887dbbba3a51cfb0ae21dc02311',1,'mim::plug::x86']]],
+  ['rt_33',['Rt',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64',1,'mim::plug::ll::Emitter']]],
+  ['rt_34',['rt',['../namespacemim_1_1plug_1_1math.html#a57a9fbfdbd3e0df3260236539c3c3598',1,'mim::plug::math']]]
 ];

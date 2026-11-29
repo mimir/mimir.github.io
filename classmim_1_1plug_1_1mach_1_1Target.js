@@ -26,8 +26,10 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "is_mem_insn", "classmim_1_1plug_1_1mach_1_1Target.html#ade0f6f1222fb9c6e3daabc805b2ffef7", null ],
     [ "is_removable", "classmim_1_1plug_1_1mach_1_1Target.html#a49b02cf42f75437f5b464c161a7d4749", null ],
     [ "is_sched_cc", "classmim_1_1plug_1_1mach_1_1Target.html#aaffe4ba1b28726a11f1d619750414ae0", null ],
+    [ "is_view", "classmim_1_1plug_1_1mach_1_1Target.html#a0140653e29b93a5d22e7c2c24a4dc20f", null ],
     [ "isa_sched_cc", "classmim_1_1plug_1_1mach_1_1Target.html#ae12fbea19dd88e2826caca93c7f80ccc", null ],
     [ "local_prefix", "classmim_1_1plug_1_1mach_1_1Target.html#ad9e01efc6543fd83c38a56883b8918a2", null ],
+    [ "negate_cc", "classmim_1_1plug_1_1mach_1_1Target.html#a175f87b06ed32dcf0f240074840a026d", null ],
     [ "num_allocatable", "classmim_1_1plug_1_1mach_1_1Target.html#aebdf8f06446e1f974c588e63d7fa6fa4", null ],
     [ "num_arg_regs", "classmim_1_1plug_1_1mach_1_1Target.html#a3ebe8cf8dfe9ee045da1debe1a94ad81", null ],
     [ "num_caller_saved", "classmim_1_1plug_1_1mach_1_1Target.html#a47243ea3bb0dbb2c8549599f5cb3b9b9", null ],
@@ -44,5 +46,7 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "sched_insn", "classmim_1_1plug_1_1mach_1_1Target.html#a46ea6b028c2ae6824c492082329f6cd4", null ],
     [ "spill", "classmim_1_1plug_1_1mach_1_1Target.html#a30f2dd74560a264ea4cabeb38476fa8e", null ],
     [ "spill_type", "classmim_1_1plug_1_1mach_1_1Target.html#a9647542b1a91bed474d203837277a779", null ],
-    [ "strip", "classmim_1_1plug_1_1mach_1_1Target.html#a13e1429204e4dc12569f63d61b83d9a7", null ]
+    [ "strip", "classmim_1_1plug_1_1mach_1_1Target.html#a13e1429204e4dc12569f63d61b83d9a7", null ],
+    [ "untie", "classmim_1_1plug_1_1mach_1_1Target.html#a88be0f7f2471984fabdb945889391353", null ],
+    [ "unview", "classmim_1_1plug_1_1mach_1_1Target.html#a3999977da5d712de2d9671c76ad955aa", null ]
 ];

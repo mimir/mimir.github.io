@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('arm_isel.html'
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2arm__isel"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1arm__isel.html" title="The arm_isel Plugin">mim::plug::arm_isel</a></dd></dl>
-<p>The instruction-selection rules of the <span class="tt">arm</span> backend. <span class="tt">gen</span> writes them as C++ that the <span class="tt">arm</span> plugin compiles in, so the compiler itself never loads this plugin. AArch64 is three-address, and the emitter materializes a literal operand where the encoding has no immediate, so every hole is a register.</p>
+<p>The instruction-selection rules of the <span class="tt">arm</span> backend. <span class="tt">gen</span> writes them as C++ that the <span class="tt">arm</span> plugin compiles in, so the compiler itself never loads this plugin. AArch64 is three-address, and the emitter materializes a literal operand where the encoding has no immediate, so every hole is a register or a <span class="tt">Zx</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
@@ -184,13 +184,19 @@ Dependencies</h1>
 <div class="line">plugin mach;</div>
 <div class="line">import arm;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
+Operand Markers</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
+zx</h2>
+<p><span class="tt">x</span> in a register that holds it zero-extended, which <span class="tt">mach.zext</span> reads as a wider value; a rhs <span class="tt">zx e</span> yields one.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm zx: {s: Nat} → Idx s → Idx s;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
 Commutativity</h1>
 <p>The operations whose two operands a rule also matches swapped.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let commutes = (core.wrap.add, core.wrap.mul, core.bit2.and, core.bit2.or, core.bit2.xor, core.bit2.nand, core.bit2.nor, core.bit2.nxor);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
 Rules</h1>
 <p>Each family takes the operand size as <span class="tt">{s: Nat}</span>, which becomes a meta variable of its rules, since no instruction checks it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
 ALU</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule alu   (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, b);</div>
 <div class="line">rule shift (op: {s: Nat} → «2; Idx s» → Idx s,       insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (a b: Idx s):         op (a, b)   =&gt; insn (a, b);</div>
@@ -203,7 +209,7 @@ ALU</h2>
 <div class="line">    shift (core.shr.l, arm.shr), shift (core.shr.a, arm.sar));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>A sum with a product that nothing else uses is one <span class="tt">madd</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule madd {s: Nat} (m n: Nat, a b c: Idx s): core.wrap.add m (core.wrap.mul n (a, b), c) =&gt; arm.madd (a, b, c);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
 Division</h2>
 <p><span class="tt">udiv</span>/<span class="tt">sdiv</span> yield the quotient only; a remainder is a <span class="tt">mul</span> and a <span class="tt">sub</span> around them. <span class="tt">core.rem</span> has a literal divisor.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let Div  = {s a: Nat} → [mem.M a, «2; Idx s»] → [mem.M a, Idx s];</div>
@@ -214,7 +220,7 @@ Division</h2>
 <div class="line">anx let division = (</div>
 <div class="line">    quot (core.div.udiv, arm.udiv), quot (core.div.sdiv, arm.sdiv),</div>
 <div class="line">    remainder (core.div.urem, arm.udiv), remainder (core.div.srem, arm.sdiv));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
 Conversions</h2>
 <p>Each family takes the source and the destination size; <span class="tt">rank</span> orders the sizes by bit width.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam rank (s: Nat): Nat = ((((0, 1)#(core.ncmp.e (s, i8)), 2)#(core.ncmp.e (s, i16)), 3)#(core.ncmp.e (s, i32)), 4)#(core.ncmp.e (s, i64));</div>
@@ -222,36 +228,43 @@ Conversions</h2>
 <div class="line">lam widens (s d: Nat): Bool = core.ncmp.l (rank s, rank d);</div>
 <div class="line">rule trunc      {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x        when narrows (s, d) =&gt; arm.trunc d x;</div>
 <div class="line">rule strunc     {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x        when narrows (s, d) =&gt; arm.trunc d x;</div>
-<div class="line">rule zext       {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x        when widens (s, d)  =&gt; arm.zext d x;</div>
+<div class="line">rule zext       {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x        when widens (s, d)  =&gt; mach.zext d (zx x);</div>
 <div class="line">rule sext       {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x        when widens (s, d)  =&gt; arm.sext d x;</div>
 <div class="line">rule cast_trunc {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when narrows (s, d) =&gt; arm.trunc d x;</div>
-<div class="line">rule cast_zext  {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when widens (s, d)  =&gt; arm.zext d x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
-Comparisons and Selects</h2>
-<p>Each <span class="tt">icmp</span> takes the predicate and its condition code. <span class="tt">arm.csel</span>'s normalizer fuses a condition code into it, so a select on a comparison is one <span class="tt">cmp</span> and one <span class="tt">csel</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule icmp (p: {s: Nat} → «2; Idx s» → Bool, c: mach.Flags → Bool) (s: Nat, a b: Idx s): p (a, b) =&gt; c (arm.cmp (a, b));</div>
-<div class="line">anx let compares = (</div>
-<div class="line">    icmp (core.icmp.e,  arm.cc.eq), icmp (core.icmp.ne,  arm.cc.ne), icmp (core.icmp.ul, arm.cc.cc), icmp (core.icmp.ule, arm.cc.ls),</div>
-<div class="line">    icmp (core.icmp.ug, arm.cc.hi), icmp (core.icmp.uge, arm.cc.cs), icmp (core.icmp.sl, arm.cc.lt), icmp (core.icmp.sle, arm.cc.le),</div>
-<div class="line">    icmp (core.icmp.sg, arm.cc.gt), icmp (core.icmp.sge, arm.cc.ge));</div>
-<div class="line">rule select {s: Nat} (x y: Idx s, c: Bool): (x, y)#c =&gt; arm.csel.ne (arm.cmp (c, 0_2), x, y);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
-Loads and Stores</h2>
-<p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule load  {s: Nat} (m: mem.M 0, p: I64):          mach.load (Idx s) (m, p) =&gt; arm.load s (m, p);</div>
-<div class="line">rule store (s: Nat, m: mem.M 0, p: I64, x: Idx s): mach.store (m, p, x)     =&gt; arm.store s (m, p, x);</div>
+<div class="line">rule cast_zext  {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when widens (s, d)  =&gt; mach.zext d (zx x);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
+Comparisons and Selects</h2>
+<p>Each <span class="tt">icmp</span> takes the predicate and its condition code. <span class="tt">arm.csel</span>'s normalizer fuses a condition code into it, so a select on a comparison is one <span class="tt">cmp</span> and one <span class="tt">csel</span>. <span class="tt">arm.cmp</span> compares whole <span class="tt">w</span> registers, whose upper bits an <span class="tt">i8</span> or <span class="tt">i16</span> result of arithmetic leaves undefined, so a narrow comparison widens both operands first: as a <span class="tt">Zx</span> for an unsigned or equality predicate (<span class="tt">icmp_zx</span>), sign-extended for a signed one (<span class="tt">icmp_sx</span>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam narrow (s: Nat): Bool = core.bit2.or 0 (core.ncmp.e (s, i8), core.ncmp.e (s, i16));</div>
+<div class="line">lam wide (s: Nat): Bool = core.bit2.or 0 (core.ncmp.e (s, i1), core.bit2.or 0 (core.ncmp.e (s, i32), core.ncmp.e (s, i64)));</div>
+<div class="line">let ICmp = {s: Nat} → «2; Idx s» → Bool;</div>
+<div class="line">rule icmp    (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when wide s   =&gt; c (arm.cmp (a, b));</div>
+<div class="line">rule icmp_zx (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (mach.zext i32 (zx a), mach.zext i32 (zx b)));</div>
+<div class="line">rule icmp_sx (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (arm.sext i32 a, arm.sext i32 b));</div>
+<div class="line">lam ucmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_zx (p, c));</div>
+<div class="line">lam scmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_sx (p, c));</div>
+<div class="line">anx let compares = (</div>
+<div class="line">    ucmps (core.icmp.e,  arm.cc.eq), ucmps (core.icmp.ne,  arm.cc.ne), ucmps (core.icmp.ul, arm.cc.cc), ucmps (core.icmp.ule, arm.cc.ls),</div>
+<div class="line">    ucmps (core.icmp.ug, arm.cc.hi), ucmps (core.icmp.uge, arm.cc.cs), scmps (core.icmp.sl, arm.cc.lt), scmps (core.icmp.sle, arm.cc.le),</div>
+<div class="line">    scmps (core.icmp.sg, arm.cc.gt), scmps (core.icmp.sge, arm.cc.ge));</div>
+<div class="line">rule select {s: Nat} (x y: Idx s, c: Bool): (x, y)#c =&gt; arm.csel.ne (arm.cmp (c, 0_2), x, y);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+Loads and Stores</h2>
+<p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>. A load yields a <span class="tt">Zx</span>, as <span class="tt">ldrb</span>/<span class="tt">ldrh</span>/<span class="tt">ldr w</span> clear the rest of the register.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule load  {s: Nat} (m: mem.M 0, p: I64):          mach.load (Idx s) (m, p) =&gt; let (mm, v) = arm.load s (m, p); (mm, zx v);</div>
+<div class="line">rule store (s: Nat, m: mem.M 0, p: I64, x: Idx s): mach.store (m, p, x)     =&gt; arm.store s (m, p, x);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
 Floating Point</h2>
 <p>Float instructions work on <span class="tt">math.F pe</span> values in the registers of <span class="tt">arm.fpr</span>. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule admits. AArch64 has no memory operand, so no rule folds a load.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod float</div>
 <div class="line">    use mach.float;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
 Arithmetic</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let arithmetic = (</div>
 <div class="line">    arith (math.arith.add, arm.fadd), arith (math.arith.sub, arm.fsub),</div>
 <div class="line">    arith (math.arith.mul, arm.fmul), arith (math.arith.div, arm.fdiv),</div>
 <div class="line">    unary (math.abs, arm.fabs), unary (math.rt.sq, arm.fsqrt));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
 Comparisons</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>Each predicate is a condition code on the flags of <span class="tt">arm.fcmp</span>, except <span class="tt">ne</span> and <span class="tt">ue</span>, which take two.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule cmp  (op: Pred, c: mach.Flags → Bool) {pe: «2; Nat»} (k: Nat, a b: math.F pe):   op k (a, b) =&gt; mach.fok pe (c (arm.fcmp (a, b)));</div>
@@ -261,12 +274,12 @@ Comparisons</h3>
 <div class="line">    cmp (math.cmp.ge,  arm.cc.ge), cmp (math.cmp.o,   arm.cc.vc), cmp (math.cmp.u,   arm.cc.vs), cmp (math.cmp.ul, arm.cc.lt),</div>
 <div class="line">    cmp (math.cmp.ule, arm.cc.le), cmp (math.cmp.ug,  arm.cc.hi), cmp (math.cmp.uge, arm.cc.cs), cmp (math.cmp.une, arm.cc.ne),</div>
 <div class="line">    cmp2 (math.cmp.ne, arm.cc.mi, arm.cc.gt), cmp2 (math.cmp.ue, arm.cc.eq, arm.cc.vs));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
 Selects, Loads, and Stores</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule select {pe: «2; Nat»} (x y: math.F pe, c: Bool):                           (x, y)#c            =&gt; arm.fcsel.ne (arm.cmp (c, 0_2), x, y);</div>
 <div class="line">rule load   {pe: «2; Nat»} (m: mem.M 0, p: I64):               mach.load (math.F pe) (m, p) =&gt; arm.fload pe (m, p);</div>
 <div class="line">rule store  {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe): mach.store (m, p, x)         =&gt; arm.fstore (m, p, x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
 Conversions</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The integer size is a family parameter, since neither side determines it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">f2f</span> takes both formats explicitly and only has the two mixed pairs, since a float of the same format converts to itself.</p>
@@ -277,7 +290,7 @@ Conversions</h3>
 <div class="line">rule f2f (spe: «2; Nat», dpe: «2; Nat») (x: math.F spe): math.conv.f2f dpe x =&gt; arm.f2f spe dpe x;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>A narrower integer converts through a <span class="tt">w</span> register.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">    rule s2f_ext   (s: Nat) {pe: «2; Nat»} (x: Idx s):      math.conv.s2f pe x =&gt; arm.i2f i32 pe (arm.sext i32 x);</div>
-<div class="line">    rule u2f_ext   (s: Nat) {pe: «2; Nat»} (x: Idx s):      math.conv.u2f pe x =&gt; arm.u2f i32 pe (arm.zext i32 x);</div>
+<div class="line">    rule u2f_ext   (s: Nat) {pe: «2; Nat»} (x: Idx s):      math.conv.u2f pe x =&gt; arm.u2f i32 pe (mach.zext i32 (zx x));</div>
 <div class="line">    rule f2s_trunc (s: Nat) {pe: «2; Nat»} (x: math.F pe): math.conv.f2s s x  =&gt; arm.trunc s (arm.f2i pe i32 x);</div>
 <div class="line">    rule f2u_trunc (s: Nat) {pe: «2; Nat»} (x: math.F pe): math.conv.f2u s x  =&gt; arm.trunc s (arm.f2u pe i32 x);</div>
 <div class="line">    anx let conversions = (</div>
@@ -289,19 +302,22 @@ Conversions</h3>
 <div class="line">end</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>A float literal becomes a register with <span class="tt">fmov</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fmov {pe: «2; Nat»} (x: math.F pe): x when mach.lit x =&gt; arm.fmov x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
 Non-Terminals</h2>
-<p>A literal stays a literal operand; the emitter puts it into a register where the encoding has no immediate.</p>
+<p>A literal stays a literal operand; the emitter puts it into a register where the encoding has no immediate. A register becomes a <span class="tt">Zx</span> by <span class="tt">zero</span>, which folds a literal, and a <span class="tt">Zx</span> a register for free.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule mov (x: I64): x when mach.lit x =&gt; x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
+<div class="line">rule zero (s: Nat) (x: Idx s): x =&gt; zx (arm.zero x);</div>
+<div class="line">rule unzx (s: Nat) (x: Idx s): zx x =&gt; x;</div>
+<div class="line">anx let nonterminals = (zero i8, unzx i8);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
 Instances</h1>
 <p>The values of a family's <span class="tt">{s: Nat}</span>: the register sizes that <span class="tt">mach.legalize</span> leaves.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let sizes = (i1, i8, i16, i32, i64);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>The values of a family's <span class="tt">{pe: «2; Nat»}</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let formats = (math.f32, math.f64);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
 gen</h2>
 <p>Writes the closed rules of this plugin as C++ matchers and builders (<a class="el" href="namespacemim_1_1plug_1_1arm_1_1rules.html">mim::plug::arm::rules</a>) to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm_isel:o=&lt;file&gt;</span>, or to stdout.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm gen: compile.Phase;</div>

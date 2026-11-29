@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MimIR: mim::plug::mach::Libm Class Reference</title>
+<title>MimIR: mim::plug::mach::LibCall Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1plug_1_1mach_1_1Libm.html','','classmim_1_1plug_1_1mach_1_1Libm-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1plug_1_1mach_1_1LibCall.html','','classmim_1_1plug_1_1mach_1_1LibCall-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -169,23 +169,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1pl
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">mim::plug::mach::Libm Class Reference</div></div>
+  <div class="headertitle"><div class="title">mim::plug::mach::LibCall Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Turns each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html" title="The math Plugin">math</a></span> operation without a native instruction into a call of its libm function, e.g.  
+<p>Turns each operation without a native instruction into a call of its C library function, e.g.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="libm_8h_source.html">mim/plug/mach/libm.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="libcall_8h_source.html">mim/plug/mach/libcall.h</a>&gt;</code></p>
 <div class="dynheader">
-Inheritance diagram for mim::plug::mach::Libm:</div>
+Inheritance diagram for mim::plug::mach::LibCall:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classmim_1_1plug_1_1mach_1_1Libm__inherit__graph.svg" width="296" height="342"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classmim_1_1plug_1_1mach_1_1LibCall__inherit__graph.svg" width="296" height="342"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a740f841330eb7034ebf419041f3e2ebb" id="r_a740f841330eb7034ebf419041f3e2ebb"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a740f841330eb7034ebf419041f3e2ebb">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *) final</td></tr>
+<tr class="memitem:ae3319bfb9ee9777dbba979678c1e1b14" id="r_ae3319bfb9ee9777dbba979678c1e1b14"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae3319bfb9ee9777dbba979678c1e1b14">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *) final</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -360,13 +360,13 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a05d16f2385c8e42c3fe6dd32a518c86e pro_attribs_classmim_1_1Rewriter" id="r_a05d16f2385c8e42c3fe6dd32a518c86e"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="classmim_1_1Rewriter.html#structmim_1_1Rewriter_1_1Scope">Scope</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a05d16f2385c8e42c3fe6dd32a518c86e">scopes_</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Turns each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html" title="The math Plugin">math</a></span> operation without a native instruction into a call of its libm function, e.g. </p>
-<p><span class="tt">expf</span>. It runs before <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#a8a648f12a72d6a66add41e2e7936fa10">mem.add_mem</a></span>, which threads the memory through the new calls. </p>
+<div class="textblock"><p>Turns each operation without a native instruction into a call of its C library function, e.g. </p>
+<p><span class="tt">expf</span>, <span class="tt">strlen</span>, or <span class="tt">malloc</span>. It runs before <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#a8a648f12a72d6a66add41e2e7936fa10">mem.add_mem</a></span>, which threads the memory through the calls of the memory-free ones. </p>
 
-<p class="definition">Definition at line <a class="el" href="libm_8h_source.html#l00009">9</a> of file <a class="el" href="libm_8h_source.html">libm.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="libcall_8h_source.html#l00009">9</a> of file <a class="el" href="libcall_8h_source.html">libcall.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a740f841330eb7034ebf419041f3e2ebb" name="a740f841330eb7034ebf419041f3e2ebb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a740f841330eb7034ebf419041f3e2ebb">&#9670;&#160;</a></span>rewrite_imm_App()</h2>
+<a id="ae3319bfb9ee9777dbba979678c1e1b14" name="ae3319bfb9ee9777dbba979678c1e1b14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3319bfb9ee9777dbba979678c1e1b14">&#9670;&#160;</a></span>rewrite_imm_App()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -375,7 +375,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::Libm::rewrite_imm_App </td>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::LibCall::rewrite_imm_App </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span></td><td>)</td>
           <td></td>
@@ -390,15 +390,15 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="libm_8cpp_source.html#l00051">51</a> of file <a class="el" href="libm_8cpp_source.html">libm.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="libcall_8cpp_source.html#l00065">65</a> of file <a class="el" href="libcall_8cpp_source.html">libcall.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>, <a class="el" href="ds2cps_8cpp_source.html#l00011">mim::DS2CPS::lift()</a>, <a class="el" href="ds2cps_8h_source.html#l00055">mim::DS2CPS::liftable()</a>, <a class="el" href="phase_8h_source.html#l00063">mim::Phase::name()</a>, <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::new_world()</a>, <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00317">mim::RWPhase::rewrite_imm_App()</a>, and <a class="el" href="def_8h_source.html#l01114">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00252">mim::App::args()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="mach_8h_source.html#l00031">mim::plug::mach::check_addr_space()</a>, <a class="el" href="lam_8h_source.html#l00238">mim::App::decurry()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>, <a class="el" href="ds2cps_8h_source.html#l00055">mim::DS2CPS::liftable()</a>, <a class="el" href="phase_8h_source.html#l00063">mim::Phase::name()</a>, <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::new_world()</a>, <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00317">mim::RWPhase::rewrite_imm_App()</a>, and <a class="el" href="def_8h_source.html#l01116">mim::Def::type()</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>include/mim/plug/mach/<a class="el" href="libm_8h_source.html">libm.h</a></li>
-<li>src/mim/plug/mach/<a class="el" href="libm_8cpp_source.html">libm.cpp</a></li>
+<li>include/mim/plug/mach/<a class="el" href="libcall_8h_source.html">libcall.h</a></li>
+<li>src/mim/plug/mach/<a class="el" href="libcall_8cpp_source.html">libcall.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -413,7 +413,7 @@ Additional Inherited Members</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespacemim.html">mim</a></li><li class="navelem"><a href="namespacemim_1_1plug.html">plug</a></li><li class="navelem"><a href="namespacemim_1_1plug_1_1mach.html">mach</a></li><li class="navelem"><a href="classmim_1_1plug_1_1mach_1_1Libm.html">Libm</a></li>
+    <li class="navelem"><a href="namespacemim.html">mim</a></li><li class="navelem"><a href="namespacemim_1_1plug.html">plug</a></li><li class="navelem"><a href="namespacemim_1_1plug_1_1mach.html">mach</a></li><li class="navelem"><a href="classmim_1_1plug_1_1mach_1_1LibCall.html">LibCall</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

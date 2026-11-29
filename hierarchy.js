@@ -123,8 +123,7 @@ var hierarchy =
         [ "mim::Cleanup", "classmim_1_1Cleanup.html", null ],
         [ "mim::DS2CPS", "classmim_1_1DS2CPS.html", [
           [ "mim::plug::cps::Conv", "classmim_1_1plug_1_1cps_1_1Conv.html", null ],
-          [ "mim::plug::mach::Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", null ],
-          [ "mim::plug::mach::Libm", "classmim_1_1plug_1_1mach_1_1Libm.html", null ],
+          [ "mim::plug::mach::LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", null ],
           [ "mim::plug::tensor::phase::LowerToMem", "classmim_1_1plug_1_1tensor_1_1phase_1_1LowerToMem.html", null ]
         ] ],
         [ "mim::DispatchNormalize", "classmim_1_1DispatchNormalize.html", null ],
@@ -157,6 +156,7 @@ var hierarchy =
         [ "mim::plug::gpu::phase::SplitOffKernels", "classmim_1_1plug_1_1gpu_1_1phase_1_1SplitOffKernels.html", null ],
         [ "mim::plug::ll::DropHints", "classmim_1_1plug_1_1ll_1_1DropHints.html", null ],
         [ "mim::plug::mach::ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", null ],
+        [ "mim::plug::mach::Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", null ],
         [ "mim::plug::mem::phase::AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", null ],
         [ "mim::plug::mem::phase::FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", null ],
         [ "mim::plug::mem::phase::Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", null ],

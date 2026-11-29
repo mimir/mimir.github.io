@@ -19,13 +19,14 @@ var searchData=
   ['modulo_16',['modulo',['../namespacemim_1_1plug_1_1arm__isel.html#af0dffb5812709cd1cf9e5040a3a4c654',1,'mim::plug::arm_isel']]],
   ['mov_17',['mov',['../namespacemim_1_1plug_1_1arm__isel.html#afb2f7fe78d8df34b7ebf583d85b00ef6',1,'mim::plug::arm_isel::mov'],['../namespacemim_1_1plug_1_1x86.html#aa5ac3cf94ec798b736ab116aa9e958cc',1,'mim::plug::x86::mov'],['../namespacemim_1_1plug_1_1x86__isel.html#af59eaa61bd8d182fc1559242e030f588',1,'mim::plug::x86_isel::mov']]],
   ['movsx_18',['movsx',['../namespacemim_1_1plug_1_1x86.html#a808d02530b643e21c8aa2c26150bb5e8',1,'mim::plug::x86']]],
-  ['movzx_19',['movzx',['../namespacemim_1_1plug_1_1x86.html#a09af9280dd2719c576a5bda16c65450b',1,'mim::plug::x86']]],
-  ['mr_20',['mr',['../namespacemim_1_1plug_1_1x86.html#a0609ff1180938f13699921228bfe7d9e',1,'mim::plug::x86::mr'],['../namespacemim_1_1plug_1_1x86__isel.html#a918bded6c47a466b2d5edfdc4b24279d',1,'mim::plug::x86_isel::mr']]],
-  ['mr_5fnest_21',['mr_nest',['../namespacemim_1_1plug_1_1btensor.html#a11f0d6e9879af854289bc56b7a226a7e',1,'mim::plug::btensor']]],
-  ['mr_5ftileable_22',['mr_tileable',['../namespacemim_1_1plug_1_1tensor.html#a25c266a60c87623b52ea6acbff97dde8',1,'mim::plug::tensor']]],
-  ['mslot_23',['mslot',['../namespacemim_1_1plug_1_1mem.html#a966b87ce8236f82e10a5c87dc544b9c9',1,'mim::plug::mem']]],
-  ['mul_24',['mul',['../namespacemim_1_1plug_1_1arm.html#a0dec2ea428c7ddd7a155688a86d7b443',1,'mim::plug::arm']]],
-  ['mul8_25',['mul8',['../namespacemim_1_1plug_1_1x86__isel.html#aa8034e4a83764b9dde149e9058b49906',1,'mim::plug::x86_isel']]],
-  ['mulrem_26',['mulrem',['../namespacemim_1_1plug_1_1core.html#ad02dfa9728e62294164786e714b7d8c4',1,'mim::plug::core']]],
-  ['mutnode_27',['MutNode',['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341',1,'mim']]]
+  ['movz_19',['movz',['../namespacemim_1_1plug_1_1x86__isel.html#a8ed188848e7a557d7cd7db2aae767aa0',1,'mim::plug::x86_isel']]],
+  ['movzx_20',['movzx',['../namespacemim_1_1plug_1_1x86.html#a09af9280dd2719c576a5bda16c65450b',1,'mim::plug::x86']]],
+  ['mr_21',['mr',['../namespacemim_1_1plug_1_1x86.html#a0609ff1180938f13699921228bfe7d9e',1,'mim::plug::x86::mr'],['../namespacemim_1_1plug_1_1x86__isel.html#a918bded6c47a466b2d5edfdc4b24279d',1,'mim::plug::x86_isel::mr']]],
+  ['mr_5fnest_22',['mr_nest',['../namespacemim_1_1plug_1_1btensor.html#a11f0d6e9879af854289bc56b7a226a7e',1,'mim::plug::btensor']]],
+  ['mr_5ftileable_23',['mr_tileable',['../namespacemim_1_1plug_1_1tensor.html#a25c266a60c87623b52ea6acbff97dde8',1,'mim::plug::tensor']]],
+  ['mslot_24',['mslot',['../namespacemim_1_1plug_1_1mem.html#a966b87ce8236f82e10a5c87dc544b9c9',1,'mim::plug::mem']]],
+  ['mul_25',['mul',['../namespacemim_1_1plug_1_1arm.html#a0dec2ea428c7ddd7a155688a86d7b443',1,'mim::plug::arm']]],
+  ['mul8_26',['mul8',['../namespacemim_1_1plug_1_1x86__isel.html#aa8034e4a83764b9dde149e9058b49906',1,'mim::plug::x86_isel']]],
+  ['mulrem_27',['mulrem',['../namespacemim_1_1plug_1_1core.html#ad02dfa9728e62294164786e714b7d8c4',1,'mim::plug::core']]],
+  ['mutnode_28',['MutNode',['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341',1,'mim']]]
 ];

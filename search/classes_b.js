@@ -11,7 +11,7 @@ var searchData=
   ['letdecl_8',['LetDecl',['../classmim_1_1ast_1_1LetDecl.html',1,'mim::ast']]],
   ['level_9',['Level',['../classmim_1_1Level.html',1,'mim']]],
   ['lexer_10',['Lexer',['../classmim_1_1ast_1_1Lexer.html',1,'mim::ast::Lexer'],['../classmim_1_1manifest_1_1Lexer.html',1,'mim::manifest::Lexer']]],
-  ['libm_11',['Libm',['../classmim_1_1plug_1_1mach_1_1Libm.html',1,'mim::plug::mach']]],
+  ['libcall_11',['LibCall',['../classmim_1_1plug_1_1mach_1_1LibCall.html',1,'mim::plug::mach']]],
   ['list_5fentry_12',['List_Entry',['../namespacemim_1_1manifest.html#structmim_1_1manifest_1_1List__Entry',1,'mim::manifest']]],
   ['lit_13',['Lit',['../classmim_1_1Lit.html',1,'mim']]],
   ['litexpr_14',['LitExpr',['../classmim_1_1ast_1_1LitExpr.html',1,'mim::ast']]],

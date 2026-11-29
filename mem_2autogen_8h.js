@@ -24,6 +24,7 @@ var mem_2autogen_8h =
     [ "mim::plug::mem::slot", "namespacemim_1_1plug_1_1mem.html#ae34ad21e9af0dc16eaaba90794a316f4", null ],
     [ "mim::plug::mem::store", "namespacemim_1_1plug_1_1mem.html#a0accf352be5afdd02647f035fc72cb3c", null ],
     [ "mim::plug::mem::Str", "namespacemim_1_1plug_1_1mem.html#aea4fdd135841002b9c425f241909a50d", null ],
+    [ "mim::plug::mem::strlen", "namespacemim_1_1plug_1_1mem.html#a38611d9e44860920abf46145c0dc878b", null ],
     [ "mim::plug::mem::normalize_lea", "namespacemim_1_1plug_1_1mem.html#a4025842143683194dc1312705c823188", null ],
     [ "mim::plug::mem::normalize_load", "namespacemim_1_1plug_1_1mem.html#ab7d429561433728501ac217ac869ce35", null ],
     [ "mim::plug::mem::normalize_store", "namespacemim_1_1plug_1_1mem.html#aa8ed5880b99a30ba645dac251aced480", null ],
