@@ -52,9 +52,8 @@ var searchData=
   ['operator_5b_5d_49',['operator[]',['../structmim_1_1Nest_1_1Node_1_1Children.html#af567525f5ecd5223fee825f6b5e92ffb',1,'mim::Nest::Node::Children::operator[]()'],['../classmim_1_1Nest.html#a5aa4df61ed488a9b7bcda3021274b9a2',1,'mim::Nest::operator[]()'],['../classmim_1_1Sieve.html#a972de8bcd87a06fb1cb346aa0b5fa963',1,'mim::Sieve::operator[]()'],['../classmim_1_1Shape.html#ac802d07bcef6001f5e4dd5c5be338ca1',1,'mim::Shape::operator[]()'],['../classmim_1_1World_1_1Externals.html#a8382b5eaa8fe649513a2720500fb727b',1,'mim::World::Externals::operator[]()'],['../classpbqp_1_1BasicMatrix.html#a1dc97a5aa572c6e6bd9971537048c3dd',1,'pbqp::BasicMatrix::operator[]()']]],
   ['ops_50',['ops',['../classmim_1_1Def.html#a3e96d1f2d3715f3d059a7396366af7eb',1,'mim::Def']]],
   ['optimize_51',['optimize',['../namespacemim.html#a60ee93398f76269a406c841b2bb2c306',1,'mim']]],
-  ['order_52',['order',['../classmim_1_1Units.html#a2c4db4df7378450467c53c70cb80e434',1,'mim::Units']]],
-  ['os_53',['os',['../classmim_1_1Out.html#ac3554854ca351aebf435c0d4ab153a30',1,'mim::Out']]],
-  ['ostream_54',['ostream',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a57263f319591f8fd9f18a812bfe0fdc5',1,'mim::plug::ll::Emitter']]],
-  ['out_55',['Out',['../classmim_1_1Out.html#a4751adbd2da31dad1081dbb2d10ac25f',1,'mim::Out::Out()=default'],['../classmim_1_1Out.html#a91b5d8f55b26fd324d0c0c032d3b6141',1,'mim::Out::Out(std::string name)']]],
-  ['outermost_5fbinder_56',['outermost_binder',['../classmim_1_1Def.html#a9d019e48598f086164307808997b1553',1,'mim::Def']]]
+  ['os_52',['os',['../classmim_1_1Out.html#ac3554854ca351aebf435c0d4ab153a30',1,'mim::Out']]],
+  ['ostream_53',['ostream',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a57263f319591f8fd9f18a812bfe0fdc5',1,'mim::plug::ll::Emitter']]],
+  ['out_54',['Out',['../classmim_1_1Out.html#a4751adbd2da31dad1081dbb2d10ac25f',1,'mim::Out::Out()=default'],['../classmim_1_1Out.html#a91b5d8f55b26fd324d0c0c032d3b6141',1,'mim::Out::Out(std::string name)']]],
+  ['outermost_5fbinder_55',['outermost_binder',['../classmim_1_1Def.html#a9d019e48598f086164307808997b1553',1,'mim::Def']]]
 ];

@@ -47,8 +47,9 @@ var searchData=
   ['fsel_44',['fsel',['../x86.html#autotoc_md762',1,'']]],
   ['fstore_45',['fstore',['../arm.html#autotoc_md236',1,'fstore'],['../x86.html#autotoc_md758',1,'fstore']]],
   ['function_20types_46',['Function Types',['../langref.html#autotoc_md82',1,'']]],
-  ['functions_20and_20continuations_47',['Functions and Continuations',['../langref.html#autotoc_md76',1,'Functions and Continuations'],['../tutorial.html#autotoc_md190',1,'Functions and Continuations']]],
-  ['functions_20and_20types_48',['Summary: Functions and Types',['../langref.html#autotoc_md78',1,'']]],
-  ['further_20casts_49',['Further Casts',['../dev.html#autotoc_md56',1,'']]],
-  ['fuse_5ftensor_50',['fuse_tensor',['../tensor.html#autotoc_md702',1,'']]]
+  ['functions_47',['Functions',['../backend.html#backend_funs',1,'Closed Blocks and Functions'],['../backend.html#autotoc_md4',1,'Functions']]],
+  ['functions_20and_20continuations_48',['Functions and Continuations',['../langref.html#autotoc_md76',1,'Functions and Continuations'],['../tutorial.html#autotoc_md190',1,'Functions and Continuations']]],
+  ['functions_20and_20types_49',['Summary: Functions and Types',['../langref.html#autotoc_md78',1,'']]],
+  ['further_20casts_50',['Further Casts',['../dev.html#autotoc_md56',1,'']]],
+  ['fuse_5ftensor_51',['fuse_tensor',['../tensor.html#autotoc_md702',1,'']]]
 ];

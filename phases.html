@@ -545,14 +545,11 @@ NestPhase</h2>
 <p>Instead of overriding <span class="tt">visit(M*)</span>, override:</p>
 <div class="fragment"><div class="line">visit(<span class="keyword">const</span> Nest&amp;)</div>
 </div><!-- fragment --><p>This is convenient for analyses that reason about nesting, dominance-like structure, or hierarchical regions. Its first template parameter picks the placement, and there is no default: <span class="tt">Nest::Place::Late</span> sinks each mutable as deep as its users allow, while <a class="el" href="classmim_1_1Nest.html#af2faece0446f04a1cb881ab0894aca88" title="mim::Nest::Place"><span class="tt">Nest::Place::Early</span></a> nests it directly below the binders of its free variables. A <a class="el" href="classmim_1_1Scheduler.html" title="mim::Scheduler"><span class="tt">Scheduler</span></a> needs the late Nest, since its least common ancestors are then the right place for code.</p>
-<p>A Nest has one of four scopes:</p>
+<p>A Nest has one of two scopes:</p>
 <ul>
 <li><span class="tt">Nest(mut, place)</span> is one mutable with everything nested in it; a closed mutable it reaches is not part of it.</li>
 <li><span class="tt">Nest(world, muts, transitive, place)</span> puts several mutables below a <em>virtual root</em>; with <span class="tt">transitive</span>, it also adds every closed mutable they reach, and <span class="tt">Nest(world, place)</span> does so for all externals.</li>
-<li><a class="el" href="classmim_1_1Units.html" title="mim::Units"><span class="tt">Units</span></a> partitions a World into <em>units</em>: the root children of the late Nest of all closed functions. A unit is a closed function with the closed continuations that only it reaches; a closed continuation that several units reach is a unit of its own.</li>
-<li><span class="tt">Nest(units, unit)</span> is the late Nest of one unit as it is now: its walk adds the closed mutables the unit reaches but stops at the other units.</li>
 </ul>
-<p>Which unit a closed continuation belongs to depends on all its users, so it takes the whole World; how one unit is nested only takes the unit. The partition stays valid as long as each unit only changes within itself, so a phase that rewrites one unit after the other computes the Units once and a <span class="tt">Nest(units, unit)</span> whenever it needs the current shape of a unit.</p>
 <h1 class="doxsection"><a class="anchor" id="phases_sccp"></a>
 Example: SCCP</h1>
 <div class="fragment"><div class="line"><span class="preprocessor">#pragma once</span></div>

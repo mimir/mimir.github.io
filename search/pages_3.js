@@ -28,7 +28,7 @@ var searchData=
   ['block_20free_20asyn_25',['free(block) / free(asyn)',['../gpu.html#autotoc_md416',1,'']]],
   ['blocking_20async_20memory_20operations_26',['Blocking / Async Memory Operations',['../gpu.html#autotoc_md414',1,'']]],
   ['blocks_27',['Blocks',['../backend.html#autotoc_md3',1,'Closed Blocks'],['../langref.html#autotoc_md77',1,'Local Declaration Blocks']]],
-  ['blocks_20and_20units_28',['Closed Blocks and Units',['../backend.html#backend_units',1,'']]],
+  ['blocks_20and_20functions_28',['Closed Blocks and Functions',['../backend.html#backend_funs',1,'']]],
   ['bmm_29',['bmm',['../tensor.html#autotoc_md620',1,'']]],
   ['bmm_5fimpl_30',['bmm_impl',['../tensor.html#autotoc_md688',1,'']]],
   ['branch_5fclos_31',['branch_clos',['../clos.html#autotoc_md331',1,'']]],

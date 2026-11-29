@@ -176,8 +176,7 @@ var annotated_dup =
           [ "Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", "classmim_1_1plug_1_1mach_1_1Spilling" ],
           [ "Src", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Src_dup" ],
           [ "Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", "classmim_1_1plug_1_1mach_1_1Subst" ],
-          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
-          [ "UnitPhase", "classmim_1_1plug_1_1mach_1_1UnitPhase.html", "classmim_1_1plug_1_1mach_1_1UnitPhase" ]
+          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ]
         ] ],
         [ "mem", "namespacemim_1_1plug_1_1mem.html", [
           [ "phase", "namespacemim_1_1plug_1_1mem_1_1phase.html", [
@@ -310,7 +309,6 @@ var annotated_dup =
       [ "TExt", "classmim_1_1TExt.html", "classmim_1_1TExt" ],
       [ "Tuple", "classmim_1_1Tuple.html", "classmim_1_1Tuple" ],
       [ "Type", "classmim_1_1Type.html", "classmim_1_1Type" ],
-      [ "Units", "classmim_1_1Units.html", "classmim_1_1Units" ],
       [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
       [ "UseEq", "structmim_1_1UseEq.html", "structmim_1_1UseEq" ],
       [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],

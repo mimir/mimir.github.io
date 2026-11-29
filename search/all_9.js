@@ -160,13 +160,14 @@ var searchData=
   ['func_5fimpls_5f_157',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]],
   ['function_20types_158',['Function Types',['../langref.html#autotoc_md82',1,'']]],
   ['function_5ftype_159',['function_type',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a454407db2ee3df10e2cba91fbbbe20f8',1,'mim::plug::mach::Emitter']]],
-  ['functions_20and_20continuations_160',['Functions and Continuations',['../langref.html#autotoc_md76',1,'Functions and Continuations'],['../tutorial.html#autotoc_md190',1,'Functions and Continuations']]],
-  ['functions_20and_20types_161',['Summary: Functions and Types',['../langref.html#autotoc_md78',1,'']]],
-  ['funphase_162',['FunPhase',['../classmim_1_1plug_1_1mach_1_1FunPhase.html',1,'mim::plug::mach']]],
-  ['further_20casts_163',['Further Casts',['../dev.html#autotoc_md56',1,'']]],
-  ['fuse_164',['Fuse',['../classmim_1_1plug_1_1tensor_1_1phase_1_1Fuse.html',1,'mim::plug::tensor::phase']]],
-  ['fuse_165',['fuse',['../classmim_1_1World.html#a724cc0059d2985fe81ee79337835b838',1,'mim::World']]],
-  ['fuse_2ecpp_166',['fuse.cpp',['../fuse_8cpp.html',1,'']]],
-  ['fuse_2eh_167',['fuse.h',['../fuse_8h.html',1,'']]],
-  ['fuse_5ftensor_168',['fuse_tensor',['../namespacemim_1_1plug_1_1tensor.html#a0b4e536dd702dc64876d65b96315d36c',1,'mim::plug::tensor::fuse_tensor'],['../tensor.html#autotoc_md702',1,'fuse_tensor']]]
+  ['functions_160',['Functions',['../backend.html#backend_funs',1,'Closed Blocks and Functions'],['../backend.html#autotoc_md4',1,'Functions']]],
+  ['functions_20and_20continuations_161',['Functions and Continuations',['../langref.html#autotoc_md76',1,'Functions and Continuations'],['../tutorial.html#autotoc_md190',1,'Functions and Continuations']]],
+  ['functions_20and_20types_162',['Summary: Functions and Types',['../langref.html#autotoc_md78',1,'']]],
+  ['funphase_163',['FunPhase',['../classmim_1_1plug_1_1mach_1_1FunPhase.html',1,'mim::plug::mach::FunPhase'],['../classmim_1_1plug_1_1mach_1_1FunPhase.html#aaeec0113a2a15fbe9e2889305ca39fb0',1,'mim::plug::mach::FunPhase::FunPhase()'],['../classmim_1_1plug_1_1mach_1_1AsmEmit.html#aaeec0113a2a15fbe9e2889305ca39fb0',1,'mim::plug::mach::AsmEmit::FunPhase()'],['../classmim_1_1plug_1_1mach_1_1Close.html#aaeec0113a2a15fbe9e2889305ca39fb0',1,'mim::plug::mach::Close::FunPhase()'],['../classmim_1_1plug_1_1mach_1_1Live.html#aaeec0113a2a15fbe9e2889305ca39fb0',1,'mim::plug::mach::Live::FunPhase()'],['../classmim_1_1plug_1_1mach_1_1Constrain.html#aaeec0113a2a15fbe9e2889305ca39fb0',1,'mim::plug::mach::Constrain::FunPhase()']]],
+  ['further_20casts_164',['Further Casts',['../dev.html#autotoc_md56',1,'']]],
+  ['fuse_165',['Fuse',['../classmim_1_1plug_1_1tensor_1_1phase_1_1Fuse.html',1,'mim::plug::tensor::phase']]],
+  ['fuse_166',['fuse',['../classmim_1_1World.html#a724cc0059d2985fe81ee79337835b838',1,'mim::World']]],
+  ['fuse_2ecpp_167',['fuse.cpp',['../fuse_8cpp.html',1,'']]],
+  ['fuse_2eh_168',['fuse.h',['../fuse_8h.html',1,'']]],
+  ['fuse_5ftensor_169',['fuse_tensor',['../namespacemim_1_1plug_1_1tensor.html#a0b4e536dd702dc64876d65b96315d36c',1,'mim::plug::tensor::fuse_tensor'],['../tensor.html#autotoc_md702',1,'fuse_tensor']]]
 ];

@@ -237,22 +237,20 @@ var hierarchy =
         [ "mim::PhaseMan", "classmim_1_1PhaseMan.html", null ],
         [ "mim::RWPhase", "classmim_1_1RWPhase.html", null ],
         [ "mim::plug::ll::Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", null ],
-        [ "mim::plug::mach::Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", [
-          [ "mim::plug::arm_isel::Gen", "classmim_1_1plug_1_1arm__isel_1_1Gen.html", null ],
-          [ "mim::plug::x86_isel::Gen", "classmim_1_1plug_1_1x86__isel_1_1Gen.html", null ]
-        ] ],
-        [ "mim::plug::mach::UnitPhase", "classmim_1_1plug_1_1mach_1_1UnitPhase.html", [
+        [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
           [ "mim::plug::mach::AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", [
             [ "mim::plug::arm::Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", null ],
             [ "mim::plug::x86::Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", null ]
           ] ],
-          [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
-            [ "mim::plug::mach::Close", "classmim_1_1plug_1_1mach_1_1Close.html", null ],
-            [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
-            [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ],
-            [ "mim::plug::mach::RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", null ],
-            [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
-          ] ]
+          [ "mim::plug::mach::Close", "classmim_1_1plug_1_1mach_1_1Close.html", null ],
+          [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
+          [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ],
+          [ "mim::plug::mach::RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", null ],
+          [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
+        ] ],
+        [ "mim::plug::mach::Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", [
+          [ "mim::plug::arm_isel::Gen", "classmim_1_1plug_1_1arm__isel_1_1Gen.html", null ],
+          [ "mim::plug::x86_isel::Gen", "classmim_1_1plug_1_1x86__isel_1_1Gen.html", null ]
         ] ],
         [ "mim::plug::nvptx::Emit", "classmim_1_1plug_1_1nvptx_1_1Emit.html", null ]
       ] ],
@@ -452,7 +450,6 @@ var hierarchy =
     [ "mim::plug::tensor::TensorType", "structmim_1_1plug_1_1tensor_1_1TensorType.html", null ],
     [ "mim::ast::Tok", "classmim_1_1ast_1_1Tok.html", null ],
     [ "mim::manifest::Tok", "classmim_1_1manifest_1_1Tok.html", null ],
-    [ "mim::Units", "classmim_1_1Units.html", null ],
     [ "std::unordered_map", null, [
       [ "mim::ast::AST::Files", "structmim_1_1ast_1_1AST_1_1Files.html", null ]
     ] ],

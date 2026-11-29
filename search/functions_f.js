@@ -3,7 +3,7 @@ var searchData=
   ['pack_0',['pack',['../classmim_1_1World.html#a1b409ee886730ee07fb61b4229d0732d',1,'mim::World::pack(Shape shape, const Def *body)'],['../classmim_1_1World.html#a914e6103a07f900227c386c1668470bf',1,'mim::World::pack(Defs shape, const Def *body)'],['../classmim_1_1World.html#a7fe04bb9b3f06b9b8149ac446afa8fcb',1,'mim::World::pack(fe::View&lt; u64 &gt; shape, const Def *body)'],['../classmim_1_1World.html#a4e79256e398157f6c7c61ee0939ed167',1,'mim::World::pack(u64 n, const Def *body)']]],
   ['pad_5fcoords_1',['pad_coords',['../namespacemim_1_1plug_1_1btensor.html#ad534f6a0eaa1f47b02b523f46f4b0e4e',1,'mim::plug::btensor']]],
   ['pair_2',['pair',['../classmim_1_1Select.html#a59031e25a631153cee4285eb00e5e01c',1,'mim::Select']]],
-  ['param_5fregs_3',['param_regs',['../namespacemim_1_1plug_1_1mach.html#a97d02e3bb337cdc5abc6b701f938f9f6',1,'mim::plug::mach']]],
+  ['param_5fregs_3',['param_regs',['../namespacemim_1_1plug_1_1mach.html#af9b393773eeeefc03aec607d2a0127ab',1,'mim::plug::mach']]],
   ['params_4',['params',['../classmim_1_1plug_1_1mach_1_1AsmEmit.html#a99ecdb22235feabbf324829b56aac568',1,'mim::plug::mach::AsmEmit::params()'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a379c506964bcfe05e26266530ee972c6',1,'mim::plug::mach::Liveness::params()']]],
   ['parse_5',['parse',['../classmim_1_1manifest_1_1Parser.html#ad32d477cb41cb5caa6f1111703ba0477',1,'mim::manifest::Parser']]],
   ['parse_5fargs_6',['parse_args',['../namespacedeploy.html#ac2837808e674ff0116e95ebbb1524244',1,'deploy']]],
