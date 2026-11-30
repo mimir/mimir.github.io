@@ -1,11 +1,5 @@
 var NAVTREEINDEX24 =
 {
-"dir_3f6d0e947440f9d0b42426d30577ffdc.html":[5,0,4,1],
-"dir_4276a08a3183a9eedbb765ed0f0d15ea.html":[5,0,4,1,3,16],
-"dir_42ae712d7453581df1f8f9255d452ef4.html":[5,0,0,1,0,0,19],
-"dir_435e7035b244875bad0dba2623cc42af.html":[5,0,3,1,2,2],
-"dir_45e86cad194de66a5cf16e94b2c9aeab.html":[5,0,4,1,3,1],
-"dir_479774e0494662c7b2681636d3875a09.html":[5,0,0,1,0,0,24],
 "dir_48ac836d35dfc7283652fe223055f975.html":[5,0,3,1,2,13],
 "dir_49e56c817e5e54854c35e136979f97ca.html":[5,0,2],
 "dir_4a2bf8ab9c6f5e5932955667e593ab4a.html":[5,0,3,1,2,11],
@@ -249,5 +243,11 @@ var NAVTREEINDEX24 =
 "functions_z.html":[4,3,0,24],
 "functions_~.html":[4,3,0,25],
 "fuse_8cpp.html":[5,0,4,1,3,22,0,1],
-"fuse_8cpp_source.html":[5,0,4,1,3,22,0,1]
+"fuse_8cpp_source.html":[5,0,4,1,3,22,0,1],
+"fuse_8h.html":[5,0,3,1,2,22,0,1],
+"fuse_8h_source.html":[5,0,3,1,2,22,0,1],
+"gid_8h.html":[5,0,3,1,3,1],
+"gid_8h_source.html":[5,0,3,1,3,1],
+"globals.html":[5,1,0],
+"globals_defs.html":[5,1,4]
 };

@@ -371,7 +371,7 @@ var searchData=
   ['match_5f98_368',['match_98',['../namespacemim_1_1plug_1_1arm_1_1rules.html#a4398042bdc50efb4ef9c5a36467f5800',1,'mim::plug::arm::rules::match_98()'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a9461c2c284ab74891144f973d849d688',1,'mim::plug::x86::rules::match_98()']]],
   ['match_5f99_369',['match_99',['../namespacemim_1_1plug_1_1arm_1_1rules.html#a0dc8413e135914a1bc8b0f70106f13b0',1,'mim::plug::arm::rules::match_99()'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#ae0436d03591c16ddeaaf9c7183e7f462',1,'mim::plug::x86::rules::match_99()']]],
   ['matcher_370',['Matcher',['../namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Matcher',1,'mim::plug::mach::rules']]],
-  ['matchers_371',['matchers',['../namespacemim_1_1plug_1_1mach_1_1rules.html#adf15a24ae745497665418d1f36be64b4',1,'mim::plug::mach::rules::Table::matchers'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#ad1dda88bda1bd3324ccea93b0d527af6',1,'mim::plug::arm::rules::matchers'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#ab97525f6b12b67ea993218dd50f47c43',1,'mim::plug::x86::rules::matchers']]],
+  ['matchers_371',['matchers',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a0bbe2bf40a80f8991019f527f7b01650',1,'mim::plug::mach::rules::Table::matchers'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#ad1dda88bda1bd3324ccea93b0d527af6',1,'mim::plug::arm::rules::matchers'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#ab97525f6b12b67ea993218dd50f47c43',1,'mim::plug::x86::rules::matchers']]],
   ['matchexpr_372',['MatchExpr',['../classmim_1_1ast_1_1MatchExpr.html',1,'mim::ast::MatchExpr'],['../classmim_1_1ast_1_1MatchExpr.html#abc1bd1db7fd5d3f60e9e4a7348b4d183',1,'mim::ast::MatchExpr::MatchExpr()']]],
   ['matchfn_373',['MatchFn',['../namespacemim_1_1plug_1_1mach_1_1rules.html#ab705e6ab7515205d0454b843c9f3f917',1,'mim::plug::mach::rules']]],
   ['matching_20axioms_374',['Matching Axioms',['../dev.html#cast_axm',1,'']]],
@@ -608,10 +608,9 @@ var searchData=
   ['mutate_605',['mutate',['../classmim_1_1World_1_1Externals.html#aab875d17e2cfc7fc27b64cfadce4905b',1,'mim::World::Externals']]],
   ['mutmap_606',['MutMap',['../namespacemim.html#afccd5f832a8d98e22ada5860ea24afd2',1,'mim']]],
   ['mutnode_607',['MutNode',['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341',1,'mim']]],
-  ['mutpred_608',['MutPred',['../conceptmim_1_1MutPred.html',1,'mim']]],
-  ['muts_609',['Muts',['../namespacemim.html#ad4c992fea8e04600ea865ce24206d8b0',1,'mim']]],
-  ['muts_610',['muts',['../structmim_1_1Nest_1_1Node_1_1Children.html#a362340ee16c9969fe8b87e5d055b76f4',1,'mim::Nest::Node::Children::muts()'],['../classmim_1_1Nest.html#aaf12b333534fe887264a7abb4317a66b',1,'mim::Nest::muts()'],['../classmim_1_1World_1_1Externals.html#ac1b577682e6553faf40ae1ade97f6d7e',1,'mim::World::Externals::muts()'],['../classmim_1_1World.html#a1ab828141bfcd0c0bdc3608ac24ec358',1,'mim::World::muts()'],['../classmim_1_1World.html#a52b5c22ff4c01fdfa5b1c18412f38a6f',1,'mim::World::muts() const']]],
-  ['muts_5fbit_611',['Muts_Bit',['../classmim_1_1Proxy.html#a9f87fdd48c7e93abfefedb8aa149d94e',1,'mim::Proxy']]],
-  ['mutset_612',['MutSet',['../namespacemim.html#a9cef35a428a391739d168b05bad8dfb2',1,'mim']]],
-  ['mutualdecl_613',['MutualDecl',['../classmim_1_1ast_1_1MutualDecl.html',1,'mim::ast::MutualDecl'],['../classmim_1_1ast_1_1MutualDecl.html#a4568d8422ee6a616180fe3d1a1c252ac',1,'mim::ast::MutualDecl::MutualDecl()']]]
+  ['muts_608',['Muts',['../namespacemim.html#ad4c992fea8e04600ea865ce24206d8b0',1,'mim']]],
+  ['muts_609',['muts',['../structmim_1_1Nest_1_1Node_1_1Children.html#a362340ee16c9969fe8b87e5d055b76f4',1,'mim::Nest::Node::Children::muts()'],['../classmim_1_1Nest.html#aaf12b333534fe887264a7abb4317a66b',1,'mim::Nest::muts()'],['../classmim_1_1World_1_1Externals.html#ac1b577682e6553faf40ae1ade97f6d7e',1,'mim::World::Externals::muts()'],['../classmim_1_1World.html#a1ab828141bfcd0c0bdc3608ac24ec358',1,'mim::World::muts()'],['../classmim_1_1World.html#a52b5c22ff4c01fdfa5b1c18412f38a6f',1,'mim::World::muts() const']]],
+  ['muts_5fbit_610',['Muts_Bit',['../classmim_1_1Proxy.html#a9f87fdd48c7e93abfefedb8aa149d94e',1,'mim::Proxy']]],
+  ['mutset_611',['MutSet',['../namespacemim.html#a9cef35a428a391739d168b05bad8dfb2',1,'mim']]],
+  ['mutualdecl_612',['MutualDecl',['../classmim_1_1ast_1_1MutualDecl.html',1,'mim::ast::MutualDecl'],['../classmim_1_1ast_1_1MutualDecl.html#a4568d8422ee6a616180fe3d1a1c252ac',1,'mim::ast::MutualDecl::MutualDecl()']]]
 ];

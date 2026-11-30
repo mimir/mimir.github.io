@@ -1,0 +1,300 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: src/mim/plug/mach/layout.cpp Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6-dev</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('layout_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">layout.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="layout_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="layout_8h.html">mim/plug/mach/layout.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;fe/worklist.h&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="tuple_8h.html">mim/tuple.h</a>&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><a class="code hl_enumvalue" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256da36b73508d151b2fc641e0c0265d3d360">Lam</a>* jump_target(Lam* lam) { <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(lam-&gt;body()-&gt;as&lt;App&gt;()-&gt;callee()); }</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"></span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/// The block that @p block should fall through to; @p ret is the return continuation of its function.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><a class="code hl_enumvalue" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256da36b73508d151b2fc641e0c0265d3d360">Lam</a>* fall_through(<span class="keyword">const</span> <a class="code hl_struct" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a>&amp; block, <span class="keyword">const</span> Def* ret) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">auto</span> term   = <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1gpu.html#a442efb84f5e1d35523d7ffc42b983b36a14511f2f5564650d129ca7cabc333278">block</a>.lam-&gt;body()-&gt;as&lt;<a class="code hl_enumvalue" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256daac863f346e618f9a959b5c95d5d28941">App</a>&gt;();</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">auto</span> callee = term-&gt;callee();</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">if</span> (callee == ret) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classmim_1_1Lam.html#a637291bc1cf994803562402bb0d77909">Lam::isa_mut_returning</a>(callee)) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keyword">auto</span> k = term-&gt;arg(term-&gt;num_args(), term-&gt;num_args() - 1);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">return</span> k == ret ? nullptr : <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(k);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span> select = <a class="code hl_function" href="classmim_1_1Select.html#adecd4a9de9d7c246d7c4db943b6959da">Select</a>(callee)) <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1arm__isel.html#a7cfe58d5557a0e0e03074154c4ef6feb">select</a>.ff());</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(callee);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>}</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1mach.html#ae8e262aba53399dfa1202a3f82b4335b">   28</a></span><a class="code hl_struct" href="structmim_1_1plug_1_1mach_1_1Layout.html">Layout</a> <a class="code hl_function" href="namespacemim_1_1plug_1_1mach.html#ae8e262aba53399dfa1202a3f82b4335b">layout</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a>&amp; <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>&amp; skip) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">auto</span> res = <a class="code hl_struct" href="structmim_1_1plug_1_1mach_1_1Layout.html">Layout</a>();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> lam : skip) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keyword">auto</span> seen = <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>{lam};</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">auto</span> to   = jump_target(lam);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">while</span> (skip.contains(to) &amp;&amp; seen.emplace(to).second)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            to = jump_target(to);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="comment">// A cycle of such blocks is an endless loop that keeps its jumps.</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">if</span> (!skip.contains(to)) res.forward[lam] = to;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">auto</span> ret     = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks().front().lam-&gt;ret_var();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">auto</span> latches = <a class="code hl_typedef" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap&lt;fe::Vector&lt;const Liveness::Block*&gt;</a>&gt;();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; b : <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks())</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> s : b.targets)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keywordflow">if</span> (<span class="keyword">auto</span> h = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.block(res.target(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks()[s].lam)); b.node-&gt;in_loop(h-&gt;node))</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                latches[h-&gt;lam].emplace_back(&amp;b);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// Rotating a loop with one latch that can fall through to its header costs nothing per iteration.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">struct </span>Loop {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* body;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* exit;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* latch;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    };</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">auto</span> loops = <a class="code hl_typedef" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap&lt;Loop&gt;</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; b : <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks() | std::views::drop(1)) {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keyword">auto</span> ls = fe::lookup(latches, b.lam);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">if</span> (!b.node-&gt;is_recursive() || !ls || ls-&gt;size() != 1) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">auto</span> l = ls-&gt;front();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">if</span> (res.forward.contains(l-&gt;lam) || l-&gt;lam == b.lam) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> ft = fall_through(*l, ret); !ft || res.target(ft) != b.lam) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> select = <a class="code hl_function" href="classmim_1_1Select.html#adecd4a9de9d7c246d7c4db943b6959da">Select</a>(b.lam-&gt;body()-&gt;as&lt;<a class="code hl_class" href="classmim_1_1App.html">App</a>&gt;()-&gt;<a class="code hl_function" href="classmim_1_1App.html#a9df7e6baae6a143ed3af2bc7ec643641">callee</a>())) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keyword">auto</span> ff = <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(select.ff()), tt = <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(select.tt());</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <span class="keywordflow">if</span> (!ff || !tt) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keyword">auto</span> bf = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.block(res.target(ff)), bt = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.block(res.target(tt));</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">if</span> (!bf || !bt) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keyword">auto</span> in_f = bf-&gt;node-&gt;in_loop(b.node), in_t = bt-&gt;node-&gt;in_loop(b.node);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <span class="keywordflow">if</span> (in_f == in_t) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keyword">auto</span> [body, exit] = in_t ? std::pair(bt-&gt;lam, bf-&gt;lam) : std::pair(bf-&gt;lam, bt-&gt;lam);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">if</span> (body != b.lam) loops[b.lam] = {body, exit, l-&gt;lam};</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="comment">// Duplicating a test saves the taken jump to it from each predecessor that does not fall through.</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; target = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.target();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; b : <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks() | std::views::drop(1))</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">if</span> (!loops.contains(b.lam) &amp;&amp; <a class="code hl_class" href="classmim_1_1Select.html">Select</a>(b.lam-&gt;body()-&gt;as&lt;<a class="code hl_class" href="classmim_1_1App.html">App</a>&gt;()-&gt;<a class="code hl_function" href="classmim_1_1App.html#a9df7e6baae6a143ed3af2bc7ec643641">callee</a>())</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            &amp;&amp; std::ranges::all_of(b.insns, [&amp;](<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1App.html">App</a>* insn) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                   return target.is_sched_cc(insn) || target.is_flags(insn-&gt;proj(2, 1));</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>               }))</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            res.dup.emplace(b.lam);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">auto</span> placed   = <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>();</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">auto</span> deferred = <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>(), redirected = <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">auto</span> queue = fe::VectorQueue&lt;Lam*&gt;();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">for</span> (queue.push(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks().front().lam); !queue.empty(); queue.pop()) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> lam = queue.front(); lam &amp;&amp; !placed.contains(lam);) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keyword">auto</span> loop = fe::lookup(loops, lam);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keywordflow">if</span> (loop &amp;&amp; deferred.emplace(lam).second) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                queue.push(lam);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                lam = loop-&gt;body;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="keywordflow">if</span> (loop &amp;&amp; !placed.contains(loop-&gt;latch) &amp;&amp; redirected.emplace(lam).second) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                lam = loop-&gt;latch;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            placed.emplace(lam);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            <span class="keyword">auto</span> b = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.block(lam);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            res.order.emplace_back(b);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span> s : b-&gt;targets)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                queue.push(res.target(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.blocks()[s].lam));</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            lam = loop ? loop-&gt;exit : fall_through(*b, ret);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            <span class="keywordflow">if</span> (lam) lam = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">live</a>.block(lam) ? res.target(lam) : <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>} <span class="comment">// namespace mim::plug::mach</span></div>
+<div class="ttc" id="aclassmim_1_1App_html"><div class="ttname"><a href="classmim_1_1App.html">mim::App</a></div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00215">lam.h:215</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html_a9df7e6baae6a143ed3af2bc7ec643641"><div class="ttname"><a href="classmim_1_1App.html#a9df7e6baae6a143ed3af2bc7ec643641">mim::App::callee</a></div><div class="ttdeci">const Def * callee() const</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00237">lam.h:237</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html"><div class="ttname"><a href="classmim_1_1Lam.html">mim::Lam</a></div><div class="ttdoc">A function.</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00091">lam.h:91</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html_a4868f1bfe7fb5cbc7d453c0f83009dbe"><div class="ttname"><a href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">mim::Lam::isa_mut_basicblock</a></div><div class="ttdeci">static Lam * isa_mut_basicblock(const Def *d)</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00130">lam.h:130</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html_a637291bc1cf994803562402bb0d77909"><div class="ttname"><a href="classmim_1_1Lam.html#a637291bc1cf994803562402bb0d77909">mim::Lam::isa_mut_returning</a></div><div class="ttdeci">static Lam * isa_mut_returning(const Def *d)</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00129">lam.h:129</a></div></div>
+<div class="ttc" id="aclassmim_1_1Select_html"><div class="ttname"><a href="classmim_1_1Select.html">mim::Select</a></div><div class="ttdoc">Matches (ff, tt)#cond - where cond is a Bool but not a Literal.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8h_source.html#l00429">tuple.h:429</a></div></div>
+<div class="ttc" id="aclassmim_1_1Select_html_adecd4a9de9d7c246d7c4db943b6959da"><div class="ttname"><a href="classmim_1_1Select.html#adecd4a9de9d7c246d7c4db943b6959da">mim::Select::Select</a></div><div class="ttdeci">Select(const Def *)</div><div class="ttdef"><b>Definition</b> <a href="tuple_8cpp_source.html#l00092">tuple.cpp:92</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Liveness_html"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Liveness.html">mim::plug::mach::Liveness</a></div><div class="ttdoc">Liveness of the values of one scheduled function, as a side table.</div><div class="ttdef"><b>Definition</b> <a href="liveness_8h_source.html#l00035">liveness.h:35</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Liveness_html_structmim_1_1plug_1_1mach_1_1Liveness_1_1Block"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">mim::plug::mach::Liveness::Block</a></div><div class="ttdef"><b>Definition</b> <a href="liveness_8h_source.html#l00041">liveness.h:41</a></div></div>
+<div class="ttc" id="alayout_8h_html"><div class="ttname"><a href="layout_8h.html">layout.h</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_html_a7cfe58d5557a0e0e03074154c4ef6feb"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel.html#a7cfe58d5557a0e0e03074154c4ef6feb">mim::plug::arm_isel::select</a></div><div class="ttdeci">select</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2autogen_8h_source.html#l00161">autogen.h:161</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1gpu_html_a442efb84f5e1d35523d7ffc42b983b36a14511f2f5564650d129ca7cabc333278"><div class="ttname"><a href="namespacemim_1_1plug_1_1gpu.html#a442efb84f5e1d35523d7ffc42b983b36a14511f2f5564650d129ca7cabc333278">mim::plug::gpu::alloc::block</a></div><div class="ttdeci">@ block</div><div class="ttdef"><b>Definition</b> <a href="gpu_2autogen_8h_source.html#l00169">autogen.h:169</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></div><div class="ttdoc">The mach Plugin</div><div class="ttdef"><b>Definition</b> <a href="asm_8h_source.html#l00015">asm.h:15</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_a3f5ae91df9778479c0519b5917cefc43"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#a3f5ae91df9778479c0519b5917cefc43">mim::plug::mach::live</a></div><div class="ttdeci">live</div><div class="ttdef"><b>Definition</b> <a href="mach_2autogen_8h_source.html#l00165">autogen.h:165</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_ae8e262aba53399dfa1202a3f82b4335b"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#ae8e262aba53399dfa1202a3f82b4335b">mim::plug::mach::layout</a></div><div class="ttdeci">Layout layout(const Liveness &amp;live, const LamSet &amp;skip)</div><div class="ttdoc">Schedules the blocks of live.</div><div class="ttdef"><b>Definition</b> <a href="#l00028">layout.cpp:28</a></div></div>
+<div class="ttc" id="anamespacemim_html_a26a0e9df92d9733ba607a78d19edbbe9"><div class="ttname"><a href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">mim::LamSet</a></div><div class="ttdeci">GIDSet&lt; Lam * &gt; LamSet</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00211">lam.h:211</a></div></div>
+<div class="ttc" id="anamespacemim_html_a9b9b3ca7beeb379f7bb5dd8999a77034"><div class="ttname"><a href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">mim::LamMap</a></div><div class="ttdeci">GIDMap&lt; Lam *, To &gt; LamMap</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00210">lam.h:210</a></div></div>
+<div class="ttc" id="anamespacemim_html_afb12dbffaaa27bca46f171517d96256da36b73508d151b2fc641e0c0265d3d360"><div class="ttname"><a href="namespacemim.html#afb12dbffaaa27bca46f171517d96256da36b73508d151b2fc641e0c0265d3d360">mim::Node::Lam</a></div><div class="ttdeci">@ Lam</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00123">def.h:123</a></div></div>
+<div class="ttc" id="anamespacemim_html_afb12dbffaaa27bca46f171517d96256daac863f346e618f9a959b5c95d5d28941"><div class="ttname"><a href="namespacemim.html#afb12dbffaaa27bca46f171517d96256daac863f346e618f9a959b5c95d5d28941">mim::Node::App</a></div><div class="ttdeci">@ App</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00123">def.h:123</a></div></div>
+<div class="ttc" id="astructmim_1_1plug_1_1mach_1_1Layout_html"><div class="ttname"><a href="structmim_1_1plug_1_1mach_1_1Layout.html">mim::plug::mach::Layout</a></div><div class="ttdoc">The block schedule of one function: the order of its blocks and where each jump really goes.</div><div class="ttdef"><b>Definition</b> <a href="layout_8h_source.html#l00008">layout.h:8</a></div></div>
+<div class="ttc" id="atuple_8h_html"><div class="ttname"><a href="tuple_8h.html">tuple.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_3f6d0e947440f9d0b42426d30577ffdc.html">mim</a></li><li class="navelem"><a href="dir_07110a8747d2517ee97007224f1d2994.html">plug</a></li><li class="navelem"><a href="dir_d6b2f13be54e44741d74f0a9c57c7bda.html">mach</a></li><li class="navelem"><a href="layout_8cpp.html">layout.cpp</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

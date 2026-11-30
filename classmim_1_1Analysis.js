@@ -18,7 +18,7 @@ var classmim_1_1Analysis =
     [ "leave", "classmim_1_1Analysis.html#a63c1512b9b4a37033e465bf6736234ab", null ],
     [ "lookup", "classmim_1_1Analysis.html#a5190fee54fca9de9365c6006994df353", null ],
     [ "make_dense", "classmim_1_1Analysis.html#a496981c42113362621010d00370e84e7", null ],
-    [ "needs_arg", "classmim_1_1Analysis.html#a06642233f1f860c557bcd10574603cfd", null ],
+    [ "needs_targ", "classmim_1_1Analysis.html#a63c60376073501baa8d3232431a3d449", null ],
     [ "pin", "classmim_1_1Analysis.html#aea34c4c2e764fd0fe97b3ba63299f42d", null ],
     [ "prepare", "classmim_1_1Analysis.html#a066ffcf7433a84ba859331ea5b199f4f", null ],
     [ "proxy", "classmim_1_1Analysis.html#afe384033459827567a379a6083b249f7", null ],

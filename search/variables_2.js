@@ -12,7 +12,7 @@ var searchData=
   ['commutes_9',['commutes',['../classmim_1_1plug_1_1mach_1_1Gen.html#aa62fb9b47e6732348bb0fecd331fc0a5',1,'mim::plug::mach::Gen::Annexes']]],
   ['conflicts_10',['conflicts',['../structpbqp_1_1Solution.html#aceaabb2ce687349ca2029b99721ee3d4',1,'pbqp::Solution']]],
   ['const_5ftok_11',['const_tok',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a8e0ee39175549dfb1318c0051436d0d1',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
-  ['conversions_12',['conversions',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a0d87394b95fd98ab00fa8d9a33bd4742',1,'mim::plug::mach::rules::Table::conversions'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#ab0cb68613c88f7cb665670afd8aceb44',1,'mim::plug::arm::rules::conversions'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5192654834313ffa6cd69651948ac789',1,'mim::plug::x86::rules::conversions']]],
+  ['conversions_12',['conversions',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a6a350b1517d55588bd540c5b750d9029',1,'mim::plug::mach::rules::Table::conversions'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#ab0cb68613c88f7cb665670afd8aceb44',1,'mim::plug::arm::rules::conversions'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5192654834313ffa6cd69651948ac789',1,'mim::plug::x86::rules::conversions']]],
   ['copies_13',['copies',['../namespacemim_1_1plug_1_1mach.html#a6704f74c94902d39c241e5a5cc2d0f03',1,'mim::plug::mach::Alt']]],
   ['copy_14',['Copy',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a04d97cbdeb66e489fb52d0e4412d78e2',1,'mim::plug::mach::rules']]],
   ['copy_5fswaps_15',['copy_swaps',['../namespacemim_1_1plug_1_1mach_1_1rules.html#aabc74ad3beb5ba4937556f4ef308daae',1,'mim::plug::mach::rules::Rewrite']]],

@@ -27,10 +27,8 @@ var liveness_8h =
     [ "mim::plug::mach::clobbered", "namespacemim_1_1plug_1_1mach.html#a13278ca1f6557daca98da2e3d9a41e4a", null ],
     [ "mim::plug::mach::for_each_succ", "namespacemim_1_1plug_1_1mach.html#a5d3d05367a8cd7652f37f5f5055f535d", null ],
     [ "mim::plug::mach::for_each_use", "namespacemim_1_1plug_1_1mach.html#a028bfd1c78f6d11b27c6266cb61a57b4", null ],
-    [ "mim::plug::mach::forwarded", "namespacemim_1_1plug_1_1mach.html#a6add494b971cca6cd099e792d542769a", null ],
     [ "mim::plug::mach::interferences", "namespacemim_1_1plug_1_1mach.html#a4f913b33bf42e5a3272ab9c50cc6efa9", null ],
     [ "mim::plug::mach::is_value", "namespacemim_1_1plug_1_1mach.html#a2fde9a8cd72cb8fc0a81dfff12f60ff7", null ],
-    [ "mim::plug::mach::layout", "namespacemim_1_1plug_1_1mach.html#abe050562bba82f68b7ccc8819e283e12", null ],
     [ "mim::plug::mach::num_params", "namespacemim_1_1plug_1_1mach.html#a385c4e6800d4e1fa4e79d0d4cbcaa406", null ],
     [ "mim::plug::mach::param_regs", "namespacemim_1_1plug_1_1mach.html#af9b393773eeeefc03aec607d2a0127ab", null ],
     [ "mim::plug::mach::rewrite_blocks", "namespacemim_1_1plug_1_1mach.html#aa9102c3b0758462549485944bf94c205", null ]

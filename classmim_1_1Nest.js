@@ -24,6 +24,7 @@ var classmim_1_1Nest =
     [ "operator=", "classmim_1_1Nest.html#aa96dbe240f8e8d20708bee30489e1ca4", null ],
     [ "operator[]", "classmim_1_1Nest.html#a5aa4df61ed488a9b7bcda3021274b9a2", null ],
     [ "place", "classmim_1_1Nest.html#a42018ce56b5709e1f3fcc4620c091edd", null ],
+    [ "pre_order", "classmim_1_1Nest.html#a28861e992a39c7c6c4f168b78cb92c95", null ],
     [ "root", "classmim_1_1Nest.html#ac099472ee5301d183779c4c70d2b7ef3", null ],
     [ "vars", "classmim_1_1Nest.html#ad6f576feb5d9dc696df45a0d3120c666", null ],
     [ "world", "classmim_1_1Nest.html#a626930a7a336bc076b64819c7fc5209e", null ]

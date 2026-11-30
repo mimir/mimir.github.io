@@ -6,6 +6,7 @@ var dir_d6b2f13be54e44741d74f0a9c57c7bda =
     [ "emit.cpp", "plug_2mach_2emit_8cpp.html", "plug_2mach_2emit_8cpp" ],
     [ "gen.cpp", "mach_2gen_8cpp.html", "mach_2gen_8cpp" ],
     [ "isel.cpp", "isel_8cpp.html", "isel_8cpp" ],
+    [ "layout.cpp", "layout_8cpp.html", "layout_8cpp" ],
     [ "legalize.cpp", "legalize_8cpp.html", null ],
     [ "libcall.cpp", "libcall_8cpp.html", null ],
     [ "live.cpp", "live_8cpp.html", null ],

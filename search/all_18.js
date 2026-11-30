@@ -80,7 +80,7 @@ var searchData=
   ['usehash_77',['UseHash',['../structmim_1_1UseHash.html',1,'mim']]],
   ['users_78',['users',['../classmim_1_1Def.html#aec0c90f905b8d981b9e3580ba89f7d63',1,'mim::Def']]],
   ['uses_79',['Uses',['../namespacemim.html#a7d50dc59d277c5e591ef4a74f163ae62',1,'mim']]],
-  ['uses_80',['uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51',1,'mim::plug::mach::Liveness::Block::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a9502d87e7ff97fc34a3b3f9680a254a7',1,'mim::plug::mach::rules::Matcher::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a0a453a531a5908c8fa7d409ee54f8cf1',1,'mim::plug::mach::rules::Table::uses'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a308cf4ea979f51801ca6ea2c6de2254d',1,'mim::plug::mach::Liveness::uses()'],['../classmim_1_1Scheduler.html#a81893f9b1c9c94ba0404306ec20648ee',1,'mim::Scheduler::uses()']]],
+  ['uses_80',['uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51',1,'mim::plug::mach::Liveness::Block::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a9502d87e7ff97fc34a3b3f9680a254a7',1,'mim::plug::mach::rules::Matcher::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#ad17ca100fad0ce1d5987f0cddb94bbcd',1,'mim::plug::mach::rules::Table::uses'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a308cf4ea979f51801ca6ea2c6de2254d',1,'mim::plug::mach::Liveness::uses()'],['../classmim_1_1Scheduler.html#a81893f9b1c9c94ba0404306ec20648ee',1,'mim::Scheduler::uses()']]],
   ['uses_5flibdevice_81',['uses_libdevice',['../namespacemim_1_1plug_1_1nvptx.html#a5d48390321b1ab2b012cfbbd3023bb1a',1,'mim::plug::nvptx::DeviceEmitFlags']]],
   ['using_20it_82',['Using it',['../playground.html#autotoc_md127',1,'']]]
 ];

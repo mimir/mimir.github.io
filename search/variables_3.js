@@ -13,5 +13,6 @@ var searchData=
   ['descr_10',['descr',['../namespacemim.html#a0f1ec4662d46ddc5fe2de1c041729422',1,'mim::PluginArg::descr'],['../namespacemim.html#ac7b90f780e11bddea979ae71b81c2ace',1,'mim::PluginEnv::descr']]],
   ['dptr_11',['dptr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a21c5c8ba64ece4db68caa03d3da010c5',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
   ['dropped_5fedges_12',['dropped_edges',['../namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722',1,'pbqp::Statistics']]],
-  ['dst_13',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]]
+  ['dst_13',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]],
+  ['dup_14',['dup',['../structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e',1,'mim::plug::mach::Layout']]]
 ];

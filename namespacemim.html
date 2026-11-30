@@ -351,8 +351,6 @@ Classes</h2></td></tr>
 Concepts</h2></td></tr>
 <tr class="memitem:annex_5Fwithout_5Fsubs" id="r_annex_5Fwithout_5Fsubs"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptmim_1_1annex__without__subs.html">annex_without_subs</a></td></tr>
 <tr class="memitem:Enum" id="r_Enum"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptmim_1_1Enum.html">Enum</a></td></tr>
-<tr class="memitem:MutPred" id="r_MutPred"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptmim_1_1MutPred.html">MutPred</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used by Def::proj &amp; friends. <br /></td></tr>
 <tr class="memitem:Projector" id="r_Projector"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptmim_1_1Projector.html">Projector</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -443,8 +441,6 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ae6cd84c77b8ffb7880404d77c28f1d81" id="r_ae6cd84c77b8ffb7880404d77c28f1d81"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ae6cd84c77b8ffb7880404d77c28f1d81">type_of</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
 <tr class="memdesc:ae6cd84c77b8ffb7880404d77c28f1d81"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1Def.html#a718d2d516d8014f4ce3011aad8009c96" title="Yields the type of this Def and builds a new Type (LSucc n) if necessary.">Def::unfold_type</a> of <code class="param">def</code> for a diagnostic - <a class="el" href="classmim_1_1Level.html">Level</a> is the one <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that has no type at all.  <br /></td></tr>
-<tr class="memitem:a61ddf45bef2304628acddc77ac1c1ecd" id="r_a61ddf45bef2304628acddc77ac1c1ecd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a61ddf45bef2304628acddc77ac1c1ecd">post_order</a> (<a class="el" href="classmim_1_1Def.html">Def</a> *mut, <a class="el" href="#a9cef35a428a391739d168b05bad8dfb2">MutSet</a> &amp;done, fe::Vector&lt; <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; &amp;res, MutPred auto descend, MutPred auto collect)</td></tr>
-<tr class="memdesc:a61ddf45bef2304628acddc77ac1c1ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the mutables reachable from <code class="param">mut</code> via <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps</a> / <a class="el" href="classmim_1_1Def.html#a8a6a0861bea1acfecbf8e2260774b212" title="Mutables reachable by following immutable deps(); mut-&gt;local_muts() is by definition the set { mut }...">Def::local_muts</a> to <code class="param">res</code> in post-order: callees first, so a name is always bound before its uses.  <br /></td></tr>
 <tr class="memitem:a5c3b15594fa8ff0448902eceea570cd2" id="r_a5c3b15594fa8ff0448902eceea570cd2"><td class="memItemLeft"><a class="el" href="#structmim_1_1Manifest">Manifest</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c3b15594fa8ff0448902eceea570cd2">load_manifest</a> (const std::filesystem::path &amp;file)</td></tr>
 <tr class="memdesc:a5c3b15594fa8ff0448902eceea570cd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the manifest at <code class="param">file</code>; throws <span class="tt">std::invalid_argument</span> on any error.  <br /></td></tr>
 <tr class="memitem:a316e5594104be91f17fb87f75731f5c6" id="r_a316e5594104be91f17fb87f75731f5c6"><td class="memItemLeft">fe::Vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a316e5594104be91f17fb87f75731f5c6">paths_from_env</a> (const char *var)</td></tr>
@@ -676,7 +672,7 @@ Plugin Interface</h2></td></tr>
 <div class="textblock"><p>Options for <a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">Def::dot</a>, <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a>, and <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a>. </p>
 <dl class="section note"><dt>Note</dt><dd><a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">Def::dot</a> and <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a> honor <a class="el" href="#a472ea1eba4d59fb1743c2087de458c1b" title="Maximum recursion depth.">DotConfig::max</a>. <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a> only honors <a class="el" href="#a8dce87987956b9c3e2f54dd1a796cbdf" title="Drop the white background and lighten the edges for a dark backdrop.">DotConfig::dark</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00238">238</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00237">237</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -1882,7 +1878,7 @@ template&lt;<a class="el" href="namespace_3globalScope_4.html#classint">int</a> 
 
 <p class="definition">Definition at line <a class="el" href="def_8cpp_source.html#l00268">268</a> of file <a class="el" href="def_8cpp_source.html">def.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00268">any_free_vars()</a>, <a class="el" href="def_8h_source.html#l00584">mim::Def::isa_mut()</a>, <a class="el" href="def_8h_source.html#l00516">mim::Def::local_muts()</a>, and <a class="el" href="def_8h_source.html#l00523">mim::Def::local_vars()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00268">any_free_vars()</a>, <a class="el" href="def_8h_source.html#l00583">mim::Def::isa_mut()</a>, <a class="el" href="def_8h_source.html#l00515">mim::Def::local_muts()</a>, and <a class="el" href="def_8h_source.html#l00522">mim::Def::local_vars()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00268">any_free_vars()</a>, <a class="el" href="def_8cpp_source.html#l00278">mim::Def::has_free_var()</a>, <a class="el" href="def_8cpp_source.html#l00282">mim::Def::has_free_vars()</a>, and <a class="el" href="def_8cpp_source.html#l00286">mim::Def::has_free_vars_in()</a>.</p>
 
@@ -1987,7 +1983,7 @@ template&lt;class... Keys&gt; </div>
 
 <p class="reference">References <a class="el" href="plugin_8h_source.html#l00065">arg_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00224">mim::Driver::arg_nat()</a>, <a class="el" href="ll_8h_source.html#l00336">mim::plug::ll::arg_rt()</a>, <a class="el" href="plugin_8h_source.html#l00065">arg_value()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01006">mim::plug::mach::mim_mach_gen()</a>, <a class="el" href="ll_8cpp_source.html#l00041">mim::plug::ll::Emit::start()</a>, <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>, <a class="el" href="nvptx_8cpp_source.html#l00157">mim::plug::nvptx::Emit::start()</a>, and <a class="el" href="live_8cpp_source.html#l00020">mim::plug::mach::Live::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00224">mim::Driver::arg_nat()</a>, <a class="el" href="ll_8h_source.html#l00340">mim::plug::ll::arg_rt()</a>, <a class="el" href="plugin_8h_source.html#l00065">arg_value()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01006">mim::plug::mach::mim_mach_gen()</a>, <a class="el" href="ll_8cpp_source.html#l00041">mim::plug::ll::Emit::start()</a>, <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>, <a class="el" href="nvptx_8cpp_source.html#l00157">mim::plug::nvptx::Emit::start()</a>, and <a class="el" href="live_8cpp_source.html#l00020">mim::plug::mach::Live::visit()</a>.</p>
 
 </div>
 </div>
@@ -2051,7 +2047,7 @@ template&lt;class... Keys&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="check_8cpp_source.html#l00359">359</a> of file <a class="el" href="check_8cpp_source.html">check.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="check_8cpp_source.html#l00359">drop_self()</a>, <a class="el" href="world_8cpp_source.html#l00260">mim::World::lmax()</a>, and <a class="el" href="def_8h_source.html#l01102">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="check_8cpp_source.html#l00359">drop_self()</a>, <a class="el" href="world_8cpp_source.html#l00260">mim::World::lmax()</a>, and <a class="el" href="def_8h_source.html#l01101">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00359">drop_self()</a>.</p>
 
@@ -2082,7 +2078,7 @@ template&lt;class... Keys&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8cpp_source.html#l00053">53</a> of file <a class="el" href="lam_8cpp_source.html">lam.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="lam_8h_source.html#l00113">mim::Lam::dom()</a>, <a class="el" href="lam_8cpp_source.html#l00053">eta_callee()</a>, <a class="el" href="def_8h_source.html#l00492">mim::Def::has_var()</a>, <a class="el" href="world_8h_source.html#l00342">mim::World::inhabitant()</a>, <a class="el" href="def_8h_source.html#l00392">mim::Def::is_set()</a>, and <a class="el" href="def_8h_source.html#l01102">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="lam_8h_source.html#l00113">mim::Lam::dom()</a>, <a class="el" href="lam_8cpp_source.html#l00053">eta_callee()</a>, <a class="el" href="def_8h_source.html#l00491">mim::Def::has_var()</a>, <a class="el" href="world_8h_source.html#l00342">mim::World::inhabitant()</a>, <a class="el" href="def_8h_source.html#l00391">mim::Def::is_set()</a>, and <a class="el" href="def_8h_source.html#l01101">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="lam_8cpp_source.html#l00053">eta_callee()</a>, and <a class="el" href="lam_8cpp_source.html#l00064">eta_step()</a>.</p>
 
@@ -2144,7 +2140,7 @@ template&lt;class... Keys&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="world_8cpp_source.html#l00299">299</a> of file <a class="el" href="world_8cpp_source.html">world.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00299">eval0()</a>, <a class="el" href="def_8h_source.html#l00974">mim::Lit::isa()</a>, <a class="el" href="check_8h_source.html#l00053">mim::Hole::isa_unset()</a>, and <a class="el" href="check_8cpp_source.html#l00020">mim::Def::zonk()</a>.</p>
+<p class="reference">References <a class="el" href="world_8cpp_source.html#l00299">eval0()</a>, <a class="el" href="def_8h_source.html#l00973">mim::Lit::isa()</a>, <a class="el" href="check_8h_source.html#l00053">mim::Hole::isa_unset()</a>, and <a class="el" href="check_8cpp_source.html#l00020">mim::Def::zonk()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00299">eval0()</a>, and <a class="el" href="world_8cpp_source.html#l00313">mim::World::solve_levels()</a>.</p>
 
@@ -2208,11 +2204,11 @@ template&lt;class... Keys&gt; </div>
 
 <p>Is <code class="param">tuple's</code> type what <a class="el" href="classmim_1_1World.html#a7b4e60ce92685a9b7d7d140ccaddd495">World::tuple</a> would infer from its ops? </p>
 
-<p class="definition">Definition at line <a class="el" href="phase_8cpp_source.html#l00326">326</a> of file <a class="el" href="phase_8cpp_source.html">phase.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="phase_8cpp_source.html#l00325">325</a> of file <a class="el" href="phase_8cpp_source.html">phase.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00326">has_inferred_type()</a>, <a class="el" href="check_8cpp_source.html#l00494">mim::Tuple::infer()</a>, <a class="el" href="def_8h_source.html#l00370">mim::Def::ops()</a>, <a class="el" href="def_8h_source.html#l01116">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l01102">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00325">has_inferred_type()</a>, <a class="el" href="check_8cpp_source.html#l00494">mim::Tuple::infer()</a>, <a class="el" href="def_8h_source.html#l00369">mim::Def::ops()</a>, <a class="el" href="def_8h_source.html#l01115">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l01101">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00326">has_inferred_type()</a>, and <a class="el" href="phase_8cpp_source.html#l00331">mim::RWPhase::rewrite_imm_Tuple()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00325">has_inferred_type()</a>, and <a class="el" href="phase_8cpp_source.html#l00330">mim::RWPhase::rewrite_imm_Tuple()</a>.</p>
 
 </div>
 </div>
@@ -2714,7 +2710,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="check_8cpp_source.html#l00218">218</a> of file <a class="el" href="check_8cpp_source.html">check.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00123">Hole</a>, <a class="el" href="check_8cpp_source.html#l00218">is_flex()</a>, <a class="el" href="tuple_8h_source.html#l00019">mim::Prod::isa_node()</a>, <a class="el" href="tuple_8h_source.html#l00273">mim::Seq::isa_node()</a>, and <a class="el" href="def_8h_source.html#l00311">mim::Def::node()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00123">Hole</a>, <a class="el" href="check_8cpp_source.html#l00218">is_flex()</a>, <a class="el" href="tuple_8h_source.html#l00019">mim::Prod::isa_node()</a>, <a class="el" href="tuple_8h_source.html#l00273">mim::Seq::isa_node()</a>, and <a class="el" href="def_8h_source.html#l00310">mim::Def::node()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00218">is_flex()</a>.</p>
 
@@ -2745,7 +2741,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="eta__conv_8cpp_source.html#l00012">12</a> of file <a class="el" href="eta__conv_8cpp_source.html">eta_conv.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="eta__conv_8cpp_source.html#l00012">is_incarnated()</a>, <a class="el" href="def_8h_source.html#l00584">mim::Def::isa_mut()</a>, and <a class="el" href="def_8h_source.html#l00516">mim::Def::local_muts()</a>.</p>
+<p class="reference">References <a class="el" href="eta__conv_8cpp_source.html#l00012">is_incarnated()</a>, <a class="el" href="def_8h_source.html#l00583">mim::Def::isa_mut()</a>, and <a class="el" href="def_8h_source.html#l00515">mim::Def::local_muts()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="eta__conv_8cpp_source.html#l00012">is_incarnated()</a>, and <a class="el" href="eta__conv_8cpp_source.html#l00045">mim::EtaConv::lookup()</a>.</p>
 
@@ -2778,7 +2774,7 @@ template&lt;class Id&gt; </div>
 
 <p class="reference">References <a class="el" href="tok_8h_source.html#l00052">CODE</a>, <a class="el" href="def_8h_source.html#l00139">is_mut_node()</a>, and <a class="el" href="def_8h_source.html#l00063">MIM_MUT_NODE</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00139">is_mut_node()</a>, <a class="el" href="def_8h_source.html#l00313">mim::Def::mut_node()</a>, and <a class="el" href="def_8cpp_source.html#l00608">mim::Def::reduction_offset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00139">is_mut_node()</a>, <a class="el" href="def_8h_source.html#l00312">mim::Def::mut_node()</a>, and <a class="el" href="def_8cpp_source.html#l00608">mim::Def::reduction_offset()</a>.</p>
 
 </div>
 </div>
@@ -2807,7 +2803,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="def_8cpp_source.html#l00648">648</a> of file <a class="el" href="def_8cpp_source.html">def.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00648">is_seq_arity()</a>, and <a class="el" href="def_8h_source.html#l01116">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00648">is_seq_arity()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00648">is_seq_arity()</a>, and <a class="el" href="def_8cpp_source.html#l00654">mim::Def::num_tprojs()</a>.</p>
 
@@ -2840,7 +2836,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="phase_8cpp_source.html#l00124">124</a> of file <a class="el" href="phase_8cpp_source.html">phase.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00124">is_tracked()</a>, and <a class="el" href="def_8h_source.html#l01081">mim::Proxy::tracks_vars()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00124">is_tracked()</a>, and <a class="el" href="def_8h_source.html#l01080">mim::Proxy::tracks_vars()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00124">is_tracked()</a>, <a class="el" href="phase_8cpp_source.html#l00141">mim::Analysis::lattice()</a>, and <a class="el" href="phase_8cpp_source.html#l00129">mim::Analysis::lattice_force()</a>.</p>
 
@@ -2871,7 +2867,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="beta__red_8cpp_source.html#l00005">5</a> of file <a class="el" href="beta__red_8cpp_source.html">beta_red.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="def_8cpp_source.html#l00278">mim::Def::has_free_var()</a>, <a class="el" href="def_8h_source.html#l00492">mim::Def::has_var()</a>, <a class="el" href="beta__red_8cpp_source.html#l00005">is_trivial()</a>, and <a class="el" href="lam_8h_source.html#l00136">mim::Lam::ret_var()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="def_8cpp_source.html#l00278">mim::Def::has_free_var()</a>, <a class="el" href="def_8h_source.html#l00491">mim::Def::has_var()</a>, <a class="el" href="beta__red_8cpp_source.html#l00005">is_trivial()</a>, and <a class="el" href="lam_8h_source.html#l00136">mim::Lam::ret_var()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="beta__red_8cpp_source.html#l00005">is_trivial()</a>.</p>
 
@@ -2894,7 +2890,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="tuple_8cpp_source.html#l00113">113</a> of file <a class="el" href="tuple_8cpp_source.html">tuple.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="tuple_8cpp_source.html#l00113">is_unit()</a>, <a class="el" href="world_8cpp_source.html#l00536">mim::World::sigma()</a>, <a class="el" href="def_8h_source.html#l01116">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l01102">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="tuple_8cpp_source.html#l00113">is_unit()</a>, <a class="el" href="world_8cpp_source.html#l00536">mim::World::sigma()</a>, <a class="el" href="def_8h_source.html#l01115">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l01101">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="tuple_8h_source.html#l00476">mim::Dispatch::arg()</a>, and <a class="el" href="tuple_8cpp_source.html#l00113">is_unit()</a>.</p>
 
@@ -2927,7 +2923,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="scalarize_8cpp_source.html#l00016">16</a> of file <a class="el" href="scalarize_8cpp_source.html">scalarize.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="scalarize_8cpp_source.html#l00016">is_value_telescope()</a>, and <a class="el" href="def_8h_source.html#l00499">mim::Def::isa_binder()</a>.</p>
+<p class="reference">References <a class="el" href="scalarize_8cpp_source.html#l00016">is_value_telescope()</a>, and <a class="el" href="def_8h_source.html#l00498">mim::Def::isa_binder()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="scalarize_8cpp_source.html#l00016">is_value_telescope()</a>.</p>
 
@@ -3031,7 +3027,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="check_8cpp_source.html#l00208">208</a> of file <a class="el" href="check_8cpp_source.html">check.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="check_8cpp_source.html#l00208">isa_flex_rank()</a>, <a class="el" href="def_8h_source.html#l00578">mim::Def::isa_imm()</a>, and <a class="el" href="check_8h_source.html#l00053">mim::Hole::isa_unset()</a>.</p>
+<p class="reference">References <a class="el" href="check_8cpp_source.html#l00208">isa_flex_rank()</a>, <a class="el" href="def_8h_source.html#l00577">mim::Def::isa_imm()</a>, and <a class="el" href="check_8h_source.html#l00053">mim::Hole::isa_unset()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00208">isa_flex_rank()</a>.</p>
 
@@ -3457,7 +3453,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="optimize_8cpp_source.html#l00008">8</a> of file <a class="el" href="optimize_8cpp_source.html">optimize.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="phase_8cpp_source.html#l00025">mim::Phase::create()</a>, <a class="el" href="world_8h_source.html#l00107">mim::World::driver()</a>, <a class="el" href="world_8h_source.html#l00286">mim::World::externals()</a>, <a class="el" href="def_8cpp_source.html#l00638">mim::Def::internalize()</a>, <a class="el" href="world_8cpp_source.html#l00224">mim::World::log()</a>, <a class="el" href="driver_8cpp_source.html#l00128">mim::Driver::move_to_library()</a>, <a class="el" href="world_8h_source.html#l00194">mim::World::Externals::mutate()</a>, <a class="el" href="lam_8h_source.html#l00117">mim::Lam::num_doms()</a>, <a class="el" href="optimize_8cpp_source.html#l00008">optimize()</a>, <a class="el" href="driver_8h_source.html#l00213">mim::Driver::phases()</a>, <a class="el" href="world_8cpp_source.html#l00228">mim::World::sym()</a>, and <a class="el" href="def_8h_source.html#l01116">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00104">mim::Lam::body()</a>, <a class="el" href="phase_8cpp_source.html#l00025">mim::Phase::create()</a>, <a class="el" href="world_8h_source.html#l00107">mim::World::driver()</a>, <a class="el" href="world_8h_source.html#l00286">mim::World::externals()</a>, <a class="el" href="def_8cpp_source.html#l00638">mim::Def::internalize()</a>, <a class="el" href="world_8cpp_source.html#l00224">mim::World::log()</a>, <a class="el" href="driver_8cpp_source.html#l00128">mim::Driver::move_to_library()</a>, <a class="el" href="world_8h_source.html#l00194">mim::World::Externals::mutate()</a>, <a class="el" href="lam_8h_source.html#l00117">mim::Lam::num_doms()</a>, <a class="el" href="optimize_8cpp_source.html#l00008">optimize()</a>, <a class="el" href="driver_8h_source.html#l00213">mim::Driver::phases()</a>, <a class="el" href="world_8cpp_source.html#l00228">mim::World::sym()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="optimize_8cpp_source.html#l00008">optimize()</a>.</p>
 
@@ -3486,51 +3482,6 @@ template&lt;class Id&gt; </div>
 <p class="reference">References <a class="el" href="manifest_8cpp_source.html#l00312">paths_from_env()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00154">main()</a>, and <a class="el" href="manifest_8cpp_source.html#l00312">paths_from_env()</a>.</p>
-
-</div>
-</div>
-<a id="a61ddf45bef2304628acddc77ac1c1ecd" name="a61ddf45bef2304628acddc77ac1c1ecd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61ddf45bef2304628acddc77ac1c1ecd">&#9670;&#160;</a></span>post_order()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void mim::post_order </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>mut</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#a9cef35a428a391739d168b05bad8dfb2">MutSet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>done</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">fe::Vector&lt; <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">MutPred auto</td>          <td class="paramname"><span class="paramname"><em>descend</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">MutPred auto</td>          <td class="paramname"><span class="paramname"><em>collect</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Appends the mutables reachable from <code class="param">mut</code> via <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps</a> / <a class="el" href="classmim_1_1Def.html#a8a6a0861bea1acfecbf8e2260774b212" title="Mutables reachable by following immutable deps(); mut-&gt;local_muts() is by definition the set { mut }...">Def::local_muts</a> to <code class="param">res</code> in post-order: callees first, so a name is always bound before its uses. </p>
-<p><code class="param">descend</code> picks the mutables to walk through, <code class="param">collect</code> those that land in <code class="param">res</code>. <code class="param">done</code> is passed in so that several roots share one traversal. </p>
-
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01152">1152</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
-
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00487">mim::Def::deps()</a>, and <a class="el" href="def_8h_source.html#l01152">post_order()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l01184">mim::World::for_each()</a>, <a class="el" href="def_8h_source.html#l01152">post_order()</a>, and <a class="el" href="schedule_8cpp_source.html#l00106">mim::Scheduler::schedule()</a>.</p>
 
 </div>
 </div>
@@ -3681,7 +3632,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="tuple_8cpp_source.html#l00115">115</a> of file <a class="el" href="tuple_8cpp_source.html">tuple.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00624">mim::Def::arity()</a>, <a class="el" href="def_8h_source.html#l00974">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00659">mim::Def::proj()</a>, <a class="el" href="tuple_8cpp_source.html#l00115">tuple2str()</a>, and <a class="el" href="def_8h_source.html#l01102">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00624">mim::Def::arity()</a>, <a class="el" href="def_8h_source.html#l00973">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00659">mim::Def::proj()</a>, <a class="el" href="tuple_8cpp_source.html#l00115">tuple2str()</a>, and <a class="el" href="def_8h_source.html#l01101">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="compile_8cpp_source.html#l00038">Named::apply()</a>, <a class="el" href="tuple_8h_source.html#l00476">mim::Dispatch::arg()</a>, <a class="el" href="refly_2normalizers_8cpp_source.html#l00081">mim::plug::refly::normalize_check()</a>, <a class="el" href="compile_2normalizers_8cpp_source.html#l00026">mim::plug::compile::normalize_cond()</a>, <a class="el" href="compile_2normalizers_8cpp_source.html#l00009">mim::plug::compile::normalize_is_loaded()</a>, and <a class="el" href="tuple_8cpp_source.html#l00115">tuple2str()</a>.</p>
 
@@ -3736,11 +3687,11 @@ template&lt;class Id&gt; </div>
 <p><a class="el" href="classmim_1_1Def.html#a718d2d516d8014f4ce3011aad8009c96" title="Yields the type of this Def and builds a new Type (LSucc n) if necessary.">Def::unfold_type</a> of <code class="param">def</code> for a diagnostic - <a class="el" href="classmim_1_1Level.html">Level</a> is the one <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that has no type at all. </p>
 <p>Streams lazily so that it still renders under the <a class="el" href="classmim_1_1PlainNames.html" title="Renders Defs with their plain Def::sym instead of Def::unique_name while alive.">PlainNames</a> guard Error::msg formats within. </p>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01141">1141</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01140">1140</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l01141">type_of()</a>, and <a class="el" href="def_8cpp_source.html#l00470">mim::Def::unfold_type()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l01140">type_of()</a>, and <a class="el" href="def_8cpp_source.html#l00470">mim::Def::unfold_type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00416">mim::World::app()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00239">mim::ast::assign()</a>, <a class="el" href="check_8cpp_source.html#l00538">mim::Def::check()</a>, <a class="el" href="check_8cpp_source.html#l00509">mim::Rule::check_guard()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00719">mim::ast::MatchExpr::emit_()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00548">mim::ast::PrefixExpr::emit_()</a>, <a class="el" href="world_8cpp_source.html#l00501">mim::World::fire()</a>, <a class="el" href="world_8cpp_source.html#l01009">mim::World::inj()</a>, <a class="el" href="world_8cpp_source.html#l00260">mim::World::lmax()</a>, <a class="el" href="world_8cpp_source.html#l00247">mim::World::lsucc()</a>, <a class="el" href="world_8cpp_source.html#l01032">mim::World::match()</a>, <a class="el" href="world_8cpp_source.html#l01104">mim::World::name()</a>, <a class="el" href="world_8cpp_source.html#l00938">mim::World::seq()</a>, <a class="el" href="world_8cpp_source.html#l01114">mim::World::struc()</a>, <a class="el" href="world_8cpp_source.html#l00546">mim::World::tuple()</a>, <a class="el" href="world_8cpp_source.html#l00235">mim::World::type()</a>, <a class="el" href="def_8h_source.html#l01141">type_of()</a>, and <a class="el" href="world_8cpp_source.html#l01092">mim::World::unwrap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00416">mim::World::app()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00239">mim::ast::assign()</a>, <a class="el" href="check_8cpp_source.html#l00538">mim::Def::check()</a>, <a class="el" href="check_8cpp_source.html#l00509">mim::Rule::check_guard()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00719">mim::ast::MatchExpr::emit_()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l00548">mim::ast::PrefixExpr::emit_()</a>, <a class="el" href="world_8cpp_source.html#l00501">mim::World::fire()</a>, <a class="el" href="world_8cpp_source.html#l01009">mim::World::inj()</a>, <a class="el" href="world_8cpp_source.html#l00260">mim::World::lmax()</a>, <a class="el" href="world_8cpp_source.html#l00247">mim::World::lsucc()</a>, <a class="el" href="world_8cpp_source.html#l01032">mim::World::match()</a>, <a class="el" href="world_8cpp_source.html#l01104">mim::World::name()</a>, <a class="el" href="world_8cpp_source.html#l00938">mim::World::seq()</a>, <a class="el" href="world_8cpp_source.html#l01114">mim::World::struc()</a>, <a class="el" href="world_8cpp_source.html#l00546">mim::World::tuple()</a>, <a class="el" href="world_8cpp_source.html#l00235">mim::World::type()</a>, <a class="el" href="def_8h_source.html#l01140">type_of()</a>, and <a class="el" href="world_8cpp_source.html#l01092">mim::World::unwrap()</a>.</p>
 
 </div>
 </div>
@@ -3819,7 +3770,7 @@ template&lt;class Id&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00128">128</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00841">mim::Def::judge()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00840">mim::Def::judge()</a>.</p>
 
 </div>
 </div>

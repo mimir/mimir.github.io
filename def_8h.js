@@ -23,7 +23,6 @@ var def_8h =
     [ "mim::Idx", "classmim_1_1Idx.html", "classmim_1_1Idx" ],
     [ "mim::Proxy", "classmim_1_1Proxy.html", "classmim_1_1Proxy" ],
     [ "mim::Projector", "conceptmim_1_1Projector.html", null ],
-    [ "mim::MutPred", "conceptmim_1_1MutPred.html", null ],
     [ "CODE", "def_8h.html#a09be21dc8dccf998855802ae9c08c4a1", null ],
     [ "CODE", "def_8h.html#a97acf1d67c547cd402fd2b421c9c9264", null ],
     [ "CODE", "def_8h.html#a179dcd0feb4769f66a745653a3d9f9b0", null ],
@@ -99,7 +98,6 @@ var def_8h =
       [ "mim::Node::Idx", "namespacemim.html#afb12dbffaaa27bca46f171517d96256da3c81cbbd361d97d7021798df6ff50939", null ]
     ] ],
     [ "mim::is_mut_node", "namespacemim.html#aba9b8f07925b0b13adb89a9101a9412b", null ],
-    [ "mim::post_order", "namespacemim.html#a61ddf45bef2304628acddc77ac1c1ecd", null ],
     [ "mim::type_of", "namespacemim.html#ae6cd84c77b8ffb7880404d77c28f1d81", null ],
     [ "mim::Num_Nodes", "namespacemim.html#ab5f8c3cd104922822656e5d29311f0dd", null ]
 ];

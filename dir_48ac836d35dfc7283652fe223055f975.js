@@ -5,6 +5,7 @@ var dir_48ac836d35dfc7283652fe223055f975 =
     [ "emit.h", "mach_2emit_8h.html", "mach_2emit_8h" ],
     [ "gen.h", "mach_2gen_8h.html", "mach_2gen_8h" ],
     [ "isel.h", "isel_8h.html", "isel_8h" ],
+    [ "layout.h", "layout_8h.html", "layout_8h" ],
     [ "legalize.h", "legalize_8h.html", "legalize_8h" ],
     [ "libcall.h", "libcall_8h.html", "libcall_8h" ],
     [ "liveness.h", "liveness_8h.html", "liveness_8h" ],

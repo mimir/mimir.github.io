@@ -1,10 +1,5 @@
 var NAVTREEINDEX29 =
 {
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a99a82f9f9e18fdf44e594b9d77941de1":[2,0,4,2,1,1,205],
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a99d7081f71a438733f6f2aecfd954b84":[2,0,4,2,1,1,6],
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a99db907789e2349f6b2fd8d6828f3866":[2,0,4,2,1,1,137],
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a99dc22df16f7a5a872445231dec1265d":[2,0,4,2,1,1,255],
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a9a52ecbabf8a3347cd2c1739edd5c57e":[2,0,4,2,1,1,169],
 "namespacemim_1_1plug_1_1arm_1_1rules.html#a9b36a9d7385a7ff64ee51f0380b60569":[2,0,4,2,1,1,109],
 "namespacemim_1_1plug_1_1arm_1_1rules.html#a9b37e3cabbefbcd4a793dedbc6fffd72":[2,0,4,2,1,1,368],
 "namespacemim_1_1plug_1_1arm_1_1rules.html#a9c84bfc859cb3d4a21a19063a308cd07":[2,0,4,2,1,1,315],
@@ -249,5 +244,10 @@ var NAVTREEINDEX29 =
 "namespacemim_1_1plug_1_1autodiff_1_1phase.html#a435f07f1952e917409aa39848d9ffc30":[2,0,4,2,3,0,1],
 "namespacemim_1_1plug_1_1btensor.html":[2,0,4,2,4],
 "namespacemim_1_1plug_1_1btensor.html#a0075f8d90a525f6bdc66893cf161c4c4":[2,0,4,2,4,26],
-"namespacemim_1_1plug_1_1btensor.html#a01e0a1e721ba27474863d45ab94017c3":[2,0,4,2,4,9]
+"namespacemim_1_1plug_1_1btensor.html#a01e0a1e721ba27474863d45ab94017c3":[2,0,4,2,4,9],
+"namespacemim_1_1plug_1_1btensor.html#a11f0d6e9879af854289bc56b7a226a7e":[2,0,4,2,4,13],
+"namespacemim_1_1plug_1_1btensor.html#a1448fb87a7d7752f2b341d00f84ef661":[2,0,4,2,4,15],
+"namespacemim_1_1plug_1_1btensor.html#a178c1d5c474562b4f36e73abb0f7ebb3":[2,0,4,2,4,7],
+"namespacemim_1_1plug_1_1btensor.html#a21fb97ac045b7341ad37c3453469f58e":[2,0,4,2,4,30],
+"namespacemim_1_1plug_1_1btensor.html#a29d971faebc3c599f372db6c7835ba9d":[2,0,4,2,4,24]
 };
