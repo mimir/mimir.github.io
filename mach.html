@@ -247,18 +247,16 @@ fok</h2>
 <p><span class="tt">x</span>, if <span class="tt">pe</span> is <span class="tt">math.f32</span> or <span class="tt">math.f64</span>: the check of <span class="tt">fpe</span> for a codomain that does not name the format, e.g. <span class="tt">Idx (fok pe 2)</span> for <span class="tt">Bool</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam fok {T: *} (pe: «2; Nat») (x: T): T = refly.check (is_fpe pe, x, &quot;native backend: float type must be f32 or f64&quot;);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md462"></a>
-float</h2>
+Float Rule Types</h2>
 <p>The types of <span class="tt">math</span>'s float operations and of a backend's float instructions, as the parameters of isel rule families.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod float</div>
-<div class="line">    pub let Op1   = Nat → {pe: «2; Nat»} → math.F pe → math.F pe;</div>
-<div class="line">    pub let Op2   = Nat → {pe: «2; Nat»} → «2; math.F pe» → math.F pe;</div>
-<div class="line">    pub let Pred  = Nat → {pe: «2; Nat»} → «2; math.F pe» → Bool;</div>
-<div class="line">    pub let Insn1 = {pe: «2; Nat»} → math.F pe → math.F (fpe pe);</div>
-<div class="line">    pub let Insn2 = {pe: «2; Nat»} → «2; math.F pe» → math.F (fpe pe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>A <span class="tt">math</span> operation <span class="tt">op</span> onto a backend's instruction <span class="tt">insn</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">    rule arith (op: Op2, insn: Insn2) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; insn (a, b);</div>
-<div class="line">    rule unary (op: Op1, insn: Insn1) {pe: «2; Nat»} (k: Nat, x: math.F pe):   op k x      =&gt; insn x;</div>
-<div class="line">end</div>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub let FOp1   = Nat → {pe: «2; Nat»} → math.F pe → math.F pe;</div>
+<div class="line">pub let FOp2   = Nat → {pe: «2; Nat»} → «2; math.F pe» → math.F pe;</div>
+<div class="line">pub let FPred  = Nat → {pe: «2; Nat»} → «2; math.F pe» → Bool;</div>
+<div class="line">pub let FInsn1 = {pe: «2; Nat»} → math.F pe → math.F (fpe pe);</div>
+<div class="line">pub let FInsn2 = {pe: «2; Nat»} → «2; math.F pe» → math.F (fpe pe);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>A <span class="tt">math</span> operation <span class="tt">op</span> onto a backend's instruction <span class="tt">insn</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule farith (op: FOp2, insn: FInsn2) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; insn (a, b);</div>
+<div class="line">rule funary (op: FOp1, insn: FInsn1) {pe: «2; Nat»} (k: Nat, x: math.F pe):   op k x      =&gt; insn x;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md463"></a>
 Instruction Selection</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md464"></a>

@@ -259,66 +259,60 @@ Selects</h2>
 <div class="line">rule select8 {s: Nat} (x y: Idx s, c: Bool): (x, y)#c when core.bit2.or 0 (core.ncmp.e (s, i1), core.ncmp.e (s, i8)) =&gt; x86.trunc s (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y)));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md790"></a>
 Floating Point</h2>
-<p>Float instructions work on <span class="tt">math.F pe</span> values in XMM registers. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule's type admits. <span class="tt">f2f</span> takes both formats explicitly, since one of the same format would convert a float to itself. A family <span class="tt">op</span> with an <span class="tt">insn</span> maps a <span class="tt">math</span> operation onto an <span class="tt">x86</span> instruction, <span class="tt">rm</span> folds a sole load into its source, and <span class="tt">swap</span> takes the converse predicate.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod float</div>
-<div class="line">    use mach.float;</div>
-<div class="line">    let Cmp   = {pe: «2; Nat»} → «2; math.F pe» → Idx (mach.fok pe 2);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md791"></a>
+<p>Float instructions work on <span class="tt">math.F pe</span> values in XMM registers. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule's type admits. <span class="tt">f2f</span> takes both formats explicitly, since one of the same format would convert a float to itself. A family <span class="tt">op</span> with an <span class="tt">insn</span> maps a <span class="tt">math</span> operation onto an <span class="tt">x86</span> instruction, <span class="tt">frm</span> folds a sole load into its source, and <span class="tt">fswap</span> takes the converse predicate.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let FCmp = {pe: «2; Nat»} → «2; math.F pe» → Idx (mach.fok pe 2);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md791"></a>
 Arithmetic</h3>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule rm    (op: Op2, insn: Insn2) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm insn (m, a, addr p);</div>
-<div class="line">rule sqrt_rm {pe: «2; Nat»} (k: Nat, m: mem.M 0, p: I64):                                let (mm, v) = mach.load (math.F pe) (m, p); (mm, math.rt.sq k v) =&gt; x86.rm1 (x86.fsqrt @ pe) (m, addr p);</div>
-<div class="line">anx let arithmetic = (</div>
-<div class="line">    arith (math.arith.add, x86.fadd), arith (math.arith.sub, x86.fsub),</div>
-<div class="line">    arith (math.arith.mul, x86.fmul), arith (math.arith.div, x86.fdiv),</div>
-<div class="line">    unary (math.abs, x86.fabs), unary (math.rt.sq, x86.fsqrt),</div>
-<div class="line">    rm (math.arith.add, x86.fadd), rm (math.arith.sub, x86.fsub),</div>
-<div class="line">    rm (math.arith.mul, x86.fmul), rm (math.arith.div, x86.fdiv));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md792"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule frm (op: mach.FOp2, insn: mach.FInsn2) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm insn (m, a, addr p);</div>
+<div class="line">rule fsqrt_rm {pe: «2; Nat»} (k: Nat, m: mem.M 0, p: I64):                                 let (mm, v) = mach.load (math.F pe) (m, p); (mm, math.rt.sq k v) =&gt; x86.rm1 (x86.fsqrt @ pe) (m, addr p);</div>
+<div class="line">anx let farithmetic = (</div>
+<div class="line">    mach.farith (math.arith.add, x86.fadd), mach.farith (math.arith.sub, x86.fsub),</div>
+<div class="line">    mach.farith (math.arith.mul, x86.fmul), mach.farith (math.arith.div, x86.fdiv),</div>
+<div class="line">    mach.funary (math.abs, x86.fabs),       mach.funary (math.rt.sq, x86.fsqrt),</div>
+<div class="line">    frm   (math.arith.add, x86.fadd), frm   (math.arith.sub, x86.fsub),</div>
+<div class="line">    frm   (math.arith.mul, x86.fmul), frm   (math.arith.div, x86.fdiv));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md792"></a>
 Comparisons</h3>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">ucomiss</span> compares its register operand to its source, which may be a load.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">swap</span> takes the converse predicate, so that <span class="tt">setcc</span> already gets the unordered case right.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule cmp     (op: Pred, c: Cmp) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; c (a, b);</div>
-<div class="line">rule swap    (op: Pred, c: Cmp) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; c (b, a);</div>
-<div class="line">rule cmp_rm  (op: Pred, c: Cmp) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm c (m, a, addr p);</div>
-<div class="line">rule swap_rm (op: Pred, c: Cmp) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (v, a)) =&gt; x86.rm c (m, a, addr p);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">cmps</span> folds a load into the second operand, <span class="tt">swaps</span> into the first via the converse, and <span class="tt">syms</span> of a symmetric predicate into either.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam cmps  (op: Pred, c: Cmp) = (cmp (op, c), cmp_rm (op, c));</div>
-<div class="line">lam swaps (op: Pred, c: Cmp) = (swap (op, c), swap_rm (op, c));</div>
-<div class="line">lam syms  (op: Pred, c: Cmp) = (cmps (op, c), swap_rm (op, c));</div>
-<div class="line">anx let comparisons = (</div>
-<div class="line">    syms (math.cmp.e, x86.fcmp.e),    syms (math.cmp.ne, x86.fcmp.ne), syms (math.cmp.o, x86.fcmp.o),</div>
-<div class="line">    syms (math.cmp.u, x86.fcmp.u),    syms (math.cmp.ue, x86.fcmp.ue), syms (math.cmp.une, x86.fcmp.une),</div>
-<div class="line">    cmps (math.cmp.g, x86.fcmp.g),    cmps (math.cmp.ge, x86.fcmp.ge),</div>
-<div class="line">    cmps (math.cmp.ul, x86.fcmp.ul),  cmps (math.cmp.ule, x86.fcmp.ule),</div>
-<div class="line">    swaps (math.cmp.l, x86.fcmp.g),   swaps (math.cmp.le, x86.fcmp.ge),</div>
-<div class="line">    swaps (math.cmp.ug, x86.fcmp.ul), swaps (math.cmp.uge, x86.fcmp.ule));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md793"></a>
+<p><span class="tt">ucomiss</span> compares its register operand to its source, which may be a load. <span class="tt">fswap</span> takes the converse predicate, so that <span class="tt">setcc</span> already gets the unordered case right.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fcmp     (op: mach.FPred, c: FCmp) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; c (a, b);</div>
+<div class="line">rule fswap    (op: mach.FPred, c: FCmp) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; c (b, a);</div>
+<div class="line">rule fcmp_rm  (op: mach.FPred, c: FCmp) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm c (m, a, addr p);</div>
+<div class="line">rule fswap_rm (op: mach.FPred, c: FCmp) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (v, a)) =&gt; x86.rm c (m, a, addr p);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fcmps</span> folds a load into the second operand, <span class="tt">fswaps</span> into the first via the converse, and <span class="tt">fsyms</span> of a symmetric predicate into either.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam fcmps  (op: mach.FPred, c: FCmp) = (fcmp  (op, c), fcmp_rm  (op, c));</div>
+<div class="line">lam fswaps (op: mach.FPred, c: FCmp) = (fswap (op, c), fswap_rm (op, c));</div>
+<div class="line">lam fsyms  (op: mach.FPred, c: FCmp) = (fcmps (op, c), fswap_rm (op, c));</div>
+<div class="line">anx let fcomparisons = (</div>
+<div class="line">    fsyms  (math.cmp.e,  x86.fcmp.e),  fsyms  (math.cmp.ne,  x86.fcmp.ne), fsyms (math.cmp.o,   x86.fcmp.o),</div>
+<div class="line">    fsyms  (math.cmp.u,  x86.fcmp.u),  fsyms  (math.cmp.ue,  x86.fcmp.ue), fsyms (math.cmp.une, x86.fcmp.une),</div>
+<div class="line">    fcmps  (math.cmp.g,  x86.fcmp.g),  fcmps  (math.cmp.ge,  x86.fcmp.ge),</div>
+<div class="line">    fcmps  (math.cmp.ul, x86.fcmp.ul), fcmps  (math.cmp.ule, x86.fcmp.ule),</div>
+<div class="line">    fswaps (math.cmp.l,  x86.fcmp.g),  fswaps (math.cmp.le,  x86.fcmp.ge),</div>
+<div class="line">    fswaps (math.cmp.ug, x86.fcmp.ul), fswaps (math.cmp.uge, x86.fcmp.ule));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md793"></a>
 Selects, Loads, and Stores</h3>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule select {pe: «2; Nat»} (x y: math.F pe, c: Bool):                           (x, y)#c            =&gt; x86.fsel (c, x, y);</div>
-<div class="line">rule load   {pe: «2; Nat»} (m: mem.M 0, p: I64):               mach.load (math.F pe) (m, p) =&gt; x86.fload pe (m, addr p);</div>
-<div class="line">rule store  {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe): mach.store (m, p, x)         =&gt; x86.fstore (m, addr p, x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md794"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fselect {pe: «2; Nat»} (x y: math.F pe, c: Bool):                           (x, y)#c            =&gt; x86.fsel (c, x, y);</div>
+<div class="line">rule fload   {pe: «2; Nat»} (m: mem.M 0, p: I64):               mach.load (math.F pe) (m, p) =&gt; x86.fload pe (m, addr p);</div>
+<div class="line">rule fstore  {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe): mach.store (m, p, x)         =&gt; x86.fstore (m, addr p, x);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md794"></a>
 Conversions</h3>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The integer size is a family parameter, since neither side determines it.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>A float of the same format converts to itself, so <span class="tt">f2f</span> only has the two mixed pairs.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">u2f</span> and <span class="tt">f2u</span> have only the <span class="tt">i32</span> form: not every <span class="tt">u64</span> is an exact <span class="tt">f64</span>; <span class="tt">u2f</span> reads its operand twice, so it folds no load.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">    rule s2f (s: Nat) {pe: «2; Nat»} (x: Idx s):                   math.conv.s2f pe x  =&gt; x86.i2f s pe x;</div>
-<div class="line">    rule u2f (s: Nat) {pe: «2; Nat»} (x: Idx s):                   math.conv.u2f pe x  =&gt; x86.u2f s pe x;</div>
-<div class="line">    rule f2s (s: Nat) {pe: «2; Nat»} (x: math.F pe):              math.conv.f2s s x   =&gt; x86.f2i pe s x;</div>
-<div class="line">    rule f2u (s: Nat) {pe: «2; Nat»} (x: math.F pe):              math.conv.f2u s x   =&gt; x86.f2u pe s x;</div>
-<div class="line">    rule f2f (spe: «2; Nat», dpe: «2; Nat») (x: math.F spe):      math.conv.f2f dpe x =&gt; x86.f2f spe dpe x;</div>
-<div class="line">    rule s2f_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):              let (mm, v) = mach.load (Idx s) (m, p);      (mm, math.conv.s2f pe v)  =&gt; x86.rm1 (x86.i2f s pe) (m, addr p);</div>
-<div class="line">    rule f2s_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):              let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2s s v)   =&gt; x86.rm1 (x86.f2i pe s) (m, addr p);</div>
-<div class="line">    rule f2u_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):              let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2u s v)   =&gt; x86.rm1 (x86.f2u pe s) (m, addr p);</div>
-<div class="line">    rule f2f_rm (spe: «2; Nat», dpe: «2; Nat») (m: mem.M 0, p: I64):       let (mm, v) = mach.load (math.F spe) (m, p); (mm, math.conv.f2f dpe v) =&gt; x86.rm1 (x86.f2f spe dpe) (m, addr p);</div>
-<div class="line">    anx let conversions = (</div>
-<div class="line">        s2f i32, s2f i64, u2f i32,</div>
-<div class="line">        f2s i32, f2s i64, f2u i32,</div>
-<div class="line">        f2f (math.f32, math.f64), f2f (math.f64, math.f32),</div>
-<div class="line">        s2f_rm i32, s2f_rm i64,</div>
-<div class="line">        f2s_rm i32, f2s_rm i64, f2u_rm i32,</div>
-<div class="line">        f2f_rm (math.f32, math.f64), f2f_rm (math.f64, math.f32));</div>
-<div class="line">end</div>
+<p>The integer size is a family parameter, since neither side determines it. A float of the same format converts to itself, so <span class="tt">f2f</span> only has the two mixed pairs. <span class="tt">u2f</span> and <span class="tt">f2u</span> have only the <span class="tt">i32</span> form: not every <span class="tt">u64</span> is an exact <span class="tt">f64</span>; <span class="tt">u2f</span> reads its operand twice, so it folds no load.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule s2f (s: Nat) {pe: «2; Nat»} (x: Idx s):             math.conv.s2f pe x  =&gt; x86.i2f s pe x;</div>
+<div class="line">rule u2f (s: Nat) {pe: «2; Nat»} (x: Idx s):             math.conv.u2f pe x  =&gt; x86.u2f s pe x;</div>
+<div class="line">rule f2s (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2s s x   =&gt; x86.f2i pe s x;</div>
+<div class="line">rule f2u (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2u s x   =&gt; x86.f2u pe s x;</div>
+<div class="line">rule f2f (spe: «2; Nat», dpe: «2; Nat») (x: math.F spe): math.conv.f2f dpe x =&gt; x86.f2f spe dpe x;</div>
+<div class="line">rule s2f_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (Idx s) (m, p);      (mm, math.conv.s2f pe  v) =&gt; x86.rm1 (x86.i2f s    pe) (m, addr p);</div>
+<div class="line">rule f2s_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2s s   v) =&gt; x86.rm1 (x86.f2i pe    s) (m, addr p);</div>
+<div class="line">rule f2u_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2u s   v) =&gt; x86.rm1 (x86.f2u pe    s) (m, addr p);</div>
+<div class="line">rule f2f_rm (spe: «2; Nat», dpe: «2; Nat») (m: mem.M 0, p: I64):  let (mm, v) = mach.load (math.F spe) (m, p); (mm, math.conv.f2f dpe v) =&gt; x86.rm1 (x86.f2f spe dpe) (m, addr p);</div>
+<div class="line">anx let fconversions = (</div>
+<div class="line">    s2f i32, s2f i64, u2f i32,</div>
+<div class="line">    f2s i32, f2s i64, f2u i32,</div>
+<div class="line">    f2f (math.f32, math.f64), f2f (math.f64, math.f32),</div>
+<div class="line">    s2f_rm i32, s2f_rm i64,</div>
+<div class="line">    f2s_rm i32, f2s_rm i64, f2u_rm i32,</div>
+<div class="line">    f2f_rm (math.f32, math.f64), f2f_rm (math.f64, math.f32));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md795"></a>
 Loads and Stores</h2>
 <p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>.</p>
@@ -392,17 +386,17 @@ Instances</h1>
 <div class="line">    index_disp, base_index, disp, index);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">imul</span> has no <span class="tt">op m, r</span> form.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let mem_ops = (</div>
-<div class="line">    rm x86.gpr   (core.wrap.add, x86.add),</div>
-<div class="line">    rm x86.gpr   (core.wrap.sub, x86.sub),</div>
+<div class="line">    rm x86.gpr   (core.wrap.add, x86.add ),</div>
+<div class="line">    rm x86.gpr   (core.wrap.sub, x86.sub ),</div>
 <div class="line">    rm x86.gpr16 (core.wrap.mul, x86.imul),</div>
-<div class="line">    rm x86.logic (core.bit2.and, x86.and),</div>
-<div class="line">    rm x86.logic (core.bit2.or,  x86.or),</div>
-<div class="line">    rm x86.logic (core.bit2.xor, x86.xor),</div>
-<div class="line">    mr x86.gpr   (core.wrap.add, x86.add),</div>
-<div class="line">    mr x86.gpr   (core.wrap.sub, x86.sub),</div>
-<div class="line">    mr x86.logic (core.bit2.and, x86.and),</div>
-<div class="line">    mr x86.logic (core.bit2.or,  x86.or),</div>
-<div class="line">    mr x86.logic (core.bit2.xor, x86.xor));</div>
+<div class="line">    rm x86.logic (core.bit2.and, x86.and ),</div>
+<div class="line">    rm x86.logic (core.bit2.or,  x86.or  ),</div>
+<div class="line">    rm x86.logic (core.bit2.xor, x86.xor ),</div>
+<div class="line">    mr x86.gpr   (core.wrap.add, x86.add ),</div>
+<div class="line">    mr x86.gpr   (core.wrap.sub, x86.sub ),</div>
+<div class="line">    mr x86.logic (core.bit2.and, x86.and ),</div>
+<div class="line">    mr x86.logic (core.bit2.or,  x86.or  ),</div>
+<div class="line">    mr x86.logic (core.bit2.xor, x86.xor ));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md800"></a>
 Phases</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md801"></a>

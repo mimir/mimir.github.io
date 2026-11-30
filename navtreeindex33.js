@@ -1,7 +1,5 @@
 var NAVTREEINDEX33 =
 {
-"namespacemim_1_1plug_1_1mem.html#a145c0289fe1e8b476c2753d14eb16010":[2,0,4,2,15,20],
-"namespacemim_1_1plug_1_1mem.html#a153015a4f894c1d3dfdc9f596f9f6d6a":[2,0,4,2,15,27],
 "namespacemim_1_1plug_1_1mem.html#a219271eb2c5863473b39356d1bddecd0":[2,0,4,2,15,26],
 "namespacemim_1_1plug_1_1mem.html#a2a441792865a435420488ee080102a59":[2,0,4,2,15,30],
 "namespacemim_1_1plug_1_1mem.html#a38611d9e44860920abf46145c0dc878b":[2,0,4,2,15,25],
@@ -249,5 +247,7 @@ var NAVTREEINDEX33 =
 "namespacemim_1_1plug_1_1tensor.html#a863eda8fcdc2dc159df84dace47067dc":[2,0,4,2,22,37],
 "namespacemim_1_1plug_1_1tensor.html#a89b3e1d648dd30edc5982ea2135edfb7":[2,0,4,2,22,50],
 "namespacemim_1_1plug_1_1tensor.html#a8bd57a230be0f702ca1f480fdd88b335":[2,0,4,2,22,42],
-"namespacemim_1_1plug_1_1tensor.html#a8c8dd822f6ed249bfef725636586c463":[2,0,4,2,22,74]
+"namespacemim_1_1plug_1_1tensor.html#a8c8dd822f6ed249bfef725636586c463":[2,0,4,2,22,74],
+"namespacemim_1_1plug_1_1tensor.html#a8edcd430d409375d96f02982da7ddd7e":[2,0,4,2,22,31],
+"namespacemim_1_1plug_1_1tensor.html#a8fabee2bc707db0a5f76858095e22582":[2,0,4,2,22,25]
 };

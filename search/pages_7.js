@@ -18,7 +18,7 @@ var searchData=
   ['flip_5fimpl_15',['flip_impl',['../tensor.html#autotoc_md669',1,'']]],
   ['flip_5fmap_16',['flip_map',['../tensor.html#autotoc_md668',1,'']]],
   ['fload_17',['fload',['../arm.html#autotoc_md235',1,'fload'],['../x86.html#autotoc_md764',1,'fload']]],
-  ['float_18',['float',['../mach.html#autotoc_md462',1,'']]],
+  ['float_20rule_20types_18',['Float Rule Types',['../mach.html#autotoc_md462',1,'']]],
   ['floating_20point_19',['Floating Point',['../arm_isel.html#autotoc_md254',1,'Floating Point'],['../x86_isel.html#autotoc_md790',1,'Floating Point']]],
   ['floating_20point_20arithmetic_20',['Floating Point Arithmetic',['../arm.html#autotoc_md237',1,'Floating-Point Arithmetic'],['../x86.html#autotoc_md766',1,'Floating-Point Arithmetic']]],
   ['floating_20point_20conversions_21',['Floating Point Conversions',['../arm.html#autotoc_md240',1,'Floating-Point Conversions'],['../x86.html#autotoc_md770',1,'Floating-Point Conversions']]],

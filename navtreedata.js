@@ -139,18 +139,18 @@ var NAVTREEINDEX =
 "namespacemim_1_1ast.html#a00267fc58f83e3eca066b5fe7fe10300",
 "namespacemim_1_1plug_1_1arm_1_1rules.html",
 "namespacemim_1_1plug_1_1arm_1_1rules.html#a9b36a9d7385a7ff64ee51f0380b60569",
-"namespacemim_1_1plug_1_1btensor.html#a2ce521bcc48d0976f41196257b82cd87",
-"namespacemim_1_1plug_1_1core.html#a71990bc58e6ff4b5bcaf17be1af7d673a76cf56920355319ad148e25a340b0f18",
-"namespacemim_1_1plug_1_1mach_1_1rules.html#a350705c727abb1299d455e5e2e724d33",
-"namespacemim_1_1plug_1_1mem.html#a145c0289fe1e8b476c2753d14eb16010",
-"namespacemim_1_1plug_1_1tensor.html#a8edcd430d409375d96f02982da7ddd7e",
-"namespacemim_1_1plug_1_1x86.html#ae124c8afc30b45d2a5737b34609c9f21a0cc175b9c0f1b6a831c399e269772661",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a5f195995d782d7f2984fba9db70259a7",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#ac0ac83c5cdc87ab1b5a545c81059c984",
-"namespacepbqp.html#a047b2d59588a01078730d8e3fd7186d1",
-"solver_8cpp.html#ab3d4fe2d0565e3b25fe3b86ce09d8ef1",
-"structmim_1_1ast_1_1AnnexInfo.html#a76484548df15c4d70fc544f2162e5f0d",
-"structmim_1_1plug_1_1mach_1_1Layout.html"
+"namespacemim_1_1plug_1_1btensor.html#a2f50cafce85608cadb3720c0d64c3f0d",
+"namespacemim_1_1plug_1_1core.html#a71990bc58e6ff4b5bcaf17be1af7d673a7ccc249988b0ccd2e50d93bd51bc229c",
+"namespacemim_1_1plug_1_1mach_1_1rules.html#a37a4ed13c78167d1b75ff016074e3439",
+"namespacemim_1_1plug_1_1mem.html#a219271eb2c5863473b39356d1bddecd0",
+"namespacemim_1_1plug_1_1tensor.html#a903b15272ced3f9ccbcd61ba0899d2b9",
+"namespacemim_1_1plug_1_1x86.html#ae124c8afc30b45d2a5737b34609c9f21a7fa3b767c460b54a2be4d49030b349c7",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a5f62392c35f9c41d14951c0623e628a8",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#ac17b6193c80f28fb84e5a630f23fc8e9",
+"namespacepbqp.html#a16ba793e93380acdaae0a61da5af0eba",
+"solver_8h_source.html",
+"structmim_1_1ast_1_1AnnexInfo.html#a7f272ae0295326d1015bb7e7220e5bd0",
+"structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

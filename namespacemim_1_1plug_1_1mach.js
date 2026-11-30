@@ -32,13 +32,11 @@ var namespacemim_1_1plug_1_1mach =
     [ "ParamRegs", "namespacemim_1_1plug_1_1mach.html#a2239f1cff3a92e8e6e88ea7f0808e9c6", null ],
     [ "close", "namespacemim_1_1plug_1_1mach.html#a310532f1dd45ceaf76e8669d5948c9d3", null ],
     [ "constrain", "namespacemim_1_1plug_1_1mach.html#a9c2a8dc140250adf77c50ef6e651d913", null ],
+    [ "farith", "namespacemim_1_1plug_1_1mach.html#a3561e23728dbad1f64d501e54cd5fd3e", null ],
     [ "Flags", "namespacemim_1_1plug_1_1mach.html#a35a7a735f07fa6c47aae78ea91a89650", null ],
-    [ "float_", "namespacemim_1_1plug_1_1mach.html#a4e2fd2208f307caa1ebc8fdbaac310a6", [
-      [ "arith", "namespacemim_1_1plug_1_1mach.html#a4e2fd2208f307caa1ebc8fdbaac310a6a4d0b05c8b4480d7ada20a44c3b506388", null ],
-      [ "unary", "namespacemim_1_1plug_1_1mach.html#a4e2fd2208f307caa1ebc8fdbaac310a6a94a69b2994dec7f49a12bb036c3d2ac8", null ]
-    ] ],
     [ "fok", "namespacemim_1_1plug_1_1mach.html#a20fdc4f9d0f2827e3f7c6b18a03428c7", null ],
     [ "fpe", "namespacemim_1_1plug_1_1mach.html#aca3fefb09702dd2b9229d9bce00455c8", null ],
+    [ "funary", "namespacemim_1_1plug_1_1mach.html#ab7e16b3e4847714f6c88f488a07b1e58", null ],
     [ "in", "namespacemim_1_1plug_1_1mach.html#a1bad03b7ba74bce4c0e87690b81fe001", null ],
     [ "legalize", "namespacemim_1_1plug_1_1mach.html#a54333709cee17b23f259530eedcceb34", null ],
     [ "libcall", "namespacemim_1_1plug_1_1mach.html#ab3a17c4fe2c063e882c009e4afb3eafb", null ],

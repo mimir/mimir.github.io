@@ -1,8 +1,5 @@
 var NAVTREEINDEX41 =
 {
-"structmim_1_1plug_1_1mach_1_1Layout.html":[4,0,1,2,11,15],
-"structmim_1_1plug_1_1mach_1_1Layout.html#a3ed8f5f3e6f4afb8d433c54fac19edc2":[2,0,4,2,13,15,2],
-"structmim_1_1plug_1_1mach_1_1Layout.html#a3ed8f5f3e6f4afb8d433c54fac19edc2":[4,0,1,2,11,15,2],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749":[2,0,4,2,13,15,3],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749":[4,0,1,2,11,15,3],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a92b082e68aafc76365e2f8511061f34c":[2,0,4,2,13,15,0],
