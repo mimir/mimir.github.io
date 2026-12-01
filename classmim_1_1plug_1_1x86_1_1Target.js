@@ -5,7 +5,7 @@ var classmim_1_1plug_1_1x86_1_1Target =
     [ "caller_saved", "classmim_1_1plug_1_1x86_1_1Target.html#a116cc055a27fc2c0797d395daee58952", null ],
     [ "constraint", "classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e", null ],
     [ "fits_imm", "classmim_1_1plug_1_1x86_1_1Target.html#a4a632a4a25cd867241cdb0a1961711a6", null ],
-    [ "is_machine_insn", "classmim_1_1plug_1_1x86_1_1Target.html#a36c2a01e0b0c755f88620ade82b3f964", null ],
+    [ "host_arch", "classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d", null ],
     [ "is_mem_insn", "classmim_1_1plug_1_1x86_1_1Target.html#a175e0297a26d3b24546c9d8a90457a19", null ],
     [ "is_removable", "classmim_1_1plug_1_1x86_1_1Target.html#ae26f8d2fb5324099d80e60c3784ef230", null ],
     [ "keep_flags", "classmim_1_1plug_1_1x86_1_1Target.html#a43e0bb86b5c9bffc1977a07cf7ad534f", null ],

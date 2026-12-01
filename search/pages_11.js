@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['quant_0',['quant.*',['../regex.html#autotoc_md584',1,'']]],
-  ['quantifiers_1',['Quantifiers',['../regex.html#autotoc_md583',1,'']]],
-  ['queries_2',['Local Yes/No Queries',['../dev.html#autotoc_md50',1,'']]],
-  ['quick_20start_3',['Quick Start',['../index.html#autotoc_md147',1,'🚀 Quick Start'],['../coding.html#building',1,'Contributor Quick Start']]]
+  ['qemu_0',['AArch64 under QEMU',['../coding.html#qemu',1,'']]],
+  ['quant_1',['quant.*',['../regex.html#autotoc_md600',1,'']]],
+  ['quantifiers_2',['Quantifiers',['../regex.html#autotoc_md599',1,'']]],
+  ['queries_3',['Local Yes/No Queries',['../dev.html#autotoc_md50',1,'']]],
+  ['quick_20start_4',['Quick Start',['../index.html#autotoc_md147',1,'🚀 Quick Start'],['../coding.html#building',1,'Contributor Quick Start']]]
 ];

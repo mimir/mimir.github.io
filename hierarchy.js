@@ -3,6 +3,7 @@ var hierarchy =
     [ "mim::World::Move::[struct].arena", "structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html", null ],
     [ "mim::ast::AnnexInfo::[struct].id", "structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8id", null ],
     [ "mim::ast::AnnexInfo::[struct].sym", "structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8sym", null ],
+    [ "mim::plug::mach::Alias", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias", null ],
     [ "mim::plug::mach::Alt", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt", null ],
     [ "mim::Annex", "structmim_1_1Annex.html", null ],
     [ "mim::plug::mach::Gen::Annexes", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Annexes", null ],
@@ -27,6 +28,7 @@ var hierarchy =
     [ "mim::ast::Bind", "namespacemim_1_1ast.html#structmim_1_1ast_1_1Bind", null ],
     [ "mim::plug::mach::Liveness::Block", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block", null ],
     [ "mim::plug::gpu::phase::LowerMapReduce::Call", "structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html", null ],
+    [ "mim::plug::mach::Gen::Catalog", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Catalog", null ],
     [ "mim::plug::gpu::phase::LowerMapReduce::Chain", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Chain", null ],
     [ "mim::plug::mem::EscapeAnalysis::Chain", "classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#structmim_1_1plug_1_1mem_1_1EscapeAnalysis_1_1Chain", null ],
     [ "mim::plug::mach::rules::Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", null ],
@@ -39,6 +41,7 @@ var hierarchy =
     [ "mim::plug::mach::Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", null ],
     [ "mim::plug::mach::Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", null ],
     [ "mim::plug::mach::rules::Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", null ],
+    [ "mim::plug::mach::Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", null ],
     [ "pbqp::Cost", "classpbqp_1_1Cost.html", null ],
     [ "mim::plug::mach::Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", null ],
     [ "mim::World::CurrLoc", "classmim_1_1World.html#structmim_1_1World_1_1CurrLoc", null ],
@@ -90,6 +93,9 @@ var hierarchy =
     [ "automaton::NFANode", "classautomaton_1_1NFANode.html", null ],
     [ "mim::Nest::Node", "classmim_1_1Nest_1_1Node.html", null ],
     [ "mim::ast::Emitter::NomInfo", "classmim_1_1ast_1_1Emitter.html#structmim_1_1ast_1_1Emitter_1_1NomInfo", null ],
+    [ "mim::plug::mach::Opcode", "structmim_1_1plug_1_1mach_1_1Opcode.html", null ],
+    [ "mim::plug::mach::Gen::OpcodeRow", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1OpcodeRow", null ],
+    [ "mim::plug::mach::Opcodes", "structmim_1_1plug_1_1mach_1_1Opcodes.html", null ],
     [ "mim::plug::option::Opt_ctor", "structmim_1_1plug_1_1option_1_1Opt__ctor.html", null ],
     [ "mim::Out", "classmim_1_1Out.html", null ],
     [ "fe::Parser", null, [
@@ -442,7 +448,7 @@ var hierarchy =
         [ "mim::Branch", "classmim_1_1Branch.html", null ]
       ] ]
     ] ],
-    [ "mim::plug::mach::rules::Table", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table", null ],
+    [ "mim::plug::mach::rules::Table", "structmim_1_1plug_1_1mach_1_1rules_1_1Table.html", null ],
     [ "mim::Target", "classmim_1_1Target.html", [
       [ "mim::plug::mach::Target", "classmim_1_1plug_1_1mach_1_1Target.html", [
         [ "mim::plug::arm::Target", "classmim_1_1plug_1_1arm_1_1Target.html", null ],

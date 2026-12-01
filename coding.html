@@ -355,6 +355,13 @@ Native Backends at Small Register Counts</h2>
 <div class="fragment"><div class="line">scripts/mach_ksweep.sh                # k = 2, 3, 4, 6</div>
 <div class="line">scripts/mach_ksweep.sh -k 3 regex/    # one k, some tests</div>
 </div><!-- fragment --><p>Keep <span class="tt">-p x86 -<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:o=</span> or <span class="tt">-p native -<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> native:o=</span> adjacent in new RUN lines so the parameter finds them.</p>
+<h2 class="doxsection"><a class="anchor" id="qemu"></a>
+AArch64 under QEMU</h2>
+<p>The native legs of the shared backend tests (<span class="tt">if native %{ … %}</span>) run on the host's backend. <span class="tt">--param qemu=arm</span> runs them on <span class="tt">arm</span> instead, on any host, under <span class="tt">qemu-aarch64</span>; it is off by default and needs <span class="tt">qemu-aarch64</span> (user mode), <span class="tt">clang</span>, and <span class="tt">ld.lld</span>, but no AArch64 sysroot:</p>
+<div class="fragment"><div class="line">scripts/lit.sh --param qemu=arm                    # the whole suite, native legs on arm</div>
+<div class="line">cmake --build build --target lit-qemu              # the same through CMake</div>
+<div class="line">scripts/mach_ksweep.sh --qemu -k &quot;3 4&quot;             # arm at small k</div>
+</div><!-- fragment --><p>The legs link statically against the freestanding <span class="tt">lit/qemu_rt.c</span> (<span class="tt">_start</span>, <span class="tt">strlen</span>, <span class="tt">atoi</span>, a bump <span class="tt">malloc</span>), so a leg that needs libm is <span class="tt">if native-libm</span> and is skipped there.</p>
 <h2 class="doxsection"><a class="anchor" id="skills"></a>
 Claude Code Skills</h2>
 <p><span class="tt">.claude/skills/</span> holds project skills for <a href="https://claude.com/claude-code">Claude Code</a> that encode the workflows above; invoke them as <span class="tt">/&lt;name&gt;</span> or let the agent pick them up:</p>

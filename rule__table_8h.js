@@ -19,8 +19,8 @@ var rule__table_8h =
     ] ],
     [ "mim::plug::mach::rules::Rewrite", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Rewrite", [
       [ "build", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3cfbd52a7f21993d3fd596f60d668994", null ],
+      [ "check", "namespacemim_1_1plug_1_1mach_1_1rules.html#a30059b36fd3aeafc4707d9d97b364a6e", null ],
       [ "copy_swaps", "namespacemim_1_1plug_1_1mach_1_1rules.html#aabc74ad3beb5ba4937556f4ef308daae", null ],
-      [ "cost", "namespacemim_1_1plug_1_1mach_1_1rules.html#a350705c727abb1299d455e5e2e724d33", null ],
       [ "maps", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad8bc22693b5254f90e5e2df3022cf3bf", null ],
       [ "match", "namespacemim_1_1plug_1_1mach_1_1rules.html#a46a8a7bc68aeff0c3fff923eab078a6f", null ],
       [ "name", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3b43ed84089064a9bec8170914cfe532", null ],
@@ -39,31 +39,19 @@ var rule__table_8h =
     [ "mim::plug::mach::rules::Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", [
       [ "arity", "namespacemim_1_1plug_1_1mach_1_1rules.html#a1297f472a73b60d3753e6c47b02b6f37", null ],
       [ "build", "namespacemim_1_1plug_1_1mach_1_1rules.html#a17a8aca7c94897ca7201a075a13a0a6c", null ],
-      [ "cost", "namespacemim_1_1plug_1_1mach_1_1rules.html#a80539e6fb7f257ade33fca86186ff423", null ],
       [ "from", "namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd", null ],
       [ "name", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa7b78f8fa74c276ef6528cdf4660fbe0", null ],
       [ "to", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa1cd14bcade58e7fe9b6c2e8a4988a65", null ]
     ] ],
     [ "mim::plug::mach::rules::Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains" ],
-    [ "mim::plug::mach::rules::Table", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table", [
-      [ "chains", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab62d4a184675c4356343720b2fe58023", null ],
-      [ "conversions", "namespacemim_1_1plug_1_1mach_1_1rules.html#a6a350b1517d55588bd540c5b750d9029", null ],
-      [ "matchers", "namespacemim_1_1plug_1_1mach_1_1rules.html#a0bbe2bf40a80f8991019f527f7b01650", null ],
-      [ "max_covers", "namespacemim_1_1plug_1_1mach_1_1rules.html#adb9d2a059dfd27016f44a6167117e395", null ],
-      [ "max_metas", "namespacemim_1_1plug_1_1mach_1_1rules.html#ac220d00cdd4fef655cc77acd2bb1ddae", null ],
-      [ "max_refs", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab2e0291da8ba2225d228d076178be8bd", null ],
-      [ "refs", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab7227884798db8dd891d27a03b193ac4", null ],
-      [ "rewrites", "namespacemim_1_1plug_1_1mach_1_1rules.html#aeefecd794bd05152371182b2d21f6347", null ],
-      [ "roots", "namespacemim_1_1plug_1_1mach_1_1rules.html#afef1b76170cae1f5aaa71ec0de93b2d0", null ],
-      [ "uses", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad17ca100fad0ce1d5987f0cddb94bbcd", null ],
-      [ "wants", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5a36e045f4ab5b8ebf80c73e615b9b60", null ]
-    ] ],
+    [ "mim::plug::mach::rules::Table", "structmim_1_1plug_1_1mach_1_1rules_1_1Table.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Table" ],
     [ "MIM_MACH_RULE_TYS", "rule__table_8h.html#aac10ed52f669a32f81daae2576eba153", null ],
     [ "MIM_MACH_RULE_WANTS", "rule__table_8h.html#a17d4cc3d96385a7b374b5881b84d9e2a", null ],
     [ "X", "rule__table_8h.html#a67d332effb1cf6157841ba1bd9b3ec05", null ],
     [ "X", "rule__table_8h.html#a5088c9e633e9da4b5281d31f4c8eae6b", null ],
     [ "X", "rule__table_8h.html#a0689b092184606c790794ca2140d08e9", null ],
     [ "mim::plug::mach::rules::BuildFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1", null ],
+    [ "mim::plug::mach::rules::CheckFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d", null ],
     [ "mim::plug::mach::rules::MatchFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab705e6ab7515205d0454b843c9f3f917", null ],
     [ "mim::plug::mach::rules::Ref", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae", [
       [ "mim::plug::mach::rules::Ref::Value", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aea689202409e48743b914713f96d93947c", null ],

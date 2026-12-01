@@ -13,7 +13,7 @@ var searchData=
   ['init_10',['init',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a87de7fd48e28678ad24ff5012c0f4ad3',1,'mim::plug::btensor::MapRedPost']]],
   ['inline_5fconsts_11',['inline_consts',['../namespacemim.html#a3fc8356942a5cd09c359640a23897867',1,'mim::DotConfig']]],
   ['inner_12',['inner',['../structmim_1_1plug_1_1mach_1_1Demand.html#a64ca634d9e32cdd89a02a362cedeaab8',1,'mim::plug::mach::Demand::inner'],['../namespacemim_1_1plug_1_1mach.html#abbfee1b0a0d95ed4b258e8317c948bdb',1,'mim::plug::mach::Cover::inner']]],
-  ['ins_13',['ins',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a721bcc10f0e0db6bd5f2887ab36c7a15',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['ins_13',['ins',['../structmim_1_1plug_1_1mach_1_1Opcode.html#a228a3da71627057a4da903aed185ccd7',1,'mim::plug::mach::Opcode::ins'],['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a721bcc10f0e0db6bd5f2887ab36c7a15',1,'mim::plug::gpu::phase::LowerMapReduce::Call::ins']]],
   ['insns_14',['insns',['../classmim_1_1plug_1_1mach_1_1Liveness.html#ab91d01e341322f0852f851f0bd81504b',1,'mim::plug::mach::Liveness::Block']]],
   ['is_15',['is',['../structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990',1,'mim::plug::tensor::phase::Slots']]],
   ['is_5fanx_16',['is_anx',['../structmim_1_1ast_1_1Mods.html#a2207ef7132b8fa55a32950da88c14265',1,'mim::ast::Mods']]],

@@ -40,7 +40,9 @@ var arm_2autogen_8h =
       [ "mim::plug::arm::csel::al", "namespacemim_1_1plug_1_1arm.html#a57a2db13fe666f266b571ff92c7727cba97282b278e5d51866f8e57204e4820e5", null ],
       [ "mim::plug::arm::csel::nv", "namespacemim_1_1plug_1_1arm.html#a57a2db13fe666f266b571ff92c7727cbaf9eab7a52fbda6f4788f438ba1a8da94", null ]
     ] ],
+    [ "mim::plug::arm::disp", "namespacemim_1_1plug_1_1arm.html#a00d8833642a1541991660903dc626f72", null ],
     [ "mim::plug::arm::emit", "namespacemim_1_1plug_1_1arm.html#a116d4e8b950e56c1ac18d1fe282c3067", null ],
+    [ "mim::plug::arm::eon", "namespacemim_1_1plug_1_1arm.html#a7d643790203d11352a4efcc86dea4ed8", null ],
     [ "mim::plug::arm::f2f", "namespacemim_1_1plug_1_1arm.html#a2fca3cd6a448bbaf49153d84ad9b9e93", null ],
     [ "mim::plug::arm::f2i", "namespacemim_1_1plug_1_1arm.html#ac8ead4215d0f6ac18e9ceb17605ae0ec", null ],
     [ "mim::plug::arm::f2u", "namespacemim_1_1plug_1_1arm.html#aab28be481785ad122be4303f24b4f852", null ],
@@ -110,7 +112,9 @@ var arm_2autogen_8h =
     [ "mim::plug::arm::isel", "namespacemim_1_1plug_1_1arm.html#a296e9b63ecce19c1d98a37bd4582af3b", null ],
     [ "mim::plug::arm::load", "namespacemim_1_1plug_1_1arm.html#a71c0eda237fee851322f32a231243371", null ],
     [ "mim::plug::arm::madd", "namespacemim_1_1plug_1_1arm.html#a3adff1179157fca8f17a88f22e996207", null ],
+    [ "mim::plug::arm::mov", "namespacemim_1_1plug_1_1arm.html#a3eb3f6f08683361c6d9bd817a0b392b2", null ],
     [ "mim::plug::arm::mul", "namespacemim_1_1plug_1_1arm.html#ace01a572e2bed1d888708f75d75de9ce", null ],
+    [ "mim::plug::arm::mvn", "namespacemim_1_1plug_1_1arm.html#aa71ff0ef7d83cd952eb9aa146909f278", null ],
     [ "mim::plug::arm::or_", "namespacemim_1_1plug_1_1arm.html#a5dc54ea2d25abde09a64af273f6d20a5", null ],
     [ "mim::plug::arm::reg", "namespacemim_1_1plug_1_1arm.html#a35eed2ce49ea1de693f44d50fc6dd8ff", [
       [ "mim::plug::arm::reg::x0", "namespacemim_1_1plug_1_1arm.html#a35eed2ce49ea1de693f44d50fc6dd8ffae50eb7598b580311bab8f39bb8f4815b", null ],
@@ -158,6 +162,7 @@ var arm_2autogen_8h =
     [ "mim::plug::arm::xor_", "namespacemim_1_1plug_1_1arm.html#a1326868ff0659e3b999340185d37edb9", null ],
     [ "mim::plug::arm::zero", "namespacemim_1_1plug_1_1arm.html#a300368c15b9a38b1b45611c10b40f225", null ],
     [ "mim::plug::arm::normalize_csel", "namespacemim_1_1plug_1_1arm.html#a8ad0cce9b2a71f673f9ce5df2a9ac8d3", null ],
+    [ "mim::plug::arm::normalize_disp", "namespacemim_1_1plug_1_1arm.html#a9704d907295c3cdec0a259777d03a1d2", null ],
     [ "mim::plug::arm::normalize_fcsel", "namespacemim_1_1plug_1_1arm.html#adc5741776032500d32c471a16fd7fb7f", null ],
     [ "mim::plug::arm::normalize_sext", "namespacemim_1_1plug_1_1arm.html#aaca8b681ac105ab4b2ebf0e71fa39273", null ],
     [ "mim::plug::arm::normalize_trunc", "namespacemim_1_1plug_1_1arm.html#a9aafe3e66666154e9fbf4c01ae7acb11", null ],

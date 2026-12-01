@@ -206,8 +206,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1rules_1_1Conversion"><td class="mdescLeft">&#160;</td><td class="mdescRight">A conversion rule <span class="tt">x ↦ rhs</span>, whose lhs is all of its meta variables: a value of non-terminal <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd">from</a></span> as one of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#aa1cd14bcade58e7fe9b6c2e8a4988a65">to</a></span>.  <a href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3AChains" id="r_mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3AChains"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html">mim::plug::mach::rules::Chains</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cheapest chains of conversions between two non-terminals: their costs and each one's first conversion.  <a href="structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html#details">More...</a><br /></td></tr>
-<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3ATable_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1rules_5F1_5F1Table" id="r_mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3ATable_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1rules_5F1_5F1Table"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table">mim::plug::mach::rules::Table</a></td></tr>
-<tr class="memdesc:structmim_1_1plug_1_1mach_1_1rules_1_1Table"><td class="mdescLeft">&#160;</td><td class="mdescRight">The generated tables of one backend, as its <span class="tt">isel_rules.h</span> defines them.  <a href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3ATable" id="r_mim_3A_3Aplug_3A_3Amach_3A_3Arules_3A_3ATable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1rules_1_1Table.html">mim::plug::mach::rules::Table</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The generated tables of one backend, as its <span class="tt">isel_rules.h</span> defines them.  <a href="structmim_1_1plug_1_1mach_1_1rules_1_1Table.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -229,6 +229,8 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:ab705e6ab7515205d0454b843c9f3f917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matches the root <code class="param">def</code> with the commuting nodes in <code class="param">swap</code> swapped and binds <code class="param">metas</code> and <code class="param">refs</code>.  <br /></td></tr>
 <tr class="memitem:a37286fe3db2edddeacaa286f9c74b9b1" id="r_a37286fe3db2edddeacaa286f9c74b9b1"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1">mim::plug::mach::rules::BuildFn</a> = const <a class="el" href="classmim_1_1Def.html">Def</a>* (*)(<a class="el" href="classmim_1_1World.html">World</a>&amp;, const <a class="el" href="classmim_1_1Def.html">Def</a>* const* holes)</td></tr>
 <tr class="memdesc:a37286fe3db2edddeacaa286f9c74b9b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the rhs from <code class="param">holes</code>, one per meta variable, already in the new world.  <br /></td></tr>
+<tr class="memitem:adbaa7d22a0280c75c431deb1bcdda11d" id="r_adbaa7d22a0280c75c431deb1bcdda11d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d">mim::plug::mach::rules::CheckFn</a> = bool (*)(<a class="el" href="classmim_1_1World.html">World</a>&amp;, const <a class="el" href="classmim_1_1Def.html">Def</a>* const* holes)</td></tr>
+<tr class="memdesc:adbaa7d22a0280c75c431deb1bcdda11d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the guard atoms that only the backend's normalizers decide on the literal <code class="param">holes</code>, in the new world.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -283,7 +285,7 @@ Costs</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>A ref of a matcher: its cover and how the lhs refers to it. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00057">57</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00064">64</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -315,7 +317,7 @@ kind</td>
 </div><div class="memdoc">
 <div class="textblock"><p>An operand position of a matcher in preorder: meta variable or Value ref <code class="param">index</code> of the node <code class="param">owner</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00063">63</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00070">70</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -353,7 +355,7 @@ ref</td>
 </div><div class="memdoc">
 <div class="textblock"><p>A matcher and the shape of its lhs; a cover's operands follow it in preorder. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00070">70</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00077">77</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -409,7 +411,7 @@ uses</td>
 </div><div class="memdoc">
 <div class="textblock"><p>A closed rule <span class="tt">lhs ↦ rhs</span>, whose metas want <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a8a93b81d541cea7a74a8cbad64d4a171">num_metas</a></span> consecutive entries of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d">wants</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00080">80</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00087">87</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -419,17 +421,17 @@ build</td>
 <td class="fielddoc">
 </td></tr>
 <tr><td class="fieldtype">
+<a id="a30059b36fd3aeafc4707d9d97b364a6e" name="a30059b36fd3aeafc4707d9d97b364a6e"></a><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d">CheckFn</a></td>
+<td class="fieldname">
+check</td>
+<td class="fielddoc">
+The guard atoms left for isel, or <span class="tt">nullptr</span>. </td></tr>
+<tr><td class="fieldtype">
 <a id="aabc74ad3beb5ba4937556f4ef308daae" name="aabc74ad3beb5ba4937556f4ef308daae"></a><a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
 <td class="fieldname">
 copy_swaps</td>
 <td class="fielddoc">
 Those of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa" title="The swaps of match that may yield another match.">swaps</a></span> whose operands differ only as a RegImm or RegSh, which a literal never fills. </td></tr>
-<tr><td class="fieldtype">
-<a id="a350705c727abb1299d455e5e2e724d33" name="a350705c727abb1299d455e5e2e724d33"></a><a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
-<td class="fieldname">
-cost</td>
-<td class="fielddoc">
-The summed instruction costs of its rhs. </td></tr>
 <tr><td class="fieldtype">
 <a id="ad8bc22693b5254f90e5e2df3022cf3bf" name="ad8bc22693b5254f90e5e2df3022cf3bf"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
 <td class="fieldname">
@@ -501,7 +503,7 @@ wants</td>
 </div><div class="memdoc">
 <div class="textblock"><p>The rewrites <span class="tt">rewrites[<a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a2c7ea53d755f560a9e5d289149e03b25">first</a>, <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a2c7ea53d755f560a9e5d289149e03b25">first</a> + <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a4c7cba62c0449856ac8550f700172ee2">num</a>)</span> with the root axiom <code class="param">flags</code>; <span class="tt">roots</span> is sorted by it. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00096">96</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00103">103</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -540,7 +542,7 @@ num</td>
 <div class="textblock"><p>A conversion rule <span class="tt">x ↦ rhs</span>, whose lhs is all of its meta variables: a value of non-terminal <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd">from</a></span> as one of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#aa1cd14bcade58e7fe9b6c2e8a4988a65">to</a></span>. </p>
 <p>Its builder takes the <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a1297f472a73b60d3753e6c47b02b6f37">arity</a></span> projections of the value. </p>
 
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00104">104</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00111">111</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -553,12 +555,6 @@ arity</td>
 <a id="a17a8aca7c94897ca7201a075a13a0a6c" name="a17a8aca7c94897ca7201a075a13a0a6c"></a><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1">BuildFn</a></td>
 <td class="fieldname">
 build</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="a80539e6fb7f257ade33fca86186ff423" name="a80539e6fb7f257ade33fca86186ff423"></a><a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
-<td class="fieldname">
-cost</td>
 <td class="fielddoc">
 </td></tr>
 <tr><td class="fieldtype">
@@ -583,92 +579,6 @@ to</td>
 
 </div>
 </div>
-<a name="structmim_1_1plug_1_1mach_1_1rules_1_1Table" id="structmim_1_1plug_1_1mach_1_1rules_1_1Table"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1rules_1_1Table">&#9670;&#160;</a></span>mim::plug::mach::rules::Table</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">struct mim::plug::mach::rules::Table</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<div class="textblock"><p>The generated tables of one backend, as its <span class="tt">isel_rules.h</span> defines them. </p>
-
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00221">221</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
-</div><table class="fieldtable">
-<tr><th colspan="3">Class Members</th></tr>
-<tr><td class="fieldtype">
-<a id="ab62d4a184675c4356343720b2fe58023" name="ab62d4a184675c4356343720b2fe58023"></a>const <a class="el" href="structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html">Chains</a> &amp;</td>
-<td class="fieldname">
-chains</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="a6a350b1517d55588bd540c5b750d9029" name="a6a350b1517d55588bd540c5b750d9029"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion">Conversion</a> &gt;</td>
-<td class="fieldname">
-conversions</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="a0bbe2bf40a80f8991019f527f7b01650" name="a0bbe2bf40a80f8991019f527f7b01650"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Matcher">Matcher</a> &gt;</td>
-<td class="fieldname">
-matchers</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="adb9d2a059dfd27016f44a6167117e395" name="adb9d2a059dfd27016f44a6167117e395"></a>size_t</td>
-<td class="fieldname">
-max_covers</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ac220d00cdd4fef655cc77acd2bb1ddae" name="ac220d00cdd4fef655cc77acd2bb1ddae"></a>size_t</td>
-<td class="fieldname">
-max_metas</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ab2e0291da8ba2225d228d076178be8bd" name="ab2e0291da8ba2225d228d076178be8bd"></a>size_t</td>
-<td class="fieldname">
-max_refs</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ab7227884798db8dd891d27a03b193ac4" name="ab7227884798db8dd891d27a03b193ac4"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1RefInfo">RefInfo</a> &gt;</td>
-<td class="fieldname">
-refs</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="aeefecd794bd05152371182b2d21f6347" name="aeefecd794bd05152371182b2d21f6347"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Rewrite">Rewrite</a> &gt;</td>
-<td class="fieldname">
-rewrites</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="afef1b76170cae1f5aaa71ec0de93b2d0" name="afef1b76170cae1f5aaa71ec0de93b2d0"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Root">Root</a> &gt;</td>
-<td class="fieldname">
-roots</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ad17ca100fad0ce1d5987f0cddb94bbcd" name="ad17ca100fad0ce1d5987f0cddb94bbcd"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Use">Use</a> &gt;</td>
-<td class="fieldname">
-uses</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="a5a36e045f4ab5b8ebf80c73e615b9b60" name="a5a36e045f4ab5b8ebf80c73e615b9b60"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b">Want</a> &gt;</td>
-<td class="fieldname">
-wants</td>
-<td class="fielddoc">
-</td></tr>
-</table>
-
-</div>
-</div>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="aac10ed52f669a32f81daae2576eba153" name="aac10ed52f669a32f81daae2576eba153"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac10ed52f669a32f81daae2576eba153">&#9670;&#160;</a></span>MIM_MACH_RULE_TYS</h2>
@@ -685,9 +595,9 @@ wants</td>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Reg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(FReg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Base) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Index) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Scaled) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Zx) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Lit)</div>
-<div class="ttc" id="arule__table_8h_html_a0689b092184606c790794ca2140d08e9"><div class="ttname"><a href="#a0689b092184606c790794ca2140d08e9">X</a></div><div class="ttdeci">#define X(w)</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00030">rule_table.h:30</a></div></div>
+<div class="ttc" id="arule__table_8h_html_a0689b092184606c790794ca2140d08e9"><div class="ttname"><a href="#a0689b092184606c790794ca2140d08e9">X</a></div><div class="ttdeci">#define X(w)</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00035">rule_table.h:35</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00035">35</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00040">40</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 
 </div>
 </div>
@@ -705,9 +615,10 @@ wants</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Param) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Lit) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Reg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(FReg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Imm) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Sh) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(RegImm) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(RegSh) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Base) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Index) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Addr) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Scaled) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Zx)</div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Param) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Lit) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Reg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(FReg) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Imm) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Sh) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Log2) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Mask) \</div>
+<div class="line">X(RegImm) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(RegSh) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(RegMask) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Base) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Index) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Addr) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Scaled) <a class="code hl_define" href="#a0689b092184606c790794ca2140d08e9">X</a>(Zx)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00019">19</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00020">20</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 
 </div>
 </div>
@@ -727,7 +638,7 @@ wants</td>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">+1</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00030">30</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00035">35</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 
 </div>
 </div>
@@ -747,7 +658,7 @@ wants</td>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">t,</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00030">30</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00035">35</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 
 </div>
 </div>
@@ -767,7 +678,7 @@ wants</td>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">w,</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00030">30</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00035">35</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="dfamin_8cpp_source.html#l00102">automaton::minimize_dfa()</a>.</p>
 

@@ -150,8 +150,9 @@ var annotated_dup =
             [ "Root", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Root", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Root_dup" ],
             [ "Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Conversion_dup" ],
             [ "Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains" ],
-            [ "Table", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Table_dup" ]
+            [ "Table", "structmim_1_1plug_1_1mach_1_1rules_1_1Table.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Table" ]
           ] ],
+          [ "Alias", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Alias_dup" ],
           [ "Alt", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Alt_dup" ],
           [ "ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1ArgLoc_dup" ],
           [ "AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", "classmim_1_1plug_1_1mach_1_1AsmEmit" ],
@@ -160,6 +161,7 @@ var annotated_dup =
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
           [ "Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
+          [ "Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", "structmim_1_1plug_1_1mach_1_1Cost" ],
           [ "Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cover_dup" ],
           [ "Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", "structmim_1_1plug_1_1mach_1_1Demand" ],
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
@@ -173,6 +175,8 @@ var annotated_dup =
           [ "LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", "classmim_1_1plug_1_1mach_1_1LibCall" ],
           [ "Live", "classmim_1_1plug_1_1mach_1_1Live.html", "classmim_1_1plug_1_1mach_1_1Live" ],
           [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html", "classmim_1_1plug_1_1mach_1_1Liveness" ],
+          [ "Opcode", "structmim_1_1plug_1_1mach_1_1Opcode.html", "structmim_1_1plug_1_1mach_1_1Opcode" ],
+          [ "Opcodes", "structmim_1_1plug_1_1mach_1_1Opcodes.html", "structmim_1_1plug_1_1mach_1_1Opcodes" ],
           [ "Reg", "structmim_1_1plug_1_1mach_1_1Reg.html", "structmim_1_1plug_1_1mach_1_1Reg" ],
           [ "RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", "classmim_1_1plug_1_1mach_1_1RegAlloc" ],
           [ "Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", "classmim_1_1plug_1_1mach_1_1Schedule" ],

@@ -28,7 +28,8 @@ var x86__isel_2autogen_8h =
       [ "mim::plug::x86_isel::facts::keeps_flags", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f", null ],
       [ "mim::plug::x86_isel::facts::operands", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600abe978bca4b8bac4436f08243d93c8bf4", null ],
       [ "mim::plug::x86_isel::facts::results", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b", null ],
-      [ "mim::plug::x86_isel::facts::clobbers", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db", null ]
+      [ "mim::plug::x86_isel::facts::clobbers", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db", null ],
+      [ "mim::plug::x86_isel::facts::opcodes", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ab5ee8f02360ab1c9ef6bed62d3e81913", null ]
     ] ],
     [ "mim::plug::x86_isel::farithmetic", "namespacemim_1_1plug_1_1x86__isel.html#a5e549979ff2bf0e41be6729ae38f900d", null ],
     [ "mim::plug::x86_isel::fcmp", "namespacemim_1_1plug_1_1x86__isel.html#ad55072f6772b8dbfc92586a367002c7b", null ],
@@ -51,6 +52,7 @@ var x86__isel_2autogen_8h =
     [ "mim::plug::x86_isel::index_disp", "namespacemim_1_1plug_1_1x86__isel.html#a9635d914d817b7bedd133773b3ad59c2", null ],
     [ "mim::plug::x86_isel::lea", "namespacemim_1_1plug_1_1x86__isel.html#acca00d6b1c7d297e99130f82fbf52bcc", null ],
     [ "mim::plug::x86_isel::load", "namespacemim_1_1plug_1_1x86__isel.html#a75f2a196d1f34ee8378b1a7640166252", null ],
+    [ "mim::plug::x86_isel::log2", "namespacemim_1_1plug_1_1x86__isel.html#a0109c78fc534362c7802f4b480a1dc33", null ],
     [ "mim::plug::x86_isel::mem_ops", "namespacemim_1_1plug_1_1x86__isel.html#ab9c62fb7f39fd2525f0f740521d6b33c", null ],
     [ "mim::plug::x86_isel::mov", "namespacemim_1_1plug_1_1x86__isel.html#ad8ed15824019eeff082c3d258bc1574c", null ],
     [ "mim::plug::x86_isel::movz", "namespacemim_1_1plug_1_1x86__isel.html#a819c5d5d50d91b98a7f82327feea832f", null ],

@@ -188,6 +188,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aef7b0fd35a3cd9a22d74febf7338bb6f" id="r_aef7b0fd35a3cd9a22d74febf7338bb6f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef7b0fd35a3cd9a22d74febf7338bb6f">Target</a> ()</td></tr>
 <tr class="memitem:ae4d765ad037fa1b864b9611c5e695247" id="r_ae4d765ad037fa1b864b9611c5e695247"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae4d765ad037fa1b864b9611c5e695247">negate_cc</a> (size_t c) const final</td></tr>
 <tr class="memdesc:ae4d765ad037fa1b864b9611c5e695247"><td class="mdescLeft">&#160;</td><td class="mdescRight">The hardware encoding pairs each condition code with its negation in bit 0.  <br /></td></tr>
+<tr class="memitem:a1e54977c6f261882c57759eed29a78e7" id="r_a1e54977c6f261882c57759eed29a78e7"><td class="memItemLeft">std::optional&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1e54977c6f261882c57759eed29a78e7">host_arch</a> () const final</td></tr>
+<tr class="memdesc:a1e54977c6f261882c57759eed29a78e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The catalog µarch closest to the host's: Apple's cores, or by the part number in <span class="tt">/proc/cpuinfo</span>; <span class="tt">generic</span> for any other AArch64 host.  <br /></td></tr>
 <tr class="memitem:a8267671d1401fb35884d95e1a8d13cea" id="r_a8267671d1401fb35884d95e1a8d13cea"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8267671d1401fb35884d95e1a8d13cea">is_mem_insn</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app) const final</td></tr>
 <tr class="memdesc:a8267671d1401fb35884d95e1a8d13cea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">app</code> an instruction that takes the <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> it continues as its first argument?  <br /></td></tr>
 <tr class="memitem:ac0e32fba28e45efc9d3427ce6863b62a" id="r_ac0e32fba28e45efc9d3427ce6863b62a"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac0e32fba28e45efc9d3427ce6863b62a">num_regs</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a> cls) const final</td></tr>
@@ -198,6 +200,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab9ffea06761990c3089535448e1e3cc3" id="r_ab9ffea06761990c3089535448e1e3cc3"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ab9ffea06761990c3089535448e1e3cc3">arg_reg</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a> cls, size_t i) const final</td></tr>
 <tr class="memdesc:ab9ffea06761990c3089535448e1e3cc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register of the <code class="param">i-th</code> argument of class <code class="param">cls</code>.  <br /></td></tr>
 <tr class="memitem:a0a239932869c22aaf9e238095ffee352" id="r_a0a239932869c22aaf9e238095ffee352"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0a239932869c22aaf9e238095ffee352">ret_reg</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a> cls) const final</td></tr>
+<tr class="memitem:a0bac6b0a00cc53546a4251bd78cbc167" id="r_a0bac6b0a00cc53546a4251bd78cbc167"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0bac6b0a00cc53546a4251bd78cbc167">fits_imm</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *lit) const final</td></tr>
+<tr class="memdesc:a0bac6b0a00cc53546a4251bd78cbc167"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Imm</span>?  <br /></td></tr>
+<tr class="memitem:af3b834dbb4db5b76fe2ea2beacbd2379" id="r_af3b834dbb4db5b76fe2ea2beacbd2379"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af3b834dbb4db5b76fe2ea2beacbd2379">fits_mask</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *lit) const final</td></tr>
+<tr class="memdesc:af3b834dbb4db5b76fe2ea2beacbd2379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Mask</span>?  <br /></td></tr>
+<tr class="memitem:ad0b77f1c8f636955bef2bb445d942228" id="r_ad0b77f1c8f636955bef2bb445d942228"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">mach::Constraint</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad0b77f1c8f636955bef2bb445d942228">constraint</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const final</td></tr>
+<tr class="memdesc:ad0b77f1c8f636955bef2bb445d942228"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every instruction but a flag setter leaves the flags alone (<span class="tt"><a class="el" href="namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f">arm_isel.facts.keeps_flags</a></span>), and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1arm.html#ab7c19b2fae031e713dfaeeb22bc5a181">trunc</a></span> is tied.  <br /></td></tr>
 <tr class="memitem:a345a3cd6a9093f2e50370675bfd12a82" id="r_a345a3cd6a9093f2e50370675bfd12a82"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a345a3cd6a9093f2e50370675bfd12a82">is_removable</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const final</td></tr>
 <tr class="memdesc:a345a3cd6a9093f2e50370675bfd12a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">May <code class="param">insn</code> go if nothing uses its results, e.g.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">mim::plug::mach::Target</a></td></tr>
@@ -219,14 +227,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9a41b957c417a124f86826c5a0720fbb pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">app</code> an instruction of this backend, other than <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209">mach.sched</a></span>, that belongs on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain?  <br /></td></tr>
 <tr class="memitem:ab67c315f2cb8ded739acac7f9315c247 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_ab67c315f2cb8ded739acac7f9315c247"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ab67c315f2cb8ded739acac7f9315c247">is_insn</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app) const</td></tr>
 <tr class="memdesc:ab67c315f2cb8ded739acac7f9315c247 pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">app</code> an instruction that belongs on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain?  <br /></td></tr>
-<tr class="memitem:a21d050d735352e713457420974ff303f pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_a21d050d735352e713457420974ff303f"><td class="memItemLeft">virtual <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">Constraint</a>&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a21d050d735352e713457420974ff303f">constraint</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const</td></tr>
-<tr class="memdesc:a21d050d735352e713457420974ff303f pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register constraint of <code class="param">insn</code>; by default, it has none.  <br /></td></tr>
 <tr class="memitem:a88be0f7f2471984fabdb945889391353 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_a88be0f7f2471984fabdb945889391353"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1App.html">App</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a88be0f7f2471984fabdb945889391353">untie</a> (const <a class="el" href="classmim_1_1App.html">App</a> *, const <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;, const <a class="el" href="classmim_1_1Def.html">Def</a> *) const</td></tr>
 <tr class="memdesc:a88be0f7f2471984fabdb945889391353 pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">An equivalent of <code class="param">insn</code> that needs no copy of its tied operand if the values <code class="param">after</code> the instruction hold it, or that ties the parameter <code class="param">phi</code> which its result replaces at the block's jump; none if there is no better one.  <br /></td></tr>
 <tr class="memitem:acdc363cbb2ede3cf229c4f9dc27f1dc6 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_acdc363cbb2ede3cf229c4f9dc27f1dc6"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1App.html">App</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#acdc363cbb2ede3cf229c4f9dc27f1dc6">keep_flags</a> (const <a class="el" href="classmim_1_1App.html">App</a> *) const</td></tr>
 <tr class="memdesc:acdc363cbb2ede3cf229c4f9dc27f1dc6 pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">An equivalent of <code class="param">insn</code> that leaves the flags alone, if any; spilling takes it where the flags stay live across.  <br /></td></tr>
-<tr class="memitem:a789a2c26e896b5d22ee112ff47f92c49 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_a789a2c26e896b5d22ee112ff47f92c49"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a789a2c26e896b5d22ee112ff47f92c49">fits_imm</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *) const</td></tr>
-<tr class="memdesc:a789a2c26e896b5d22ee112ff47f92c49 pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Imm</span>?  <br /></td></tr>
 <tr class="memitem:ae6139cd6264549e8267b4620a03afb33 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_ae6139cd6264549e8267b4620a03afb33"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ae6139cd6264549e8267b4620a03afb33">in</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a> cls, size_t r, const <a class="el" href="classmim_1_1Def.html">Def</a> *v) const</td></tr>
 <tr class="memdesc:ae6139cd6264549e8267b4620a03afb33 pub_methods_classmim_1_1plug_1_1mach_1_1Target"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value <code class="param">v</code> of class <code class="param">cls</code> in register <code class="param">r</code>.  <br /></td></tr>
 <tr class="memitem:a210d9ed84d8ef45d763744fac15b9421 pub_methods_classmim_1_1plug_1_1mach_1_1Target" id="r_a210d9ed84d8ef45d763744fac15b9421"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a210d9ed84d8ef45d763744fac15b9421">prev_mem</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app) const</td></tr>
@@ -354,9 +358,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#afbc7bf76ef61f9ef93dac3863e3f3065">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00034">34</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00038">38</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="arm_8h_source.html#l00020">mim::plug::arm::Arg_Regs</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="arm_8h_source.html#l00040">mim::plug::arm::Fpr_Arg_Regs</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
+<p class="reference">References <a class="el" href="arm_8h_source.html#l00021">mim::plug::arm::Arg_Regs</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="arm_8h_source.html#l00041">mim::plug::arm::Fpr_Arg_Regs</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
 
 </div>
 </div>
@@ -389,9 +393,139 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a8c7c5c2e6e616e9d16e38c9360403e32">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00028">28</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00032">32</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="arm_8h_source.html#l00026">mim::plug::arm::Caller_Saved</a>, <a class="el" href="arm_8h_source.html#l00048">mim::plug::arm::caller_saved_fpr()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
+<p class="reference">References <a class="el" href="arm_8h_source.html#l00027">mim::plug::arm::Caller_Saved</a>, <a class="el" href="arm_8h_source.html#l00049">mim::plug::arm::caller_saved_fpr()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
+
+</div>
+</div>
+<a id="ad0b77f1c8f636955bef2bb445d942228" name="ad0b77f1c8f636955bef2bb445d942228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0b77f1c8f636955bef2bb445d942228">&#9670;&#160;</a></span>constraint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">mach::Constraint</a> mim::plug::arm::Target::constraint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>insn</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every instruction but a flag setter leaves the flags alone (<span class="tt"><a class="el" href="namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f">arm_isel.facts.keeps_flags</a></span>), and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1arm.html#ab7c19b2fae031e713dfaeeb22bc5a181">trunc</a></span> is tied. </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a21d050d735352e713457420974ff303f">mim::plug::mach::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="arm_2target_8cpp_source.html#l00041">41</a> of file <a class="el" href="arm_2target_8cpp_source.html">target.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00133">mim::plug::mach::Target::constraint()</a>, <a class="el" href="arm_2insn__table_8h_source.html#l00013">mim::plug::arm::insn::facts</a>, <a class="el" href="axm_8cpp_source.html#l00038">mim::Axm::get()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00078">mim::plug::mach::lookup()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00214">mim::plug::mach::Target::sched_insn()</a>.</p>
+
+</div>
+</div>
+<a id="a0bac6b0a00cc53546a4251bd78cbc167" name="a0bac6b0a00cc53546a4251bd78cbc167"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bac6b0a00cc53546a4251bd78cbc167">&#9670;&#160;</a></span>fits_imm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::arm::Target::fits_imm </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>lit</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Imm</span>? </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a789a2c26e896b5d22ee112ff47f92c49">mim::plug::mach::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00041">41</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+
+<p class="reference">References <a class="el" href="arm_8h_source.html#l00085">mim::plug::arm::fits_imm()</a>.</p>
+
+</div>
+</div>
+<a id="af3b834dbb4db5b76fe2ea2beacbd2379" name="af3b834dbb4db5b76fe2ea2beacbd2379"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3b834dbb4db5b76fe2ea2beacbd2379">&#9670;&#160;</a></span>fits_mask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::arm::Target::fits_mask </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>lit</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Mask</span>? </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a4724eb8463b70691161922c089bfd87d">mim::plug::mach::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00042">42</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+
+<p class="reference">References <a class="el" href="arm_8h_source.html#l00064">mim::plug::arm::fits_mask()</a>.</p>
+
+</div>
+</div>
+<a id="a1e54977c6f261882c57759eed29a78e7" name="a1e54977c6f261882c57759eed29a78e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e54977c6f261882c57759eed29a78e7">&#9670;&#160;</a></span>host_arch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::string_view &gt; mim::plug::arm::Target::host_arch </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The catalog µarch closest to the host's: Apple's cores, or by the part number in <span class="tt">/proc/cpuinfo</span>; <span class="tt">generic</span> for any other AArch64 host. </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a04d0e60579decff3c2f10818ea8e7d5a">mim::plug::mach::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="arm_2target_8cpp_source.html#l00014">14</a> of file <a class="el" href="arm_2target_8cpp_source.html">target.cpp</a>.</p>
 
 </div>
 </div>
@@ -423,9 +557,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ade0f6f1222fb9c6e3daabc805b2ffef7">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00019">19</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00023">23</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00124">mim::plug::mach::Target::is_mem_insn()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2arm_2target_8h_source.html#l00023">is_mem_insn()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00127">mim::plug::mach::Target::is_mem_insn()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="plug_2arm_2target_8h_source.html#l00023">is_mem_insn()</a>.</p>
 
 </div>
 </div>
@@ -457,9 +593,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a49b02cf42f75437f5b464c161a7d4749">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00037">37</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00047">47</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00127">mim::plug::mach::Target::is_removable()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00130">mim::plug::mach::Target::is_removable()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
 </div>
 </div>
@@ -519,9 +655,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3ebe8cf8dfe9ee045da1debe1a94ad81">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00031">31</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00035">35</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="arm_8h_source.html#l00020">mim::plug::arm::Arg_Regs</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="arm_8h_source.html#l00040">mim::plug::arm::Fpr_Arg_Regs</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
+<p class="reference">References <a class="el" href="arm_8h_source.html#l00021">mim::plug::arm::Arg_Regs</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="arm_8h_source.html#l00041">mim::plug::arm::Fpr_Arg_Regs</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>.</p>
 
 </div>
 </div>
@@ -550,9 +686,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a03afbdf9a51bab0ffd00256100e8c075">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00024">24</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00028">28</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Flags</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, <a class="el" href="arm_8h_source.html#l00016">mim::plug::arm::Num_Fpr</a>, and <a class="el" href="arm_8h_source.html#l00015">mim::plug::arm::Num_Regs</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Flags</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, <a class="el" href="arm_8h_source.html#l00017">mim::plug::arm::Num_Fpr</a>, and <a class="el" href="arm_8h_source.html#l00016">mim::plug::arm::Num_Regs</a>.</p>
 
 </div>
 </div>
@@ -587,9 +723,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2dc51946507e1d6011fba4ddf12314c9">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00025">25</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00029">29</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="arm_8h_source.html#l00046">mim::plug::arm::Fpr_Scratch</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, and <a class="el" href="arm_8h_source.html#l00034">mim::plug::arm::reserved()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Fpr</a>, <a class="el" href="arm_8h_source.html#l00047">mim::plug::arm::Fpr_Scratch</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, and <a class="el" href="arm_8h_source.html#l00035">mim::plug::arm::reserved()</a>.</p>
 
 </div>
 </div>
@@ -618,14 +754,15 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a487341bdf222c2e68237805deac289db">mim::plug::mach::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00035">35</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2arm_2target_8h_source.html#l00039">39</a> of file <a class="el" href="plug_2arm_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, <a class="el" href="arm_8h_source.html#l00044">mim::plug::arm::Ret_Fpr</a>, and <a class="el" href="arm_8h_source.html#l00025">mim::plug::arm::Ret_Reg</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">mim::plug::mach::Target::Gpr</a>, <a class="el" href="arm_8h_source.html#l00045">mim::plug::arm::Ret_Fpr</a>, and <a class="el" href="arm_8h_source.html#l00026">mim::plug::arm::Ret_Reg</a>.</p>
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li>include/mim/plug/arm/<a class="el" href="plug_2arm_2target_8h_source.html">target.h</a></li>
+<li>src/mim/plug/arm/<a class="el" href="arm_2target_8cpp_source.html">target.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

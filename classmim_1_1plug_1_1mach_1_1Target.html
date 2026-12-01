@@ -205,6 +205,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa29ede14cc79270c74cad15aa76227df"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code class="param">plugin</code> is the backend's plugin id.  <br /></td></tr>
 <tr class="memitem:ac48142b24c786840db73d0e11ae6b2a3" id="r_ac48142b24c786840db73d0e11ae6b2a3"><td class="memItemLeft"><a class="el" href="namespacemim.html#af40c1ec684e9edd79b02c97a715ff18c">nat_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac48142b24c786840db73d0e11ae6b2a3">ptr_size</a> () const override</td></tr>
 <tr class="memdesc:ac48142b24c786840db73d0e11ae6b2a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size and alignment of a pointer in bytes; see <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800">core.trait</a></span>.  <br /></td></tr>
+<tr class="memitem:a04d0e60579decff3c2f10818ea8e7d5a" id="r_a04d0e60579decff3c2f10818ea8e7d5a"><td class="memItemLeft">virtual std::optional&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a04d0e60579decff3c2f10818ea8e7d5a">host_arch</a> () const</td></tr>
+<tr class="memdesc:a04d0e60579decff3c2f10818ea8e7d5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The µarch of <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:arch=native</span>, or none if the host does not run this backend's code.  <br /></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Register File and ABI</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Registers are hardware encodings within their <a class="el" href="#a2789df362ffe7057e21d108f766ef3b6" title="The register classes; Stack values live in a spill slot and are unbounded.">Class</a>. </p>
 </div></td></tr>
@@ -270,6 +272,8 @@ Instructions</h2></td></tr>
 <tr class="memdesc:acdc363cbb2ede3cf229c4f9dc27f1dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">An equivalent of <code class="param">insn</code> that leaves the flags alone, if any; spilling takes it where the flags stay live across.  <br /></td></tr>
 <tr class="memitem:a789a2c26e896b5d22ee112ff47f92c49" id="r_a789a2c26e896b5d22ee112ff47f92c49"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a789a2c26e896b5d22ee112ff47f92c49">fits_imm</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *) const</td></tr>
 <tr class="memdesc:a789a2c26e896b5d22ee112ff47f92c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Imm</span>?  <br /></td></tr>
+<tr class="memitem:a4724eb8463b70691161922c089bfd87d" id="r_a4724eb8463b70691161922c089bfd87d"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a4724eb8463b70691161922c089bfd87d">fits_mask</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *) const</td></tr>
+<tr class="memdesc:a4724eb8463b70691161922c089bfd87d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Mask</span>?  <br /></td></tr>
 <tr class="memitem:a9ae7de04951a928e2c88b694739e5d98" id="r_a9ae7de04951a928e2c88b694739e5d98"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a9ae7de04951a928e2c88b694739e5d98">is_lowered</a> (const <a class="el" href="classmim_1_1Axm.html">Axm</a> *axm)</td></tr>
 <tr class="memdesc:a9ae7de04951a928e2c88b694739e5d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">axm</code> an operation that instruction selection must have replaced?  <br /></td></tr>
 <tr class="memitem:a0601513577b13b19670366c26b22556e" id="r_a0601513577b13b19670366c26b22556e"><td class="memItemLeft">static <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0601513577b13b19670366c26b22556e">operands</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn)</td></tr>
@@ -401,7 +405,7 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#ab9ffea06761990c3089535448e1e3cc3">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#ac44572fc5d800c8b8c670a4cd7413f27">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00177">mim::plug::mach::arg_locs()</a>.</p>
 
@@ -436,9 +440,9 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a68a13b46c4e4b1ef6a6de260f4de6e5f">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a116cc055a27fc2c0797d395daee58952">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00163">mim::plug::mach::clobbered()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00095">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00163">mim::plug::mach::clobbered()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00098">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
 
 </div>
 </div>
@@ -466,11 +470,11 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 <p>The register class of the value <code class="param">def</code>, from its type. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00106">106</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00109">109</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Flags</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Fpr</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Gpr</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Stack</a>, and <a class="el" href="def_8h_source.html#l01123">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00177">mim::plug::mach::arg_locs()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00034">mim::plug::arm::Target::arg_reg()</a>, <a class="el" href="#afbc7bf76ef61f9ef93dac3863e3f3065">arg_reg()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00031">mim::plug::x86::Target::arg_reg()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00028">mim::plug::arm::Target::caller_saved()</a>, <a class="el" href="#a8c7c5c2e6e616e9d16e38c9360403e32">caller_saved()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00028">mim::plug::x86::Target::caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00187">in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00225">is_cond()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00236">is_flags()</a>, <a class="el" href="liveness_8h_source.html#l00098">mim::plug::mach::is_value()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00088">num_allocatable()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00031">mim::plug::arm::Target::num_arg_regs()</a>, <a class="el" href="#a3ebe8cf8dfe9ee045da1debe1a94ad81">num_arg_regs()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00030">mim::plug::x86::Target::num_arg_regs()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00095">num_caller_saved()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00024">mim::plug::arm::Target::num_regs()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00025">mim::plug::x86::Target::num_regs()</a>, <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00025">mim::plug::arm::Target::reserved()</a>, <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00026">mim::plug::x86::Target::reserved()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00035">mim::plug::arm::Target::ret_reg()</a>, <a class="el" href="#a487341bdf222c2e68237805deac289db">ret_reg()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00032">mim::plug::x86::Target::ret_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00177">mim::plug::mach::arg_locs()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00038">mim::plug::arm::Target::arg_reg()</a>, <a class="el" href="#afbc7bf76ef61f9ef93dac3863e3f3065">arg_reg()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00027">mim::plug::x86::Target::arg_reg()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00032">mim::plug::arm::Target::caller_saved()</a>, <a class="el" href="#a8c7c5c2e6e616e9d16e38c9360403e32">caller_saved()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00024">mim::plug::x86::Target::caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00192">in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00230">is_cond()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00241">is_flags()</a>, <a class="el" href="liveness_8h_source.html#l00098">mim::plug::mach::is_value()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00091">num_allocatable()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00035">mim::plug::arm::Target::num_arg_regs()</a>, <a class="el" href="#a3ebe8cf8dfe9ee045da1debe1a94ad81">num_arg_regs()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00026">mim::plug::x86::Target::num_arg_regs()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00098">num_caller_saved()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00028">mim::plug::arm::Target::num_regs()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00021">mim::plug::x86::Target::num_regs()</a>, <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00029">mim::plug::arm::Target::reserved()</a>, <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00022">mim::plug::x86::Target::reserved()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00039">mim::plug::arm::Target::ret_reg()</a>, <a class="el" href="#a487341bdf222c2e68237805deac289db">ret_reg()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00028">mim::plug::x86::Target::ret_reg()</a>.</p>
 
 </div>
 </div>
@@ -500,13 +504,13 @@ Chain</h2></td></tr>
 <p>The register constraint of <code class="param">insn</code>; by default, it has none. </p>
 <p>Its operands are values, so an operand <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">zext</a> d v</span> is <span class="tt">v</span>. </p>
 
-<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e">mim::plug::x86::Target</a>.</p>
+<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#ad0b77f1c8f636955bef2bb445d942228">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00130">130</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00133">133</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00153">operands()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00198">unview()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00158">operands()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00203">unview()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="target_8cpp_source.html#l00012">mim::plug::x86::Target::constraint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="arm_2target_8cpp_source.html#l00041">mim::plug::arm::Target::constraint()</a>, and <a class="el" href="x86_2target_8cpp_source.html#l00050">mim::plug::x86::Target::constraint()</a>.</p>
 
 </div>
 </div>
@@ -535,9 +539,40 @@ Chain</h2></td></tr>
 
 <p>Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Imm</span>? </p>
 
-<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a4a632a4a25cd867241cdb0a1961711a6">mim::plug::x86::Target</a>.</p>
+<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a0bac6b0a00cc53546a4251bd78cbc167">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a4a632a4a25cd867241cdb0a1961711a6">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00144">144</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00147">147</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+
+</div>
+</div>
+<a id="a4724eb8463b70691161922c089bfd87d" name="a4724eb8463b70691161922c089bfd87d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4724eb8463b70691161922c089bfd87d">&#9670;&#160;</a></span>fits_mask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool mim::plug::mach::Target::fits_mask </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Does the literal <code class="param">lit</code> fit a hole of type <span class="tt">Want::Mask</span>? </p>
+
+<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#af3b834dbb4db5b76fe2ea2beacbd2379">mim::plug::arm::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00149">149</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -571,6 +606,37 @@ Chain</h2></td></tr>
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00063">is_elf()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="asm_8h_source.html#l00024">mim::plug::mach::AsmEmit::symbol()</a>.</p>
+
+</div>
+</div>
+<a id="a04d0e60579decff3c2f10818ea8e7d5a" name="a04d0e60579decff3c2f10818ea8e7d5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04d0e60579decff3c2f10818ea8e7d5a">&#9670;&#160;</a></span>host_arch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::optional&lt; std::string_view &gt; mim::plug::mach::Target::host_arch </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The µarch of <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:arch=native</span>, or none if the host does not run this backend's code. </p>
+
+<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a1e54977c6f261882c57759eed29a78e7">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d">mim::plug::x86::Target</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00077">77</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -608,11 +674,11 @@ Chain</h2></td></tr>
 
 <p>The value <code class="param">v</code> of class <code class="param">cls</code> in register <code class="param">r</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00187">187</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00192">192</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="def_8h_source.html#l01109">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="def_8h_source.html#l01109">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00192">in_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_2target_8cpp_source.html#l00013">mim::plug::x86::Target::host_arch()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00197">in_reg()</a>.</p>
 
 </div>
 </div>
@@ -641,9 +707,9 @@ Chain</h2></td></tr>
 
 <p>The register <span class="tt">r</span> of <span class="tt"><a class="el" href="#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">in</a> r v</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00192">192</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00197">197</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00187">in()</a>, and <a class="el" href="def_8h_source.html#l00981">mim::Lit::isa()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00192">in()</a>, and <a class="el" href="def_8h_source.html#l00981">mim::Lit::isa()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="mach_2emit_8h_source.html#l00117">mim::plug::mach::Emitter::use_reg()</a>.</p>
 
@@ -673,11 +739,11 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 <p>Is <code class="param">app</code> a condition on the flags, such as <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a2db95e8e1a9267b7a1188556b2013b33">x86.cc.l</a> fl</span>? Unscheduled, it is the condition of a branch and no instruction; <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a1714132c9e5ff087b9153d3acef41eb8">mach.schedule</a></span> schedules its other uses. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00225">225</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00230">230</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00257">mim::App::axm()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Flags</a>, and <a class="el" href="axm_8h_source.html#l00059">mim::Axm::plugin()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00257">mim::App::axm()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Flags</a>, and <a class="el" href="axm_8h_source.html#l00059">mim::Axm::plugin()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00236">is_flags()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00115">is_machine_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00230">isa_cond()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00241">is_flags()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00118">is_machine_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00235">isa_cond()</a>.</p>
 
 </div>
 </div>
@@ -707,7 +773,7 @@ Chain</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00063">63</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2x86_2emit_8cpp_source.html#l00554">mim::plug::x86::Emit::finish()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00071">global_prefix()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00073">local_prefix()</a>, and <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2x86_2emit_8cpp_source.html#l00557">mim::plug::x86::Emit::finish()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00071">global_prefix()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00073">local_prefix()</a>, and <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>.</p>
 
 </div>
 </div>
@@ -736,9 +802,9 @@ Chain</h2></td></tr>
 
 <p>Is <code class="param">def</code> a <span class="tt"><a class="el" href="structmim_1_1Flags.html" title="Compiler switches that must be saved and looked up in later phases of compilation.">Flags</a></span> value or a condition on one, neither of which is a register value? </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00236">236</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00241">241</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Flags</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00225">is_cond()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00049">Flags</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00230">is_cond()</a>.</p>
 
 </div>
 </div>
@@ -766,11 +832,11 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 <p>Is <code class="param">def</code> a register operand <span class="tt"><a class="el" href="#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">in</a> r v</span>? </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00185">185</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00190">190</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00200">strip()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00117">mim::plug::mach::Emitter::use_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00205">strip()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00117">mim::plug::mach::Emitter::use_reg()</a>.</p>
 
 </div>
 </div>
@@ -799,9 +865,9 @@ Chain</h2></td></tr>
 
 <p>Is <code class="param">app</code> an instruction that belongs on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain? </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00121">121</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00124">124</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00115">is_machine_insn()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00118">is_machine_insn()</a>, and <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
 </div>
 </div>
@@ -831,11 +897,11 @@ Chain</h2></td></tr>
 <p>Is <code class="param">axm</code> an operation that instruction selection must have replaced? </p>
 <p>An axiom of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html" title="The core Plugin">core</a></span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html" title="The mem Plugin">mem</a></span>, or <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html" title="The math Plugin">math</a></span>, or <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340">mach.load</a></span>/<span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a8dcdb585a93938fd72f7f399b850bd6c">mach.store</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00147">147</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00152">152</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="plugin_8h_source.html#l00290">mim::Annex::Base</a>, <a class="el" href="def_8h_source.html#l00306">mim::Def::flags()</a>, and <a class="el" href="axm_8h_source.html#l00059">mim::Axm::plugin()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="isel_8cpp_source.html#l00409">mim::plug::mach::ISel::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="isel_8cpp_source.html#l00425">mim::plug::mach::ISel::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -863,15 +929,13 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Is <code class="param">app</code> an instruction of this backend, other than <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209">mach.sched</a></span>, that belongs on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain? </p>
-<p>By default, an application of an axiom of the backend or of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mach</a></span> that is no <span class="tt"><a class="el" href="classmim_1_1Pi.html" title="A dependent function type.">Pi</a></span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aeab711c100226464b45802cde838760f">mach.in</a></span>, view, or <a class="el" href="#a9b8f66dad7815ff3456ab1999bf725e3">is_cond()</a>. </p>
+<p>By default, an application of an axiom of the backend or of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mach</a></span> that is no <span class="tt"><a class="el" href="classmim_1_1Pi.html" title="A dependent function type.">Pi</a></span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aeab711c100226464b45802cde838760f">mach.in</a></span>, address, view, or <a class="el" href="#a9b8f66dad7815ff3456ab1999bf725e3">is_cond()</a>. </p>
 
-<p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a36c2a01e0b0c755f88620ade82b3f964">mim::plug::x86::Target</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00118">118</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00115">115</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00257">mim::App::axm()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00230">is_cond()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00201">is_view()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l01123">mim::Def::type()</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00257">mim::App::axm()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00225">is_cond()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00196">is_view()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l01123">mim::Def::type()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00121">is_insn()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00020">mim::plug::x86::Target::is_machine_insn()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00124">is_insn()</a>.</p>
 
 </div>
 </div>
@@ -898,7 +962,7 @@ Chain</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00210">210</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00215">215</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l01123">mim::Def::type()</a>.</p>
 
@@ -934,11 +998,11 @@ Chain</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a8267671d1401fb35884d95e1a8d13cea">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a175e0297a26d3b24546c9d8a90457a19">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00124">124</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00127">127</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2arm_2target_8h_source.html#l00019">mim::plug::arm::Target::is_mem_insn()</a>, <a class="el" href="target_8cpp_source.html#l00007">mim::plug::x86::Target::is_mem_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00215">prev_mem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2arm_2target_8h_source.html#l00023">mim::plug::arm::Target::is_mem_insn()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00045">mim::plug::x86::Target::is_mem_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00220">prev_mem()</a>.</p>
 
 </div>
 </div>
@@ -970,11 +1034,11 @@ Chain</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a345a3cd6a9093f2e50370675bfd12a82">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#ae26f8d2fb5324099d80e60c3784ef230">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00127">127</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00130">130</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2arm_2target_8h_source.html#l00037">mim::plug::arm::Target::is_removable()</a>, and <a class="el" href="target_8cpp_source.html#l00063">mim::plug::x86::Target::is_removable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2arm_2target_8h_source.html#l00047">mim::plug::arm::Target::is_removable()</a>, and <a class="el" href="x86_2target_8cpp_source.html#l00101">mim::plug::x86::Target::is_removable()</a>.</p>
 
 </div>
 </div>
@@ -1003,11 +1067,11 @@ Chain</h2></td></tr>
 
 <p>Is <code class="param">def</code> a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">zext</a> d v</span>, which reads <span class="tt">v</span>'s register? </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00196">196</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00201">201</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00115">is_machine_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00198">unview()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00118">is_machine_insn()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00203">unview()</a>.</p>
 
 </div>
 </div>
@@ -1036,9 +1100,9 @@ Chain</h2></td></tr>
 
 <p>The condition that the branch <code class="param">callee</code> tests, if it is one. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00230">230</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00235">235</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00225">is_cond()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00230">is_cond()</a>.</p>
 
 </div>
 </div>
@@ -1069,7 +1133,7 @@ Chain</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a43e0bb86b5c9bffc1977a07cf7ad534f">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00142">142</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00145">145</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -1102,7 +1166,7 @@ Chain</h2></td></tr>
 
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00063">is_elf()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2x86_2emit_8cpp_source.html#l00554">mim::plug::x86::Emit::finish()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00104">mim::plug::mach::Emitter::label()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2x86_2emit_8cpp_source.html#l00557">mim::plug::x86::Emit::finish()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00104">mim::plug::mach::Emitter::label()</a>.</p>
 
 </div>
 </div>
@@ -1160,9 +1224,9 @@ Chain</h2></td></tr>
 
 <p>The number of registers of <code class="param">cls</code> that register allocation may assign. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00088">88</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00091">91</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>.</p>
 
 </div>
 </div>
@@ -1191,7 +1255,7 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#aa57d787e562b38f98033cc5145fa63f2">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#af972322558be21e652f621beeafbab55">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00177">mim::plug::mach::arg_locs()</a>.</p>
 
@@ -1222,9 +1286,9 @@ Chain</h2></td></tr>
 
 <p>The number of those that a call may clobber. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00095">95</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00098">98</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="#a8c7c5c2e6e616e9d16e38c9360403e32">caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>.</p>
+<p class="reference">References <a class="el" href="#a8c7c5c2e6e616e9d16e38c9360403e32">caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>, <a class="el" href="#a03afbdf9a51bab0ffd00256100e8c075">num_regs()</a>, and <a class="el" href="#a2dc51946507e1d6011fba4ddf12314c9">reserved()</a>.</p>
 
 </div>
 </div>
@@ -1253,9 +1317,9 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#ac0e32fba28e45efc9d3427ce6863b62a">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a84d2032f9e1b76bd4bd667e1267091a2">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00187">in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00088">num_allocatable()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00095">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00192">in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00091">num_allocatable()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00098">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
 
 </div>
 </div>
@@ -1288,7 +1352,7 @@ Chain</h2></td></tr>
 
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00051">Target()</a>, and <a class="el" href="driver_8cpp_source.html#l00201">mim::Driver::target()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00016">mim::plug::mach::hook()</a>, and <a class="el" href="isel_8cpp_source.html#l00420">mim::plug::mach::mim_mach_isel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00016">mim::plug::mach::hook()</a>, and <a class="el" href="isel_8cpp_source.html#l00436">mim::plug::mach::mim_mach_isel()</a>.</p>
 
 </div>
 </div>
@@ -1317,11 +1381,11 @@ Chain</h2></td></tr>
 
 <p>The operands of <code class="param">insn:</code> the argument of a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209">sched</a></span>'s instruction, otherwise the arguments including the memory. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00153">153</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00158">158</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00252">mim::App::args()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l00452">mim::Def::projs()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00130">constraint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00133">constraint()</a>.</p>
 
 </div>
 </div>
@@ -1350,9 +1414,9 @@ Chain</h2></td></tr>
 
 <p>The memory <code class="param">app</code> continues, if <code class="param">app</code> is an instruction on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00215">215</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00220">220</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00124">is_mem_insn()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="lam_8h_source.html#l00252">mim::App::num_args()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00251">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00127">is_mem_insn()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="lam_8h_source.html#l00252">mim::App::num_args()</a>.</p>
 
 </div>
 </div>
@@ -1421,7 +1485,7 @@ Chain</h2></td></tr>
 
 <p><code class="param">insn</code> continuing <code class="param">m</code> with <code class="param">ops</code> instead of its operands. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00163">163</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00168">168</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>, <a class="el" href="axm_8h_source.html#l00112">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l01109">mim::Def::world()</a>.</p>
 
@@ -1452,7 +1516,7 @@ Chain</h2></td></tr>
 
 <p>The instruction that reloads a value of <code class="param">type</code> from its spill slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00177">177</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00182">182</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -1487,9 +1551,9 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a8ee8ea046367e2e9fb229ec4428ec5de">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#afded267015cfdab75270ae86d9b96aa6">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00088">num_allocatable()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00095">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00091">num_allocatable()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00098">num_caller_saved()</a>, and <a class="el" href="liveness_8cpp_source.html#l00194">mim::plug::mach::param_regs()</a>.</p>
 
 </div>
 </div>
@@ -1522,7 +1586,7 @@ Chain</h2></td></tr>
 
 <p>The <code class="param">j-th</code> projection of the non-memory result of <code class="param">insn</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00158">158</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00163">163</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="def_8cpp_source.html#l00660">mim::Def::proj()</a>.</p>
 
@@ -1555,7 +1619,7 @@ Chain</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1arm_1_1Target.html#a0a239932869c22aaf9e238095ffee352">mim::plug::arm::Target</a>, and <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#a74d5b52986f2985b4c76507463de8d4e">mim::plug::x86::Target</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00106">cls()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00109">cls()</a>.</p>
 
 </div>
 </div>
@@ -1583,11 +1647,11 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 <p>The <span class="tt">f</span> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209">sched</a> f m x</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00209">209</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00214">214</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00237">mim::App::callee()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="target_8cpp_source.html#l00012">mim::plug::x86::Target::constraint()</a>, <a class="el" href="target_8cpp_source.html#l00054">mim::plug::x86::Target::keep_flags()</a>, and <a class="el" href="target_8cpp_source.html#l00031">mim::plug::x86::Target::untie()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="arm_2target_8cpp_source.html#l00041">mim::plug::arm::Target::constraint()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00050">mim::plug::x86::Target::constraint()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00092">mim::plug::x86::Target::keep_flags()</a>, and <a class="el" href="x86_2target_8cpp_source.html#l00069">mim::plug::x86::Target::untie()</a>.</p>
 
 </div>
 </div>
@@ -1615,7 +1679,7 @@ Chain</h2></td></tr>
 </div><div class="memdoc">
 <p>The instruction <span class="tt">f</span> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209">sched</a> f m x</span> that spills a value of <code class="param">type</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00175">175</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00180">180</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -1644,7 +1708,7 @@ Chain</h2></td></tr>
 
 <p>The type of the spill slot of a value of <code class="param">type</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00179">179</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00184">184</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -1673,9 +1737,9 @@ Chain</h2></td></tr>
 
 <p>The <span class="tt">v</span> of <span class="tt"><a class="el" href="#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">in</a> r v</span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">zext</a> d v</span>, or <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">zext</a> d (<a class="el" href="#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">in</a> r v)</span>, otherwise <code class="param">def</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00200">200</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00205">205</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00185">is_in()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00198">unview()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00190">is_in()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00203">unview()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00177">mim::plug::mach::arg_locs()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00122">mim::plug::mach::Emitter::source()</a>.</p>
 
@@ -1717,7 +1781,7 @@ Chain</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86_1_1Target.html#ac5071dc6c9eab7d9ad2fada8d39bd728">mim::plug::x86::Target</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00139">139</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00142">142</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
 </div>
 </div>
@@ -1746,11 +1810,11 @@ Chain</h2></td></tr>
 
 <p>The <span class="tt">v</span> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">zext</a> d v</span>, otherwise <code class="param">def</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00198">198</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00203">203</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00196">is_view()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00201">is_view()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00130">constraint()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00200">strip()</a>, <a class="el" href="target_8cpp_source.html#l00031">mim::plug::x86::Target::untie()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00117">mim::plug::mach::Emitter::use_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00133">constraint()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00205">strip()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00069">mim::plug::x86::Target::untie()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00117">mim::plug::mach::Emitter::use_reg()</a>.</p>
 
 </div>
 </div>

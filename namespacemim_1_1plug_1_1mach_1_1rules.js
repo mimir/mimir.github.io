@@ -7,8 +7,9 @@ var namespacemim_1_1plug_1_1mach_1_1rules =
     [ "Root", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Root", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Root_dup" ],
     [ "Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Conversion_dup" ],
     [ "Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains" ],
-    [ "Table", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Table", "namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1Table_dup" ],
+    [ "Table", "structmim_1_1plug_1_1mach_1_1rules_1_1Table.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Table" ],
     [ "BuildFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1", null ],
+    [ "CheckFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d", null ],
     [ "MatchFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab705e6ab7515205d0454b843c9f3f917", null ],
     [ "Ref", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae", [
       [ "Value", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aea689202409e48743b914713f96d93947c", null ],

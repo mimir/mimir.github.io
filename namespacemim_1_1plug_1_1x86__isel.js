@@ -1,5 +1,10 @@
 var namespacemim_1_1plug_1_1x86__isel =
 [
+    [ "catalog", "namespacemim_1_1plug_1_1x86__isel_1_1catalog.html", [
+      [ "archs", "namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#ac9c522db3fef136e6e765db4b3340329", null ],
+      [ "costs", "namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#adfdaff53d2164c5a7c46b46302ddc9b5", null ],
+      [ "opcodes", "namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#a7ac92d9bce29d75086107880a003c30d", null ]
+    ] ],
     [ "Gen", "classmim_1_1plug_1_1x86__isel_1_1Gen.html", "classmim_1_1plug_1_1x86__isel_1_1Gen" ],
     [ "abs", "namespacemim_1_1plug_1_1x86__isel.html#aa7a02a602768dcb864d6658ea656f707", null ],
     [ "addr", "namespacemim_1_1plug_1_1x86__isel.html#acf3f097d12bb31d627b0bd18e10b69db", null ],
@@ -28,7 +33,8 @@ var namespacemim_1_1plug_1_1x86__isel =
       [ "keeps_flags", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f", null ],
       [ "operands", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600abe978bca4b8bac4436f08243d93c8bf4", null ],
       [ "results", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b", null ],
-      [ "clobbers", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db", null ]
+      [ "clobbers", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db", null ],
+      [ "opcodes", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ab5ee8f02360ab1c9ef6bed62d3e81913", null ]
     ] ],
     [ "farithmetic", "namespacemim_1_1plug_1_1x86__isel.html#a5e549979ff2bf0e41be6729ae38f900d", null ],
     [ "fcmp", "namespacemim_1_1plug_1_1x86__isel.html#ad55072f6772b8dbfc92586a367002c7b", null ],
@@ -51,6 +57,7 @@ var namespacemim_1_1plug_1_1x86__isel =
     [ "index_disp", "namespacemim_1_1plug_1_1x86__isel.html#a9635d914d817b7bedd133773b3ad59c2", null ],
     [ "lea", "namespacemim_1_1plug_1_1x86__isel.html#acca00d6b1c7d297e99130f82fbf52bcc", null ],
     [ "load", "namespacemim_1_1plug_1_1x86__isel.html#a75f2a196d1f34ee8378b1a7640166252", null ],
+    [ "log2", "namespacemim_1_1plug_1_1x86__isel.html#a0109c78fc534362c7802f4b480a1dc33", null ],
     [ "mem_ops", "namespacemim_1_1plug_1_1x86__isel.html#ab9c62fb7f39fd2525f0f740521d6b33c", null ],
     [ "mov", "namespacemim_1_1plug_1_1x86__isel.html#ad8ed15824019eeff082c3d258bc1574c", null ],
     [ "movz", "namespacemim_1_1plug_1_1x86__isel.html#a819c5d5d50d91b98a7f82327feea832f", null ],

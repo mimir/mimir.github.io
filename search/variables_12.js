@@ -15,7 +15,7 @@ var searchData=
   ['simd_5fphi_5f_12',['simd_phi_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ae829eb2d9c43cf8a881c3b7712d26994',1,'mim::plug::ll::Emitter']]],
   ['single_5foption_13',['single_option',['../namespacepbqp.html#a2a48696ca348b2237111fcffd9aaa912',1,'pbqp::Statistics']]],
   ['sis_14',['Sis',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a81942f66305a1a9b61c907963a60da99',1,'mim::plug::btensor::MapRedPost']]],
-  ['size_15',['size',['../namespacemim_1_1plug_1_1core.html#a5d686d0f5f903da5e61312d73f0c8dea',1,'mim::plug::core::Layout']]],
+  ['size_15',['size',['../namespacemim_1_1plug_1_1core.html#a5d686d0f5f903da5e61312d73f0c8dea',1,'mim::plug::core::Layout::size'],['../structmim_1_1plug_1_1mach_1_1Opcode.html#abf8ac7c0670719de36b429cb6c2d4468',1,'mim::plug::mach::Opcode::size']]],
   ['sizes_16',['sizes',['../classmim_1_1plug_1_1mach_1_1Gen.html#a0c33183167b7ea9a1b8c66dba8d07490',1,'mim::plug::mach::Gen::Annexes']]],
   ['so_17',['So',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a49be53486cdac47854fda495b72fb205',1,'mim::plug::btensor::MapRedPost']]],
   ['some_18',['Some',['../structmim_1_1plug_1_1option_1_1Opt__ctor.html#aa9e0b086f3696502b827e5d04d694356',1,'mim::plug::option::Opt_ctor']]],

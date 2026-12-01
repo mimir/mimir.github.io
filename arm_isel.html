@@ -174,8 +174,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('arm_isel.html'
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2arm__isel"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1arm__isel.html" title="The arm_isel Plugin">mim::plug::arm_isel</a></dd></dl>
-<p>The instruction-selection rules of the <span class="tt">arm</span> backend. <span class="tt">gen</span> writes them as C++ that the <span class="tt">arm</span> plugin compiles in, so the compiler itself never loads this plugin. AArch64 is three-address, and the emitter materializes a literal operand where the encoding has no immediate, so every hole is a register or a <span class="tt">Zx</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
+<p>The instruction-selection rules of the <span class="tt">arm</span> backend. <span class="tt">gen</span> writes them as C++ that the <span class="tt">arm</span> plugin compiles in, so the compiler itself never loads this plugin. AArch64 is three-address, so every hole is a register, a <span class="tt">Zx</span>, or, under <span class="tt">reg_imm</span>, <span class="tt">reg_sh</span>, <span class="tt">reg_mask</span>, and <span class="tt">log2</span>, possibly an immediate. A literal that a rhs builds itself goes through <span class="tt">arm.mov</span>, so isel prices it.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin math;</div>
@@ -183,44 +183,159 @@ Dependencies</h1>
 <div class="line">import mem;</div>
 <div class="line">plugin mach;</div>
 <div class="line">import arm;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
+Guards</h1>
+<p>A guard is <span class="tt">tt</span> after instantiation or a conjunction of <span class="tt">mach.lit</span> and these atoms on meta variables.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
+imm</h2>
+<p>A literal below 4096, the 12-bit immediate of <span class="tt">add</span>, <span class="tt">sub</span>, and <span class="tt">cmp</span>; stuck on anything but a literal.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm imm: {s: Nat} → Idx s → Bool, normalize_imm;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
 Operand Markers</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
 zx</h2>
 <p><span class="tt">x</span> in a register that holds it zero-extended, which <span class="tt">mach.zext</span> reads as a wider value; a rhs <span class="tt">zx e</span> yields one.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm zx: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
+reg_imm</h2>
+<p>The operand <span class="tt">x</span> in a register or, if it is a literal below 4096, as the 12-bit immediate of <span class="tt">add</span>, <span class="tt">sub</span>, and <span class="tt">cmp</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reg_imm: {s: Nat} → Idx s → Idx s;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+reg_sh</h2>
+<p>The shift count <span class="tt">x</span> in a register or, if it is a literal, as an immediate.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reg_sh: {s: Nat} → Idx s → Idx s;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
+log2</h2>
+<p>The base-2 logarithm of <span class="tt">x</span> as an immediate shift count, if <span class="tt">x</span> is a literal power of two.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm log2: {s: Nat} → Idx s → Idx s;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
+reg_mask</h2>
+<p>The operand <span class="tt">x</span> in a register or, if it is a literal bitmask, as the immediate of <span class="tt">and</span>, <span class="tt">orr</span>, and <span class="tt">eor</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reg_mask: {s: Nat} → Idx s → Idx s;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
 Commutativity</h1>
 <p>The operations whose two operands a rule also matches swapped.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let commutes = (core.wrap.add, core.wrap.mul, core.bit2.and, core.bit2.or, core.bit2.xor, core.bit2.nand, core.bit2.nor, core.bit2.nxor);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
+Machine Facts</h1>
+<p>The tables of <span class="tt">x86_isel.facts</span>; AArch64 has no fixed registers, and only <span class="tt">cmp</span> and <span class="tt">fcmp</span> set the flags, as their <span class="tt">mach.Flags</span> result, so <span class="tt">keeps_flags</span> lists every other instruction. <span class="tt">trunc</span> is tied, since its result is its operand's register, whose upper bits a narrow value leaves undefined anyway; it costs only the copy that isel charges where the operand stays live. <span class="tt">ops</span> names the opcode for a register width of 8, 16, 32, and 64 bits, <span class="tt">""</span> for none, and <span class="tt">+</span> joins a sequence. <span class="tt">gen</span> checks each opcode against the catalog of LLVM's opcodes, <span class="tt"><a class="el" href="arm__isel_2catalog_8h.html">mim/plug/arm_isel/catalog.h</a></span>, and a single one of an instruction in <span class="tt">keeps_flags</span> against its definition of <span class="tt">NZCV</span>. The forms are <span class="tt">rr</span> and <span class="tt">ri</span> with <span class="tt">i</span> for an immediate operand, <span class="tt">rm</span> for a load and <span class="tt">mr</span> for a store, with a suffix <span class="tt">u</span> for <span class="tt">ldur</span>/<span class="tt">stur</span> and <span class="tt">x</span> for a register index; a conversion indexes <span class="tt">ops</span> by its source and appends the width of its destination to the form. <span class="tt">bf</span> is a bitfield move, whose immediates are a position and a width rather than an operand; <span class="tt">mov</span> has <span class="tt">ri</span> for <span class="tt">movz</span>, <span class="tt">rn</span> for <span class="tt">movn</span>, and <span class="tt">rk</span> for <span class="tt">movz</span> and <span class="tt">movk</span>, and <span class="tt">fmov</span> <span class="tt">ri</span> for an immediate and <span class="tt">rz</span> for a general-purpose register, <span class="tt">wzr</span> for <span class="tt">+0.0</span>. The 8- and 16-bit instructions work on <span class="tt">w</span> registers.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod facts</div>
+<div class="line">    anx let tied0       = (arm.trunc);</div>
+<div class="line">    anx let tied1       = ();</div>
+<div class="line">    anx let commutes    = ();</div>
+<div class="line">    anx let keeps_flags = (</div>
+<div class="line">        arm.mov, arm.add, arm.sub, arm.and, arm.or, arm.xor, arm.mvn, arm.eon, arm.mul, arm.madd, arm.shl, arm.shr, arm.sar, arm.udiv, arm.sdiv,</div>
+<div class="line">        arm.sext, arm.trunc, arm.zero, arm.cc.eq, arm.csel.eq, arm.load, arm.store, mach.spill, mach.reload, mach.slot,</div>
+<div class="line">        arm.fmov, arm.fload, arm.fstore, arm.fadd, arm.fsub, arm.fmul, arm.fdiv, arm.fsqrt, arm.fabs, arm.fcsel.eq,</div>
+<div class="line">        arm.i2f, arm.u2f, arm.f2i, arm.f2u, arm.f2f);</div>
+<div class="line">    anx let operands    = ();</div>
+<div class="line">    anx let results     = ();</div>
+<div class="line">    anx let clobbers    = ();</div>
+<div class="line">    anx let opcodes = (</div>
+<div class="line">        (arm.mov,  &quot;ri&quot;, (&quot;MOVZWi&quot;,   &quot;MOVZWi&quot;,   &quot;MOVZWi&quot;,   &quot;MOVZXi&quot;)),</div>
+<div class="line">        (arm.mov,  &quot;rn&quot;, (&quot;MOVNWi&quot;,   &quot;MOVNWi&quot;,   &quot;MOVNWi&quot;,   &quot;MOVNXi&quot;)),</div>
+<div class="line">        (arm.mov,  &quot;rl&quot;, (&quot;ORRWri&quot;,   &quot;ORRWri&quot;,   &quot;ORRWri&quot;,   &quot;ORRXri&quot;)),</div>
+<div class="line">        (arm.mov,  &quot;rk&quot;, (&quot;MOVZWi+MOVKWi&quot;, &quot;MOVZWi+MOVKWi&quot;, &quot;MOVZWi+MOVKWi&quot;, &quot;MOVZXi+MOVKXi&quot;)),</div>
+<div class="line">        (arm.add,  &quot;rr&quot;, (&quot;ADDWrs&quot;,   &quot;ADDWrs&quot;,   &quot;ADDWrs&quot;,   &quot;ADDXrs&quot;)),</div>
+<div class="line">        (arm.add,  &quot;ri&quot;, (&quot;ADDWri&quot;,   &quot;ADDWri&quot;,   &quot;ADDWri&quot;,   &quot;ADDXri&quot;)),</div>
+<div class="line">        (arm.sub,  &quot;rr&quot;, (&quot;SUBWrs&quot;,   &quot;SUBWrs&quot;,   &quot;SUBWrs&quot;,   &quot;SUBXrs&quot;)),</div>
+<div class="line">        (arm.sub,  &quot;ri&quot;, (&quot;SUBWri&quot;,   &quot;SUBWri&quot;,   &quot;SUBWri&quot;,   &quot;SUBXri&quot;)),</div>
+<div class="line">        (arm.and,  &quot;rr&quot;, (&quot;ANDWrs&quot;,   &quot;ANDWrs&quot;,   &quot;ANDWrs&quot;,   &quot;ANDXrs&quot;)),</div>
+<div class="line">        (arm.and,  &quot;ri&quot;, (&quot;ANDWri&quot;,   &quot;ANDWri&quot;,   &quot;ANDWri&quot;,   &quot;ANDXri&quot;)),</div>
+<div class="line">        (arm.or,   &quot;rr&quot;, (&quot;ORRWrs&quot;,   &quot;ORRWrs&quot;,   &quot;ORRWrs&quot;,   &quot;ORRXrs&quot;)),</div>
+<div class="line">        (arm.or,   &quot;ri&quot;, (&quot;ORRWri&quot;,   &quot;ORRWri&quot;,   &quot;ORRWri&quot;,   &quot;ORRXri&quot;)),</div>
+<div class="line">        (arm.xor,  &quot;rr&quot;, (&quot;EORWrs&quot;,   &quot;EORWrs&quot;,   &quot;EORWrs&quot;,   &quot;EORXrs&quot;)),</div>
+<div class="line">        (arm.xor,  &quot;ri&quot;, (&quot;EORWri&quot;,   &quot;EORWri&quot;,   &quot;EORWri&quot;,   &quot;EORXri&quot;)),</div>
+<div class="line">        (arm.mvn,  &quot;rr&quot;, (&quot;ORNWrs&quot;,   &quot;ORNWrs&quot;,   &quot;ORNWrs&quot;,   &quot;ORNXrs&quot;)),</div>
+<div class="line">        (arm.eon,  &quot;rr&quot;, (&quot;EONWrs&quot;,   &quot;EONWrs&quot;,   &quot;EONWrs&quot;,   &quot;EONXrs&quot;)),</div>
+<div class="line">        (arm.mul,  &quot;rr&quot;, (&quot;MADDWrrr&quot;, &quot;MADDWrrr&quot;, &quot;MADDWrrr&quot;, &quot;MADDXrrr&quot;)),</div>
+<div class="line">        (arm.madd, &quot;rr&quot;, (&quot;MADDWrrr&quot;, &quot;MADDWrrr&quot;, &quot;MADDWrrr&quot;, &quot;MADDXrrr&quot;)),</div>
+<div class="line">        (arm.udiv, &quot;rr&quot;, (&quot;UDIVWr&quot;,   &quot;UDIVWr&quot;,   &quot;UDIVWr&quot;,   &quot;UDIVXr&quot;)),</div>
+<div class="line">        (arm.sdiv, &quot;rr&quot;, (&quot;SDIVWr&quot;,   &quot;SDIVWr&quot;,   &quot;SDIVWr&quot;,   &quot;SDIVXr&quot;)),</div>
+<div class="line">        (arm.shl,  &quot;rr&quot;, (&quot;LSLVWr&quot;,   &quot;LSLVWr&quot;,   &quot;LSLVWr&quot;,   &quot;LSLVXr&quot;)),</div>
+<div class="line">        (arm.shl,  &quot;ri&quot;, (&quot;UBFMWri&quot;,  &quot;UBFMWri&quot;,  &quot;UBFMWri&quot;,  &quot;UBFMXri&quot;)),</div>
+<div class="line">        (arm.shr,  &quot;rr&quot;, (&quot;LSRVWr&quot;,   &quot;LSRVWr&quot;,   &quot;LSRVWr&quot;,   &quot;LSRVXr&quot;)),</div>
+<div class="line">        (arm.shr,  &quot;ri&quot;, (&quot;UBFMWri&quot;,  &quot;UBFMWri&quot;,  &quot;UBFMWri&quot;,  &quot;UBFMXri&quot;)),</div>
+<div class="line">        (arm.sar,  &quot;rr&quot;, (&quot;ASRVWr&quot;,   &quot;ASRVWr&quot;,   &quot;ASRVWr&quot;,   &quot;ASRVXr&quot;)),</div>
+<div class="line">        (arm.sar,  &quot;ri&quot;, (&quot;SBFMWri&quot;,  &quot;SBFMWri&quot;,  &quot;SBFMWri&quot;,  &quot;SBFMXri&quot;)),</div>
+<div class="line">        (arm.sext,  &quot;bf8&quot;,  (&quot;SBFMWri&quot;, &quot;&quot;,        &quot;&quot;,        &quot;&quot;)),</div>
+<div class="line">        (arm.sext,  &quot;bf16&quot;, (&quot;SBFMWri&quot;, &quot;&quot;,        &quot;&quot;,        &quot;&quot;)),</div>
+<div class="line">        (arm.sext,  &quot;bf32&quot;, (&quot;SBFMWri&quot;, &quot;SBFMWri&quot;, &quot;&quot;,        &quot;&quot;)),</div>
+<div class="line">        (arm.sext,  &quot;bf64&quot;, (&quot;SBFMXri&quot;, &quot;SBFMXri&quot;, &quot;SBFMXri&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.zero,  &quot;bf&quot;,   (&quot;UBFMWri&quot;, &quot;UBFMWri&quot;, &quot;ORRWrs&quot;,  &quot;ORRXrs&quot;)),</div>
+<div class="line">        (arm.cmp,  &quot;rr&quot;, (&quot;SUBSWrs&quot;, &quot;SUBSWrs&quot;, &quot;SUBSWrs&quot;, &quot;SUBSXrs&quot;)),</div>
+<div class="line">        (arm.cmp,  &quot;ri&quot;, (&quot;SUBSWri&quot;, &quot;SUBSWri&quot;, &quot;SUBSWri&quot;, &quot;SUBSXri&quot;)),</div>
+<div class="line">        (arm.cc.eq,   &quot;rr&quot;, (&quot;CSINCWr&quot;, &quot;&quot;,       &quot;&quot;,       &quot;&quot;)),</div>
+<div class="line">        (arm.csel.eq, &quot;rr&quot;, (&quot;CSELWr&quot;,  &quot;CSELWr&quot;, &quot;CSELWr&quot;, &quot;CSELXr&quot;)),</div>
+<div class="line">        (arm.load,  &quot;rm&quot;,  (&quot;LDRBBui&quot;,  &quot;LDRHHui&quot;,  &quot;LDRWui&quot;,  &quot;LDRXui&quot;)),</div>
+<div class="line">        (arm.load,  &quot;rmu&quot;, (&quot;LDURBBi&quot;,  &quot;LDURHHi&quot;,  &quot;LDURWi&quot;,  &quot;LDURXi&quot;)),</div>
+<div class="line">        (arm.load,  &quot;rmx&quot;, (&quot;LDRBBroX&quot;, &quot;LDRHHroX&quot;, &quot;LDRWroX&quot;, &quot;LDRXroX&quot;)),</div>
+<div class="line">        (arm.store, &quot;mr&quot;,  (&quot;STRBBui&quot;,  &quot;STRHHui&quot;,  &quot;STRWui&quot;,  &quot;STRXui&quot;)),</div>
+<div class="line">        (arm.store, &quot;mru&quot;, (&quot;STURBBi&quot;,  &quot;STURHHi&quot;,  &quot;STURWi&quot;,  &quot;STURXi&quot;)),</div>
+<div class="line">        (arm.store, &quot;mrx&quot;, (&quot;STRBBroX&quot;, &quot;STRHHroX&quot;, &quot;STRWroX&quot;, &quot;STRXroX&quot;)),</div>
+<div class="line">        (arm.fload,  &quot;rm&quot;,  (&quot;&quot;, &quot;&quot;, &quot;LDRSui&quot;,  &quot;LDRDui&quot;)),</div>
+<div class="line">        (arm.fload,  &quot;rmu&quot;, (&quot;&quot;, &quot;&quot;, &quot;LDURSi&quot;,  &quot;LDURDi&quot;)),</div>
+<div class="line">        (arm.fload,  &quot;rmx&quot;, (&quot;&quot;, &quot;&quot;, &quot;LDRSroX&quot;, &quot;LDRDroX&quot;)),</div>
+<div class="line">        (arm.fstore, &quot;mr&quot;,  (&quot;&quot;, &quot;&quot;, &quot;STRSui&quot;,  &quot;STRDui&quot;)),</div>
+<div class="line">        (arm.fstore, &quot;mru&quot;, (&quot;&quot;, &quot;&quot;, &quot;STURSi&quot;,  &quot;STURDi&quot;)),</div>
+<div class="line">        (arm.fstore, &quot;mrx&quot;, (&quot;&quot;, &quot;&quot;, &quot;STRSroX&quot;, &quot;STRDroX&quot;)),</div>
+<div class="line">        (arm.fadd,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FADDSrr&quot;, &quot;FADDDrr&quot;)),</div>
+<div class="line">        (arm.fsub,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FSUBSrr&quot;, &quot;FSUBDrr&quot;)),</div>
+<div class="line">        (arm.fmul,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FMULSrr&quot;, &quot;FMULDrr&quot;)),</div>
+<div class="line">        (arm.fdiv,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FDIVSrr&quot;, &quot;FDIVDrr&quot;)),</div>
+<div class="line">        (arm.fsqrt, &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FSQRTSr&quot;, &quot;FSQRTDr&quot;)),</div>
+<div class="line">        (arm.fabs,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FABSSr&quot;,  &quot;FABSDr&quot;)),</div>
+<div class="line">        (arm.fcmp,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCMPSrr&quot;, &quot;FCMPDrr&quot;)),</div>
+<div class="line">        (arm.fcsel.eq, &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCSELSrrr&quot;, &quot;FCSELDrrr&quot;)),</div>
+<div class="line">        (arm.fmov, &quot;ri&quot;, (&quot;&quot;, &quot;&quot;, &quot;FMOVSi&quot;,  &quot;FMOVDi&quot;)),</div>
+<div class="line">        (arm.fmov, &quot;rz&quot;, (&quot;&quot;, &quot;&quot;, &quot;FMOVWSr&quot;, &quot;FMOVXDr&quot;)),</div>
+<div class="line">        (arm.i2f, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;SCVTFUWSri&quot;, &quot;SCVTFUXSri&quot;)),</div>
+<div class="line">        (arm.i2f, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;SCVTFUWDri&quot;, &quot;SCVTFUXDri&quot;)),</div>
+<div class="line">        (arm.u2f, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;UCVTFUWSri&quot;, &quot;UCVTFUXSri&quot;)),</div>
+<div class="line">        (arm.u2f, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;UCVTFUWDri&quot;, &quot;UCVTFUXDri&quot;)),</div>
+<div class="line">        (arm.f2i, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCVTZSUWSr&quot;, &quot;FCVTZSUWDr&quot;)),</div>
+<div class="line">        (arm.f2i, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCVTZSUXSr&quot;, &quot;FCVTZSUXDr&quot;)),</div>
+<div class="line">        (arm.f2u, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCVTZUUWSr&quot;, &quot;FCVTZUUWDr&quot;)),</div>
+<div class="line">        (arm.f2u, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCVTZUUXSr&quot;, &quot;FCVTZUUXDr&quot;)),</div>
+<div class="line">        (arm.f2f, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;&quot;,        &quot;FCVTSDr&quot;)),</div>
+<div class="line">        (arm.f2f, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;FCVTDSr&quot;, &quot;&quot;)));</div>
+<div class="line">end</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
 Rules</h1>
 <p>Each family takes the operand size as <span class="tt">{s: Nat}</span>, which becomes a meta variable of its rules, since no instruction checks it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
 ALU</h2>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule alu   (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, b);</div>
-<div class="line">rule shift (op: {s: Nat} → «2; Idx s» → Idx s,       insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (a b: Idx s):         op (a, b)   =&gt; insn (a, b);</div>
-<div class="line">rule neg   (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; let x = insn (a, b); arm.xor (x, core.bit1.t 0 x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">nand</span>, <span class="tt">nor</span>, and <span class="tt">nxor</span> complement with an <span class="tt">eor</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule alu     (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, b);</div>
+<div class="line">rule alu_imm (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, reg_imm b);</div>
+<div class="line">rule alu_mask (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, reg_mask b);</div>
+<div class="line">rule alu_sh  (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, reg_sh b);</div>
+<div class="line">rule shift   (op: {s: Nat} → «2; Idx s» → Idx s,       insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (a b: Idx s):         op (a, b)   =&gt; insn (a, reg_sh b);</div>
+<div class="line">rule pow2    (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, log2 b);</div>
+<div class="line">lam nonbool (s: Nat): Bool = core.ncmp.ne (s, i1);</div>
+<div class="line">rule neg   (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) when nonbool s =&gt; arm.mvn (insn (a, b));</div>
+<div class="line">rule neg1  (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx s) (m: Nat, a b: Bool):             op m (a, b)                =&gt; arm.xor (insn (a, b), 1_2);</div>
+<div class="line">rule nxor  {s: Nat} (m: Nat, a b: Idx s): core.bit2.nxor m (a, b) when nonbool s =&gt; arm.eon (a, b);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">nand</span> and <span class="tt">nor</span> complement with an <span class="tt">mvn</span>, and <span class="tt">nxor</span> is an <span class="tt">eon</span>; a <span class="tt">Bool</span> stays <span class="tt">0</span> or <span class="tt">1</span>, so it complements with an <span class="tt">eor</span> of the bitmask <span class="tt">1</span> instead. A product with a power of two is a left shift.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let arithmetic = (</div>
-<div class="line">    alu (core.wrap.add, arm.add), alu (core.wrap.sub, arm.sub), alu (core.wrap.mul, arm.mul), alu (core.wrap.shl, arm.shl),</div>
-<div class="line">    alu (core.bit2.and, arm.and), alu (core.bit2.or,  arm.or),  alu (core.bit2.xor, arm.xor),</div>
-<div class="line">    neg (core.bit2.nand, arm.and), neg (core.bit2.nor, arm.or), neg (core.bit2.nxor, arm.xor),</div>
+<div class="line">    alu_imm (core.wrap.add, arm.add), alu_imm (core.wrap.sub, arm.sub), alu (core.wrap.mul, arm.mul), pow2 (core.wrap.mul, arm.shl), alu_sh (core.wrap.shl, arm.shl),</div>
+<div class="line">    alu_mask (core.bit2.and, arm.and), alu_mask (core.bit2.or,  arm.or),  alu_mask (core.bit2.xor, arm.xor),</div>
+<div class="line">    neg (core.bit2.nand, arm.and), neg (core.bit2.nor, arm.or), nxor,</div>
+<div class="line">    neg1 (core.bit2.nand, arm.and), neg1 (core.bit2.nor, arm.or), neg1 (core.bit2.nxor, arm.xor),</div>
 <div class="line">    shift (core.shr.l, arm.shr), shift (core.shr.a, arm.sar));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>A sum with a product that nothing else uses is one <span class="tt">madd</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule madd {s: Nat} (m n: Nat, a b c: Idx s): core.wrap.add m (core.wrap.mul n (a, b), c) =&gt; arm.madd (a, b, c);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
 Division</h2>
-<p><span class="tt">udiv</span>/<span class="tt">sdiv</span> yield the quotient only; a remainder is a <span class="tt">mul</span> and a <span class="tt">sub</span> around them. <span class="tt">core.rem</span> has a literal divisor.</p>
+<p><span class="tt">udiv</span>/<span class="tt">sdiv</span> yield the quotient only; a remainder is a <span class="tt">mul</span> and a <span class="tt">sub</span> around them. <span class="tt">core.rem</span> has a literal divisor, which <span class="tt">mov</span> puts into a register.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let Div  = {s a: Nat} → [mem.M a, «2; Idx s»] → [mem.M a, Idx s];</div>
 <div class="line">let Insn = {s: Nat} → «2; Idx s» → Idx s;</div>
 <div class="line">rule quot      (op: Div, insn: Insn) {s: Nat} (m: mem.M 0, a b: Idx s): op (m, (a, b)) =&gt; (m, insn (a, b));</div>
 <div class="line">rule remainder (op: Div, insn: Insn) {s: Nat} (m: mem.M 0, a b: Idx s): op (m, (a, b)) =&gt; (m, arm.sub (a, arm.mul (insn (a, b), b)));</div>
-<div class="line">rule modulo {s: Nat} (d: Nat, x: Idx s): core.rem d x =&gt; arm.sub (x, arm.mul (arm.udiv (x, core.idx 0 s d), core.idx 0 s d));</div>
+<div class="line">rule modulo {s: Nat} (d: Nat, x: Idx s): core.rem d x =&gt; let y = arm.mov (core.idx 0 s d); arm.sub (x, arm.mul (arm.udiv (x, y), y));</div>
 <div class="line">anx let division = (</div>
 <div class="line">    quot (core.div.udiv, arm.udiv), quot (core.div.sdiv, arm.sdiv),</div>
 <div class="line">    remainder (core.div.urem, arm.udiv), remainder (core.div.srem, arm.sdiv));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
 Conversions</h2>
 <p>Each family takes the source and the destination size; <span class="tt">rank</span> orders the sizes by bit width.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam rank (s: Nat): Nat = ((((0, 1)#(core.ncmp.e (s, i8)), 2)#(core.ncmp.e (s, i16)), 3)#(core.ncmp.e (s, i32)), 4)#(core.ncmp.e (s, i64));</div>
@@ -232,37 +347,49 @@ Conversions</h2>
 <div class="line">rule sext       {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x        when widens (s, d)  =&gt; arm.sext d x;</div>
 <div class="line">rule cast_trunc {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when narrows (s, d) =&gt; arm.trunc d x;</div>
 <div class="line">rule cast_zext  {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when widens (s, d)  =&gt; mach.zext d (zx x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
 Comparisons and Selects</h2>
-<p>Each <span class="tt">icmp</span> takes the predicate and its condition code. <span class="tt">arm.csel</span>'s normalizer fuses a condition code into it, so a select on a comparison is one <span class="tt">cmp</span> and one <span class="tt">csel</span>. <span class="tt">arm.cmp</span> compares whole <span class="tt">w</span> registers, whose upper bits an <span class="tt">i8</span> or <span class="tt">i16</span> result of arithmetic leaves undefined, so a narrow comparison widens both operands first: as a <span class="tt">Zx</span> for an unsigned or equality predicate (<span class="tt">icmp_zx</span>), sign-extended for a signed one (<span class="tt">icmp_sx</span>).</p>
+<p>Each <span class="tt">icmp</span> takes the predicate and its condition code. <span class="tt">arm.csel</span>'s normalizer fuses a condition code into it, so a select on a comparison is one <span class="tt">cmp</span> and one <span class="tt">csel</span>. <span class="tt">arm.cmp</span> compares whole <span class="tt">w</span> registers, whose upper bits an <span class="tt">i8</span> or <span class="tt">i16</span> result of arithmetic leaves undefined, so a narrow comparison widens both operands first: as a <span class="tt">Zx</span> for an unsigned or equality predicate (<span class="tt">icmp_zx</span>), sign-extended for a signed one (<span class="tt">icmp_sx</span>). A literal right operand that fits widens as it is (<span class="tt">icmp_zx_imm</span>, <span class="tt">icmp_sx_imm</span>), since <span class="tt">mach.zext</span> and <span class="tt">arm.sext</span> fold it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam narrow (s: Nat): Bool = core.bit2.or 0 (core.ncmp.e (s, i8), core.ncmp.e (s, i16));</div>
 <div class="line">lam wide (s: Nat): Bool = core.bit2.or 0 (core.ncmp.e (s, i1), core.bit2.or 0 (core.ncmp.e (s, i32), core.ncmp.e (s, i64)));</div>
 <div class="line">let ICmp = {s: Nat} → «2; Idx s» → Bool;</div>
-<div class="line">rule icmp    (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when wide s   =&gt; c (arm.cmp (a, b));</div>
-<div class="line">rule icmp_zx (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (mach.zext i32 (zx a), mach.zext i32 (zx b)));</div>
-<div class="line">rule icmp_sx (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (arm.sext i32 a, arm.sext i32 b));</div>
-<div class="line">lam ucmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_zx (p, c));</div>
-<div class="line">lam scmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_sx (p, c));</div>
+<div class="line">rule icmp        (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when wide s   =&gt; c (arm.cmp (a, reg_imm b));</div>
+<div class="line">rule icmp_zx     (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (mach.zext i32 (zx a), mach.zext i32 (zx b)));</div>
+<div class="line">rule icmp_sx     (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when narrow s =&gt; c (arm.cmp (arm.sext i32 a, arm.sext i32 b));</div>
+<div class="line">rule icmp_zx_imm (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when core.bit2.and 0 (narrow s, imm b) =&gt; c (arm.cmp (mach.zext i32 (zx a), mach.zext i32 b));</div>
+<div class="line">rule icmp_sx_imm (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) when core.bit2.and 0 (narrow s, imm b) =&gt; c (arm.cmp (arm.sext i32 a, arm.sext i32 b));</div>
+<div class="line">lam ucmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_zx (p, c), icmp_zx_imm (p, c));</div>
+<div class="line">lam scmps (p: ICmp, c: mach.Flags → Bool) = (icmp (p, c), icmp_sx (p, c), icmp_sx_imm (p, c));</div>
 <div class="line">anx let compares = (</div>
 <div class="line">    ucmps (core.icmp.e,  arm.cc.eq), ucmps (core.icmp.ne,  arm.cc.ne), ucmps (core.icmp.ul, arm.cc.cc), ucmps (core.icmp.ule, arm.cc.ls),</div>
 <div class="line">    ucmps (core.icmp.ug, arm.cc.hi), ucmps (core.icmp.uge, arm.cc.cs), scmps (core.icmp.sl, arm.cc.lt), scmps (core.icmp.sle, arm.cc.le),</div>
 <div class="line">    scmps (core.icmp.sg, arm.cc.gt), scmps (core.icmp.sge, arm.cc.ge));</div>
 <div class="line">rule select {s: Nat} (x y: Idx s, c: Bool): (x, y)#c =&gt; arm.csel.ne (arm.cmp (c, 0_2), x, y);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md263"></a>
 Loads and Stores</h2>
-<p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>. A load yields a <span class="tt">Zx</span>, as <span class="tt">ldrb</span>/<span class="tt">ldrh</span>/<span class="tt">ldr w</span> clear the rest of the register.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule load  {s: Nat} (m: mem.M 0, p: I64):          mach.load (Idx s) (m, p) =&gt; let (mm, v) = arm.load s (m, p); (mm, zx v);</div>
-<div class="line">rule store (s: Nat, m: mem.M 0, p: I64, x: Idx s): mach.store (m, p, x)     =&gt; arm.store s (m, p, x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
+<p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>. A load yields a <span class="tt">Zx</span>, as <span class="tt">ldrb</span>/<span class="tt">ldrh</span>/<span class="tt">ldr w</span> clear the rest of the register. An address is <span class="tt">[p]</span>, <span class="tt">[p, #c]</span> for an offset <span class="tt">c</span> that <span class="tt">arm.disp</span> admits for the access, <span class="tt">[p, i]</span>, or <span class="tt">[p, i, lsl #s]</span> with <span class="tt">1 &lt;&lt; s</span> the access size, which <span class="tt">scaled</span> lists.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let Wrap = Nat → {s: Nat} → «2; Idx s» → Idx s;</div>
+<div class="line">rule load         {s: Nat} (m: mem.M 0, p: I64):                         mach.load (Idx s) (m, p)                                                          =&gt; let (mm, v) = arm.load s (m, mach.addr (0I64, p)); (mm, zx v);</div>
+<div class="line">rule load_disp    {s: Nat} (k: Nat, m: mem.M 0, p c: I64):               mach.load (Idx s) (m, core.wrap.add k (p, c)) when arm.disp (Idx s, c)          =&gt; let (mm, v) = arm.load s (m, mach.addr (c, p)); (mm, zx v);</div>
+<div class="line">rule load_index   {s: Nat} (k: Nat, m: mem.M 0, p i: I64):               mach.load (Idx s) (m, core.wrap.add k (p, i))                                     =&gt; let (mm, v) = arm.load s (m, mach.index (mach.addr (0I64, p)) (i, mach.scale_1)); (mm, zx v);</div>
+<div class="line">rule load_scaled  (s: Nat, op: Wrap, f: I64, sc: I2) (k n: Nat, m: mem.M 0, p i: I64): mach.load (Idx s) (m, core.wrap.add k (p, op n (i, f)))    =&gt; let (mm, v) = arm.load s (m, mach.index (mach.addr (0I64, p)) (i, sc)); (mm, zx v);</div>
+<div class="line">rule store        (s: Nat, m: mem.M 0, p: I64, x: Idx s):                mach.store (m, p, x)                                                              =&gt; arm.store s (m, mach.addr (0I64, p), x);</div>
+<div class="line">rule store_disp   {s: Nat} (k: Nat, m: mem.M 0, p c: I64, x: Idx s):     mach.store (m, core.wrap.add k (p, c), x) when arm.disp (Idx s, c)              =&gt; arm.store s (m, mach.addr (c, p), x);</div>
+<div class="line">rule store_index  {s: Nat} (k: Nat, m: mem.M 0, p i: I64, x: Idx s):     mach.store (m, core.wrap.add k (p, i), x)                                         =&gt; arm.store s (m, mach.index (mach.addr (0I64, p)) (i, mach.scale_1), x);</div>
+<div class="line">rule store_scaled (s: Nat, op: Wrap, f: I64, sc: I2) (k n: Nat, m: mem.M 0, p i: I64, x: Idx s): mach.store (m, core.wrap.add k (p, op n (i, f)), x) =&gt; arm.store s (m, mach.index (mach.addr (0I64, p)) (i, sc), x);</div>
+<div class="line">lam scaled (s: Nat, f sh: I64, sc: I2) = (</div>
+<div class="line">    load_scaled (s, core.wrap.mul, f, sc), load_scaled (s, core.wrap.shl, sh, sc),</div>
+<div class="line">    store_scaled (s, core.wrap.mul, f, sc), store_scaled (s, core.wrap.shl, sh, sc));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md264"></a>
 Floating Point</h2>
 <p>Float instructions work on <span class="tt">math.F pe</span> values in the registers of <span class="tt">arm.fpr</span>. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule admits. AArch64 has no memory operand, so no rule folds a load.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
 Arithmetic</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let farithmetic = (</div>
 <div class="line">    mach.farith (math.arith.add, arm.fadd), mach.farith (math.arith.sub, arm.fsub),</div>
 <div class="line">    mach.farith (math.arith.mul, arm.fmul), mach.farith (math.arith.div, arm.fdiv),</div>
 <div class="line">    mach.funary (math.abs, arm.fabs), mach.funary (math.rt.sq, arm.fsqrt));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
 Comparisons</h3>
 <p>Each predicate is a condition code on the flags of <span class="tt">arm.fcmp</span>, except <span class="tt">ne</span> and <span class="tt">ue</span>, which take two.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fcmp  (op: mach.FPred, c: mach.Flags → Bool) {pe: «2; Nat»} (k: Nat, a b: math.F pe):   op k (a, b) =&gt; mach.fok pe (c (arm.fcmp (a, b)));</div>
@@ -272,12 +399,24 @@ Comparisons</h3>
 <div class="line">    fcmp (math.cmp.ge,  arm.cc.ge), fcmp (math.cmp.o,   arm.cc.vc), fcmp (math.cmp.u,   arm.cc.vs), fcmp (math.cmp.ul, arm.cc.lt),</div>
 <div class="line">    fcmp (math.cmp.ule, arm.cc.le), fcmp (math.cmp.ug,  arm.cc.hi), fcmp (math.cmp.uge, arm.cc.cs), fcmp (math.cmp.une, arm.cc.ne),</div>
 <div class="line">    fcmp2 (math.cmp.ne, arm.cc.mi, arm.cc.gt), fcmp2 (math.cmp.ue, arm.cc.eq, arm.cc.vs));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
 Selects, Loads, and Stores</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fselect {pe: «2; Nat»} (x y: math.F pe, c: Bool):                           (x, y)#c            =&gt; arm.fcsel.ne (arm.cmp (c, 0_2), x, y);</div>
-<div class="line">rule fload   {pe: «2; Nat»} (m: mem.M 0, p: I64):               mach.load (math.F pe) (m, p) =&gt; arm.fload pe (m, p);</div>
-<div class="line">rule fstore  {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe): mach.store (m, p, x)         =&gt; arm.fstore (m, p, x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
+<div class="line">rule fload         {pe: «2; Nat»} (m: mem.M 0, p: I64):                         mach.load (math.F pe) (m, p)                                               =&gt; arm.fload pe (m, mach.addr (0I64, p));</div>
+<div class="line">rule fload_disp    {pe: «2; Nat»} (k: Nat, m: mem.M 0, p c: I64):               mach.load (math.F pe) (m, core.wrap.add k (p, c)) when arm.disp (math.F pe, c) =&gt; arm.fload pe (m, mach.addr (c, p));</div>
+<div class="line">rule fload_index   {pe: «2; Nat»} (k: Nat, m: mem.M 0, p i: I64):               mach.load (math.F pe) (m, core.wrap.add k (p, i))                          =&gt; arm.fload pe (m, mach.index (mach.addr (0I64, p)) (i, mach.scale_1));</div>
+<div class="line">rule fload_scaled  (pe: «2; Nat», op: Wrap, f: I64, sc: I2) (k n: Nat, m: mem.M 0, p i: I64): mach.load (math.F pe) (m, core.wrap.add k (p, op n (i, f))) =&gt; arm.fload pe (m, mach.index (mach.addr (0I64, p)) (i, sc));</div>
+<div class="line">rule fstore        {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe):           mach.store (m, p, x)                                                       =&gt; arm.fstore (m, mach.addr (0I64, p), x);</div>
+<div class="line">rule fstore_disp   {pe: «2; Nat»} (k: Nat, m: mem.M 0, p c: I64, x: math.F pe): mach.store (m, core.wrap.add k (p, c), x) when arm.disp (math.F pe, c)     =&gt; arm.fstore (m, mach.addr (c, p), x);</div>
+<div class="line">rule fstore_index  {pe: «2; Nat»} (k: Nat, m: mem.M 0, p i: I64, x: math.F pe): mach.store (m, core.wrap.add k (p, i), x)                                  =&gt; arm.fstore (m, mach.index (mach.addr (0I64, p)) (i, mach.scale_1), x);</div>
+<div class="line">rule fstore_scaled (pe: «2; Nat», op: Wrap, f: I64, sc: I2) (k n: Nat, m: mem.M 0, p i: I64, x: math.F pe): mach.store (m, core.wrap.add k (p, op n (i, f)), x) =&gt; arm.fstore (m, mach.index (mach.addr (0I64, p)) (i, sc), x);</div>
+<div class="line">lam fscaled (pe: «2; Nat», f sh: I64, sc: I2) = (</div>
+<div class="line">    fload_scaled (pe, core.wrap.mul, f, sc), fload_scaled (pe, core.wrap.shl, sh, sc),</div>
+<div class="line">    fstore_scaled (pe, core.wrap.mul, f, sc), fstore_scaled (pe, core.wrap.shl, sh, sc));</div>
+<div class="line">anx let addresses = (</div>
+<div class="line">    scaled (i16, 2I64, 1I64, mach.scale_2), scaled (i32, 4I64, 2I64, mach.scale_4), scaled (i64, 8I64, 3I64, mach.scale_8),</div>
+<div class="line">    fscaled (math.f32, 4I64, 2I64, mach.scale_4), fscaled (math.f64, 8I64, 3I64, mach.scale_8));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
 Conversions</h3>
 <p>The integer size is a family parameter, since neither side determines it. <span class="tt">f2f</span> takes both formats explicitly and only has the two mixed pairs, since a float of the same format converts to itself.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule s2f (s: Nat) {pe: «2; Nat»} (x: Idx s):              math.conv.s2f pe x  =&gt; arm.i2f s pe x;</div>
@@ -298,22 +437,23 @@ Conversions</h3>
 <div class="line">    f2f (math.f32, math.f64), f2f (math.f64, math.f32));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>A float literal becomes a register with <span class="tt">fmov</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fmov {pe: «2; Nat»} (x: math.F pe): x when mach.lit x =&gt; arm.fmov x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
 Non-Terminals</h2>
-<p>A literal stays a literal operand; the emitter puts it into a register where the encoding has no immediate. A register becomes a <span class="tt">Zx</span> by <span class="tt">zero</span>, which folds a literal, and a <span class="tt">Zx</span> a register for free.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule mov (x: I64): x when mach.lit x =&gt; x;</div>
+<p>A literal becomes a register or a <span class="tt">Zx</span> by <span class="tt">mov</span>, a register a <span class="tt">Zx</span> by <span class="tt">zero</span>, and a <span class="tt">Zx</span> a register for free.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule mov  (x: I64): x when mach.lit x =&gt; arm.mov x;</div>
+<div class="line">rule movz (x: I64): x when mach.lit x =&gt; zx (arm.mov x);</div>
 <div class="line">rule zero (s: Nat) (x: Idx s): x =&gt; zx (arm.zero x);</div>
 <div class="line">rule unzx (s: Nat) (x: Idx s): zx x =&gt; x;</div>
 <div class="line">anx let nonterminals = (zero i8, unzx i8);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md270"></a>
 Instances</h1>
 <p>The values of a family's <span class="tt">{s: Nat}</span>: the register sizes that <span class="tt">mach.legalize</span> leaves.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let sizes = (i1, i8, i16, i32, i64);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>The values of a family's <span class="tt">{pe: «2; Nat»}</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let formats = (math.f32, math.f64);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md271"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md272"></a>
 gen</h2>
 <p>Writes the closed rules of this plugin as C++ matchers and builders (<a class="el" href="namespacemim_1_1plug_1_1arm_1_1rules.html">mim::plug::arm::rules</a>) to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm_isel:o=&lt;file&gt;</span>, or to stdout.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm gen: compile.Phase;</div>

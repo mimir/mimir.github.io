@@ -9,7 +9,7 @@ var searchData=
   ['device_5fspecific_5fphases_6',['device_specific_phases',['../namespacemim_1_1plug_1_1gpu.html#aa8ea6bc2c8bfe7e57a6d999581964d23',1,'mim::plug::gpu']]],
   ['diff_7',['diff',['../namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c',1,'mim::plug::autodiff::diff'],['../namespacemim_1_1plug_1_1vec.html#a68695f6b46e539a5d6e8b4c66a3a3350',1,'mim::plug::vec::diff']]],
   ['disj_8',['disj',['../namespacemim_1_1plug_1_1regex.html#a6e3699bb5e45f2a320d66b1943d9a5b3',1,'mim::plug::regex']]],
-  ['disp_9',['disp',['../namespacemim_1_1plug_1_1x86__isel.html#af2782ecfdd5e3e28ece9f66a83269f3d',1,'mim::plug::x86_isel']]],
+  ['disp_9',['disp',['../namespacemim_1_1plug_1_1arm.html#a00d8833642a1541991660903dc626f72',1,'mim::plug::arm::disp'],['../namespacemim_1_1plug_1_1x86__isel.html#af2782ecfdd5e3e28ece9f66a83269f3d',1,'mim::plug::x86_isel::disp']]],
   ['dispatch_5fnormalize_10',['dispatch_normalize',['../namespacemim_1_1plug_1_1compile.html#a610012c2ff076cb9548f22df32c88310',1,'mim::plug::compile']]],
   ['div_11',['div',['../namespacemim_1_1plug_1_1core.html#af5e15c494725bac5555065a3fd8ed680',1,'mim::plug::core::div'],['../namespacemim_1_1plug_1_1x86.html#ae451ad08c8366475420091218ecce18e',1,'mim::plug::x86::div'],['../namespacemim_1_1plug_1_1x86__isel.html#a74e7b0d62fb0efb7f8fe6af958bad68f',1,'mim::plug::x86_isel::div']]],
   ['division_12',['division',['../namespacemim_1_1plug_1_1arm__isel.html#ae2781610f98e9538edf3aaac2eaf9270',1,'mim::plug::arm_isel::division'],['../namespacemim_1_1plug_1_1x86__isel.html#a2b57ce2fd7078bf4e9afd9c69019cd0f',1,'mim::plug::x86_isel::division']]],

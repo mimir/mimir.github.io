@@ -173,12 +173,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_2facts_8h
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;fe/span.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">mim/util/types.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for facts.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="mach_2facts_8h__incl.svg" width="416" height="207"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="mach_2facts_8h__incl.svg" width="100%" height="455"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -194,6 +197,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Facts"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a backend's <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> states about one of its instructions, keyed by the base of its axiom.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AFixed" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AFixed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1Fixed.html">mim::plug::mach::Fixed</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An operand or result of an instruction in a given register, or a register that it clobbers.  <a href="structmim_1_1plug_1_1mach_1_1Fixed.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AOpcodes" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AOpcodes"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">mim::plug::mach::Opcodes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LLVM opcodes that a backend's emit prints for an instruction in one form, for a register width of 8, 16, 32, and 64 bits; empty for none, and <span class="tt">+</span> joins a sequence.  <a href="structmim_1_1plug_1_1mach_1_1Opcodes.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -204,8 +209,10 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8c1efedba901e62284a21414825cfb6a" id="r_a8c1efedba901e62284a21414825cfb6a"><td class="memItemLeft">const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a8c1efedba901e62284a21414825cfb6a">mim::plug::mach::lookup</a> (std::span&lt; const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> &gt; facts, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base)</td></tr>
-<tr class="memdesc:a8c1efedba901e62284a21414825cfb6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts" title="What a backend&#39;s .mim states about one of its instructions, keyed by the base of its axiom.">Facts</a> of <code class="param">base</code> in <code class="param">facts</code>, which are sorted by base.  <br /></td></tr>
+<tr class="memitem:ae2a83c8cd53c4ea8e6c7914f777a206f" id="r_ae2a83c8cd53c4ea8e6c7914f777a206f"><td class="memItemLeft">const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2a83c8cd53c4ea8e6c7914f777a206f">mim::plug::mach::lookup</a> (fe::View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> &gt; facts, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base)</td></tr>
+<tr class="memdesc:ae2a83c8cd53c4ea8e6c7914f777a206f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts" title="What a backend&#39;s .mim states about one of its instructions, keyed by the base of its axiom.">Facts</a> of <code class="param">base</code> in <code class="param">facts</code>, which are sorted by base.  <br /></td></tr>
+<tr class="memitem:a71112fbb5b828547e3f5eb59cfa8d443" id="r_a71112fbb5b828547e3f5eb59cfa8d443"><td class="memItemLeft">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a71112fbb5b828547e3f5eb59cfa8d443">mim::plug::mach::lookup</a> (fe::View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> &gt; opcodes, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base, std::string_view form)</td></tr>
+<tr class="memdesc:a71112fbb5b828547e3f5eb59cfa8d443"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html" title="The LLVM opcodes that a backend&#39;s emit prints for an instruction in one form, for a register width of...">Opcodes</a> of <code class="param">base</code> in the form <code class="param">form</code> in <code class="param">opcodes</code>, which are sorted by base.  <br /></td></tr>
 </table>
 <hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
 <a name="structmim_1_1plug_1_1mach_1_1Facts" id="structmim_1_1plug_1_1mach_1_1Facts"></a>
@@ -222,7 +229,7 @@ Functions</h2></td></tr>
 <div class="textblock"><p>What a backend's <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> states about one of its instructions, keyed by the base of its axiom. </p>
 <p><span class="tt">&lt;isel&gt;.gen</span> writes them to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;isel&gt;:facts=&lt;file&gt;</span>; an instruction without an entry has none of these facts. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2facts_8h_source.html#l00012">12</a> of file <a class="el" href="mach_2facts_8h_source.html">facts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2facts_8h_source.html#l00016">16</a> of file <a class="el" href="mach_2facts_8h_source.html">facts.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">

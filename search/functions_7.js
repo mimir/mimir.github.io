@@ -17,5 +17,6 @@ var searchData=
   ['holeexpr_14',['HoleExpr',['../classmim_1_1ast_1_1HoleExpr.html#af222f6ce623acf0004bf17ca86d59048',1,'mim::ast::HoleExpr']]],
   ['hook_15',['hook',['../classmim_1_1Phase.html#a19df66aeb259f2d7208c70f4484ab7c3',1,'mim::Phase::hook()'],['../namespacemim_1_1plug_1_1mach.html#ae11c44d2b79dd859ec603b22045de96b',1,'mim::plug::mach::hook(Flags2Phases &amp;phases)']]],
   ['hook_5fisel_16',['hook_isel',['../namespacemim_1_1plug_1_1mach.html#a15386307c876725dc07a01237f120f95',1,'mim::plug::mach']]],
-  ['hostemitter_17',['HostEmitter',['../classmim_1_1plug_1_1nvptx_1_1HostEmitter.html#a6f733fc7f77c9a943b3e466e8e346622',1,'mim::plug::nvptx::HostEmitter']]]
+  ['host_5farch_17',['host_arch',['../classmim_1_1plug_1_1arm_1_1Target.html#a1e54977c6f261882c57759eed29a78e7',1,'mim::plug::arm::Target::host_arch()'],['../classmim_1_1plug_1_1mach_1_1Target.html#a04d0e60579decff3c2f10818ea8e7d5a',1,'mim::plug::mach::Target::host_arch()'],['../classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d',1,'mim::plug::x86::Target::host_arch()']]],
+  ['hostemitter_18',['HostEmitter',['../classmim_1_1plug_1_1nvptx_1_1HostEmitter.html#a6f733fc7f77c9a943b3e466e8e346622',1,'mim::plug::nvptx::HostEmitter']]]
 ];

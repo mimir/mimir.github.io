@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['base_0',['Base',['../namespacemim_1_1plug_1_1x86.html#a4a2ab74b08b07be244acc6ce0a6fbf78',1,'mim::plug::x86']]],
+  ['base_0',['Base',['../namespacemim_1_1plug_1_1mach.html#a0c2fc5be2376bcc657c21dabd20682fc',1,'mim::plug::mach']]],
   ['base_1',['base',['../namespacemim_1_1plug_1_1x86__isel.html#aaa37bc8b0fe3d78a1de489b5520d8680',1,'mim::plug::x86_isel']]],
   ['base_5findex_2',['base_index',['../namespacemim_1_1plug_1_1x86__isel.html#ad7962ad51b1f630714c974340830bf33',1,'mim::plug::x86_isel']]],
   ['beta_5fred_3',['beta_red',['../namespacemim_1_1plug_1_1compile.html#a36a75ed736ce27bb0b518b579b2d6b8f',1,'mim::plug::compile']]],
