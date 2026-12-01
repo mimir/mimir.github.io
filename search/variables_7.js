@@ -1,8 +1,7 @@
 var searchData=
 [
-  ['hash_0',['hash',['../structmim_1_1Version.html#ad55a606c31997f99b7696d0142b05597',1,'mim::Version']]],
-  ['host_1',['host',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a071f535f6fe71fc92d3b910c39539813',1,'mim::plug::gpu::phase::LowerMapReduce::Call::In']]],
-  ['host_5fidx_2',['host_idx',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a889b14ff8df2758f0e121a4eaa327e6a',1,'mim::plug::gpu::phase::LowerMapReduce::Call::In']]],
-  ['host_5freaders_3',['host_readers',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#affe194684db04ee997ddae4e48ffa05b',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
-  ['hosts_4',['hosts',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#aae021c142c4b0bc338bedeae691faf2e',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]]
+  ['global_0',['global',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a1cc87232e695e85ea664c902157f60f0',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
+  ['global_5fplugin_1',['Global_Plugin',['../structmim_1_1Annex.html#a3448571d44e72d9078aa9ea5e8e7c0c6',1,'mim::Annex']]],
+  ['gone_2',['Gone',['../classmim_1_1Sieve.html#aa7aa4c594865cac1864c249963570aeb',1,'mim::Sieve']]],
+  ['graph_3',['graph',['../namespacepbqp.html#a80fc9d1d4a84f7c041f0eda6afcf6141',1,'pbqp::Instance']]]
 ];

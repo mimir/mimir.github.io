@@ -1,9 +1,8 @@
 var searchData=
 [
-  ['vars_5fbit_0',['Vars_Bit',['../classmim_1_1Proxy.html#af9bad66ae0c9587ba8df91234a923389',1,'mim::Proxy']]],
-  ['vars_5fdecls_5f_1',['vars_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aaff1b1d0552221ddf170ccd92af7bd9a',1,'mim::plug::ll::Emitter']]],
-  ['vec_5fwidths_2',['Vec_widths',['../namespacemim_1_1plug_1_1tensor.html#aa3fb21f154d67eab24d1b1f6bb776469',1,'mim::plug::tensor']]],
-  ['version_3',['version',['../structmim_1_1Plugin.html#af99e681bd393606bb50411b319fce251',1,'mim::Plugin']]],
-  ['version_5fre_4',['VERSION_RE',['../namespacedeploy.html#a8efe508dabbcec7740b35e2cc8cc6328',1,'deploy']]],
-  ['vis_5',['vis',['../namespacemim_1_1ast.html#a0c989d12411538968bbc979f1a81974f',1,'mim::ast::Bind::vis'],['../structmim_1_1ast_1_1Mods.html#a9983e832e725ad574dfac134a70e9af4',1,'mim::ast::Mods::vis']]]
+  ['unroll_0',['unroll',['../structmim_1_1plug_1_1btensor_1_1Sched__field.html#a176f4fe234dce9d2407cc61c43cebaed',1,'mim::plug::btensor::Sched_field']]],
+  ['uploaded_1',['uploaded',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a6a8241e0e31b6c257f3a36fda9d3af38',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
+  ['used_2',['used',['../structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html#a18b32b6c5d5962da8d5f1d584e2590ba',1,'mim::plug::mach::rules::Chains']]],
+  ['uses_3',['uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51',1,'mim::plug::mach::Liveness::Block::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a9502d87e7ff97fc34a3b3f9680a254a7',1,'mim::plug::mach::rules::Matcher::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#ad17ca100fad0ce1d5987f0cddb94bbcd',1,'mim::plug::mach::rules::Table::uses']]],
+  ['uses_5flibdevice_4',['uses_libdevice',['../namespacemim_1_1plug_1_1nvptx.html#a5d48390321b1ab2b012cfbbd3023bb1a',1,'mim::plug::nvptx::DeviceEmitFlags']]]
 ];

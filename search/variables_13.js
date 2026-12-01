@@ -1,7 +1,27 @@
 var searchData=
 [
-  ['uploaded_0',['uploaded',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a6a8241e0e31b6c257f3a36fda9d3af38',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
-  ['used_1',['used',['../structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html#a18b32b6c5d5962da8d5f1d584e2590ba',1,'mim::plug::mach::rules::Chains']]],
-  ['uses_2',['uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51',1,'mim::plug::mach::Liveness::Block::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a9502d87e7ff97fc34a3b3f9680a254a7',1,'mim::plug::mach::rules::Matcher::uses'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#ad17ca100fad0ce1d5987f0cddb94bbcd',1,'mim::plug::mach::rules::Table::uses']]],
-  ['uses_5flibdevice_3',['uses_libdevice',['../namespacemim_1_1plug_1_1nvptx.html#a5d48390321b1ab2b012cfbbd3023bb1a',1,'mim::plug::nvptx::DeviceEmitFlags']]]
+  ['t_0',['T',['../structmim_1_1plug_1_1tensor_1_1TensorType.html#af904bbdb307a171ffaa1d51fc10c53fc',1,'mim::plug::tensor::TensorType::T'],['../namespacemim_1_1plug_1_1tensor.html#a301293d412fd1a577a530753e71be473',1,'mim::plug::tensor::PureRead::T'],['../structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a0cb90be518233faa394c58da312f05a4',1,'mim::plug::tensor::phase::Slots::T'],['../structmim_1_1plug_1_1btensor_1_1Ring__field.html#a7a071bb1029a5d2422bec32991c51634',1,'mim::plug::btensor::Ring_field::T'],['../structmim_1_1plug_1_1ord_1_1Key__field.html#a1d6dc64cf0a4dd3b820213fb5efdac12',1,'mim::plug::ord::Key_field::T']]],
+  ['t_1',['t',['../namespacemim_1_1plug_1_1tensor_1_1phase.html#a46ef6d36c29e32da192239bbf534da6d',1,'mim::plug::tensor::phase::Split::t'],['../namespacemim_1_1plug_1_1tensor_1_1phase.html#a94dd1c70a3b846b28c8818072d26b4e1',1,'mim::plug::tensor::phase::Leaf::t']]],
+  ['tab_2',['tab',['../classmim_1_1plug_1_1ll_1_1Emitter.html#afb5d02a8fbb593878af423a560764730',1,'mim::plug::ll::Emitter::tab'],['../structmim_1_1ast_1_1S.html#a54fab320707ca39f7305431cb6c051d4',1,'mim::ast::S::tab'],['../structmim_1_1ast_1_1R.html#a1863b6de85ea7cd8147613900f6e07ad',1,'mim::ast::R::tab']]],
+  ['table_3',['table',['../namespacemim_1_1plug_1_1arm_1_1rules.html#a69f9c9b1e597fc1fcc376fa81de34222',1,'mim::plug::arm::rules::table'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#ab1025498a9e1e3e8e86a169287ae4436',1,'mim::plug::x86::rules::table']]],
+  ['tag_4',['tag',['../classmim_1_1Driver_1_1Imports.html#a77a6d63d306c0c9891b6d4dab3db83f7',1,'mim::Driver::Imports::Entry::tag'],['../structmim_1_1ast_1_1AnnexInfo.html#a76484548df15c4d70fc544f2162e5f0d',1,'mim::ast::AnnexInfo::[struct].sym::tag'],['../structmim_1_1ast_1_1AnnexInfo.html#af05517c7ddb899fbd9902fa54ee1f8f8',1,'mim::ast::AnnexInfo::[struct].id::tag']]],
+  ['tail_5',['tail',['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a92ad92cd668444e825e67d8bc53e9b21',1,'mim::plug::mem::EscapeAnalysis::Chain']]],
+  ['target_6',['target',['../structmim_1_1Plugin.html#a1554b019d07a395552c195de8a50ae0b',1,'mim::Plugin']]],
+  ['targets_7',['targets',['../classmim_1_1plug_1_1mach_1_1Liveness.html#aa6733e8b17a88c4df63d17c263cb2cf0',1,'mim::plug::mach::Liveness::Block::targets'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#aac32780aabe3e83876e0b93d05a4ebf7',1,'mim::plug::mem::EscapeAnalysis::Chain::targets']]],
+  ['term_5fuses_8',['term_uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a98626876b9eeff9628c3fcfe2dbb3dfe',1,'mim::plug::mach::Liveness::Block']]],
+  ['through_9',['through',['../namespacemim_1_1plug_1_1mach.html#aff383e469866f7fb11cdd396e8a1b670',1,'mim::plug::mach::Cover']]],
+  ['tied_10',['tied',['../namespacemim_1_1plug_1_1mach_1_1rules.html#abb7c96c3e6be717cf582371cf3d0a92a',1,'mim::plug::mach::rules::Rewrite::tied'],['../namespacemim_1_1plug_1_1mach.html#a8f3db36f09ea1478c54d4a61977f3f9b',1,'mim::plug::mach::Constraint::tied']]],
+  ['tis_11',['Tis',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a62ae318454b1a06f1584285e5f2177fd',1,'mim::plug::btensor::MapRedPost']]],
+  ['to_12',['To',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a500adc5f9fac980254e50c73eb7764b4',1,'mim::plug::btensor::MapRedPost']]],
+  ['to_13',['to',['../namespacemim_1_1plug_1_1mach_1_1rules.html#aa1cd14bcade58e7fe9b6c2e8a4988a65',1,'mim::plug::mach::rules::Conversion']]],
+  ['tp_14',['Tp',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a9b2a9951f9471d75035bd83f5f15b4fa',1,'mim::plug::btensor::MapRedPost']]],
+  ['tps_15',['Tps',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a745050b282b7cc3c61ddb6fabada1d7d',1,'mim::plug::btensor::MapRedPost']]],
+  ['trace_5fgids_16',['trace_gids',['../structmim_1_1Flags.html#a6751eae1d81d212268261fecba66fa6a',1,'mim::Flags']]],
+  ['trip_5f_17',['trip_',['../classmim_1_1Def.html#a24712467bea03b1120d3c69c1ad02916',1,'mim::Def']]],
+  ['trip_5fend_18',['Trip_End',['../classmim_1_1Axm.html#acc0ce530cead2cf2565961ac2c1b8ffd',1,'mim::Axm']]],
+  ['tsched_19',['TSched',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a38c6de1142387ae532b00e6039199a5c',1,'mim::plug::btensor::MapRedPost']]],
+  ['type_20',['Type',['../classmim_1_1Use.html#a8da7b797895206c14c2f3e25f828f944',1,'mim::Use']]],
+  ['type_21',['type',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a972446bb7db0603f79de9547bd5b18c9',1,'mim::plug::mach::rules::Rewrite']]],
+  ['type_5fdecls_5f_22',['type_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ae8113f780ec9bcf7062e75de81e85879',1,'mim::plug::ll::Emitter']]],
+  ['types_5f_23',['types_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a5242954a852500c0eb2b08d6e4f06cb3',1,'mim::plug::ll::Emitter']]]
 ];

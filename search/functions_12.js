@@ -54,7 +54,7 @@ var searchData=
   ['singleerasure_51',['SingleErasure',['../classmim_1_1SingleErasure.html#ac77051f84d2cf2c225a550dcbc08c396',1,'mim::SingleErasure::SingleErasure(World &amp;world, std::string name)'],['../classmim_1_1SingleErasure.html#a0ea1dff7b37f6f933b153db649492222',1,'mim::SingleErasure::SingleErasure(World &amp;world, flags_t annex)']]],
   ['singleexpr_52',['SingleExpr',['../classmim_1_1ast_1_1SingleExpr.html#a6fd81dcd2492a2cd9e3f796a26576086',1,'mim::ast::SingleExpr']]],
   ['size_53',['size',['../classmim_1_1World_1_1Externals.html#a65175ec05cf7532abdd80e225ba6f4f7',1,'mim::World::Externals::size()'],['../classmim_1_1World_1_1Annexes.html#a72e019414dcca26b5c4674ce4734bddb',1,'mim::World::Annexes::size()'],['../classpbqp_1_1BasicMatrix.html#a0172e7933b3c35da847eff4080f1845f',1,'pbqp::BasicMatrix::size()']]],
-  ['size2bitwidth_54',['size2bitwidth',['../classmim_1_1Idx.html#a445658b6d8a1922d7fc9fb33235417ff',1,'mim::Idx::size2bitwidth(nat_t n)'],['../classmim_1_1Idx.html#ab8182351fd6c29d58a52735c8357cef1',1,'mim::Idx::size2bitwidth(const Def *size)']]],
+  ['size2bitwidth_54',['size2bitwidth',['../classmim_1_1Idx.html#a57d7916e05a1f413a115f57c5bf1bfb5',1,'mim::Idx::size2bitwidth(nat_t n)'],['../classmim_1_1Idx.html#af6c980cbc514c1c3e321dc165955c6cf',1,'mim::Idx::size2bitwidth(const Def *size)']]],
   ['skip_5fenv_55',['skip_env',['../namespacemim_1_1plug_1_1clos.html#aba47885b5f553af0dacae464a463675b',1,'mim::plug::clos']]],
   ['slice_56',['slice',['../classmim_1_1Shape.html#ab16434def629eb5f009b3aa6fce0084e',1,'mim::Shape']]],
   ['slot_5faddr_57',['slot_addr',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a712f498ad593bd7d273026f3dc74a7b7',1,'mim::plug::mach::Emitter']]],

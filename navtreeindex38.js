@@ -1,5 +1,7 @@
 var NAVTREEINDEX38 =
 {
+"namespacepbqp.html#a0ff1c7b734ad39dbc70940dc09c48f8c":[2,0,5,13],
+"namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722":[5,0,3,2,3,0,0],
 "namespacepbqp.html#a16ba793e93380acdaae0a61da5af0eba":[2,0,5,8],
 "namespacepbqp.html#a1d243c658769a1071be899e50b6fb3bc":[5,0,3,2,3,0,5],
 "namespacepbqp.html#a2a48696ca348b2237111fcffd9aaa912":[5,0,3,2,3,0,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX38 =
 "sink__args_8h.html":[5,0,3,1,2,15,0,4],
 "sink__args_8h_source.html":[5,0,3,1,2,15,0,4],
 "solver_8cpp.html":[5,0,4,2,3],
-"solver_8cpp.html#ab3d4fe2d0565e3b25fe3b86ce09d8ef1":[5,0,4,2,3,0],
-"solver_8cpp_source.html":[5,0,4,2,3],
-"solver_8h.html":[5,0,3,2,3]
+"solver_8cpp.html#ab3d4fe2d0565e3b25fe3b86ce09d8ef1":[5,0,4,2,3,0]
 };

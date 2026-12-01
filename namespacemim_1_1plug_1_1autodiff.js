@@ -1,19 +1,19 @@
 var namespacemim_1_1plug_1_1autodiff =
 [
     [ "phase", "namespacemim_1_1plug_1_1autodiff_1_1phase.html", "namespacemim_1_1plug_1_1autodiff_1_1phase" ],
-    [ "AD", "namespacemim_1_1plug_1_1autodiff.html#ad4255585ac73ccd9e621fd1ccf342064", null ],
-    [ "ad", "namespacemim_1_1plug_1_1autodiff.html#afb5a3e7eb156faf3bf02f211e7ad22ed", null ],
-    [ "add", "namespacemim_1_1plug_1_1autodiff.html#adec076a151d709a29626cbe2a3c20337", null ],
-    [ "diff", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2", [
-      [ "core_icmp_xYgLE", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2a3e1c7c0cb0758565df59b2b4acf8d6ff", null ],
-      [ "core_wrap_add", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2a48f6bbd0b74b75043761bdd3c24bce20", null ],
-      [ "core_wrap_mul", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2abd92a780b9468178527f7bc8c1260c99", null ]
+    [ "AD", "namespacemim_1_1plug_1_1autodiff.html#a35268a47937ceb48c5f9dc91349d8bd5", null ],
+    [ "ad", "namespacemim_1_1plug_1_1autodiff.html#adc3d9a9191574a1eca80e1d3519727b1", null ],
+    [ "add", "namespacemim_1_1plug_1_1autodiff.html#a021210405c204c2f9eaa46ebae8036a4", null ],
+    [ "diff", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c", [
+      [ "core_icmp_xYgLE", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca3e1c7c0cb0758565df59b2b4acf8d6ff", null ],
+      [ "core_wrap_add", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca48f6bbd0b74b75043761bdd3c24bce20", null ],
+      [ "core_wrap_mul", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89cabd92a780b9468178527f7bc8c1260c99", null ]
     ] ],
-    [ "eval", "namespacemim_1_1plug_1_1autodiff.html#adf94367a8aeb140540cb64f07e46fcf8", null ],
-    [ "sum", "namespacemim_1_1plug_1_1autodiff.html#a27536fa48373a84728e55704e659a420", null ],
-    [ "Tangent", "namespacemim_1_1plug_1_1autodiff.html#a731a934813e6197c347e831cb312acda", null ],
-    [ "zero", "namespacemim_1_1plug_1_1autodiff.html#a1e3297839dced2ccc616d130b6404148", null ],
-    [ "zero_repl", "namespacemim_1_1plug_1_1autodiff.html#a12e6386bac07e09fa61550bfa5631b9d", null ],
+    [ "eval", "namespacemim_1_1plug_1_1autodiff.html#ac51316aed17bb737f395b2054c16e4f6", null ],
+    [ "sum", "namespacemim_1_1plug_1_1autodiff.html#a2237dd1b65d8d48ac5466a8782dfe1e7", null ],
+    [ "Tangent", "namespacemim_1_1plug_1_1autodiff.html#adeadbdeabda3de0330708bf6e751fcef", null ],
+    [ "zero", "namespacemim_1_1plug_1_1autodiff.html#a046f97af9f8a6d824224d91283f3837a", null ],
+    [ "zero_repl", "namespacemim_1_1plug_1_1autodiff.html#a85d05e2cf557fabc84be53bc2fe97af5", null ],
     [ "autodiff_type_fun", "namespacemim_1_1plug_1_1autodiff.html#a589f0358511f85fee02a5e10db63a5b7", null ],
     [ "autodiff_type_fun_pi", "namespacemim_1_1plug_1_1autodiff.html#a0147856a9a811ec390d08298087df30e", null ],
     [ "id_pullback", "namespacemim_1_1plug_1_1autodiff.html#a968c053d85aa0d5c782ca7bacb51e727", null ],

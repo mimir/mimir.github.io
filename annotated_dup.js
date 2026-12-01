@@ -97,8 +97,8 @@ var annotated_dup =
             [ "LowerMapReduce", "classmim_1_1plug_1_1btensor_1_1phase_1_1LowerMapReduce.html", "classmim_1_1plug_1_1btensor_1_1phase_1_1LowerMapReduce" ]
           ] ],
           [ "MapRedPost", "structmim_1_1plug_1_1btensor_1_1MapRedPost.html", "structmim_1_1plug_1_1btensor_1_1MapRedPost" ],
-          [ "Ring_field", "structmim_1_1plug_1_1btensor_1_1Ring__field.html", null ],
-          [ "Sched_field", "structmim_1_1plug_1_1btensor_1_1Sched__field.html", null ]
+          [ "Ring_field", "structmim_1_1plug_1_1btensor_1_1Ring__field.html", "structmim_1_1plug_1_1btensor_1_1Ring__field" ],
+          [ "Sched_field", "structmim_1_1plug_1_1btensor_1_1Sched__field.html", "structmim_1_1plug_1_1btensor_1_1Sched__field" ]
         ] ],
         [ "buffer", "namespacemim_1_1plug_1_1buffer.html", [
           [ "LowerPtr", "classmim_1_1plug_1_1buffer_1_1LowerPtr.html", "classmim_1_1plug_1_1buffer_1_1LowerPtr" ]
@@ -196,10 +196,10 @@ var annotated_dup =
           [ "HostEmitter", "classmim_1_1plug_1_1nvptx_1_1HostEmitter.html", "classmim_1_1plug_1_1nvptx_1_1HostEmitter" ]
         ] ],
         [ "option", "namespacemim_1_1plug_1_1option.html", [
-          [ "Opt_ctor", "structmim_1_1plug_1_1option_1_1Opt__ctor.html", null ]
+          [ "Opt_ctor", "structmim_1_1plug_1_1option_1_1Opt__ctor.html", "structmim_1_1plug_1_1option_1_1Opt__ctor" ]
         ] ],
         [ "ord", "namespacemim_1_1plug_1_1ord.html", [
-          [ "Key_field", "structmim_1_1plug_1_1ord_1_1Key__field.html", null ]
+          [ "Key_field", "structmim_1_1plug_1_1ord_1_1Key__field.html", "structmim_1_1plug_1_1ord_1_1Key__field" ]
         ] ],
         [ "regex", "namespacemim_1_1plug_1_1regex.html", [
           [ "app_range", "structmim_1_1plug_1_1regex_1_1app__range.html", "structmim_1_1plug_1_1regex_1_1app__range" ],

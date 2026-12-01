@@ -1,31 +1,31 @@
 var refly_2autogen_8h =
 [
     [ "MIM_refly_NORMALIZER_IMPL", "refly_2autogen_8h.html#a11dc8b1207b37282b6f36efbbd75dc15", null ],
-    [ "mim::plug::refly::alpha", "namespacemim_1_1plug_1_1refly.html#a5c9630531d3975dc4e1a8d38f7b66838", [
-      [ "mim::plug::refly::alpha::ne", "namespacemim_1_1plug_1_1refly.html#a5c9630531d3975dc4e1a8d38f7b66838ad4f917633649a3c47c7ab917fa990146", null ],
-      [ "mim::plug::refly::alpha::e", "namespacemim_1_1plug_1_1refly.html#a5c9630531d3975dc4e1a8d38f7b66838ae1671797c52e15f763380b45e841ec32", null ]
+    [ "mim::plug::refly::alpha", "namespacemim_1_1plug_1_1refly.html#a865c7cc284e3afdb801eb92ff9e844ab", [
+      [ "mim::plug::refly::alpha::ne", "namespacemim_1_1plug_1_1refly.html#a865c7cc284e3afdb801eb92ff9e844abad4f917633649a3c47c7ab917fa990146", null ],
+      [ "mim::plug::refly::alpha::e", "namespacemim_1_1plug_1_1refly.html#a865c7cc284e3afdb801eb92ff9e844abae1671797c52e15f763380b45e841ec32", null ]
     ] ],
-    [ "mim::plug::refly::check", "namespacemim_1_1plug_1_1refly.html#ad1ff0c022f81a11c0fad8b96314d2a9d", null ],
-    [ "mim::plug::refly::check_bot", "namespacemim_1_1plug_1_1refly.html#ae126de749f0ee7091b07962d66cf99af", null ],
-    [ "mim::plug::refly::Code", "namespacemim_1_1plug_1_1refly.html#ac24c63c923883ed7d3fd7cf83a5ba6e0", null ],
-    [ "mim::plug::refly::dbg", "namespacemim_1_1plug_1_1refly.html#aaf6f455a242be2827c385e6fa9648c65", [
-      [ "mim::plug::refly::dbg::tmp", "namespacemim_1_1plug_1_1refly.html#aaf6f455a242be2827c385e6fa9648c65afa816edb83e95bf0c8da580bdfd491ef", null ],
-      [ "mim::plug::refly::dbg::perm", "namespacemim_1_1plug_1_1refly.html#aaf6f455a242be2827c385e6fa9648c65aca659200663cf654dc4410ed494451ee", null ]
+    [ "mim::plug::refly::check", "namespacemim_1_1plug_1_1refly.html#ae6171906665999a380cde464a2a25282", null ],
+    [ "mim::plug::refly::check_bot", "namespacemim_1_1plug_1_1refly.html#a64de144f672298acb64e79e442f0e920", null ],
+    [ "mim::plug::refly::Code", "namespacemim_1_1plug_1_1refly.html#abc852851eaed51930fae5f069816bff3", null ],
+    [ "mim::plug::refly::dbg", "namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076", [
+      [ "mim::plug::refly::dbg::tmp", "namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076afa816edb83e95bf0c8da580bdfd491ef", null ],
+      [ "mim::plug::refly::dbg::perm", "namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076aca659200663cf654dc4410ed494451ee", null ]
     ] ],
-    [ "mim::plug::refly::debug", "namespacemim_1_1plug_1_1refly.html#acdf0aa3a0beb8ab1cff0ce3017ac4973", null ],
-    [ "mim::plug::refly::error", "namespacemim_1_1plug_1_1refly.html#a4fcbc03e42bd8c41c1e524e747d3e5ed", null ],
-    [ "mim::plug::refly::gid", "namespacemim_1_1plug_1_1refly.html#a88be063a073d9a29cb463cb2486f9aab", null ],
-    [ "mim::plug::refly::info", "namespacemim_1_1plug_1_1refly.html#aa892e670a3611c79d730ddfe61bea1b8", null ],
-    [ "mim::plug::refly::reflect", "namespacemim_1_1plug_1_1refly.html#aee2261b0b7331b07efb5c1cea91421ae", null ],
-    [ "mim::plug::refly::reify", "namespacemim_1_1plug_1_1refly.html#a7d9a82248335e8645a9d39bb906f230b", null ],
-    [ "mim::plug::refly::remove_dbg_repl", "namespacemim_1_1plug_1_1refly.html#aaa7635b22e58dbea43a404116ff8a640", null ],
-    [ "mim::plug::refly::struc", "namespacemim_1_1plug_1_1refly.html#ae6c4717cdfdd622ee492f7c91e23f39f", [
-      [ "mim::plug::refly::struc::ne", "namespacemim_1_1plug_1_1refly.html#ae6c4717cdfdd622ee492f7c91e23f39fad4f917633649a3c47c7ab917fa990146", null ],
-      [ "mim::plug::refly::struc::e", "namespacemim_1_1plug_1_1refly.html#ae6c4717cdfdd622ee492f7c91e23f39fae1671797c52e15f763380b45e841ec32", null ]
+    [ "mim::plug::refly::debug", "namespacemim_1_1plug_1_1refly.html#a75b58ded0a4d85927f765f3c1b8629c5", null ],
+    [ "mim::plug::refly::error", "namespacemim_1_1plug_1_1refly.html#aac54cf3924f4da0f16d5e3b2b1d15a45", null ],
+    [ "mim::plug::refly::gid", "namespacemim_1_1plug_1_1refly.html#a4ec08057584b89dae68e326abe1cb7ce", null ],
+    [ "mim::plug::refly::info", "namespacemim_1_1plug_1_1refly.html#ab04d1a8186be6116ee36a131e13eb33b", null ],
+    [ "mim::plug::refly::reflect", "namespacemim_1_1plug_1_1refly.html#adcf53978486c128b011cd3effa273984", null ],
+    [ "mim::plug::refly::reify", "namespacemim_1_1plug_1_1refly.html#ab13ef22a5b163ce3bdc2f8c219c57d76", null ],
+    [ "mim::plug::refly::remove_dbg_repl", "namespacemim_1_1plug_1_1refly.html#adbebb5ee28cf4533a665f6e91d6ba2ef", null ],
+    [ "mim::plug::refly::struc", "namespacemim_1_1plug_1_1refly.html#abb2840cf73e780265cc4d2f9ff12cc0d", [
+      [ "mim::plug::refly::struc::ne", "namespacemim_1_1plug_1_1refly.html#abb2840cf73e780265cc4d2f9ff12cc0dad4f917633649a3c47c7ab917fa990146", null ],
+      [ "mim::plug::refly::struc::e", "namespacemim_1_1plug_1_1refly.html#abb2840cf73e780265cc4d2f9ff12cc0dae1671797c52e15f763380b45e841ec32", null ]
     ] ],
-    [ "mim::plug::refly::type", "namespacemim_1_1plug_1_1refly.html#a28d21b99af5c1d61200601d069b512a4", null ],
-    [ "mim::plug::refly::verbose", "namespacemim_1_1plug_1_1refly.html#adb7a95dc4452056bbd12a22f40d875e7", null ],
-    [ "mim::plug::refly::warn", "namespacemim_1_1plug_1_1refly.html#a7b28d3c30005b51a4045c19a3beee279", null ],
+    [ "mim::plug::refly::type", "namespacemim_1_1plug_1_1refly.html#a471deda3e3a4bd85dc1c9f48a31f58db", null ],
+    [ "mim::plug::refly::verbose", "namespacemim_1_1plug_1_1refly.html#af342a75702e689d52a6466cee03f70ce", null ],
+    [ "mim::plug::refly::warn", "namespacemim_1_1plug_1_1refly.html#a7b7a7e70a99be522f61b4feeb438b4e2", null ],
     [ "mim::plug::refly::normalize_alpha", "namespacemim_1_1plug_1_1refly.html#aa99e93690780f8e46487331f453e13ab", null ],
     [ "mim::plug::refly::normalize_check", "namespacemim_1_1plug_1_1refly.html#a7e5d18897771aa6e8853df713ecbb0d3", null ],
     [ "mim::plug::refly::normalize_check_bot", "namespacemim_1_1plug_1_1refly.html#a91908f639e735972fef3b93a1469569b", null ],

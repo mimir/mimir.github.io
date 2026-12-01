@@ -1,11 +1,11 @@
 var searchData=
 [
-  ['emit_0',['emit',['../namespacemim_1_1plug_1_1arm.html#a30bf9006806f1a3bd8a1d8f7a82930d9',1,'mim::plug::arm::emit'],['../namespacemim_1_1plug_1_1ll.html#aa8af5751b0c661fdf794f6c05273f02d',1,'mim::plug::ll::emit'],['../namespacemim_1_1plug_1_1nvptx.html#a722a1414794e0a22e4562525d1eb680d',1,'mim::plug::nvptx::emit'],['../namespacemim_1_1plug_1_1x86.html#a0c3a111259be84a066caa80359d10924',1,'mim::plug::x86::emit']]],
-  ['empty_1',['empty',['../namespacemim_1_1plug_1_1regex.html#a8e7fb7d4e2c8eb1dce002cff7a43cf24',1,'mim::plug::regex']]],
-  ['er_2',['er',['../namespacemim_1_1plug_1_1math.html#acad4db7382e2aa7eb1580c177148e4bb',1,'mim::plug::math']]],
-  ['error_3',['error',['../namespacemim_1_1plug_1_1refly.html#a4fcbc03e42bd8c41c1e524e747d3e5ed',1,'mim::plug::refly']]],
-  ['eta_5fconv_4',['eta_conv',['../namespacemim_1_1plug_1_1compile.html#a9640a522372d18247def70de720b623e',1,'mim::plug::compile']]],
-  ['eval_5',['eval',['../namespacemim_1_1plug_1_1autodiff.html#adf94367a8aeb140540cb64f07e46fcf8',1,'mim::plug::autodiff']]],
-  ['exp_6',['exp',['../namespacemim_1_1plug_1_1math.html#af959204e5fae636149da2721f26f1f5d',1,'mim::plug::math']]],
-  ['extrema_7',['extrema',['../namespacemim_1_1plug_1_1core.html#a62c64aa3fc09a5b7a1b6d99f6896a9a2',1,'mim::plug::core::extrema'],['../namespacemim_1_1plug_1_1math.html#ab3714a92165c9fc8ab8d7238944e428c',1,'mim::plug::math::extrema']]]
+  ['emit_0',['emit',['../namespacemim_1_1plug_1_1arm.html#a116d4e8b950e56c1ac18d1fe282c3067',1,'mim::plug::arm::emit'],['../namespacemim_1_1plug_1_1ll.html#a5b5a6ccc443002a3f340d1581d8eeee4',1,'mim::plug::ll::emit'],['../namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae',1,'mim::plug::nvptx::emit'],['../namespacemim_1_1plug_1_1x86.html#ad09952a1997b8c9f9d7a790ff1f5828d',1,'mim::plug::x86::emit']]],
+  ['empty_1',['empty',['../namespacemim_1_1plug_1_1regex.html#a8280f0b4c549bca1ba5dca12f3c86ea3',1,'mim::plug::regex']]],
+  ['er_2',['er',['../namespacemim_1_1plug_1_1math.html#a609eaf88365a3e8e00dc5c3469baecfa',1,'mim::plug::math']]],
+  ['error_3',['error',['../namespacemim_1_1plug_1_1refly.html#aac54cf3924f4da0f16d5e3b2b1d15a45',1,'mim::plug::refly']]],
+  ['eta_5fconv_4',['eta_conv',['../namespacemim_1_1plug_1_1compile.html#a12898a01307a6ca827e2312830686435',1,'mim::plug::compile']]],
+  ['eval_5',['eval',['../namespacemim_1_1plug_1_1autodiff.html#ac51316aed17bb737f395b2054c16e4f6',1,'mim::plug::autodiff']]],
+  ['exp_6',['exp',['../namespacemim_1_1plug_1_1math.html#ac085b53e60d4fdc05fd2e75f6b4bb3ed',1,'mim::plug::math']]],
+  ['extrema_7',['extrema',['../namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77',1,'mim::plug::core::extrema'],['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2',1,'mim::plug::math::extrema']]]
 ];

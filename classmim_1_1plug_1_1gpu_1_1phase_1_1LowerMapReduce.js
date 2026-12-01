@@ -10,11 +10,11 @@ var classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce =
       [ "const_tok", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a8e0ee39175549dfb1318c0051436d0d1", null ],
       [ "cur", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#ac9d6d0d1ec334d403dcb3b6616fa0917", null ],
       [ "global", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a1cc87232e695e85ea664c902157f60f0", null ],
-      [ "host_readers", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#affe194684db04ee997ddae4e48ffa05b", null ],
+      [ "host_readers", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a05e23c5ae5b60b080c4780e516f334cd", null ],
       [ "hosts", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#aae021c142c4b0bc338bedeae691faf2e", null ],
       [ "mem", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#aa9367798ee69720b888bf020fbb878b3", null ],
       [ "n_hosts", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#add86e2d9ced7289ea854c7c2a52b1331", null ],
-      [ "pending", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#ae774e1aa402f4412c386beaaa5f47267", null ],
+      [ "pending", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#af1391d2fe9f38dfe059733f0ce7c3175", null ],
       [ "uploaded", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#a6a8241e0e31b6c257f3a36fda9d3af38", null ]
     ] ],
     [ "Super", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#ab8201263068477a8bbf88426d404b100", null ],

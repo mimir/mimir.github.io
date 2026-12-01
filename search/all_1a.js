@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['w_0',['W',['../namespacemim_1_1plug_1_1regex.html#af786f27f8eebb04e7543f565e8763938a61e9c06ea9a85a5088a499df6458d276',1,'mim::plug::regex']]],
-  ['w_1',['w',['../structmim_1_1plug_1_1regex_1_1app__range.html#a2761d4060fc6d48c0bb624d69ad06286',1,'mim::plug::regex::app_range::w'],['../namespacemim_1_1plug_1_1regex.html#af786f27f8eebb04e7543f565e8763938af1290186a5d0b1ceab27f4e77c0c5d68',1,'mim::plug::regex::w']]],
+  ['w_0',['W',['../namespacemim_1_1plug_1_1regex.html#adb0c995b1aa1559f4e3591e355ea4d94a61e9c06ea9a85a5088a499df6458d276',1,'mim::plug::regex']]],
+  ['w_1',['w',['../structmim_1_1plug_1_1regex_1_1app__range.html#a2761d4060fc6d48c0bb624d69ad06286',1,'mim::plug::regex::app_range::w'],['../namespacemim_1_1plug_1_1regex.html#adb0c995b1aa1559f4e3591e355ea4d94af1290186a5d0b1ceab27f4e77c0c5d68',1,'mim::plug::regex::w']]],
   ['w_20o_20side_20effects_2',['Operations w/o Side Effects',['../mem.html#autotoc_md511',1,'']]],
   ['w_20side_20effects_3',['Operations w/ Side Effects',['../mem.html#autotoc_md502',1,'']]],
   ['w2f_4',['w2f',['../namespacemim.html#a2812faa6603be36aef320b6b3fb90767',1,'mim']]],
@@ -10,7 +10,7 @@ var searchData=
   ['want_7',['Want',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::rules::Want'],['../namespacemim_1_1plug_1_1mach.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::Want'],['../namespacemim_1_1plug_1_1mach.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::Want'],['../namespacemim_1_1plug_1_1x86__isel.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::x86_isel::Want']]],
   ['want_8',['want',['../structmim_1_1plug_1_1mach_1_1Demand.html#a6c7ccdfb904d6f957a4c397c3b9843b8',1,'mim::plug::mach::Demand']]],
   ['wants_9',['wants',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d',1,'mim::plug::mach::rules::Rewrite::wants'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5a36e045f4ab5b8ebf80c73e615b9b60',1,'mim::plug::mach::rules::Table::wants'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#adf991497562a4919e5ce4e365021f03f',1,'mim::plug::arm::rules::wants'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5cfbfa9b08848b36b841b2cec1917da6',1,'mim::plug::x86::rules::wants']]],
-  ['warn_10',['warn',['../namespacemim_1_1plug_1_1refly.html#a7b28d3c30005b51a4045c19a3beee279',1,'mim::plug::refly']]],
+  ['warn_10',['warn',['../namespacemim_1_1plug_1_1refly.html#a7b7a7e70a99be522f61b4feeb438b4e2',1,'mim::plug::refly']]],
   ['watchpoint_11',['watchpoint',['../classmim_1_1World.html#a26f0fb5ac4918e179c288f377757d8a9',1,'mim::World']]],
   ['watchpoints_12',['watchpoints',['../structmim_1_1World_1_1State.html#a8dbf5811b2c327caf7f9aaa2e7534f6b',1,'mim::World::State::watchpoints'],['../classmim_1_1World.html#a3927508f5ffda384019188e6141e7f85',1,'mim::World::watchpoints()']]],
   ['way_20sum_20type_20in_20one_20machine_20word_13',['&lt;span class=&quot;tt&quot;&gt;Patricia::Set&lt;/span&gt; — a four-way sum type in one machine word',['../md_docs_2why-cpp.html#autotoc_md164',1,'']]],
@@ -31,7 +31,7 @@ var searchData=
   ['with_20arena_20rollback_28',['Speculative construction with arena rollback',['../md_docs_2why-cpp.html#autotoc_md167',1,'']]],
   ['with_20indices_29',['Working with Indices',['../dev.html#autotoc_md60',1,'']]],
   ['with_20subtags_30',['With Subtags',['../dev.html#autotoc_md58',1,'']]],
-  ['with_5fstreams_31',['with_streams',['../namespacemim_1_1plug_1_1gpu.html#a61f52df38e41a50271cc9396d3ee917b',1,'mim::plug::gpu::with_streams'],['../gpu.html#autotoc_md415',1,'with_streams']]],
+  ['with_5fstreams_31',['with_streams',['../namespacemim_1_1plug_1_1gpu.html#acb276fae8e4e067691ab9434c2c66484',1,'mim::plug::gpu::with_streams'],['../gpu.html#autotoc_md415',1,'with_streams']]],
   ['within_32',['within',['../classmim_1_1ast_1_1Emitter.html#a235463f109adcee593221620740904d4',1,'mim::ast::Emitter']]],
   ['without_20dominance_33',['without Dominance',['../index.html#autotoc_md152',1,'🪾 SSA without Dominance'],['../phases.html#ssa-without-dominance',1,'SSA without Dominance']]],
   ['without_20subtags_34',['Without Subtags',['../dev.html#autotoc_md57',1,'']]],
@@ -47,9 +47,9 @@ var searchData=
   ['would_20land_20at_20roughly_20performance_20parity_44',['Rust would land at roughly performance parity',['../md_docs_2why-cpp.html#autotoc_md179',1,'']]],
   ['wrap_45',['WRAP',['../namespacefences.html#ad1843e29affe6d30a6695f7b68e25f7c',1,'fences']]],
   ['wrap_46',['Wrap',['../classmim_1_1Wrap.html',1,'mim::Wrap'],['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daa212b19ef5f2fb30acf92e6cbccc1f2d',1,'mim::Wrap']]],
-  ['wrap_47',['wrap',['../classmim_1_1World.html#ad5a4e404d660ff8028226ca6601add13',1,'mim::World::wrap()'],['../namespacemim_1_1plug_1_1core.html#a0d0bff4d75f3e06365643c56fd4672ef',1,'mim::plug::core::wrap'],['../namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b',1,'fences.wrap()'],['../core.html#autotoc_md371',1,'wrap']]],
+  ['wrap_47',['wrap',['../classmim_1_1World.html#ad5a4e404d660ff8028226ca6601add13',1,'mim::World::wrap()'],['../namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95',1,'mim::plug::core::wrap'],['../namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b',1,'fences.wrap()'],['../core.html#autotoc_md371',1,'wrap']]],
   ['wrappers_48',['Runtime Wrappers',['../plugins.html#plugin_runtime',1,'']]],
-  ['write_49',['write',['../classmim_1_1Def.html#a8ee240b97c2e986a7188be1fbbc29d1f',1,'mim::Def::write(Dump) const'],['../classmim_1_1Def.html#ac01ae8367c715f7d6ab21d035e968f05',1,'mim::Def::write(Dump, const char *file) const'],['../classmim_1_1World.html#aada6df5fabc3554f7dab128f1f6b3deb',1,'mim::World::write(const char *file)'],['../classmim_1_1World.html#a6c0a289376552934ff442e317dc95acd',1,'mim::World::write()'],['../namespacemim_1_1plug_1_1buffer.html#a4f8c356c98af14437f26c5b1846e7886',1,'mim::plug::buffer::write'],['../buffer.html#autotoc_md314',1,'write']]],
+  ['write_49',['write',['../classmim_1_1Def.html#a8ee240b97c2e986a7188be1fbbc29d1f',1,'mim::Def::write(Dump) const'],['../classmim_1_1Def.html#ac01ae8367c715f7d6ab21d035e968f05',1,'mim::Def::write(Dump, const char *file) const'],['../classmim_1_1World.html#aada6df5fabc3554f7dab128f1f6b3deb',1,'mim::World::write(const char *file)'],['../classmim_1_1World.html#a6c0a289376552934ff442e317dc95acd',1,'mim::World::write()'],['../namespacemim_1_1plug_1_1buffer.html#a53f0ce58a73fe4f3425534a17c24d7d5',1,'mim::plug::buffer::write'],['../buffer.html#autotoc_md314',1,'write']]],
   ['write_5fdot_50',['write_dot',['../namespacepbqp.html#a64166371d46e791156e50cee73839218',1,'pbqp']]],
   ['write_5fjson_51',['write_json',['../namespacepbqp.html#a3158e6281ffc8d2e6577f4885a784cbe',1,'pbqp']]]
 ];

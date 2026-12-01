@@ -4,7 +4,7 @@ var namespacemim_1_1plug_1_1nvptx =
     [ "DeviceEmitter", "classmim_1_1plug_1_1nvptx_1_1DeviceEmitter.html", "classmim_1_1plug_1_1nvptx_1_1DeviceEmitter" ],
     [ "Emit", "classmim_1_1plug_1_1nvptx_1_1Emit.html", "classmim_1_1plug_1_1nvptx_1_1Emit" ],
     [ "HostEmitter", "classmim_1_1plug_1_1nvptx_1_1HostEmitter.html", "classmim_1_1plug_1_1nvptx_1_1HostEmitter" ],
-    [ "emit", "namespacemim_1_1plug_1_1nvptx.html#a722a1414794e0a22e4562525d1eb680d", null ],
+    [ "emit", "namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae", null ],
     [ "emit_device", "namespacemim_1_1plug_1_1nvptx.html#a1afbca9e399b6a0847470874ca7e5015", null ],
     [ "emit_host", "namespacemim_1_1plug_1_1nvptx.html#a8a305dcb4fd6dfdaa6a67d8591f6517b", null ],
     [ "Cu_Ctx_Create", "namespacemim_1_1plug_1_1nvptx.html#a463237387e1c146e40c53c545dc6f622", null ],

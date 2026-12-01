@@ -1,19 +1,19 @@
 var autodiff_2autogen_8h =
 [
     [ "MIM_autodiff_NORMALIZER_IMPL", "autodiff_2autogen_8h.html#aaead3e7aa91ab9e3b9192ec92ef05b96", null ],
-    [ "mim::plug::autodiff::AD", "namespacemim_1_1plug_1_1autodiff.html#ad4255585ac73ccd9e621fd1ccf342064", null ],
-    [ "mim::plug::autodiff::ad", "namespacemim_1_1plug_1_1autodiff.html#afb5a3e7eb156faf3bf02f211e7ad22ed", null ],
-    [ "mim::plug::autodiff::add", "namespacemim_1_1plug_1_1autodiff.html#adec076a151d709a29626cbe2a3c20337", null ],
-    [ "mim::plug::autodiff::diff", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2", [
-      [ "mim::plug::autodiff::diff::core_icmp_xYgLE", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2a3e1c7c0cb0758565df59b2b4acf8d6ff", null ],
-      [ "mim::plug::autodiff::diff::core_wrap_add", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2a48f6bbd0b74b75043761bdd3c24bce20", null ],
-      [ "mim::plug::autodiff::diff::core_wrap_mul", "namespacemim_1_1plug_1_1autodiff.html#acbdc601297627cd58309f61d811c76b2abd92a780b9468178527f7bc8c1260c99", null ]
+    [ "mim::plug::autodiff::AD", "namespacemim_1_1plug_1_1autodiff.html#a35268a47937ceb48c5f9dc91349d8bd5", null ],
+    [ "mim::plug::autodiff::ad", "namespacemim_1_1plug_1_1autodiff.html#adc3d9a9191574a1eca80e1d3519727b1", null ],
+    [ "mim::plug::autodiff::add", "namespacemim_1_1plug_1_1autodiff.html#a021210405c204c2f9eaa46ebae8036a4", null ],
+    [ "mim::plug::autodiff::diff", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c", [
+      [ "mim::plug::autodiff::diff::core_icmp_xYgLE", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca3e1c7c0cb0758565df59b2b4acf8d6ff", null ],
+      [ "mim::plug::autodiff::diff::core_wrap_add", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca48f6bbd0b74b75043761bdd3c24bce20", null ],
+      [ "mim::plug::autodiff::diff::core_wrap_mul", "namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89cabd92a780b9468178527f7bc8c1260c99", null ]
     ] ],
-    [ "mim::plug::autodiff::eval", "namespacemim_1_1plug_1_1autodiff.html#adf94367a8aeb140540cb64f07e46fcf8", null ],
-    [ "mim::plug::autodiff::sum", "namespacemim_1_1plug_1_1autodiff.html#a27536fa48373a84728e55704e659a420", null ],
-    [ "mim::plug::autodiff::Tangent", "namespacemim_1_1plug_1_1autodiff.html#a731a934813e6197c347e831cb312acda", null ],
-    [ "mim::plug::autodiff::zero", "namespacemim_1_1plug_1_1autodiff.html#a1e3297839dced2ccc616d130b6404148", null ],
-    [ "mim::plug::autodiff::zero_repl", "namespacemim_1_1plug_1_1autodiff.html#a12e6386bac07e09fa61550bfa5631b9d", null ],
+    [ "mim::plug::autodiff::eval", "namespacemim_1_1plug_1_1autodiff.html#ac51316aed17bb737f395b2054c16e4f6", null ],
+    [ "mim::plug::autodiff::sum", "namespacemim_1_1plug_1_1autodiff.html#a2237dd1b65d8d48ac5466a8782dfe1e7", null ],
+    [ "mim::plug::autodiff::Tangent", "namespacemim_1_1plug_1_1autodiff.html#adeadbdeabda3de0330708bf6e751fcef", null ],
+    [ "mim::plug::autodiff::zero", "namespacemim_1_1plug_1_1autodiff.html#a046f97af9f8a6d824224d91283f3837a", null ],
+    [ "mim::plug::autodiff::zero_repl", "namespacemim_1_1plug_1_1autodiff.html#a85d05e2cf557fabc84be53bc2fe97af5", null ],
     [ "mim::plug::autodiff::normalize_AD", "namespacemim_1_1plug_1_1autodiff.html#a62c42124ec5ea23d4f34edf5780caa6c", null ],
     [ "mim::plug::autodiff::normalize_ad", "namespacemim_1_1plug_1_1autodiff.html#a6514ec29aa7b54b50764711fa08c0183", null ],
     [ "mim::plug::autodiff::normalize_add", "namespacemim_1_1plug_1_1autodiff.html#a5336dc359684924721224f8ef84d3f6a", null ],

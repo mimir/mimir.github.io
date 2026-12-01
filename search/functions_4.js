@@ -60,7 +60,7 @@ var searchData=
   ['eval0_57',['eval0',['../namespacemim.html#a315d27ac764c7886f4385abe47143dec',1,'mim']]],
   ['evaluate_58',['evaluate',['../namespacepbqp.html#a581fa36de2b05788a50f5522f6aa3432',1,'pbqp']]],
   ['expect_59',['expect',['../classmim_1_1Axm.html#ac3bdea1f04444e847469fde62a31154d',1,'mim::Axm::expect()'],['../classmim_1_1Def.html#a228489db93dc188d031c62355a989bed',1,'mim::Def::expect(fe::cite_string&lt; Args... &gt; fmt, Args &amp;&amp;... args)'],['../classmim_1_1Def.html#aa3eeb67282aa8e469ddc12f1b378b34c',1,'mim::Def::expect(fe::cite_string&lt; Args... &gt; fmt, Args &amp;&amp;... args) const'],['../classmim_1_1Lit.html#aef5b27b8a336adee46b68b4b22c21606',1,'mim::Lit::expect()']]],
-  ['expect_5fbitwidth_60',['expect_bitwidth',['../classmim_1_1Idx.html#af571bc3aa9b5ba62983206eedded2b71',1,'mim::Idx']]],
+  ['expect_5fbitwidth_60',['expect_bitwidth',['../classmim_1_1Idx.html#a90735d4b15295e040fe98be45cae05cf',1,'mim::Idx']]],
   ['expect_5fmut_61',['expect_mut',['../classmim_1_1Def.html#ab44953c34f8433633c97268bc2098c73',1,'mim::Def']]],
   ['expr_62',['Expr',['../classmim_1_1ast_1_1Expr.html#a7fde5916e51e7be2077bad53e814f05a',1,'mim::ast::Expr']]],
   ['expr_63',['expr',['../classmim_1_1ast_1_1DeclExpr.html#a04b577239bdd8ea9575e104b32a74433',1,'mim::ast::DeclExpr']]],
@@ -69,5 +69,5 @@ var searchData=
   ['extent_66',['extent',['../classmim_1_1Shape.html#a53f6b0ea6977bab35b12cf4e8ac7c329',1,'mim::Shape']]],
   ['externalize_67',['externalize',['../classmim_1_1Def.html#a63ab063b609e964b0c90c5ca651ca5e0',1,'mim::Def::externalize()'],['../classmim_1_1World_1_1Externals.html#ad3c7320844019590673434b83efde33b',1,'mim::World::Externals::externalize()']]],
   ['externals_68',['externals',['../classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5',1,'mim::World::externals() const'],['../classmim_1_1World.html#a3336433005ad21cbf70d42c2837ec05a',1,'mim::World::externals()']]],
-  ['extract_69',['extract',['../classmim_1_1Switch.html#a9b0c34211071f757f869cf932fa3338b',1,'mim::Switch::extract()'],['../classmim_1_1World.html#a9799c99593056d7d6d47b1993de4ee33',1,'mim::World::extract(const Def *d, const Def *i)'],['../classmim_1_1World.html#a1903b151f4eae823761959c4d816f2a0',1,'mim::World::extract(const Def *d, u64 a, u64 i)'],['../classmim_1_1World.html#a8b068b0c79a1c0cae408007c4ace7180',1,'mim::World::extract(const Def *d, u64 i)']]]
+  ['extract_69',['extract',['../classmim_1_1Switch.html#a9b0c34211071f757f869cf932fa3338b',1,'mim::Switch::extract()'],['../classmim_1_1World.html#a9799c99593056d7d6d47b1993de4ee33',1,'mim::World::extract(const Def *d, const Def *i)'],['../classmim_1_1World.html#a391cf4b6fa3f66c78eff533c2018c5b9',1,'mim::World::extract(const Def *d, nat_t a, nat_t i)'],['../classmim_1_1World.html#a8b068b0c79a1c0cae408007c4ace7180',1,'mim::World::extract(const Def *d, u64 i)']]]
 ];

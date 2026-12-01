@@ -244,7 +244,7 @@ Integer Operations</h1>
 <p>Concretely, a value \(x : \mathrm{Idx}\;s\) is considered non-negative iff \( x \le \lfloor (s-1)/2 \rfloor \), and negative otherwise. Hence the signed range is \( \big[ -\lfloor s/2 \rfloor,\; \lceil s/2 \rceil - 1 \big] \). For powers of two, i.e. \( s = 2^w \), this coincides exactly with the usual \(w\)-bit two's-complement interpretation.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
 Mode</h2>
-<p>A common problem when dealing with integer operations is <a href="https://en.wikipedia.org/wiki/Integer_overflow">overflow</a>. All operations that may overflow take a leading parameter <span class="tt">m</span> - <a class="el" href="namespacemim_1_1plug_1_1core.html#ae3a4dc564294d2e5513168c153462138" title="mim::plug::core::Mode">mode</a> - of type <span class="tt">Nat</span> that determines the exact desired behavior in the case of an overflow. It comes first so that currying it - <span class="tt">core.wrap.add 0</span> - still yields a value polymorphic in <span class="tt">s</span>.</p>
+<p>A common problem when dealing with integer operations is <a href="https://en.wikipedia.org/wiki/Integer_overflow">overflow</a>. All operations that may overflow take a leading parameter <span class="tt">m</span> - <a class="el" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457" title="mim::plug::core::Mode">mode</a> - of type <span class="tt">Nat</span> that determines the exact desired behavior in the case of an overflow. It comes first so that currying it - <span class="tt">core.wrap.add 0</span> - still yields a value polymorphic in <span class="tt">s</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod mode</div>
 <div class="line">    anx let us = 0b00; // wrap around - both signed and unsigned</div>
 <div class="line">    anx let uS = 0b01; // no   signed wrap around</div>
@@ -333,7 +333,7 @@ shr</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm shr.(a, l): {s: Nat} → «2; Idx s» → Idx s, normalize_shr;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md371"></a>
 wrap</h2>
-<p>Integer operations that may overflow. You can specify the desired behavior in the case of an overflow with the leading curried argument by providing a <a class="el" href="namespacemim_1_1plug_1_1core.html#ae3a4dc564294d2e5513168c153462138">mim::plug::core::Mode</a> as <span class="tt">Nat</span>.</p>
+<p>Integer operations that may overflow. You can specify the desired behavior in the case of an overflow with the leading curried argument by providing a <a class="el" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457">mim::plug::core::Mode</a> as <span class="tt">Nat</span>.</p>
 <p><span class="tt">shl</span> uses the same shift-count rule as <span class="tt">core.shr</span>. It multiplies the unsigned representative by <span class="tt">2^b</span> and then wraps modulo <span class="tt">s</span>. <span class="tt">nuw</span> and <span class="tt">nsw</span> check the unwrapped unsigned and signed results, respectively.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm wrap.(add, sub, mul, shl): [m: Nat] → {s: Nat} → «2; Idx s» → Idx s, normalize_wrap;</div>
 <div class="line"> </div>
