@@ -59,7 +59,7 @@ var searchData=
   ['rsub_56',['rsub',['../x86.html#autotoc_md753',1,'']]],
   ['rt_57',['rt',['../math.html#autotoc_md483',1,'']]],
   ['rule_20types_58',['Float Rule Types',['../mach.html#autotoc_md462',1,'']]],
-  ['rules_59',['Rules',['../langref.html#rules',1,'Rewrite Rules'],['../backend.html#autotoc_md1',1,'Rules'],['../tutorial.html#autotoc_md197',1,'Rules'],['../arm_isel.html#autotoc_md248',1,'Rules'],['../x86_isel.html#autotoc_md784',1,'Rules']]],
+  ['rules_59',['Rules',['../langref.html#rules',1,'Rewrite Rules'],['../backend.html#autotoc_md1',1,'Rules'],['../tutorial.html#autotoc_md197',1,'Rules'],['../arm_isel.html#autotoc_md248',1,'Rules'],['../x86_isel.html#autotoc_md785',1,'Rules']]],
   ['running_60',['Running',['../playground.html#autotoc_md126',1,'']]],
   ['runtime_20wrappers_61',['Runtime Wrappers',['../plugins.html#plugin_runtime',1,'']]],
   ['rust_62',['What about Rust?',['../md_docs_2why-cpp.html#autotoc_md178',1,'']]],

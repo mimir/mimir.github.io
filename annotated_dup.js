@@ -163,6 +163,8 @@ var annotated_dup =
           [ "Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cover_dup" ],
           [ "Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", "structmim_1_1plug_1_1mach_1_1Demand" ],
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
+          [ "Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Facts_dup" ],
+          [ "Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
           [ "FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", "classmim_1_1plug_1_1mach_1_1FunPhase" ],
           [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],

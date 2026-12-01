@@ -18,10 +18,12 @@ var searchData=
   ['rdx_15',['rdx',['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a3cfac727c3b7a5feb2f9d11ee4fe4a70',1,'mim::plug::x86']]],
   ['reassoc_16',['reassoc',['../namespacemim_1_1plug_1_1math.html#a26324f781e8d3cc8315f74607c015d03a748044e1daee345447d03f12edd6d7a3',1,'mim::plug::math::reassoc'],['../namespacemim_1_1plug_1_1math.html#ac2b15dc93856b9e5de4c6f16ee2f3ff5a748044e1daee345447d03f12edd6d7a3',1,'mim::plug::math::reassoc']]],
   ['rem_17',['rem',['../namespacemim_1_1plug_1_1affine.html#a13f34eaff826d07ed93aa6ab6710d586a5cadb523cb6909f92350f70f124adfb8',1,'mim::plug::affine::rem'],['../namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a5cadb523cb6909f92350f70f124adfb8',1,'mim::plug::core::rem'],['../namespacemim_1_1plug_1_1math.html#a1d89d0b5c90bbc5db1bf1abd4b7c0310a5cadb523cb6909f92350f70f124adfb8',1,'mim::plug::math::rem']]],
-  ['returning_18',['returning',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541a167a77939d6d79814e846ff5885b63b9',1,'mim::plug::clos']]],
-  ['rho_19',['Rho',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da7216bcf464203aec4864fbeea158a0db',1,'mim::Rho'],['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341a7216bcf464203aec4864fbeea158a0db',1,'mim::Rho']]],
-  ['rsi_20',['rsi',['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa893136449f724af7726ba78208a1c86',1,'mim::plug::x86']]],
-  ['rsp_21',['rsp',['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a451e86cb8c690e064ceb3078192d8615',1,'mim::plug::x86']]],
-  ['rule_22',['Rule',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daab7a485ebe75b6dd7243ad719f23c7de',1,'mim::Rule'],['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341aab7a485ebe75b6dd7243ad719f23c7de',1,'mim::Rule']]],
-  ['run_23',['run',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76daa53108f7543b75adbb34afc035d4cdf6',1,'mim::plug::core']]]
+  ['result_18',['Result',['../structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0ad55b2cc935e70bf73852887da62de6cf',1,'mim::plug::mach::Fixed']]],
+  ['results_19',['results',['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b',1,'mim::plug::x86_isel']]],
+  ['returning_20',['returning',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541a167a77939d6d79814e846ff5885b63b9',1,'mim::plug::clos']]],
+  ['rho_21',['Rho',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da7216bcf464203aec4864fbeea158a0db',1,'mim::Rho'],['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341a7216bcf464203aec4864fbeea158a0db',1,'mim::Rho']]],
+  ['rsi_22',['rsi',['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa893136449f724af7726ba78208a1c86',1,'mim::plug::x86']]],
+  ['rsp_23',['rsp',['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a451e86cb8c690e064ceb3078192d8615',1,'mim::plug::x86']]],
+  ['rule_24',['Rule',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daab7a485ebe75b6dd7243ad719f23c7de',1,'mim::Rule'],['../namespacemim.html#a99e09c81af2fdf69220123e2b04a5341aab7a485ebe75b6dd7243ad719f23c7de',1,'mim::Rule']]],
+  ['run_25',['run',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76daa53108f7543b75adbb34afc035d4cdf6',1,'mim::plug::core']]]
 ];

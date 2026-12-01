@@ -2,7 +2,9 @@ var namespacemim_1_1plug_1_1arm =
 [
     [ "insn", "namespacemim_1_1plug_1_1arm_1_1insn.html", [
       [ "cost", "namespacemim_1_1plug_1_1arm_1_1insn.html#a945be70c3779f2dc031fda67ff8f2e9f", null ],
-      [ "latency", "namespacemim_1_1plug_1_1arm_1_1insn.html#a72c14ab6cc19f18747b235a06a6ac37b", null ]
+      [ "latency", "namespacemim_1_1plug_1_1arm_1_1insn.html#a72c14ab6cc19f18747b235a06a6ac37b", null ],
+      [ "facts", "namespacemim_1_1plug_1_1arm_1_1insn.html#a4c2cabff6423b780eff373ec9a2cf681", null ],
+      [ "fixed", "namespacemim_1_1plug_1_1arm_1_1insn.html#a7c7e6ffa1f5f4a1f5b2996ac6750ecc0", null ]
     ] ],
     [ "rules", "namespacemim_1_1plug_1_1arm_1_1rules.html", [
       [ "build_106", "namespacemim_1_1plug_1_1arm_1_1rules.html#ab7dec5b5982942bb909b38799f1cb6d2", null ],

@@ -174,8 +174,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_2gen_8h.h
 <div class="contents">
 <div class="textblock"><code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="phase_8h_source.html">mim/phase.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="mach_2facts_8h_source.html">mim/plug/mach/facts.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="rule__table_8h_source.html">mim/plug/mach/rule_table.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for gen.h:</div>
@@ -206,8 +208,8 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a1bcc4cdee0370936239314e935543f0c" id="r_a1bcc4cdee0370936239314e935543f0c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a1bcc4cdee0370936239314e935543f0c">mim::plug::mach::mim_mach_gen</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html">Gen</a> &amp;)</td></tr>
-<tr class="memdesc:a1bcc4cdee0370936239314e935543f0c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.  <br /></td></tr>
+<tr class="memitem:a551facde30561dbe98d2b03a42243f96" id="r_a551facde30561dbe98d2b03a42243f96"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a551facde30561dbe98d2b03a42243f96">mim::plug::mach::mim_mach_gen</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html">Gen</a> &amp;gen)</td></tr>
+<tr class="memdesc:a551facde30561dbe98d2b03a42243f96"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.  <br /></td></tr>
 </table>
 <hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
 <a name="structmim_1_1plug_1_1mach_1_1Gen_1_1Annexes" id="structmim_1_1plug_1_1mach_1_1Gen_1_1Annexes"></a>
@@ -223,7 +225,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>The annexes of the isel plugin that <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> knows; <span class="tt">0</span> for one it does not have. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00024">24</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00027">27</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -238,6 +240,12 @@ addr = 0</td>
 commutes</td>
 <td class="fielddoc">
 The tuple of the operations whose two operands a rule also matches swapped. </td></tr>
+<tr><td class="fieldtype">
+<a id="abf389393d277438f4da1745b77619238" name="abf389393d277438f4da1745b77619238"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+facts = 0</td>
+<td class="fielddoc">
+The base of the backend's family <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#abf389393d277438f4da1745b77619238" title="The base of the backend&#39;s family facts: the tables tied0, tied1, commutes, keeps_flags,...">facts</a></span>: the tables <span class="tt">tied0</span>, <span class="tt">tied1</span>, <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#aa62fb9b47e6732348bb0fecd331fc0a5" title="The tuple of the operations whose two operands a rule also matches swapped.">commutes</a></span>, <span class="tt">keeps_flags</span>, <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span>, in this order; see <span class="tt">x86.mim</span>. </td></tr>
 <tr><td class="fieldtype">
 <a id="aea394b0bebdcb81bf952cb1627e21920" name="aea394b0bebdcb81bf952cb1627e21920"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
 <td class="fieldname">

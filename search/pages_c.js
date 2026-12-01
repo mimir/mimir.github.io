@@ -35,7 +35,7 @@ var searchData=
   ['llvm_32',['LLVM',['../tutorial.html#autotoc_md198',1,'']]],
   ['load_33',['load',['../arm.html#autotoc_md221',1,'load'],['../mach.html#autotoc_md455',1,'load'],['../mem.html#autotoc_md503',1,'load'],['../x86.html#autotoc_md749',1,'load']]],
   ['loading_20plugins_34',['Loading Plugins',['../python.html#pyplugins',1,'']]],
-  ['loads_20and_20stores_35',['Loads and Stores',['../arm_isel.html#autotoc_md253',1,'Loads and Stores'],['../x86_isel.html#autotoc_md795',1,'Loads and Stores'],['../arm_isel.html#autotoc_md257',1,'Selects, Loads, and Stores'],['../x86_isel.html#autotoc_md793',1,'Selects, Loads, and Stores']]],
+  ['loads_20and_20stores_35',['Loads and Stores',['../arm_isel.html#autotoc_md253',1,'Loads and Stores'],['../x86_isel.html#autotoc_md796',1,'Loads and Stores'],['../arm_isel.html#autotoc_md257',1,'Selects, Loads, and Stores'],['../x86_isel.html#autotoc_md794',1,'Selects, Loads, and Stores']]],
   ['local_20declaration_20blocks_36',['Local Declaration Blocks',['../langref.html#autotoc_md77',1,'']]],
   ['local_20vs_20global_37',['Local vs. Global',['../dev.html#autotoc_md47',1,'']]],
   ['local_20yes_20no_20queries_38',['Local Yes/No Queries',['../dev.html#autotoc_md50',1,'']]],

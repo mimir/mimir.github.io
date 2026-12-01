@@ -8,7 +8,7 @@ var searchData=
   ['import_5fpath_5fkey_5',['Import_Path_Key',['../namespacemim.html#ae65012ead16051e561ec94b6b356c01b',1,'mim']]],
   ['import_5fpaths_6',['import_paths',['../namespacemim.html#a8742189ea15aaa68da5c52f7a10e2c6d',1,'mim::Manifest']]],
   ['in_5ftys_7',['in_tys',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a09ac203b8a946d2910b8678bf9c637ac',1,'mim::plug::btensor::MapRedPost']]],
-  ['index_8',['index',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a48969573f36a4f981a8bd841ebc29ebc',1,'mim::plug::mach::rules::Use']]],
+  ['index_8',['index',['../structmim_1_1plug_1_1mach_1_1Fixed.html#a09543c4b1414c11668ff0ea3dce6869b',1,'mim::plug::mach::Fixed::index'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a48969573f36a4f981a8bd841ebc29ebc',1,'mim::plug::mach::rules::Use::index']]],
   ['inf_9',['Inf',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a60c58ede95a224d9c157aa8a5ac27a0e',1,'mim::plug::mach::rules']]],
   ['init_10',['init',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a87de7fd48e28678ad24ff5012c0f4ad3',1,'mim::plug::btensor::MapRedPost']]],
   ['inline_5fconsts_11',['inline_consts',['../namespacemim.html#a3fc8356942a5cd09c359640a23897867',1,'mim::DotConfig']]],

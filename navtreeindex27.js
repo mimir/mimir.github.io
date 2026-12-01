@@ -1,6 +1,5 @@
 var NAVTREEINDEX27 =
 {
-"namespacemim.html#structmim_1_1PluginSym":[5,0,3,1,14,2],
 "namespacemim_1_1ast.html":[2,0,4,0],
 "namespacemim_1_1ast.html#a00267fc58f83e3eca066b5fe7fe10300":[2,0,4,0,82],
 "namespacemim_1_1ast.html#a093ff4664a025c66f9bfdfe42f971659":[2,0,4,0,57],
@@ -249,5 +248,6 @@ var NAVTREEINDEX27 =
 "namespacemim_1_1plug_1_1arm.html#aeb52f45b465b8eeca405a6fc9e35abc0":[2,0,4,2,1,60],
 "namespacemim_1_1plug_1_1arm.html#aefd5a048fcdacbc44767d4a70da9d660":[2,0,4,2,1,15],
 "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Src":[5,0,4,1,3,1,1,1],
-"namespacemim_1_1plug_1_1arm_1_1insn.html":[2,0,4,2,1,0]
+"namespacemim_1_1plug_1_1arm_1_1insn.html":[2,0,4,2,1,0],
+"namespacemim_1_1plug_1_1arm_1_1insn.html#a4c2cabff6423b780eff373ec9a2cf681":[2,0,4,2,1,0,2]
 };

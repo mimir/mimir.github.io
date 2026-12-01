@@ -21,6 +21,15 @@ var x86__isel_2autogen_8h =
     [ "mim::plug::x86_isel::f2s_rm", "namespacemim_1_1plug_1_1x86__isel.html#af290b2ce6490415eb3a5f272330317fb", null ],
     [ "mim::plug::x86_isel::f2u", "namespacemim_1_1plug_1_1x86__isel.html#a5e91e47fbddad871a4b369feb5e85ee7", null ],
     [ "mim::plug::x86_isel::f2u_rm", "namespacemim_1_1plug_1_1x86__isel.html#aeb7efd16b2722b9bbfa22743e2f647d8", null ],
+    [ "mim::plug::x86_isel::facts", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600", [
+      [ "mim::plug::x86_isel::facts::tied0", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a98f64569640bc66d8818c2340817fc02", null ],
+      [ "mim::plug::x86_isel::facts::tied1", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a6f2662339abf435134eea28e827cf82a", null ],
+      [ "mim::plug::x86_isel::facts::commutes", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a3547de72fa26e075391aeef6adf7f98a", null ],
+      [ "mim::plug::x86_isel::facts::keeps_flags", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f", null ],
+      [ "mim::plug::x86_isel::facts::operands", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600abe978bca4b8bac4436f08243d93c8bf4", null ],
+      [ "mim::plug::x86_isel::facts::results", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b", null ],
+      [ "mim::plug::x86_isel::facts::clobbers", "namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db", null ]
+    ] ],
     [ "mim::plug::x86_isel::farithmetic", "namespacemim_1_1plug_1_1x86__isel.html#a5e549979ff2bf0e41be6729ae38f900d", null ],
     [ "mim::plug::x86_isel::fcmp", "namespacemim_1_1plug_1_1x86__isel.html#ad55072f6772b8dbfc92586a367002c7b", null ],
     [ "mim::plug::x86_isel::fcmp_rm", "namespacemim_1_1plug_1_1x86__isel.html#ad0702cd1cf05568ae183007bfb2797ca", null ],

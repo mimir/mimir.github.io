@@ -3,10 +3,15 @@ var namespacemim_1_1plug_1_1x86 =
     [ "insn", "namespacemim_1_1plug_1_1x86_1_1insn.html", [
       [ "commutes", "namespacemim_1_1plug_1_1x86_1_1insn.html#a071aebd7007dbcc85945af78237c840e", null ],
       [ "cost", "namespacemim_1_1plug_1_1x86_1_1insn.html#a39bf83034723d9ca7156ba3605cfa05b", null ],
+      [ "fix", "namespacemim_1_1plug_1_1x86_1_1insn.html#ad99f2e098a46b4c14372f82d1c56d210", null ],
+      [ "keeps_flags", "namespacemim_1_1plug_1_1x86_1_1insn.html#ac058318b0df7eb5b706bda56e7a4b16a", null ],
+      [ "keeps_flags", "namespacemim_1_1plug_1_1x86_1_1insn.html#a4d6e762f842cc2f066a4bdc1362e6a58", null ],
       [ "latency", "namespacemim_1_1plug_1_1x86_1_1insn.html#a38a89660ab5f08e8623e4e33c6a544fd", null ],
       [ "op", "namespacemim_1_1plug_1_1x86_1_1insn.html#a57cbc032c45f32f3d75e153ae4bd0cf9", null ],
       [ "tied", "namespacemim_1_1plug_1_1x86_1_1insn.html#a4e5c6d35938d7174fca6090cc961339e", null ],
       [ "tied", "namespacemim_1_1plug_1_1x86_1_1insn.html#a2bc1fee1c7b72fcd31f2648c8c3e00f6", null ],
+      [ "facts", "namespacemim_1_1plug_1_1x86_1_1insn.html#a65c607bb17d8aa4ebe3f82d03af64842", null ],
+      [ "fixed", "namespacemim_1_1plug_1_1x86_1_1insn.html#a721eb00a02deb86785af0cdda9eeec14", null ],
       [ "Load", "namespacemim_1_1plug_1_1x86_1_1insn.html#a0f40a229b4fb2e4d9e2497fe1b13b2f7", null ]
     ] ],
     [ "rules", "namespacemim_1_1plug_1_1x86_1_1rules.html", [

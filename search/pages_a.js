@@ -40,7 +40,7 @@ var searchData=
   ['insert_37',['insert',['../ord.html#autotoc_md551',1,'']]],
   ['inspect_38',['Inspect',['../refly.html#autotoc_md558',1,'']]],
   ['install_20optional_39',['📦 Install (Optional)',['../index.html#autotoc_md148',1,'']]],
-  ['instances_40',['Instances',['../arm_isel.html#autotoc_md260',1,'Instances'],['../x86_isel.html#autotoc_md799',1,'Instances']]],
+  ['instances_40',['Instances',['../arm_isel.html#autotoc_md260',1,'Instances'],['../x86_isel.html#autotoc_md800',1,'Instances']]],
   ['instruction_20forms_41',['Instruction Forms',['../x86.html#autotoc_md739',1,'']]],
   ['instruction_20selection_42',['Instruction Selection',['../backend.html#backend_isel',1,'Instruction Selection'],['../mach.html#autotoc_md463',1,'Instruction Selection']]],
   ['instructions_43',['Instructions',['../arm.html#autotoc_md233',1,'Floating-Point Instructions'],['../x86.html#autotoc_md762',1,'Floating-Point Instructions'],['../arm.html#autotoc_md220',1,'Instructions'],['../mach.html#autotoc_md452',1,'Instructions'],['../x86.html#autotoc_md746',1,'Instructions']]],

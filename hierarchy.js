@@ -56,6 +56,8 @@ var hierarchy =
     [ "mim::Driver::Imports::Entry", "classmim_1_1Driver_1_1Imports.html#structmim_1_1Driver_1_1Imports_1_1Entry", null ],
     [ "mim::World::Annexes::Entry", "classmim_1_1World_1_1Annexes.html#structmim_1_1World_1_1Annexes_1_1Entry", null ],
     [ "mim::World::Externals", "classmim_1_1World_1_1Externals.html", null ],
+    [ "mim::plug::mach::Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", null ],
+    [ "mim::plug::mach::Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", null ],
     [ "mim::Flags", "structmim_1_1Flags.html", null ],
     [ "mim::ast::AST::ForeignAlias", "classmim_1_1ast_1_1AST.html#structmim_1_1ast_1_1AST_1_1ForeignAlias", null ],
     [ "mim::plug::clos::phase::FreeDefAna", "classmim_1_1plug_1_1clos_1_1phase_1_1FreeDefAna.html", null ],

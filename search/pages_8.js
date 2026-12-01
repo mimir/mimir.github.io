@@ -4,7 +4,7 @@ var searchData=
   ['gather_1',['gather',['../btensor.html#autotoc_md294',1,'gather'],['../tensor.html#autotoc_md633',1,'gather']]],
   ['gather_5fpointwise_5felem_5fimpl_2',['gather_pointwise_elem_impl',['../tensor.html#autotoc_md670',1,'']]],
   ['gdb_3',['Valgrind &amp;amp; GDB',['../coding.html#autotoc_md38',1,'']]],
-  ['gen_4',['gen',['../arm_isel.html#autotoc_md262',1,'gen'],['../x86_isel.html#autotoc_md801',1,'gen']]],
+  ['gen_4',['gen',['../arm_isel.html#autotoc_md262',1,'gen'],['../x86_isel.html#autotoc_md802',1,'gen']]],
   ['general_20downcast_5',['General Downcast',['../dev.html#autotoc_md52',1,'']]],
   ['generate_6',['generate',['../tensor.html#autotoc_md594',1,'']]],
   ['generated_20header_7',['Generated Header',['../plugins.html#plugin_h',1,'']]],

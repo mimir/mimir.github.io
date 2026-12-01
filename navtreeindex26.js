@@ -1,6 +1,5 @@
 var NAVTREEINDEX26 =
 {
-"namespacemembers_enum_p.html":[2,1,4,15],
 "namespacemembers_enum_q.html":[2,1,4,16],
 "namespacemembers_enum_r.html":[2,1,4,17],
 "namespacemembers_enum_s.html":[2,1,4,18],
@@ -249,5 +248,6 @@ var NAVTREEINDEX26 =
 "namespacemim.html#structmim_1_1DotConfig":[5,0,3,1,6,2],
 "namespacemim.html#structmim_1_1Manifest":[5,0,3,1,10,0],
 "namespacemim.html#structmim_1_1PluginArg":[5,0,3,1,14,0],
-"namespacemim.html#structmim_1_1PluginEnv":[5,0,3,1,14,1]
+"namespacemim.html#structmim_1_1PluginEnv":[5,0,3,1,14,1],
+"namespacemim.html#structmim_1_1PluginSym":[5,0,3,1,14,2]
 };

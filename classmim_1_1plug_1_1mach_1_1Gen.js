@@ -3,6 +3,7 @@ var classmim_1_1plug_1_1mach_1_1Gen =
     [ "Annexes", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Annexes", [
       [ "addr", "classmim_1_1plug_1_1mach_1_1Gen.html#a18e1d11bf3a1af5a2a62557691e2ac5d", null ],
       [ "commutes", "classmim_1_1plug_1_1mach_1_1Gen.html#aa62fb9b47e6732348bb0fecd331fc0a5", null ],
+      [ "facts", "classmim_1_1plug_1_1mach_1_1Gen.html#abf389393d277438f4da1745b77619238", null ],
       [ "formats", "classmim_1_1plug_1_1mach_1_1Gen.html#aea394b0bebdcb81bf952cb1627e21920", null ],
       [ "imm", "classmim_1_1plug_1_1mach_1_1Gen.html#ae7faeb73efaf8b431b62adc12845810b", null ],
       [ "lit", "classmim_1_1plug_1_1mach_1_1Gen.html#a8ef50e1e2daece04e6823f832b113097", null ],
@@ -18,8 +19,10 @@ var classmim_1_1plug_1_1mach_1_1Gen =
     [ "backend_id", "classmim_1_1plug_1_1mach_1_1Gen.html#adb661639036a14208fcee2327627b4bf", null ],
     [ "classify", "classmim_1_1plug_1_1mach_1_1Gen.html#a0b7e442c147cc80162583f22ad3da46e", null ],
     [ "cost", "classmim_1_1plug_1_1mach_1_1Gen.html#ae03cbdf748fd6012f847155455a2f32c", null ],
+    [ "facts", "classmim_1_1plug_1_1mach_1_1Gen.html#a70f972cae26a45e94e44302808d96506", null ],
     [ "isel", "classmim_1_1plug_1_1mach_1_1Gen.html#ac902e1d262ce3fb2c4ece27141fe2a03", null ],
     [ "isel_id", "classmim_1_1plug_1_1mach_1_1Gen.html#aa2256fadb46afa5bfe63edf1e33416fa", null ],
     [ "start", "classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27", null ],
-    [ "tied", "classmim_1_1plug_1_1mach_1_1Gen.html#ac366d1f60672ac80e5740f9399e09cad", null ]
+    [ "tied", "classmim_1_1plug_1_1mach_1_1Gen.html#a30c9dc71783fe16effb35b2e88f677c4", null ],
+    [ "mim_mach_gen", "classmim_1_1plug_1_1mach_1_1Gen.html#ad136183e070d796aeef64f5888d7ff48", null ]
 ];
