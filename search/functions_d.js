@@ -167,5 +167,6 @@ var searchData=
   ['num_5ftmetas_164',['num_tmetas',['../classmim_1_1Rule.html#a0ac09406851ee679dae5f65b40694126',1,'mim::Rule']]],
   ['num_5ftprojs_165',['num_tprojs',['../classmim_1_1Def.html#a2f6f0379400b9d6934011ff94e2eb4be',1,'mim::Def']]],
   ['num_5ftvars_166',['num_tvars',['../classmim_1_1Def.html#ab43c0b51769cdca1027db0e034f47f47',1,'mim::Def']]],
-  ['num_5fvars_167',['num_vars',['../classmim_1_1Def.html#af7bc2f095cff9f686237563dda456440',1,'mim::Def']]]
+  ['num_5fuses_167',['num_uses',['../classmim_1_1UseMap.html#aec879103a148e35102e1f5e415be6334',1,'mim::UseMap']]],
+  ['num_5fvars_168',['num_vars',['../classmim_1_1Def.html#af7bc2f095cff9f686237563dda456440',1,'mim::Def']]]
 ];

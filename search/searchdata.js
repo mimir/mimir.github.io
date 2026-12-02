@@ -3,7 +3,7 @@ var indexSectionsWithContent =
   0: "06[_abcdefghijklmnopqrstuvwxyz~—⊥⚖✨🌊🐉💡💬📖📦🔥🚀🧩🪾",
   1: "[abcdefghiklmnoprstuvwz",
   2: "adfmprs",
-  3: "abcdefghijlmnoprstvwx",
+  3: "abcdefghijlmnoprstuvwx",
   4: "abcdefghijklmnopqrstuvwz~",
   5: "_abcdefghijklmnoprstuvwz",
   6: "abcdefghiklmnoprstuvw",

@@ -42,6 +42,7 @@ var x86_2autogen_8h =
       [ "mim::plug::x86::cmovcc::g", "namespacemim_1_1plug_1_1x86.html#ab019bcc593d7fdb23f7cd8c8f4341faaab2f5ff47436671b6e533d8dc3614845d", null ]
     ] ],
     [ "mim::plug::x86::cmp", "namespacemim_1_1plug_1_1x86.html#a517294fe114519250e81488c4cec784a", null ],
+    [ "mim::plug::x86::dec", "namespacemim_1_1plug_1_1x86.html#a9fd060918d9d307ea4d0b941cc72cf34", null ],
     [ "mim::plug::x86::div", "namespacemim_1_1plug_1_1x86.html#ae451ad08c8366475420091218ecce18e", null ],
     [ "mim::plug::x86::emit", "namespacemim_1_1plug_1_1x86.html#ad09952a1997b8c9f9d7a790ff1f5828d", null ],
     [ "mim::plug::x86::f2f", "namespacemim_1_1plug_1_1x86.html#a1fa71118593b4f4caf4321e9d97c1155", null ],
@@ -81,6 +82,7 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::idiv", "namespacemim_1_1plug_1_1x86.html#a397463994b29a7d8d7e1a1392d5e83ab", null ],
     [ "mim::plug::x86::imul", "namespacemim_1_1plug_1_1x86.html#a6ec67eedc8a261f88f54890490eb6d45", null ],
     [ "mim::plug::x86::imul3", "namespacemim_1_1plug_1_1x86.html#aed34a217f7f9297c13616a01ef9dc0c9", null ],
+    [ "mim::plug::x86::inc", "namespacemim_1_1plug_1_1x86.html#aac62c4a15ee643ec7b0425bb67279b13", null ],
     [ "mim::plug::x86::is_gpr", "namespacemim_1_1plug_1_1x86.html#a9d6c14a5c586fd9ec701f76c23e75379", null ],
     [ "mim::plug::x86::isel", "namespacemim_1_1plug_1_1x86.html#ad41096b78e4b969ff275f16a84c7d012", null ],
     [ "mim::plug::x86::lea", "namespacemim_1_1plug_1_1x86.html#a9691d899b0d18dde20763295b08301d4", null ],

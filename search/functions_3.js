@@ -20,7 +20,7 @@ var searchData=
   ['def_5freg_17',['def_reg',['../classmim_1_1plug_1_1mach_1_1Emitter.html#acdbfb2180c7204005250e158e5e4a7a9',1,'mim::plug::mach::Emitter']]],
   ['default_5flevel_18',['default_level',['../namespacemim.html#af79e383fb2cb865a83f01c9f93605c8f',1,'mim']]],
   ['default_5fvis_19',['default_vis',['../structmim_1_1ast_1_1Mods.html#aa837616535d540de2a3473fc83e6a8de',1,'mim::ast::Mods']]],
-  ['defs_20',['defs',['../classmim_1_1plug_1_1mach_1_1Liveness.html#af6fc059e7b1716df716499693067860b',1,'mim::plug::mach::Liveness::defs()'],['../classmim_1_1World_1_1Annexes.html#ab68200f1d5a8dd5993379d0eae1167bf',1,'mim::World::Annexes::defs()']]],
+  ['defs_20',['defs',['../classmim_1_1plug_1_1mach_1_1Liveness.html#af6fc059e7b1716df716499693067860b',1,'mim::plug::mach::Liveness::defs()'],['../classmim_1_1UseMap.html#a67abac7691849c0a75e5a8192d42a9e8',1,'mim::UseMap::defs()'],['../classmim_1_1World_1_1Annexes.html#ab68200f1d5a8dd5993379d0eae1167bf',1,'mim::World::Annexes::defs()']]],
   ['delim_5fl_21',['delim_l',['../classmim_1_1ast_1_1TuplePtrn.html#addb36d5269eaf42187157fa96edd7fb9',1,'mim::ast::TuplePtrn']]],
   ['delim_5fl2r_22',['delim_l2r',['../classmim_1_1ast_1_1Tok.html#aa98f85376e99a759ac52dad7c1ac1d0b',1,'mim::ast::Tok']]],
   ['delim_5fr_23',['delim_r',['../classmim_1_1ast_1_1TuplePtrn.html#a45e9dbd1449e0e581ccc9a6ecef06f02',1,'mim::ast::TuplePtrn']]],

@@ -74,7 +74,7 @@ var searchData=
   ['tensor_5fkey_71',['tensor_key',['../namespacemim_1_1plug_1_1tensor.html#aa616ba31e63be9862b37ba1085b9badb',1,'mim::plug::tensor']]],
   ['tensortype_72',['TensorType',['../structmim_1_1plug_1_1tensor_1_1TensorType.html',1,'mim::plug::tensor']]],
   ['term_5fuses_73',['term_uses',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a98626876b9eeff9628c3fcfe2dbb3dfe',1,'mim::plug::mach::Liveness::Block::term_uses'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a9b5475d5da57ef0b68f8aa492e67c078',1,'mim::plug::mach::Liveness::term_uses()']]],
-  ['terminals_74',['Terminals',['../langref.html#autotoc_md71',1,'Lexical Terminals'],['../arm_isel.html#autotoc_md269',1,'Non-Terminals'],['../x86_isel.html#autotoc_md811',1,'Non-Terminals'],['../langref.html#autotoc_md68',1,'Primary Terminals'],['../langref.html#autotoc_md69',1,'Secondary Terminals'],['../langref.html#terminals',1,'Terminals']]],
+  ['terminals_74',['Terminals',['../langref.html#autotoc_md71',1,'Lexical Terminals'],['../arm_isel.html#autotoc_md269',1,'Non-Terminals'],['../x86_isel.html#autotoc_md812',1,'Non-Terminals'],['../langref.html#autotoc_md68',1,'Primary Terminals'],['../langref.html#autotoc_md69',1,'Secondary Terminals'],['../langref.html#terminals',1,'Terminals']]],
   ['test_75',['test',['../namespacemim_1_1plug_1_1x86.html#ada944ca587c730fb4df9f2a06a950751',1,'mim::plug::x86']]],
   ['test_5falpha_76',['test_alpha',['../classmim_1_1Check.html#ac0c3fab61c712e3291435eae76310682',1,'mim::Check']]],
   ['testing_77',['Testing',['../coding.html#testing',1,'Testing'],['../refly.html#autotoc_md578',1,'Testing']]],

@@ -465,6 +465,7 @@ var hierarchy =
     [ "mim::Use", "classmim_1_1Use.html", null ],
     [ "mim::UseEq", "structmim_1_1UseEq.html", null ],
     [ "mim::UseHash", "structmim_1_1UseHash.html", null ],
+    [ "mim::UseMap", "classmim_1_1UseMap.html", null ],
     [ "mim::Version", "structmim_1_1Version.html", null ],
     [ "fe::VLA", null, [
       [ "mim::ast::AxmDecl", "classmim_1_1ast_1_1AxmDecl.html", null ],

@@ -21,6 +21,7 @@ var dir_4c100286d577d9b034a54bf80a8d92ed =
     [ "single.h", "single_8h.html", "single_8h" ],
     [ "target.h", "target_8h.html", "target_8h" ],
     [ "tuple.h", "tuple_8h.html", "tuple_8h" ],
+    [ "use.h", "use_8h.html", "use_8h" ],
     [ "variant.h", "variant_8h.html", "variant_8h" ],
     [ "world.h", "world_8h.html", "world_8h" ]
 ];

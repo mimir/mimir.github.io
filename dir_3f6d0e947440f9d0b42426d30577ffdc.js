@@ -19,5 +19,6 @@ var dir_3f6d0e947440f9d0b42426d30577ffdc =
     [ "rule.cpp", "rule_8cpp.html", null ],
     [ "schedule.cpp", "schedule_8cpp.html", null ],
     [ "tuple.cpp", "tuple_8cpp.html", "tuple_8cpp" ],
+    [ "use.cpp", "use_8cpp.html", null ],
     [ "world.cpp", "world_8cpp.html", "world_8cpp" ]
 ];

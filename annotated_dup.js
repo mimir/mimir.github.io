@@ -319,6 +319,7 @@ var annotated_dup =
       [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
       [ "UseEq", "structmim_1_1UseEq.html", "structmim_1_1UseEq" ],
       [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],
+      [ "UseMap", "classmim_1_1UseMap.html", "classmim_1_1UseMap" ],
       [ "Var", "classmim_1_1Var.html", "classmim_1_1Var" ],
       [ "Variant", "classmim_1_1Variant.html", "classmim_1_1Variant" ],
       [ "VarRewriter", "classmim_1_1VarRewriter.html", "classmim_1_1VarRewriter" ],

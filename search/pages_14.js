@@ -9,7 +9,7 @@ var searchData=
   ['tensor_20plugin_6',['The tensor Plugin',['../tensor.html',1,'']]],
   ['tensor_20tensor_7',['&lt;a class=&quot;el&quot; href=&quot;tensor.html&quot; title=&quot;The tensor Plugin&quot;&gt;tensor&lt;/a&gt;',['../cli.html#xarg_tensor',1,'']]],
   ['tensor_5fcopy_8',['tensor_copy',['../tensor.html#autotoc_md681',1,'']]],
-  ['terminals_9',['Terminals',['../langref.html#autotoc_md71',1,'Lexical Terminals'],['../arm_isel.html#autotoc_md269',1,'Non-Terminals'],['../x86_isel.html#autotoc_md811',1,'Non-Terminals'],['../langref.html#autotoc_md68',1,'Primary Terminals'],['../langref.html#autotoc_md69',1,'Secondary Terminals'],['../langref.html#terminals',1,'Terminals']]],
+  ['terminals_9',['Terminals',['../langref.html#autotoc_md71',1,'Lexical Terminals'],['../arm_isel.html#autotoc_md269',1,'Non-Terminals'],['../x86_isel.html#autotoc_md812',1,'Non-Terminals'],['../langref.html#autotoc_md68',1,'Primary Terminals'],['../langref.html#autotoc_md69',1,'Secondary Terminals'],['../langref.html#terminals',1,'Terminals']]],
   ['testing_10',['Testing',['../coding.html#testing',1,'Testing'],['../refly.html#autotoc_md578',1,'Testing']]],
   ['testing_20and_20debugging_11',['Testing and Debugging',['../backend.html#backend_testing',1,'']]],
   ['tests_12',['Tests',['../coding.html#autotoc_md22',1,'lit Tests'],['../coding.html#autotoc_md23',1,'Round-Trip Tests'],['../coding.html#autotoc_md24',1,'Unit Tests']]],
