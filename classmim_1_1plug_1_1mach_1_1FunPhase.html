@@ -191,7 +191,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acf6b14032dfe7ca9e35fd3665436eaa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The arguments <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:&lt;arg&gt;</span> of the <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html" title="The machine facts of a native backend that the phases of mach need.">Target</a>'s backend plugin.  <br /></td></tr>
 <tr class="memitem:ab9af7376fef27c4c548632de2ab57a7b" id="r_ab9af7376fef27c4c548632de2ab57a7b"><td class="memItemLeft">const <a class="el" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab9af7376fef27c4c548632de2ab57a7b">known</a> () const</td></tr>
 <tr class="memdesc:ab9af7376fef27c4c548632de2ab57a7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The functions with a convention of their own: neither external nor recursive, and only ever called or jumped to.  <br /></td></tr>
-<tr class="memitem:af8a88b95603e26dcde91f17ab73285a6" id="r_af8a88b95603e26dcde91f17ab73285a6"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af8a88b95603e26dcde91f17ab73285a6">uses</a> () const</td></tr>
+<tr class="memitem:a66ca8b925afe6a6c2fc186c73c3f89f1" id="r_a66ca8b925afe6a6c2fc186c73c3f89f1"><td class="memItemLeft">const <a class="el" href="namespacemim.html#a7d50dc59d277c5e591ef4a74f163ae62">Uses</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a66ca8b925afe6a6c2fc186c73c3f89f1">uses</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
+<tr class="memitem:a28ec9ba115ae241c3c05fe69a1550557" id="r_a28ec9ba115ae241c3c05fe69a1550557"><td class="memItemLeft">const <a class="el" href="classmim_1_1Nest.html">Nest</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a28ec9ba115ae241c3c05fe69a1550557">nest</a> () const</td></tr>
+<tr class="memitem:adc45201bb8f2530806108903e79ab0fa" id="r_adc45201bb8f2530806108903e79ab0fa"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#adc45201bb8f2530806108903e79ab0fa">funs</a> () const</td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Phase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
 <tr class="memitem:a5c9e1cb4322b15d946feaaabcc057260 pub_methods_classmim_1_1Phase" id="r_a5c9e1cb4322b15d946feaaabcc057260"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#a5c9e1cb4322b15d946feaaabcc057260">Phase</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world, std::string name)</td></tr>
 <tr class="memitem:aa2ac27ba5ea35a77e6d86665ffbb7707 pub_methods_classmim_1_1Phase" id="r_aa2ac27ba5ea35a77e6d86665ffbb7707"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#aa2ac27ba5ea35a77e6d86665ffbb7707">Phase</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> annex)</td></tr>
@@ -242,7 +244,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Visits the closed <span class="tt">Cn</span>s with a body of a scheduled <a class="el" href="classmim_1_1World.html" title="The World represents the whole program and manages creation of MimIR nodes (Defs).">World</a>, each before the ones that call or jump to it. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00024">24</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00025">25</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aaeec0113a2a15fbe9e2889305ca39fb0" name="aaeec0113a2a15fbe9e2889305ca39fb0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaeec0113a2a15fbe9e2889305ca39fb0">&#9670;&#160;</a></span>FunPhase()</h2>
@@ -276,15 +278,44 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00026">26</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00027">27</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8h_source.html#l00064">mim::Phase::annex()</a>, <a class="el" href="phase_8h_source.html#l00029">mim::Phase::Phase()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00030">target()</a>, and <a class="el" href="phase_8h_source.html#l00060">mim::Phase::world()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00064">mim::Phase::annex()</a>, <a class="el" href="phase_8h_source.html#l00029">mim::Phase::Phase()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00031">target()</a>, and <a class="el" href="phase_8h_source.html#l00060">mim::Phase::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="regalloc_8h_source.html#l00074">mim::plug::mach::RegAlloc::RegAlloc()</a>, and <a class="el" href="regalloc_8h_source.html#l00051">mim::plug::mach::Spilling::Spilling()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="adc45201bb8f2530806108903e79ab0fa" name="adc45201bb8f2530806108903e79ab0fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc45201bb8f2530806108903e79ab0fa">&#9670;&#160;</a></span>funs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const auto &amp; mim::plug::mach::FunPhase::funs </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00038">38</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00042">start()</a>.</p>
+
+</div>
+</div>
 <a id="ab9af7376fef27c4c548632de2ab57a7b" name="ab9af7376fef27c4c548632de2ab57a7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9af7376fef27c4c548632de2ab57a7b">&#9670;&#160;</a></span>known()</h2>
 
@@ -310,9 +341,38 @@ Additional Inherited Members</h2></td></tr>
 
 <p>The functions with a convention of their own: neither external nor recursive, and only ever called or jumped to. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00034">34</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00035">35</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00416">mim::plug::mach::color_fun()</a>.</p>
+
+</div>
+</div>
+<a id="a28ec9ba115ae241c3c05fe69a1550557" name="a28ec9ba115ae241c3c05fe69a1550557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28ec9ba115ae241c3c05fe69a1550557">&#9670;&#160;</a></span>nest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Nest.html">Nest</a> &amp; mim::plug::mach::FunPhase::nest </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00037">37</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00042">start()</a>.</p>
 
 </div>
 </div>
@@ -343,9 +403,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classmim_1_1Phase.html#ac440f59a1682e69dcc4327bda527ce9d">mim::Phase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00039">39</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00042">42</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Early</a>, <a class="el" href="use_8h_source.html#l00017">mim::Use::index()</a>, <a class="el" href="lam_8h_source.html#l00128">mim::Lam::isa_mut_cn()</a>, <a class="el" href="nest_8cpp_source.html#l00009">mim::Nest::Nest()</a>, <a class="el" href="classmim_1_1UseMap.html#a9fbcb8f5da89c92a871b21790b033413">mim::UseMap::UseMap()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00035">uses()</a>, <a class="el" href="#adf74146526e43b4d3fed28cb52d9a6b9">visit()</a>, and <a class="el" href="phase_8h_source.html#l00060">mim::Phase::world()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Early</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00038">funs()</a>, <a class="el" href="lam_8h_source.html#l00128">mim::Lam::isa_mut_cn()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00037">nest()</a>, <a class="el" href="classmim_1_1UseMap.html#a9fbcb8f5da89c92a871b21790b033413">mim::UseMap::UseMap()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00036">uses()</a>, <a class="el" href="#adf74146526e43b4d3fed28cb52d9a6b9">visit()</a>, and <a class="el" href="phase_8h_source.html#l00060">mim::Phase::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>.</p>
 
@@ -374,9 +434,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00030">30</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00031">31</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00416">mim::plug::mach::color_fun()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00026">FunPhase()</a>, <a class="el" href="regalloc_8h_source.html#l00074">mim::plug::mach::RegAlloc::RegAlloc()</a>, <a class="el" href="spilling_8cpp_source.html#l00513">mim::plug::mach::spill_fun()</a>, <a class="el" href="regalloc_8h_source.html#l00051">mim::plug::mach::Spilling::Spilling()</a>, <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>, and <a class="el" href="close_8cpp_source.html#l00145">mim::plug::mach::Close::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00416">mim::plug::mach::color_fun()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00027">FunPhase()</a>, <a class="el" href="regalloc_8h_source.html#l00074">mim::plug::mach::RegAlloc::RegAlloc()</a>, <a class="el" href="spilling_8cpp_source.html#l00513">mim::plug::mach::spill_fun()</a>, <a class="el" href="regalloc_8h_source.html#l00051">mim::plug::mach::Spilling::Spilling()</a>, <a class="el" href="asm_8h_source.html#l00038">mim::plug::mach::AsmEmit::start()</a>, and <a class="el" href="close_8cpp_source.html#l00145">mim::plug::mach::Close::visit()</a>.</p>
 
 </div>
 </div>
@@ -405,7 +465,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>The arguments <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:&lt;arg&gt;</span> of the <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html" title="The machine facts of a native backend that the phases of mach need.">Target</a>'s backend plugin. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00032">32</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00033">33</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
 <p class="reference">References <a class="el" href="driver_8cpp_source.html#l00218">mim::Driver::args()</a>, and <a class="el" href="phase_8h_source.html#l00061">mim::Phase::driver()</a>.</p>
 
@@ -413,8 +473,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="af8a88b95603e26dcde91f17ab73285a6" name="af8a88b95603e26dcde91f17ab73285a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af8a88b95603e26dcde91f17ab73285a6">&#9670;&#160;</a></span>uses()</h2>
+<a id="a66ca8b925afe6a6c2fc186c73c3f89f1" name="a66ca8b925afe6a6c2fc186c73c3f89f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ca8b925afe6a6c2fc186c73c3f89f1">&#9670;&#160;</a></span>uses()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -423,9 +483,9 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const auto &amp; mim::plug::mach::FunPhase::uses </td>
+          <td class="memname">const <a class="el" href="namespacemim.html#a7d50dc59d277c5e591ef4a74f163ae62">Uses</a> &amp; mim::plug::mach::FunPhase::uses </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -436,9 +496,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00035">35</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00036">36</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00039">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00042">start()</a>.</p>
 
 </div>
 </div>
@@ -467,7 +527,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classmim_1_1plug_1_1mach_1_1AsmEmit.html#a6808a9c950d74baf6b3e4f11afa9b0fd">mim::plug::mach::AsmEmit</a>, <a class="el" href="classmim_1_1plug_1_1mach_1_1Close.html#ad64c659d4e8021d169bda91bdd2253b1">mim::plug::mach::Close</a>, <a class="el" href="classmim_1_1plug_1_1mach_1_1Constrain.html#a23a2fa0158fa855b0891d0ca8a2df782">mim::plug::mach::Constrain</a>, <a class="el" href="classmim_1_1plug_1_1mach_1_1Live.html#a95cc8a017fd2b32aa3f33fb65db004b7">mim::plug::mach::Live</a>, <a class="el" href="classmim_1_1plug_1_1mach_1_1RegAlloc.html#a6cd41134089f94873a70d99aff2ce32f">mim::plug::mach::RegAlloc</a>, and <a class="el" href="classmim_1_1plug_1_1mach_1_1Spilling.html#a4c9799fea15a365411339eede7e79af5">mim::plug::mach::Spilling</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00039">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00042">start()</a>.</p>
 
 </div>
 </div>

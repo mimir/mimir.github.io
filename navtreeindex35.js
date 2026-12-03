@@ -1,5 +1,11 @@
 var NAVTREEINDEX35 =
 {
+"namespacemim_1_1plug_1_1regex.html#ae84bcbe6827fab1a305070d260e44cb4a8ff953dd97c4405234a04291dee39e0b":[2,0,4,2,21,13,1],
+"namespacemim_1_1plug_1_1regex.html#ae84bcbe6827fab1a305070d260e44cb4ad57c24f3fe52d16e7169b912dd647f0d":[2,0,4,2,21,13,0],
+"namespacemim_1_1plug_1_1regex.html#ae84bcbe6827fab1a305070d260e44cb4ad7d18cfb3a0d8293e2f5d94ea30e04d2":[2,0,4,2,21,13,2],
+"namespacemim_1_1plug_1_1regex.html#af0da46ed80af76b4b3c017a2e07676a7":[2,0,4,2,21,14],
+"namespacemim_1_1plug_1_1regex.html#af5fe66e406ede73dfdf1f7743996c0ac":[2,0,4,2,21,2],
+"namespacemim_1_1plug_1_1regex.html#af81cf78b33c5d7b68c0c2d58e1b05edc":[2,0,4,2,21,23],
 "namespacemim_1_1plug_1_1regex.html#afbafccea4f72061dbaedab24d1fbcede":[2,0,4,2,21,31],
 "namespacemim_1_1plug_1_1regex.html#afc913cbf58308232750894b06c902854":[2,0,4,2,21,17],
 "namespacemim_1_1plug_1_1tensor.html":[2,0,4,2,22],
@@ -243,11 +249,5 @@ var NAVTREEINDEX35 =
 "namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a5fb4c09ffcf0a2564a2eca001edde421":[2,0,4,2,25,47,5],
 "namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a690ac99ca47423f97ec67e7cbfe15a1b":[2,0,4,2,25,47,1],
 "namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a90a071d6a73f529da5efeb75b4cec839":[2,0,4,2,25,47,8],
-"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa2a1f63d98e3755f63fb60485a56c853":[2,0,4,2,25,47,10],
-"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa893136449f724af7726ba78208a1c86":[2,0,4,2,25,47,6],
-"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78ae249a6ebf27391725552f1d90f559f14":[2,0,4,2,25,47,12],
-"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78afba662cc36fc65e57623b25288b1e689":[2,0,4,2,25,47,7],
-"namespacemim_1_1plug_1_1x86.html#a9f6c7b191dea915f4838b307456ca717":[2,0,4,2,25,72],
-"namespacemim_1_1plug_1_1x86.html#a9fd060918d9d307ea4d0b941cc72cf34":[2,0,4,2,25,13],
-"namespacemim_1_1plug_1_1x86.html#aa4aa3f47ea392fcbf61b0336b08e9d4a":[2,0,4,2,25,57]
+"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa2a1f63d98e3755f63fb60485a56c853":[2,0,4,2,25,47,10]
 };
