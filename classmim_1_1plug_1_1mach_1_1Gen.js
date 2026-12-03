@@ -40,6 +40,7 @@ var classmim_1_1plug_1_1mach_1_1Gen =
     [ "isel_id", "classmim_1_1plug_1_1mach_1_1Gen.html#aa2256fadb46afa5bfe63edf1e33416fa", null ],
     [ "opcode_cost", "classmim_1_1plug_1_1mach_1_1Gen.html#aa8a6b41bf9188882eb378af611e2b669", null ],
     [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ad2ebd97b68898f04537128969385c5f5", null ],
+    [ "opcodes_or_bail", "classmim_1_1plug_1_1mach_1_1Gen.html#af8d3bae2bec58db1fc1e5b2f3c2d0f43", null ],
     [ "start", "classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27", null ],
     [ "tied", "classmim_1_1plug_1_1mach_1_1Gen.html#a30c9dc71783fe16effb35b2e88f677c4", null ],
     [ "mim_mach_gen", "classmim_1_1plug_1_1mach_1_1Gen.html#ad136183e070d796aeef64f5888d7ff48", null ]

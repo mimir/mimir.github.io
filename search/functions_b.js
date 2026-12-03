@@ -58,7 +58,7 @@ var searchData=
   ['lit_5fu_55',['lit_u',['../classmim_1_1ast_1_1Tok.html#a5fc8fa7dc7d876e2c205a65bd4134810',1,'mim::ast::Tok']]],
   ['literal_5fof_56',['literal_of',['../namespacemim_1_1plug_1_1mach_1_1rules.html#aa33f7e98eb4a2845a4a1ea5027107f5d',1,'mim::plug::mach::rules']]],
   ['litexpr_57',['LitExpr',['../classmim_1_1ast_1_1LitExpr.html#a7ef75b8269f4ef79b8c10af51edfa4a1',1,'mim::ast::LitExpr']]],
-  ['liveness_58',['Liveness',['../classmim_1_1plug_1_1mach_1_1Liveness.html#ac26f4e8194738bc52149c18bd8ff9cea',1,'mim::plug::mach::Liveness']]],
+  ['liveness_58',['Liveness',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a2d67b6a37a4a631952397704a03396d7',1,'mim::plug::mach::Liveness::Liveness(const Target &amp;target, Lam *fun, bool solve=false)'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#ac26f4e8194738bc52149c18bd8ff9cea',1,'mim::plug::mach::Liveness::Liveness(const FunPhase &amp;phase, Lam *fun, bool solve=false)']]],
   ['lmax_59',['lmax',['../classmim_1_1World.html#a8251d91a833633f6e0b08e9bd10b469c',1,'mim::World']]],
   ['load_60',['load',['../classmim_1_1Driver.html#a2c87555910e1c7d735f571311e9dc62d',1,'mim::Driver']]],
   ['load_5farg_61',['load_arg',['../classmim_1_1plug_1_1mach_1_1Emitter.html#af8c70de445732f37bdcc730c8f3d6deb',1,'mim::plug::mach::Emitter']]],

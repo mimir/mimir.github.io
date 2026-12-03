@@ -14,5 +14,6 @@ var classmim_1_1plug_1_1x86_1_1Target =
     [ "num_regs", "classmim_1_1plug_1_1x86_1_1Target.html#a84d2032f9e1b76bd4bd667e1267091a2", null ],
     [ "reserved", "classmim_1_1plug_1_1x86_1_1Target.html#afded267015cfdab75270ae86d9b96aa6", null ],
     [ "ret_reg", "classmim_1_1plug_1_1x86_1_1Target.html#a74d5b52986f2985b4c76507463de8d4e", null ],
+    [ "shares_flags", "classmim_1_1plug_1_1x86_1_1Target.html#a4d425ba3a417c2be2d155c31c550848f", null ],
     [ "untie", "classmim_1_1plug_1_1x86_1_1Target.html#ac5071dc6c9eab7d9ad2fada8d39bd728", null ]
 ];

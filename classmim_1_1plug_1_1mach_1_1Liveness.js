@@ -14,15 +14,22 @@ var classmim_1_1plug_1_1mach_1_1Liveness =
       [ "term_uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a98626876b9eeff9628c3fcfe2dbb3dfe", null ],
       [ "uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51", null ]
     ] ],
+    [ "Read", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read", [
+      [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a599195c8f3007ba0931f1183a5ca4089", null ],
+      [ "insn", "classmim_1_1plug_1_1mach_1_1Liveness.html#a3b98e8ff8460fde162692ce43771daff", null ]
+    ] ],
     [ "Class", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9912946037cdcc48bdae13d665ff50fb", null ],
     [ "Pressure", "classmim_1_1plug_1_1mach_1_1Liveness.html#ad720c27237bf94a656234f0afd6a8266", null ],
+    [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html#a2d67b6a37a4a631952397704a03396d7", null ],
     [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html#ac26f4e8194738bc52149c18bd8ff9cea", null ],
     [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a28ed3e10fb684ee3385707c6b7cc7485", null ],
     [ "blocks", "classmim_1_1plug_1_1mach_1_1Liveness.html#a20dee2582d213b9fa57b67aea2774eaf", null ],
     [ "defs", "classmim_1_1plug_1_1mach_1_1Liveness.html#af6fc059e7b1716df716499693067860b", null ],
+    [ "is_read", "classmim_1_1plug_1_1mach_1_1Liveness.html#ad6c447e3de6defee7c88d625ef414335", null ],
     [ "local", "classmim_1_1plug_1_1mach_1_1Liveness.html#aaec2829cc3ed5a51d5a0d0886e40b304", null ],
     [ "nest", "classmim_1_1plug_1_1mach_1_1Liveness.html#aed97468fc95bfd4c181e603de92f7949", null ],
     [ "params", "classmim_1_1plug_1_1mach_1_1Liveness.html#a379c506964bcfe05e26266530ee972c6", null ],
+    [ "readers", "classmim_1_1plug_1_1mach_1_1Liveness.html#aee070b44827c5557aa31925f51a5043f", null ],
     [ "target", "classmim_1_1plug_1_1mach_1_1Liveness.html#aecda9ce00b50818338a249e633add88c", null ],
     [ "term_uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9b5475d5da57ef0b68f8aa492e67c078", null ],
     [ "uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a308cf4ea979f51801ca6ea2c6de2254d", null ],

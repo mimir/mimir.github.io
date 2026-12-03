@@ -15,6 +15,10 @@ var liveness_8h =
       [ "term_uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a98626876b9eeff9628c3fcfe2dbb3dfe", null ],
       [ "uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51", null ]
     ] ],
+    [ "mim::plug::mach::Liveness::Read", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read", [
+      [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a599195c8f3007ba0931f1183a5ca4089", null ],
+      [ "insn", "classmim_1_1plug_1_1mach_1_1Liveness.html#a3b98e8ff8460fde162692ce43771daff", null ]
+    ] ],
     [ "mim::plug::mach::Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
     [ "mim::plug::mach::ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", [
       [ "reg", "namespacemim_1_1plug_1_1mach.html#a568bc69b65cf8d7f803909d3480a93aa", null ],

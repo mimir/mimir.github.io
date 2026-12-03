@@ -54,6 +54,7 @@ var namespacemim_1_1plug_1_1x86__isel =
     [ "fswap_rm", "namespacemim_1_1plug_1_1x86__isel.html#a8a7e095df3185827ea18da53f229abae", null ],
     [ "gen", "namespacemim_1_1plug_1_1x86__isel.html#aa5252cc9e774449124c451c6b775655b", null ],
     [ "icmp", "namespacemim_1_1plug_1_1x86__isel.html#a069c65c86ac057e157d89282dd5e7194", null ],
+    [ "icmp0", "namespacemim_1_1plug_1_1x86__isel.html#ab496016fc5c18128f19540beceedce4f", null ],
     [ "imm", "namespacemim_1_1plug_1_1x86__isel.html#a046578a4c6aed54f9d5e51655fcc246e", null ],
     [ "inc", "namespacemim_1_1plug_1_1x86__isel.html#aa7daa653b8dcb91b4cd49cd7f22f7936", null ],
     [ "index", "namespacemim_1_1plug_1_1x86__isel.html#ada57298d339564507281d89645317666", null ],

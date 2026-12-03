@@ -49,6 +49,7 @@ var x86__isel_2autogen_8h =
     [ "mim::plug::x86_isel::fswap_rm", "namespacemim_1_1plug_1_1x86__isel.html#a8a7e095df3185827ea18da53f229abae", null ],
     [ "mim::plug::x86_isel::gen", "namespacemim_1_1plug_1_1x86__isel.html#aa5252cc9e774449124c451c6b775655b", null ],
     [ "mim::plug::x86_isel::icmp", "namespacemim_1_1plug_1_1x86__isel.html#a069c65c86ac057e157d89282dd5e7194", null ],
+    [ "mim::plug::x86_isel::icmp0", "namespacemim_1_1plug_1_1x86__isel.html#ab496016fc5c18128f19540beceedce4f", null ],
     [ "mim::plug::x86_isel::imm", "namespacemim_1_1plug_1_1x86__isel.html#a046578a4c6aed54f9d5e51655fcc246e", null ],
     [ "mim::plug::x86_isel::inc", "namespacemim_1_1plug_1_1x86__isel.html#aa7daa653b8dcb91b4cd49cd7f22f7936", null ],
     [ "mim::plug::x86_isel::index", "namespacemim_1_1plug_1_1x86__isel.html#ada57298d339564507281d89645317666", null ],

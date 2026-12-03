@@ -12,6 +12,7 @@ var dir_48ac836d35dfc7283652fe223055f975 =
     [ "libcall.h", "libcall_8h.html", "libcall_8h" ],
     [ "liveness.h", "liveness_8h.html", "liveness_8h" ],
     [ "mach.h", "mach_8h.html", "mach_8h" ],
+    [ "peephole.h", "peephole_8h.html", "peephole_8h" ],
     [ "phase.h", "plug_2mach_2phase_8h.html", "plug_2mach_2phase_8h" ],
     [ "regalloc.h", "regalloc_8h.html", "regalloc_8h" ],
     [ "rule_table.h", "rule__table_8h.html", "rule__table_8h" ],

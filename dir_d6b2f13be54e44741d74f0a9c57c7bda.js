@@ -13,6 +13,7 @@ var dir_d6b2f13be54e44741d74f0a9c57c7bda =
     [ "liveness.cpp", "liveness_8cpp.html", "liveness_8cpp" ],
     [ "mach.cpp", "mach_8cpp.html", "mach_8cpp" ],
     [ "normalizers.cpp", "mach_2normalizers_8cpp.html", "mach_2normalizers_8cpp" ],
+    [ "peephole.cpp", "peephole_8cpp.html", null ],
     [ "schedule.cpp", "plug_2mach_2schedule_8cpp.html", null ],
     [ "spilling.cpp", "spilling_8cpp.html", "spilling_8cpp" ],
     [ "subst.cpp", "subst_8cpp.html", null ]

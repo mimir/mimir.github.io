@@ -214,6 +214,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a48854131409ad228800a1a583b517ad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The µarchs of the catalog, or a single <span class="tt">generic</span> one without a catalog.  <br /></td></tr>
 <tr class="memitem:ad2ebd97b68898f04537128969385c5f5" id="r_ad2ebd97b68898f04537128969385c5f5"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ad2ebd97b68898f04537128969385c5f5">opcodes</a> (<a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base, std::string_view form, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> w) const</td></tr>
 <tr class="memdesc:ad2ebd97b68898f04537128969385c5f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">+</span>-joined opcodes that the table <span class="tt"><a class="el" href="#ad2ebd97b68898f04537128969385c5f5" title="The +-joined opcodes that the table opcodes names for base in the form form at width w,...">opcodes</a></span> names for <code class="param">base</code> in the form <code class="param">form</code> at width <code class="param">w</code>, or empty.  <br /></td></tr>
+<tr class="memitem:af8d3bae2bec58db1fc1e5b2f3c2d0f43" id="r_af8d3bae2bec58db1fc1e5b2f3c2d0f43"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#af8d3bae2bec58db1fc1e5b2f3c2d0f43">opcodes_or_bail</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base, std::string_view form, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> w) const</td></tr>
+<tr class="memdesc:af8d3bae2bec58db1fc1e5b2f3c2d0f43"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">+</span>-joined opcodes of <code class="param">base</code> in <code class="param">form</code> at width <code class="param">w</code>, bailing if the table has none.  <br /></td></tr>
 <tr class="memitem:aa8a6b41bf9188882eb378af611e2b669" id="r_aa8a6b41bf9188882eb378af611e2b669"><td class="memItemLeft"><a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa8a6b41bf9188882eb378af611e2b669">opcode_cost</a> (std::string_view names, size_t arch) const</td></tr>
 <tr class="memdesc:aa8a6b41bf9188882eb378af611e2b669"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cost of the <span class="tt">+</span>-joined opcodes <code class="param">names</code> on the µarch <code class="param">arch:</code> each one's <span class="tt">llvm-mca</span> latency plus one, so of two equally fast covers the shorter wins.  <br /></td></tr>
 <tr class="memitem:a3f2eb79058c184ebe5eb00368d561dc2" id="r_a3f2eb79058c184ebe5eb00368d561dc2"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a3f2eb79058c184ebe5eb00368d561dc2">is_reg</a> (<a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, std::string_view) const</td></tr>
@@ -425,7 +427,7 @@ opcodes</td>
 </div><div class="memdoc">
 <div class="textblock"><p>An entry <span class="tt">(insn, <a class="el" href="#aea19a9aafe86eb0757e64371252d77d9">form</a>, <a class="el" href="#a1e3401f2b2d75e6a693205c43b264486">names</a>)</span> of the table <span class="tt"><a class="el" href="#ad2ebd97b68898f04537128969385c5f5" title="The +-joined opcodes that the table opcodes names for base in the form form at width w,...">opcodes</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00120">120</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00128">128</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -515,7 +517,7 @@ names</td>
 
 <p class="reference">References <a class="el" href="phase_8h_source.html#l00064">mim::Phase::annex()</a>, <a class="el" href="mach_2gen_8h_source.html#l00071">annexes()</a>, <a class="el" href="mach_2gen_8h_source.html#l00067">backend()</a>, <a class="el" href="mach_2gen_8h_source.html#l00068">backend_id()</a>, <a class="el" href="mach_2gen_8h_source.html#l00069">isel()</a>, <a class="el" href="mach_2gen_8h_source.html#l00070">isel_id()</a>, <a class="el" href="phase_8h_source.html#l00029">mim::Phase::Phase()</a>, and <a class="el" href="phase_8h_source.html#l00060">mim::Phase::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01406">mim_mach_gen</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01458">mim_mach_gen</a>.</p>
 
 </div>
 </div>
@@ -667,7 +669,7 @@ names</td>
 
 <p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00091">91</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8h_source.html#l00093">archs()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00106">opcode_cost()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8h_source.html#l00093">archs()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00114">opcode_cost()</a>.</p>
 
 </div>
 </div>
@@ -732,7 +734,7 @@ names</td>
 
 <p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00078">mim::plug::mach::lookup()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01406">mim_mach_gen</a>, <a class="el" href="mach_2gen_8h_source.html#l00078">tied()</a>, and <a class="el" href="x86__isel_2gen_8cpp_source.html#l00127">mim::plug::x86_isel::Gen::tied()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01458">mim_mach_gen</a>, <a class="el" href="mach_2gen_8h_source.html#l00078">tied()</a>, and <a class="el" href="x86__isel_2gen_8cpp_source.html#l00121">mim::plug::x86_isel::Gen::tied()</a>.</p>
 
 </div>
 </div>
@@ -767,7 +769,7 @@ names</td>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1x86__isel_1_1Gen.html#ae86268dc433ff1ae39e58cbd029a45a1">mim::plug::x86_isel::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00116">116</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00124">124</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
 </div>
 </div>
@@ -796,7 +798,7 @@ names</td>
 
 <p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00069">69</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="arm__isel_2gen_8cpp_source.html#l00050">mim::plug::arm_isel::Gen::cost()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00050">mim::plug::x86_isel::Gen::cost()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00051">Gen()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8h_source.html#l00051">Gen()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00105">opcodes_or_bail()</a>.</p>
 
 </div>
 </div>
@@ -858,7 +860,7 @@ names</td>
 
 <p>The cost of the <span class="tt">+</span>-joined opcodes <code class="param">names</code> on the µarch <code class="param">arch:</code> each one's <span class="tt">llvm-mca</span> latency plus one, so of two equally fast covers the shorter wins. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00106">106</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00114">114</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
 <p class="reference">References <a class="el" href="mach_2gen_8h_source.html#l00086">mim::plug::mach::Gen::Catalog::archs</a>, <a class="el" href="mach_2gen_8h_source.html#l00091">catalog()</a>, <a class="el" href="mach_2gen_8h_source.html#l00088">mim::plug::mach::Gen::Catalog::costs</a>, <a class="el" href="mach_2catalog_8h_source.html#l00078">mim::plug::mach::lookup()</a>, <a class="el" href="phase_8h_source.html#l00063">mim::Phase::name()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00087">mim::plug::mach::Gen::Catalog::opcodes</a>.</p>
 
@@ -902,6 +904,53 @@ names</td>
 
 <p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00099">99</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00050">mim::plug::x86_isel::Gen::cost()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00105">opcodes_or_bail()</a>.</p>
+
+</div>
+</div>
+<a id="af8d3bae2bec58db1fc1e5b2f3c2d0f43" name="af8d3bae2bec58db1fc1e5b2f3c2d0f43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8d3bae2bec58db1fc1e5b2f3c2d0f43">&#9670;&#160;</a></span>opcodes_or_bail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view mim::plug::mach::Gen::opcodes_or_bail </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>insn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>          <td class="paramname"><span class="paramname"><em>base</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>form</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">+</span>-joined opcodes of <code class="param">base</code> in <code class="param">form</code> at width <code class="param">w</code>, bailing if the table has none. </p>
+
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00105">105</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8h_source.html#l00328">mim::Def::blame()</a>, <a class="el" href="mach_2gen_8h_source.html#l00069">isel()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00099">opcodes()</a>.</p>
+
 <p class="reference">Referenced by <a class="el" href="arm__isel_2gen_8cpp_source.html#l00050">mim::plug::arm_isel::Gen::cost()</a>, and <a class="el" href="x86__isel_2gen_8cpp_source.html#l00050">mim::plug::x86_isel::Gen::cost()</a>.</p>
 
 </div>
@@ -935,7 +984,7 @@ names</td>
 
 <p class="definition">Definition at line <a class="el" href="mach_2gen_8h_source.html#l00065">65</a> of file <a class="el" href="mach_2gen_8h_source.html">gen.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8h_source.html#l00061">mim::Phase::driver()</a>, and <a class="el" href="mach_2gen_8cpp_source.html#l01406">mim_mach_gen</a>.</p>
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00061">mim::Phase::driver()</a>, and <a class="el" href="mach_2gen_8cpp_source.html#l01458">mim_mach_gen</a>.</p>
 
 </div>
 </div>
@@ -970,7 +1019,7 @@ names</td>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00257">mim::App::axm()</a>, <a class="el" href="axm_8h_source.html#l00062">mim::Axm::base()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00083">facts()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00127">mim::plug::x86_isel::Gen::tied()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00121">mim::plug::x86_isel::Gen::tied()</a>.</p>
 
 </div>
 </div>
@@ -1000,11 +1049,11 @@ names</td>
 
 <p><a class="el" href="#a805763b8ea10bf22843d2c03ffbf3a27" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8cpp_source.html#l01406">1406</a> of file <a class="el" href="mach_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8cpp_source.html#l01458">1458</a> of file <a class="el" href="mach_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00067">mim::arg_value()</a>, <a class="el" href="mach_2gen_8h_source.html#l00083">facts()</a>, <a class="el" href="plugin_8h_source.html#l00258">mim::Annex::flags2plugin()</a>, <a class="el" href="mach_2gen_8h_source.html#l00051">Gen()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01406">mim_mach_gen</a>, <a class="el" href="phase_8h_source.html#l00063">mim::Phase::name()</a>, and <a class="el" href="classmim_1_1Out.html#a4751adbd2da31dad1081dbb2d10ac25f">mim::Out::Out()</a>.</p>
+<p class="reference">References <a class="el" href="plugin_8h_source.html#l00067">mim::arg_value()</a>, <a class="el" href="mach_2gen_8h_source.html#l00083">facts()</a>, <a class="el" href="plugin_8h_source.html#l00258">mim::Annex::flags2plugin()</a>, <a class="el" href="mach_2gen_8h_source.html#l00051">Gen()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01458">mim_mach_gen</a>, <a class="el" href="phase_8h_source.html#l00063">mim::Phase::name()</a>, and <a class="el" href="classmim_1_1Out.html#a4751adbd2da31dad1081dbb2d10ac25f">mim::Out::Out()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01406">mim_mach_gen</a>, and <a class="el" href="mach_2gen_8h_source.html#l00065">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01458">mim_mach_gen</a>, and <a class="el" href="mach_2gen_8h_source.html#l00065">start()</a>.</p>
 
 </div>
 </div>

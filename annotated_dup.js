@@ -177,6 +177,7 @@ var annotated_dup =
           [ "Liveness", "classmim_1_1plug_1_1mach_1_1Liveness.html", "classmim_1_1plug_1_1mach_1_1Liveness" ],
           [ "Opcode", "structmim_1_1plug_1_1mach_1_1Opcode.html", "structmim_1_1plug_1_1mach_1_1Opcode" ],
           [ "Opcodes", "structmim_1_1plug_1_1mach_1_1Opcodes.html", "structmim_1_1plug_1_1mach_1_1Opcodes" ],
+          [ "Peephole", "classmim_1_1plug_1_1mach_1_1Peephole.html", "classmim_1_1plug_1_1mach_1_1Peephole" ],
           [ "Reg", "structmim_1_1plug_1_1mach_1_1Reg.html", "structmim_1_1plug_1_1mach_1_1Reg" ],
           [ "RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", "classmim_1_1plug_1_1mach_1_1RegAlloc" ],
           [ "Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", "classmim_1_1plug_1_1mach_1_1Schedule" ],

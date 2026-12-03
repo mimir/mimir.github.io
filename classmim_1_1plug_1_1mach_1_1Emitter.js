@@ -25,6 +25,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "nat", "classmim_1_1plug_1_1mach_1_1Emitter.html#aa5d1f4788e08169361453fcf45005a05", null ],
     [ "num_saved", "classmim_1_1plug_1_1mach_1_1Emitter.html#ae85751623b50f3159c8bc6b2ece0e16b", null ],
     [ "num_slots", "classmim_1_1plug_1_1mach_1_1Emitter.html#afbafdd68ae0416f0ba30e492cf9f2346", null ],
+    [ "opcodes", "classmim_1_1plug_1_1mach_1_1Emitter.html#a9eabeadae86ac77775dcbbcac60f3742", null ],
     [ "pop_slot", "classmim_1_1plug_1_1mach_1_1Emitter.html#a1fcac3b2142c43e097e8fd88e888a65c", null ],
     [ "prologue", "classmim_1_1plug_1_1mach_1_1Emitter.html#a0706477513ae97326ff896d29438c750", null ],
     [ "push_slot", "classmim_1_1plug_1_1mach_1_1Emitter.html#a528ccc57f42f540e7dc79e33232df53e", null ],
