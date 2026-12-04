@@ -26,12 +26,13 @@ var searchData=
   ['statistics_23',['statistics',['../structpbqp_1_1Solution.html#ae8a94946861f96ef21562d11136a7b27',1,'pbqp::Solution']]],
   ['sub_24',['sub',['../classmim_1_1ast_1_1AST.html#a635e69c54ef3aa4672aca622f9d4d378',1,'mim::ast::AST::ForeignAlias']]],
   ['sub_5f_25',['sub_',['../classmim_1_1ast_1_1RecDecl.html#aff92ccccc0c243c27ff1c9cce9767a59',1,'mim::ast::RecDecl']]],
-  ['subs_26',['subs',['../structmim_1_1ast_1_1AnnexInfo.html#afbf00ed72fef69f6ea539e5ed98214f4',1,'mim::ast::AnnexInfo']]],
-  ['substs_27',['substs',['../structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html#ae4e66f284acb74c8e6d843bc8cd83db4',1,'mim::World::Move::[struct].arena']]],
-  ['suffix_28',['suffix',['../structmim_1_1Version.html#adab4afd7dcbeb498f4d5631dbf65dcc3',1,'mim::Version']]],
-  ['swaps_29',['swaps',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa',1,'mim::plug::mach::rules::Rewrite']]],
-  ['sym_30',['sym',['../structmim_1_1ast_1_1AnnexInfo.html#a45a305128bb709bfbf50dcb5a8e7943c',1,'mim::ast::AnnexInfo::sym'],['../classmim_1_1Driver_1_1Imports.html#a6beeb2c9520722f067b2697d6de8fa94',1,'mim::Driver::Imports::Entry::sym'],['../classmim_1_1World_1_1Annexes.html#a33c4fb5a895f0c15bae4743eb3b41fb6',1,'mim::World::Annexes::Entry::sym']]],
-  ['sym2gid_31',['sym2gid',['../classmim_1_1Driver.html#ac5c46c8bc4fb4329b117a58e91d4e48a',1,'mim::Driver::Names']]],
-  ['syms_32',['syms',['../structmim_1_1Plugin.html#a9694d18d0c739a254a97cf3091cecb28',1,'mim::Plugin']]],
-  ['syntax_33',['syntax',['../namespacemim.html#ad53acf95ce5df3f7045361671860b6fa',1,'mim::PluginArg']]]
+  ['sub_5fbits_26',['Sub_Bits',['../structmim_1_1Annex.html#ab90450f73685f5efbe7802882fa77164',1,'mim::Annex']]],
+  ['subs_27',['subs',['../structmim_1_1ast_1_1AnnexInfo.html#afbf00ed72fef69f6ea539e5ed98214f4',1,'mim::ast::AnnexInfo']]],
+  ['substs_28',['substs',['../structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html#ae4e66f284acb74c8e6d843bc8cd83db4',1,'mim::World::Move::[struct].arena']]],
+  ['suffix_29',['suffix',['../structmim_1_1Version.html#adab4afd7dcbeb498f4d5631dbf65dcc3',1,'mim::Version']]],
+  ['swaps_30',['swaps',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa',1,'mim::plug::mach::rules::Rewrite']]],
+  ['sym_31',['sym',['../structmim_1_1ast_1_1AnnexInfo.html#a45a305128bb709bfbf50dcb5a8e7943c',1,'mim::ast::AnnexInfo::sym'],['../classmim_1_1Driver_1_1Imports.html#a6beeb2c9520722f067b2697d6de8fa94',1,'mim::Driver::Imports::Entry::sym'],['../classmim_1_1World_1_1Annexes.html#a33c4fb5a895f0c15bae4743eb3b41fb6',1,'mim::World::Annexes::Entry::sym']]],
+  ['sym2gid_32',['sym2gid',['../classmim_1_1Driver.html#ac5c46c8bc4fb4329b117a58e91d4e48a',1,'mim::Driver::Names']]],
+  ['syms_33',['syms',['../structmim_1_1Plugin.html#a9694d18d0c739a254a97cf3091cecb28',1,'mim::Plugin']]],
+  ['syntax_34',['syntax',['../namespacemim.html#ad53acf95ce5df3f7045361671860b6fa',1,'mim::PluginArg']]]
 ];

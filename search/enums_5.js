@@ -17,7 +17,7 @@ var searchData=
   ['f64_14',['F64',['../namespacemim_1_1plug_1_1math.html#a007056ffb1694b398c3fa446a21aaeff',1,'mim::plug::math']]],
   ['f64_15',['f64',['../namespacemim_1_1plug_1_1math.html#ad32e017dffd938d1044e76393867d9c3',1,'mim::plug::math']]],
   ['fabs_16',['fabs',['../namespacemim_1_1plug_1_1arm.html#aefd5a048fcdacbc44767d4a70da9d660',1,'mim::plug::arm::fabs'],['../namespacemim_1_1plug_1_1x86.html#a935b6e0821c17beb3f99d2eb27b4e856',1,'mim::plug::x86::fabs']]],
-  ['facts_17',['facts',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2',1,'mim::plug::arm_isel::facts'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600',1,'mim::plug::x86_isel::facts']]],
+  ['facts_17',['facts',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2',1,'mim::plug::arm_isel::facts'],['../namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868d',1,'mim::plug::mach::facts'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600',1,'mim::plug::x86_isel::facts']]],
   ['fadd_18',['fadd',['../namespacemim_1_1plug_1_1arm.html#a6d504babd1429cb3a016ffad081ee440',1,'mim::plug::arm::fadd'],['../namespacemim_1_1plug_1_1x86.html#a41a2153dee1d38d14b00965e1884630f',1,'mim::plug::x86::fadd']]],
   ['farith_19',['farith',['../namespacemim_1_1plug_1_1mach.html#a97c400311a6cff325bd3e7fc35a52b93',1,'mim::plug::mach']]],
   ['farithmetic_20',['farithmetic',['../namespacemim_1_1plug_1_1arm__isel.html#a42fb0ed0b964c523c5a96a08bd0301ea',1,'mim::plug::arm_isel::farithmetic'],['../namespacemim_1_1plug_1_1x86__isel.html#a5e549979ff2bf0e41be6729ae38f900d',1,'mim::plug::x86_isel::farithmetic']]],

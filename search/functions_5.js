@@ -31,7 +31,7 @@ var searchData=
   ['flags2base_28',['flags2base',['../structmim_1_1Annex.html#adc889bc17746e7afdd83e53d55ae344b',1,'mim::Annex']]],
   ['flags2entry_29',['flags2entry',['../classmim_1_1World_1_1Annexes.html#acf7d4b2d487169350a86ad24d306dd25',1,'mim::World::Annexes::flags2entry()'],['../classmim_1_1World_1_1Annexes.html#aa49014d56ba93a5b45ed9657f8f97847',1,'mim::World::Annexes::flags2entry() const']]],
   ['flags2plugin_30',['flags2plugin',['../structmim_1_1Annex.html#a77a3df48afdd813f04c126f32f7de554',1,'mim::Annex']]],
-  ['flags2sub_31',['flags2sub',['../structmim_1_1Annex.html#a596c047a68129d48ea1adf08987b2633',1,'mim::Annex']]],
+  ['flags2sub_31',['flags2sub',['../structmim_1_1Annex.html#a596c047a68129d48ea1adf08987b2633',1,'mim::Annex::flags2sub(flags_t f)'],['../structmim_1_1Annex.html#a2c5d35050f9750831ab481ef848c8460',1,'mim::Annex::flags2sub(Id id)']]],
   ['flags2tag_32',['flags2tag',['../structmim_1_1Annex.html#a55390291c63a6d3d6af01f6901cc48e9',1,'mim::Annex']]],
   ['flags_5fclobbered_33',['flags_clobbered',['../classmim_1_1plug_1_1mach_1_1Emitter.html#aa4decd6fa0bf1a68964908dda8704bf6',1,'mim::plug::mach::Emitter']]],
   ['fmath_5fflags_34',['fmath_flags',['../namespacemim_1_1plug_1_1ll.html#ac1b299962452670eed200d4f6fdfbd99',1,'mim::plug::ll']]],

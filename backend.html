@@ -304,12 +304,9 @@ Instructions as Axioms</h1>
 <h1 class="doxsection"><a class="anchor" id="backend_tables"></a>
 Instruction Tables</h1>
 <p>Three sources describe the instructions, and the build joins them into C++ tables that the backend compiles in:</p>
-<div class="fragment"><div class="line">X86.td ──scripts/td2cpp.py──► include/mim/plug/x86_isel/catalog.h   (checked in: the admitted opcodes + llvm-mca costs)</div>
-<div class="line">                                              │</div>
-<div class="line">src/mim/plug/x86/x86.mim (axioms) ──┐         │ looked up by name</div>
-<div class="line">src/mim/plug/x86_isel/x86_isel.mim ─┴─ x86_isel.gen (mach::Gen) ──┬─► build/include/mim/plug/x86/isel_rules.h</div>
-<div class="line">      (rules + facts + opcodes)            checks, derives        └─► build/include/mim/plug/x86/insn_table.h</div>
-</div><!-- fragment --><ul>
+<div class="dotgraph">
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_97e98ca9500eb60b9a952d746929e4fe.svg" width="1300" height="216"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<ul>
 <li><span class="tt">x86.mim</span> declares the instructions as typed axioms (see <a class="el" href="#backend_insns" title="Instructions as Axioms">Instructions as Axioms</a>).</li>
 <li><span class="tt">x86_isel.mim</span> says how to select them (rules) and what the backend must know about them (facts), including the LLVM opcode that each one prints as.</li>
 <li><span class="tt">catalog.h</span> says what LLVM knows about each opcode: operands, ties, implicit registers, asm template, encoding size, and costs.</li>

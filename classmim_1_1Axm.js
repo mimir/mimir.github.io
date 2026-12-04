@@ -11,6 +11,7 @@ var classmim_1_1Axm =
     [ "expect", "classmim_1_1Axm.html#ac3bdea1f04444e847469fde62a31154d", null ],
     [ "get", "classmim_1_1Axm.html#aeeaa1986a69f4d11556b9f042fd2688e", null ],
     [ "infer_curry_and_trip", "classmim_1_1Axm.html#a9ceee59d324b06f67049b25c1aa26058", null ],
+    [ "innermost_pi", "classmim_1_1Axm.html#a670ae8c4bcd1add795b8d1b80fa2dd8b", null ],
     [ "isa", "classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338", null ],
     [ "isa", "classmim_1_1Axm.html#a67bb672c5feae845d6ec8557c3c302df", null ],
     [ "next", "classmim_1_1Axm.html#a53ff494f0c47c403919d1b1c891ce296", null ],

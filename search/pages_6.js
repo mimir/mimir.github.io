@@ -1,18 +1,18 @@
 var searchData=
 [
-  ['effects_0',['Effects',['../mem.html#autotoc_md523',1,'Operations w/ Side Effects'],['../mem.html#autotoc_md532',1,'Operations w/o Side Effects']]],
-  ['element_20access_20and_20rank_200_20conversion_1',['Element access and rank-0 conversion',['../tensor.html#autotoc_md613',1,'']]],
-  ['element_20wise_20operations_2',['Element-wise Operations',['../tensor.html#autotoc_md639',1,'']]],
+  ['effects_0',['Effects',['../mem.html#autotoc_md524',1,'Operations w/ Side Effects'],['../mem.html#autotoc_md533',1,'Operations w/o Side Effects']]],
+  ['element_20access_20and_20rank_200_20conversion_1',['Element access and rank-0 conversion',['../tensor.html#autotoc_md614',1,'']]],
+  ['element_20wise_20operations_2',['Element-wise Operations',['../tensor.html#autotoc_md640',1,'']]],
   ['elsewhere_3',['Why this is hard elsewhere',['../phases.html#autotoc_md123',1,'']]],
   ['embedded_20python_20dsl_4',['Embedded Python DSL',['../python.html#autotoc_md146',1,'']]],
   ['emission_5',['Emission',['../backend.html#backend_emit',1,'']]],
-  ['emit_6',['emit',['../arm.html#autotoc_md249',1,'emit'],['../ll.html#autotoc_md453',1,'emit'],['../nvptx.html#autotoc_md547',1,'emit'],['../x86.html#autotoc_md790',1,'emit']]],
+  ['emit_6',['emit',['../arm.html#autotoc_md249',1,'emit'],['../ll.html#autotoc_md453',1,'emit'],['../nvptx.html#autotoc_md548',1,'emit'],['../x86.html#autotoc_md791',1,'emit']]],
   ['empirical_20argument_7',['The empirical argument',['../md_docs_2why-cpp.html#autotoc_md176',1,'']]],
-  ['empty_8',['empty',['../regex.html#autotoc_md603',1,'']]],
+  ['empty_8',['empty',['../regex.html#autotoc_md604',1,'']]],
   ['emscripten_9',['Emscripten',['../playground.html#autotoc_md126',1,'']]],
   ['environment_20variables_10',['Environment Variables',['../cli.html#autotoc_md21',1,'Environment Variables'],['../cli.html#clipluginenv',1,'Environment Variables'],['../cli.html#envs',1,'Plugin Environment Variables']]],
   ['eon_11',['mvn and eon',['../arm.html#autotoc_md229',1,'']]],
-  ['er_12',['er',['../math.html#autotoc_md506',1,'']]],
+  ['er_12',['er',['../math.html#autotoc_md507',1,'']]],
   ['error_20handling_20helpers_13',['Error Handling Helpers',['../python.html#autotoc_md144',1,'']]],
   ['escape_20hatch_20and_20why_20it_20defeats_20the_20purpose_14',['The escape hatch, and why it defeats the purpose',['../md_docs_2why-cpp.html#autotoc_md180',1,'']]],
   ['estimates_15',['Ballpark estimates',['../md_docs_2why-cpp.html#autotoc_md164',1,'']]],
@@ -26,11 +26,11 @@ var searchData=
   ['execution_20model_23',['Execution Model',['../phases.html#autotoc_md108',1,'']]],
   ['existing_20in_20tree_20plugin_24',['Extract an Existing In-Tree Plugin',['../plugins.html#autotoc_md140',1,'']]],
   ['exists_20at_20all_25',['Why the guard exists at all',['../phases.html#autotoc_md120',1,'']]],
-  ['exp_26',['exp',['../math.html#autotoc_md505',1,'']]],
+  ['exp_26',['exp',['../math.html#autotoc_md506',1,'']]],
   ['expressions_27',['Expressions',['../langref.html#expr',1,'Expressions'],['../langref.html#autotoc_md83',1,'Expressions']]],
   ['extending_20the_20bindings_28',['Extending the Bindings',['../python.html#python_extending',1,'']]],
   ['externals_29',['Externals',['../phases.html#autotoc_md109',1,'']]],
   ['extract_30',['Extract',['../langref.html#autotoc_md90',1,'']]],
   ['extract_20an_20existing_20in_20tree_20plugin_31',['Extract an Existing In-Tree Plugin',['../plugins.html#autotoc_md140',1,'']]],
-  ['extrema_32',['extrema',['../core.html#autotoc_md389',1,'extrema'],['../math.html#autotoc_md501',1,'extrema']]]
+  ['extrema_32',['extrema',['../core.html#autotoc_md389',1,'extrema'],['../math.html#autotoc_md502',1,'extrema']]]
 ];

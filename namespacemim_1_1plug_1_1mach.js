@@ -42,6 +42,16 @@ var namespacemim_1_1plug_1_1mach =
     [ "Base", "namespacemim_1_1plug_1_1mach.html#a0c2fc5be2376bcc657c21dabd20682fc", null ],
     [ "close", "namespacemim_1_1plug_1_1mach.html#abc3d06bc902dc0d8a6cdbb62b481e9b3", null ],
     [ "constrain", "namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1", null ],
+    [ "facts", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868d", [
+      [ "tied0", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da98f64569640bc66d8818c2340817fc02", null ],
+      [ "tied1", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da6f2662339abf435134eea28e827cf82a", null ],
+      [ "commutes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da3547de72fa26e075391aeef6adf7f98a", null ],
+      [ "keeps_flags", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dad4cee7e7c53bba412eada7a8d6c1db4f", null ],
+      [ "operands", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dabe978bca4b8bac4436f08243d93c8bf4", null ],
+      [ "results", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da53e61336bb49ec978968786b07dea50b", null ],
+      [ "clobbers", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dac4fc891cb44b1b535829c61c259188db", null ],
+      [ "opcodes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dab5ee8f02360ab1c9ef6bed62d3e81913", null ]
+    ] ],
     [ "farith", "namespacemim_1_1plug_1_1mach.html#a97c400311a6cff325bd3e7fc35a52b93", null ],
     [ "flagged", "namespacemim_1_1plug_1_1mach.html#a5704f528c43707512654279269db87e6", null ],
     [ "Flags", "namespacemim_1_1plug_1_1mach.html#a1b2fa4aa27f7d728a419b9b7d4c1e970", null ],

@@ -15,6 +15,7 @@ var classmim_1_1Pi =
     [ "doms", "classmim_1_1Pi.html#a7dc64b83ec79d4a5d17ec8a2d95c0226", null ],
     [ "doms", "classmim_1_1Pi.html#a03b3d91229fb3d6bd0bf5626b6920ae7", null ],
     [ "infer", "classmim_1_1Pi.html#a6b98478d2a0d45b6b74d0a9c675582a5", null ],
+    [ "innermost", "classmim_1_1Pi.html#adb5c450e6f2a328432011311d3953789", null ],
     [ "is_implicit", "classmim_1_1Pi.html#a738b2812944b20746191182bf4e58474", null ],
     [ "isa_basicblock", "classmim_1_1Pi.html#a6b21a83dcd04211ce2bf6c3770d64919", null ],
     [ "isa_cn", "classmim_1_1Pi.html#a60c2d05d18e618930742433ce71e0a61", null ],

@@ -52,5 +52,5 @@ var searchData=
   ['k_5fwhen_49',['K_when',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5a668acd5cc353c2620be3912fe9e96f18',1,'mim::ast::Tok']]],
   ['k_5fwhere_50',['K_where',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5a591638235693a00f9ae369606644a290',1,'mim::ast::Tok']]],
   ['k_5fwith_51',['K_with',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5a7522a1371cb8dd5a576463eee40d66e8',1,'mim::ast::Tok']]],
-  ['keeps_5fflags_52',['keeps_flags',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::arm_isel::keeps_flags'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::x86_isel::keeps_flags']]]
+  ['keeps_5fflags_52',['keeps_flags',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::arm_isel::keeps_flags'],['../namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::mach::keeps_flags'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::x86_isel::keeps_flags']]]
 ];
