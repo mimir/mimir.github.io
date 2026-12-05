@@ -1,4 +1,8 @@
 var searchData=
 [
-  ['—_20a_20four_20way_20sum_20type_20in_20one_20machine_20word_0',['&lt;span class=&quot;tt&quot;&gt;Patricia::Set&lt;/span&gt; — a four-way sum type in one machine word',['../md_docs_2why-cpp.html#autotoc_md167',1,'']]]
+  ['zero_0',['zero',['../autodiff.html#autotoc_md296',1,'']]],
+  ['zero_5frepl_1',['zero_repl',['../autodiff.html#autotoc_md300',1,'']]],
+  ['zext_2',['zext',['../mach.html#autotoc_md479',1,'']]],
+  ['zip_3',['zip',['../tuple.html#autotoc_md762',1,'zip'],['../vec.html#autotoc_md766',1,'zip']]],
+  ['zx_4',['zx',['../arm_isel.html#autotoc_md264',1,'zx'],['../x86_isel.html#autotoc_md840',1,'zx']]]
 ];

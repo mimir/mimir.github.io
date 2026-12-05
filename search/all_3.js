@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['_5f0_0',['_0',['../structmim_1_1plug_1_1btensor_1_1Ring__field.html#a2064fc233854e7f006aa53532f96e56a',1,'mim::plug::btensor::Ring_field']]]
+  ['_5bstruct_5d_2earena_0',['[struct].arena',['../structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html',1,'mim::World::Move']]],
+  ['_5bstruct_5d_2eid_1',['[struct].id',['../structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8id',1,'mim::ast::AnnexInfo']]],
+  ['_5bstruct_5d_2esym_2',['[struct].sym',['../structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8sym',1,'mim::ast::AnnexInfo']]]
 ];

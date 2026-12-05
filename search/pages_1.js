@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['64_20and_20aarch64_20compared_0',['x86-64 and AArch64 Compared',['../backend.html#backend_compare',1,'']]]
+  ['512_20masks_0',['512 Masks',['../x86.html#autotoc_md816',1,'AVX-512 Masks'],['../x86_isel.html#autotoc_md853',1,'AVX-512 Masks']]]
 ];

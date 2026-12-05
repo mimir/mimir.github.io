@@ -27,6 +27,7 @@ var rule__table_8h =
       [ "num_metas", "namespacemim_1_1plug_1_1mach_1_1rules.html#a8a93b81d541cea7a74a8cbad64d4a171", null ],
       [ "root", "namespacemim_1_1plug_1_1mach_1_1rules.html#afd0519ae868217d281a108cb84f9a836", null ],
       [ "swaps", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa", null ],
+      [ "tie", "namespacemim_1_1plug_1_1mach_1_1rules.html#a7b68268c514d9ee3c5c03084838da176", null ],
       [ "tied", "namespacemim_1_1plug_1_1mach_1_1rules.html#abb7c96c3e6be717cf582371cf3d0a92a", null ],
       [ "type", "namespacemim_1_1plug_1_1mach_1_1rules.html#a972446bb7db0603f79de9547bd5b18c9", null ],
       [ "wants", "namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d", null ]
@@ -53,6 +54,12 @@ var rule__table_8h =
     [ "mim::plug::mach::rules::BuildFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1", null ],
     [ "mim::plug::mach::rules::CheckFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d", null ],
     [ "mim::plug::mach::rules::MatchFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab705e6ab7515205d0454b843c9f3f917", null ],
+    [ "mim::plug::mach::rules::Other", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1d", [
+      [ "mim::plug::mach::rules::Other::Select", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1dae0626222614bdee31951d84c64e5e9ff", null ],
+      [ "mim::plug::mach::rules::Other::Lane", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1da1a79a39f343f2224748ec987ccf8431f", null ],
+      [ "mim::plug::mach::rules::Other::Tuple", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1daafcbeb58fca053cad573bd9efda1dc5b", null ],
+      [ "mim::plug::mach::rules::Other::Pack", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1da4492081ca02b059f9e8af4ddaf0f7292", null ]
+    ] ],
     [ "mim::plug::mach::rules::Ref", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae", [
       [ "mim::plug::mach::rules::Ref::Value", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aea689202409e48743b914713f96d93947c", null ],
       [ "mim::plug::mach::rules::Ref::Mem", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aeadba5553473d129a7985fb532dc249ff4", null ]
@@ -66,7 +73,6 @@ var rule__table_8h =
     [ "mim::plug::mach::rules::literal_of", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa33f7e98eb4a2845a4a1ea5027107f5d", null ],
     [ "mim::plug::mach::rules::reg_want", "namespacemim_1_1plug_1_1mach_1_1rules.html#acb2c8ab06fe389fcceca8865921747cb", null ],
     [ "mim::plug::mach::rules::same_class", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad078c23e8be483b17d01133f167f012d", null ],
-    [ "mim::plug::mach::rules::Copy", "namespacemim_1_1plug_1_1mach_1_1rules.html#a04d97cbdeb66e489fb52d0e4412d78e2", null ],
     [ "mim::plug::mach::rules::Inf", "namespacemim_1_1plug_1_1mach_1_1rules.html#a60c58ede95a224d9c157aa8a5ac27a0e", null ],
     [ "mim::plug::mach::rules::Num_Tys", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3b6271c68f04c23d0bb62e4381523188", null ]
 ];

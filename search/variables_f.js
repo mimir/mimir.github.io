@@ -1,14 +1,15 @@
 var searchData=
 [
-  ['offsets_0',['offsets',['../namespacemim_1_1plug_1_1core.html#af61bce7118426834d2811a9653e2819f',1,'mim::plug::core::Layout']]],
-  ['old2new_1',['old2new',['../classmim_1_1Rewriter.html#a43bde2c1888e4526192180e650e76785',1,'mim::Rewriter::Scope']]],
-  ['old_5fvars_2',['old_vars',['../classmim_1_1Rewriter.html#a5b05cfe513b30314587567b484517e71',1,'mim::Rewriter::Scope']]],
-  ['opcode_3',['opcode',['../namespacemim_1_1plug_1_1mach.html#a4020b6b04153d63249b5cbf56e112f5d',1,'mim::plug::mach::Alias']]],
-  ['opcodes_4',['opcodes',['../classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e',1,'mim::plug::mach::Gen::Catalog::opcodes'],['../namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ac0c4a5691cb859f2a45bc52a4466f4b2',1,'mim::plug::arm_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#a7ac92d9bce29d75086107880a003c30d',1,'mim::plug::x86_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#ae9c15ffaf49ba2efc11a2eb59eb6d93e',1,'mim::plug::arm::insn::opcodes'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a26d6f1b1c251b166b48e200cfe24a666',1,'mim::plug::x86::insn::opcodes']]],
-  ['ops_5',['ops',['../namespacemim_1_1plug_1_1mach.html#a8c5a3b07721ca6c65ada0d82edf8e1dd',1,'mim::plug::mach::Alias::ops'],['../namespacemim_1_1plug_1_1mach.html#a4cf69ba43134cecd0aaba9292bdf9ddc',1,'mim::plug::mach::Constraint::ops'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a920ff38aa02d92620a883ace248586f2',1,'mim::plug::mem::EscapeAnalysis::Chain::ops']]],
-  ['order_6',['order',['../structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749',1,'mim::plug::mach::Layout']]],
-  ['ostream_5f_7',['ostream_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a7aa7f71a0c051fed33e64f3e986c797e',1,'mim::plug::ll::Emitter']]],
-  ['out_5fdims_8',['out_dims',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a00df3ca3d36cb4d083e986168850a297',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
-  ['outs_9',['outs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aa67043dae4596711281582ec22acea6f',1,'mim::plug::mach::Opcode']]],
-  ['owner_10',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
+  ['offset_0',['offset',['../namespacemim_1_1plug_1_1mach.html#a301e447e3d2c2f312b81546df8f1256e',1,'mim::plug::mach::Leaf::offset'],['../classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585',1,'mim::plug::mach::Target::Piece::offset']]],
+  ['offsets_1',['offsets',['../namespacemim_1_1plug_1_1core.html#af61bce7118426834d2811a9653e2819f',1,'mim::plug::core::Layout']]],
+  ['old2new_2',['old2new',['../classmim_1_1Rewriter.html#a43bde2c1888e4526192180e650e76785',1,'mim::Rewriter::Scope']]],
+  ['old_5fvars_3',['old_vars',['../classmim_1_1Rewriter.html#a5b05cfe513b30314587567b484517e71',1,'mim::Rewriter::Scope']]],
+  ['opcode_4',['opcode',['../namespacemim_1_1plug_1_1mach.html#a4020b6b04153d63249b5cbf56e112f5d',1,'mim::plug::mach::Alias']]],
+  ['opcodes_5',['opcodes',['../classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e',1,'mim::plug::mach::Gen::Catalog::opcodes'],['../namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ac0c4a5691cb859f2a45bc52a4466f4b2',1,'mim::plug::arm_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#aa69e54a97a6553e3c3c8d9e33ad82f22',1,'mim::plug::x86_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#a3006696889a55620c2b04695c1d43eea',1,'mim::plug::arm::insn::opcodes'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a399f13c560760ff7ff390cc403029cf2',1,'mim::plug::x86::insn::opcodes']]],
+  ['ops_6',['ops',['../namespacemim_1_1plug_1_1mach.html#a8c5a3b07721ca6c65ada0d82edf8e1dd',1,'mim::plug::mach::Alias::ops'],['../namespacemim_1_1plug_1_1mach.html#a4cf69ba43134cecd0aaba9292bdf9ddc',1,'mim::plug::mach::Constraint::ops'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a920ff38aa02d92620a883ace248586f2',1,'mim::plug::mem::EscapeAnalysis::Chain::ops']]],
+  ['order_7',['order',['../structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749',1,'mim::plug::mach::Layout']]],
+  ['ostream_5f_8',['ostream_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a7aa7f71a0c051fed33e64f3e986c797e',1,'mim::plug::ll::Emitter']]],
+  ['out_5fdims_9',['out_dims',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a00df3ca3d36cb4d083e986168850a297',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['outs_10',['outs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aa67043dae4596711281582ec22acea6f',1,'mim::plug::mach::Opcode']]],
+  ['owner_11',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
 ];

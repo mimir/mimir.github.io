@@ -152,6 +152,7 @@ var annotated_dup =
             [ "Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains" ],
             [ "Table", "structmim_1_1plug_1_1mach_1_1rules_1_1Table.html", "structmim_1_1plug_1_1mach_1_1rules_1_1Table" ]
           ] ],
+          [ "Abi", "classmim_1_1plug_1_1mach_1_1Abi.html", "classmim_1_1plug_1_1mach_1_1Abi" ],
           [ "Alias", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Alias_dup" ],
           [ "Alt", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Alt_dup" ],
           [ "ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1ArgLoc_dup" ],
@@ -171,6 +172,7 @@ var annotated_dup =
           [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
           [ "Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", "structmim_1_1plug_1_1mach_1_1Layout" ],
+          [ "Leaf", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Leaf_dup" ],
           [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", "classmim_1_1plug_1_1mach_1_1Legalize" ],
           [ "LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", "classmim_1_1plug_1_1mach_1_1LibCall" ],
           [ "Live", "classmim_1_1plug_1_1mach_1_1Live.html", "classmim_1_1plug_1_1mach_1_1Live" ],
@@ -191,6 +193,7 @@ var annotated_dup =
             [ "AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem" ],
             [ "FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals" ],
             [ "Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack" ],
+            [ "Scalarize", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize" ],
             [ "SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO" ],
             [ "SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs" ]
           ] ],
@@ -299,7 +302,6 @@ var annotated_dup =
       [ "Rho", "classmim_1_1Rho.html", "classmim_1_1Rho" ],
       [ "Rule", "classmim_1_1Rule.html", "classmim_1_1Rule" ],
       [ "RWPhase", "classmim_1_1RWPhase.html", "classmim_1_1RWPhase" ],
-      [ "Scalarize", "classmim_1_1Scalarize.html", "classmim_1_1Scalarize" ],
       [ "SCCP", "classmim_1_1SCCP.html", "classmim_1_1SCCP" ],
       [ "Scheduler", "classmim_1_1Scheduler.html", "classmim_1_1Scheduler" ],
       [ "Select", "classmim_1_1Select.html", "classmim_1_1Select" ],

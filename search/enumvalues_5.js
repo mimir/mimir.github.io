@@ -14,8 +14,7 @@ var searchData=
   ['fmin_11',['fmin',['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a91b8694b07e3650d5332a6d51af36421',1,'mim::plug::math']]],
   ['for_5fall_12',['for_all',['../namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520aa0a6701462dd440321b2b782395bfcb68',1,'mim::plug::vec']]],
   ['form_13',['Form',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293ad359c6df99b25183d81f7d728b71de0e',1,'mim']]],
-  ['fpr_14',['Fpr',['../classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6a51fadbc8f885a87ecdd220aeb5bbb9c3',1,'mim::plug::mach::Target']]],
-  ['free_5fbb_15',['free_bb',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541acecd0f2415ba21a6a908010576282c6d',1,'mim::plug::clos']]],
-  ['fst_16',['fst',['../namespacemim_1_1plug_1_1core.html#a969c3cdacb677d5f26584bcc7b3c36daa3bd77778e6ff1c054e94a0cab12706c2',1,'mim::plug::core']]],
-  ['fstclass_5fbb_17',['fstclass_bb',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541aae0d060ff580e732d2ef22e37a765c23',1,'mim::plug::clos']]]
+  ['free_5fbb_14',['free_bb',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541acecd0f2415ba21a6a908010576282c6d',1,'mim::plug::clos']]],
+  ['fst_15',['fst',['../namespacemim_1_1plug_1_1core.html#a969c3cdacb677d5f26584bcc7b3c36daa3bd77778e6ff1c054e94a0cab12706c2',1,'mim::plug::core']]],
+  ['fstclass_5fbb_16',['fstclass_bb',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541aae0d060ff580e732d2ef22e37a765c23',1,'mim::plug::clos']]]
 ];

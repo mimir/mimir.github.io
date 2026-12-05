@@ -1,7 +1,7 @@
 var searchData=
 [
   ['s_0',['S',['../structmim_1_1ast_1_1S.html',1,'mim::ast']]],
-  ['scalarize_1',['Scalarize',['../classmim_1_1Scalarize.html',1,'mim']]],
+  ['scalarize_1',['Scalarize',['../classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html',1,'mim::plug::mem::phase']]],
   ['sccp_2',['SCCP',['../classmim_1_1SCCP.html',1,'mim']]],
   ['sched_5ffield_3',['Sched_field',['../structmim_1_1plug_1_1btensor_1_1Sched__field.html',1,'mim::plug::btensor']]],
   ['schedule_4',['Schedule',['../classmim_1_1plug_1_1mach_1_1Schedule.html',1,'mim::plug::mach']]],

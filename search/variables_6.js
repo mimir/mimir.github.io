@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['facts_0',['facts',['../classmim_1_1plug_1_1mach_1_1Gen.html#abf389393d277438f4da1745b77619238',1,'mim::plug::mach::Gen::Annexes::facts'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#ad2b1208563cf058299000281a819ff69',1,'mim::plug::arm::insn::facts'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#aec9f3f062c08e2560c6cfe7ff0d11210',1,'mim::plug::x86::insn::facts']]],
+  ['facts_0',['facts',['../classmim_1_1plug_1_1mach_1_1Gen.html#abf389393d277438f4da1745b77619238',1,'mim::plug::mach::Gen::Annexes::facts'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#a728ce15ddb76041710495e886e75ce66',1,'mim::plug::arm::insn::facts'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a1fb5cfb61534d0604d86c828c12f4e73',1,'mim::plug::x86::insn::facts']]],
   ['fields_1',['fields',['../structmim_1_1ast_1_1AnnexInfo.html#aea4baaea1596dbc00d50f68d6f5a3fb3',1,'mim::ast::AnnexInfo']]],
   ['fill_2',['fill',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#af9c831279cc1d9e4d8b89fb1e1c81124',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
   ['first_3',['first',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a2c7ea53d755f560a9e5d289149e03b25',1,'mim::plug::mach::rules::Root::first'],['../structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html#a6806999c6c2444bfc137d04d590cf864',1,'mim::plug::mach::rules::Chains::first']]],
@@ -13,13 +13,14 @@ var searchData=
   ['force_5fload_10',['force_load',['../structmim_1_1Flags.html#ac51779de7dc26d692adab99bcc8a9a39',1,'mim::Flags']]],
   ['foreign_5fdirs_11',['FOREIGN_DIRS',['../namespacedeploy.html#ac67a322032a9c163648e28efd7af6bd3',1,'deploy']]],
   ['form_12',['form',['../structmim_1_1plug_1_1mach_1_1Opcodes.html#af56f3e10abfe0a7bf5979946b51281cb',1,'mim::plug::mach::Opcodes::form'],['../classmim_1_1plug_1_1mach_1_1Gen.html#aea19a9aafe86eb0757e64371252d77d9',1,'mim::plug::mach::Gen::OpcodeRow::form']]],
-  ['formats_13',['formats',['../classmim_1_1plug_1_1mach_1_1Gen.html#aea394b0bebdcb81bf952cb1627e21920',1,'mim::plug::mach::Gen::Annexes']]],
-  ['forward_14',['forward',['../structmim_1_1plug_1_1mach_1_1Layout.html#a3ed8f5f3e6f4afb8d433c54fac19edc2',1,'mim::plug::mach::Layout']]],
-  ['fpr_5farg_5fregs_15',['Fpr_Arg_Regs',['../namespacemim_1_1plug_1_1arm.html#a21fcc1b782d6d8d52491d29cb1d42d4c',1,'mim::plug::arm']]],
-  ['fpr_5fscratch_16',['Fpr_Scratch',['../namespacemim_1_1plug_1_1arm.html#ab75d591562680134d6bbad20edc4560b',1,'mim::plug::arm']]],
-  ['fresh_17',['fresh',['../structmim_1_1ast_1_1AnnexInfo.html#a48446c60c76575b7b3e6e7bb5cc54162',1,'mim::ast::AnnexInfo']]],
-  ['from_18',['from',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd',1,'mim::plug::mach::rules::Conversion']]],
-  ['frozen_19',['frozen',['../structmim_1_1World_1_1State.html#a3fbd87f24478b2e87fb87e19e6206a13',1,'mim::World::State::POD']]],
-  ['func_5fdecls_5f_20',['func_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa27e43c7bfe8e0e3284eadf1fd17060a',1,'mim::plug::ll::Emitter']]],
-  ['func_5fimpls_5f_21',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]]
+  ['format_13',['format',['../structmim_1_1plug_1_1mach_1_1Opcodes.html#a745b43b2eeb43150e525439d2ac502de',1,'mim::plug::mach::Opcodes::format'],['../classmim_1_1plug_1_1mach_1_1Gen.html#aa6a6d2a72e3628993137332d25d8d434',1,'mim::plug::mach::Gen::OpcodeRow::format']]],
+  ['formats_14',['formats',['../classmim_1_1plug_1_1mach_1_1Gen.html#aea394b0bebdcb81bf952cb1627e21920',1,'mim::plug::mach::Gen::Annexes']]],
+  ['forward_15',['forward',['../structmim_1_1plug_1_1mach_1_1Layout.html#a3ed8f5f3e6f4afb8d433c54fac19edc2',1,'mim::plug::mach::Layout']]],
+  ['fpr_5farg_5fregs_16',['Fpr_Arg_Regs',['../namespacemim_1_1plug_1_1arm.html#a21fcc1b782d6d8d52491d29cb1d42d4c',1,'mim::plug::arm']]],
+  ['fpr_5fscratch_17',['Fpr_Scratch',['../namespacemim_1_1plug_1_1arm.html#ab75d591562680134d6bbad20edc4560b',1,'mim::plug::arm']]],
+  ['fresh_18',['fresh',['../structmim_1_1ast_1_1AnnexInfo.html#a48446c60c76575b7b3e6e7bb5cc54162',1,'mim::ast::AnnexInfo']]],
+  ['from_19',['from',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd',1,'mim::plug::mach::rules::Conversion']]],
+  ['frozen_20',['frozen',['../structmim_1_1World_1_1State.html#a3fbd87f24478b2e87fb87e19e6206a13',1,'mim::World::State::POD']]],
+  ['func_5fdecls_5f_21',['func_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa27e43c7bfe8e0e3284eadf1fd17060a',1,'mim::plug::ll::Emitter']]],
+  ['func_5fimpls_5f_22',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]]
 ];

@@ -5,7 +5,7 @@ var searchData=
   ['lamexpr_2',['LamExpr',['../classmim_1_1ast_1_1LamExpr.html',1,'mim::ast']]],
   ['lamspec_3',['LamSpec',['../classmim_1_1LamSpec.html',1,'mim']]],
   ['layout_4',['Layout',['../namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout',1,'mim::plug::core::Layout'],['../structmim_1_1plug_1_1mach_1_1Layout.html',1,'mim::plug::mach::Layout']]],
-  ['leaf_5',['Leaf',['../namespacemim_1_1plug_1_1tensor_1_1phase.html#structmim_1_1plug_1_1tensor_1_1phase_1_1Leaf',1,'mim::plug::tensor::phase']]],
+  ['leaf_5',['Leaf',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf',1,'mim::plug::mach::Leaf'],['../namespacemim_1_1plug_1_1tensor_1_1phase.html#structmim_1_1plug_1_1tensor_1_1phase_1_1Leaf',1,'mim::plug::tensor::phase::Leaf']]],
   ['legalize_6',['Legalize',['../classmim_1_1plug_1_1mach_1_1Legalize.html',1,'mim::plug::mach']]],
   ['legalizeidx_7',['LegalizeIdx',['../classmim_1_1plug_1_1core_1_1phase_1_1LegalizeIdx.html',1,'mim::plug::core::phase']]],
   ['letdecl_8',['LetDecl',['../classmim_1_1ast_1_1LetDecl.html',1,'mim::ast']]],

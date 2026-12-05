@@ -9,6 +9,7 @@ var namespacemim_1_1plug_1_1mach_1_1rules_structmim_1_1plug_1_1mach_1_1rules_1_1
     [ "num_metas", "namespacemim_1_1plug_1_1mach_1_1rules.html#a8a93b81d541cea7a74a8cbad64d4a171", null ],
     [ "root", "namespacemim_1_1plug_1_1mach_1_1rules.html#afd0519ae868217d281a108cb84f9a836", null ],
     [ "swaps", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa", null ],
+    [ "tie", "namespacemim_1_1plug_1_1mach_1_1rules.html#a7b68268c514d9ee3c5c03084838da176", null ],
     [ "tied", "namespacemim_1_1plug_1_1mach_1_1rules.html#abb7c96c3e6be717cf582371cf3d0a92a", null ],
     [ "type", "namespacemim_1_1plug_1_1mach_1_1rules.html#a972446bb7db0603f79de9547bd5b18c9", null ],
     [ "wants", "namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d", null ]

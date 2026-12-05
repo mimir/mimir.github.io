@@ -151,11 +151,21 @@ var namespacemim_1_1plug_1_1core =
     ] ],
     [ "Ptr", "namespacemim_1_1plug_1_1core.html#adeb97865b4db262df7d8c145c31c39d8", null ],
     [ "rem", "namespacemim_1_1plug_1_1core.html#adb1a8c5af1bc717811b92078638a1727", null ],
+    [ "sat", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565", [
+      [ "add", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a34ec78fcc91ffb1e54cd85e4a0924332", null ],
+      [ "sub", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a8a68dc3e925eacf92633be230722a140", null ],
+      [ "mul", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a353942263d1bedfbe06b7bfa78226253", null ],
+      [ "shl", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565abc192716b0e1d5c96a67961dd0d3f9da", null ]
+    ] ],
     [ "Select", "namespacemim_1_1plug_1_1core.html#ab6decbae47c510661b89c4ccd34122c8", null ],
     [ "select", "namespacemim_1_1plug_1_1core.html#a9618ac66c7f7fbd86ae955cfce64a864", null ],
     [ "shr", "namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87", [
       [ "a", "namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a0cc175b9c0f1b6a831c399e269772661", null ],
       [ "l", "namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a2db95e8e1a9267b7a1188556b2013b33", null ]
+    ] ],
+    [ "sign", "namespacemim_1_1plug_1_1core.html#afe9dc903608352a0accd3d00e71f9863", [
+      [ "s", "namespacemim_1_1plug_1_1core.html#afe9dc903608352a0accd3d00e71f9863a03c7c0ace395d80182db07ae2c30f034", null ],
+      [ "u", "namespacemim_1_1plug_1_1core.html#afe9dc903608352a0accd3d00e71f9863a7b774effe4a349c6dd82ad4f4f21d34c", null ]
     ] ],
     [ "trait", "namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800", [
       [ "size", "namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24", null ],
@@ -168,7 +178,12 @@ var namespacemim_1_1plug_1_1core =
       [ "mul", "namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a353942263d1bedfbe06b7bfa78226253", null ],
       [ "shl", "namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95abc192716b0e1d5c96a67961dd0d3f9da", null ]
     ] ],
+    [ "fuse_sat_add", "namespacemim_1_1plug_1_1core.html#a3b3aaefc2c02364fb279d51ee4c35aa4", null ],
+    [ "fuse_sat_conv", "namespacemim_1_1plug_1_1core.html#a79de4272f48627bcab7ced6b79b61a16", null ],
+    [ "fuse_sat_sub", "namespacemim_1_1plug_1_1core.html#a80b1ab3eb614a31b7a906699680b5c96", null ],
     [ "has_mem_ty", "namespacemim_1_1plug_1_1core.html#a219271eb2c5863473b39356d1bddecd0", null ],
+    [ "is", "namespacemim_1_1plug_1_1core.html#a910fce931ed6d1ec020ac79eb479cdc5", null ],
+    [ "is_max_minus", "namespacemim_1_1plug_1_1core.html#acbd5614f102369fa1900e8775c866f78", null ],
     [ "is_unsigned", "namespacemim_1_1plug_1_1core.html#a59f2ea7dd59e00093d98718bdf960afb", null ],
     [ "isa_mem", "namespacemim_1_1plug_1_1core.html#a153015a4f894c1d3dfdc9f596f9f6d6a", null ],
     [ "isa_odd_idx", "namespacemim_1_1plug_1_1core.html#a3460a746ff6b73c758e1552092fe20fe", null ],
@@ -180,6 +195,7 @@ var namespacemim_1_1plug_1_1core =
     [ "mode", "namespacemim_1_1plug_1_1core.html#a3d0f9954758bcfbac8df807f8ca8e1dd", null ],
     [ "mut_con", "namespacemim_1_1plug_1_1core.html#a11ddc84dc6bb2a6999447f5937ec02df", null ],
     [ "mut_con", "namespacemim_1_1plug_1_1core.html#a2a441792865a435420488ee080102a59", null ],
+    [ "narrow_operand", "namespacemim_1_1plug_1_1core.html#accc57a6e69fb90b7cea17711a50c1cac", null ],
     [ "normalize_abs", "namespacemim_1_1plug_1_1core.html#a93d18c05e754c8b3cb2469ebf571698c", null ],
     [ "normalize_bit1", "namespacemim_1_1plug_1_1core.html#a50a122d64b700aa0aeb9554ac1239416", null ],
     [ "normalize_bit2", "namespacemim_1_1plug_1_1core.html#a5781804ba7f77e602e4f1239bf877a5b", null ],
@@ -195,6 +211,7 @@ var namespacemim_1_1plug_1_1core =
     [ "normalize_ncmp", "namespacemim_1_1plug_1_1core.html#ac5e6745c0724f9ad515f710379700abe", null ],
     [ "normalize_pe", "namespacemim_1_1plug_1_1core.html#a1c1bc54436049519a58d20e2c92d0945", null ],
     [ "normalize_rem", "namespacemim_1_1plug_1_1core.html#a8d9a6cbfcf899500e217d7ca17eb0b6e", null ],
+    [ "normalize_sat", "namespacemim_1_1plug_1_1core.html#a43f4996199d979659fe906043ae5a71c", null ],
     [ "normalize_shr", "namespacemim_1_1plug_1_1core.html#af9d9013ee2de9117cc3576555e8df6c5", null ],
     [ "normalize_trait", "namespacemim_1_1plug_1_1core.html#a75e69f99817e9657fd72561f0b40c3c3", null ],
     [ "normalize_wrap", "namespacemim_1_1plug_1_1core.html#a67845d51427dee2eba8a9b9c6399d7b7", null ],
@@ -203,8 +220,12 @@ var namespacemim_1_1plug_1_1core =
     [ "pointee", "namespacemim_1_1plug_1_1core.html#a66bb966b460d43a27279dacb69860af5", null ],
     [ "ptr_size", "namespacemim_1_1plug_1_1core.html#a7458033805f8bf583b1e13d7ccbc00f9", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1core.html#a9a3103f39984e3487e3466d00107eacf", null ],
+    [ "saturating", "namespacemim_1_1plug_1_1core.html#a9a5d5850e304d4508e8b7760bfbf68d6", null ],
+    [ "slit", "namespacemim_1_1plug_1_1core.html#ad688c5cd867748c99e93ec7a9037b78a", null ],
     [ "strip_mem_ty", "namespacemim_1_1plug_1_1core.html#aa094c752c5f61284d2ec02f9818bb740", null ],
+    [ "trivial", "namespacemim_1_1plug_1_1core.html#ae54af942aee58124a73c104cc48419ea", null ],
     [ "widen_idx", "namespacemim_1_1plug_1_1core.html#a18f69c76a785c406fb57b6624e76e92d", null ],
+    [ "wrapping", "namespacemim_1_1plug_1_1core.html#acfe50a92991efaa728fc58203bb1617c", null ],
     [ "zext", "namespacemim_1_1plug_1_1core.html#a6a70712a47e2ebdd9405db61ab297876", null ],
     [ "icmp_mask", "namespacemim_1_1plug_1_1core.html#afdcd692c2efec3c0b4d8b7a5618dda34", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1core.html#a313da9372a97c5d81ab124e98108345e", null ]

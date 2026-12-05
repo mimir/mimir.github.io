@@ -16,7 +16,6 @@ var compile_2autogen_8h =
     [ "mim::plug::compile::Phase", "namespacemim_1_1plug_1_1compile.html#acc13abae634098fd95ae711f9c831075", null ],
     [ "mim::plug::compile::phases", "namespacemim_1_1plug_1_1compile.html#a0a129a5dd0c5c4c58fddc47e1fd8e3c8", null ],
     [ "mim::plug::compile::ret_wrap", "namespacemim_1_1plug_1_1compile.html#a242a9d7cc4ccc1f56a869fc391f6e9cc", null ],
-    [ "mim::plug::compile::scalarize", "namespacemim_1_1plug_1_1compile.html#a3430f70ef9e7ee9c24fe0ccca246ea72", null ],
     [ "mim::plug::compile::sccp", "namespacemim_1_1plug_1_1compile.html#ac60dcab10ecbe6feea4e88cae4f0bf67", null ],
     [ "mim::plug::compile::single_erasure", "namespacemim_1_1plug_1_1compile.html#aadbe03c88db1fd752d4e71684ca85b47", null ],
     [ "mim::plug::compile::static_arg_opt", "namespacemim_1_1plug_1_1compile.html#a5771dccada75b8233a043ad32ea15dec", null ],

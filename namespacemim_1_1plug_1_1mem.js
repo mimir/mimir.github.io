@@ -20,6 +20,7 @@ var namespacemim_1_1plug_1_1mem =
     [ "malloc", "namespacemim_1_1plug_1_1mem.html#aa7df474a3b295862d363e392960b5a7c", null ],
     [ "mslot", "namespacemim_1_1plug_1_1mem.html#addacc032a4ff481fb237b49a744cc5c4", null ],
     [ "Ptr0", "namespacemim_1_1plug_1_1mem.html#aa912f6e7a30f229034251497400a36dc", null ],
+    [ "scalarize", "namespacemim_1_1plug_1_1mem.html#a056820b4363ec4ee28907d076b47c3ed", null ],
     [ "seo", "namespacemim_1_1plug_1_1mem.html#ac0e57245e7ffa5751cb2b7bd3286a8c5", null ],
     [ "sink_args", "namespacemim_1_1plug_1_1mem.html#a0c501ecd1e5b7f67944ff51333325ba1", null ],
     [ "slot", "namespacemim_1_1plug_1_1mem.html#a95cdb413d1fcc0be5e5282765e28e865", null ],

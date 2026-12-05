@@ -43,6 +43,6 @@ var searchData=
   ['top_40',['top',['../namespacemim_1_1plug_1_1math.html#a26324f781e8d3cc8315f74607c015d03ab28354b543375bfa94dabaeda722927f',1,'mim::plug::math']]],
   ['trace_41',['Trace',['../structmim_1_1Flags.html#a859d1deec88adc34df34f6662250d9f5add4ec0ac4e58f7c32a01244ae91150b1',1,'mim::Flags']]],
   ['tree_42',['Tree',['../structmim_1_1Flags.html#a859d1deec88adc34df34f6662250d9f5a3b0c14770e6bd663518496da60f524da',1,'mim::Flags']]],
-  ['tuple_43',['Tuple',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daafcbeb58fca053cad573bd9efda1dc5b',1,'mim']]],
+  ['tuple_43',['Tuple',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daafcbeb58fca053cad573bd9efda1dc5b',1,'mim::Tuple'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1daafcbeb58fca053cad573bd9efda1dc5b',1,'mim::plug::mach::rules::Tuple']]],
   ['type_44',['Type',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daa1fa27779242b4902f7ae3bdd5c6d508',1,'mim']]]
 ];

@@ -26,6 +26,7 @@ var mach_2gen_8h =
       [ "axm", "classmim_1_1plug_1_1mach_1_1Gen.html#a44a22c677a795e8cfdac22bbdbf58aa0", null ],
       [ "entry", "classmim_1_1plug_1_1mach_1_1Gen.html#a0dbc5a59a0ad6f002a487fb9667e4dc8", null ],
       [ "form", "classmim_1_1plug_1_1mach_1_1Gen.html#aea19a9aafe86eb0757e64371252d77d9", null ],
+      [ "format", "classmim_1_1plug_1_1mach_1_1Gen.html#aa6a6d2a72e3628993137332d25d8d434", null ],
       [ "names", "classmim_1_1plug_1_1mach_1_1Gen.html#a1e3401f2b2d75e6a693205c43b264486", null ]
     ] ],
     [ "mim::plug::mach::mim_mach_gen", "namespacemim_1_1plug_1_1mach.html#a551facde30561dbe98d2b03a42243f96", null ]

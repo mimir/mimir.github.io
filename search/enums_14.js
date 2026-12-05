@@ -6,9 +6,10 @@ var searchData=
   ['udiv8_3',['udiv8',['../namespacemim_1_1plug_1_1x86__isel.html#af27e54fcc919611e5156ac48d34907f6',1,'mim::plug::x86_isel']]],
   ['unary_4',['unary',['../namespacemim_1_1plug_1_1tensor.html#a98b1482376e49ba2ea371b16b4e7d48a',1,'mim::plug::tensor']]],
   ['unary_5fimpl_5',['unary_impl',['../namespacemim_1_1plug_1_1tensor.html#a0ef3a0d8e4fe431e2b175a81d475010f',1,'mim::plug::tensor']]],
-  ['union_6',['Union',['../namespacemim_1_1plug_1_1core.html#a9ff9ba4afb90fb29f2209fc53089d458',1,'mim::plug::core']]],
-  ['unscale_7',['unscale',['../namespacemim_1_1plug_1_1x86__isel.html#aade6ea3ec6c928adbe0dd4b590e5ac63',1,'mim::plug::x86_isel']]],
-  ['unwrap_5for_8',['unwrap_or',['../namespacemim_1_1plug_1_1option.html#a294e59ab739eb23f575bfd5b9c4392cd',1,'mim::plug::option']]],
-  ['unwrap_5funsafe_9',['unwrap_unsafe',['../namespacemim_1_1plug_1_1option.html#a095cd1e6f1212ab2d6013b61d4a33700',1,'mim::plug::option']]],
-  ['unzx_10',['unzx',['../namespacemim_1_1plug_1_1arm__isel.html#abfe11d59cee41b31b158624022a3e029',1,'mim::plug::arm_isel::unzx'],['../namespacemim_1_1plug_1_1x86__isel.html#a28e51800870f992655acd143f09343b2',1,'mim::plug::x86_isel::unzx']]]
+  ['unbits_6',['unbits',['../namespacemim_1_1plug_1_1vec.html#ad277490263efb5595920b982273c19b9',1,'mim::plug::vec']]],
+  ['union_7',['Union',['../namespacemim_1_1plug_1_1core.html#a9ff9ba4afb90fb29f2209fc53089d458',1,'mim::plug::core']]],
+  ['unscale_8',['unscale',['../namespacemim_1_1plug_1_1x86__isel.html#aade6ea3ec6c928adbe0dd4b590e5ac63',1,'mim::plug::x86_isel']]],
+  ['unwrap_5for_9',['unwrap_or',['../namespacemim_1_1plug_1_1option.html#a294e59ab739eb23f575bfd5b9c4392cd',1,'mim::plug::option']]],
+  ['unwrap_5funsafe_10',['unwrap_unsafe',['../namespacemim_1_1plug_1_1option.html#a095cd1e6f1212ab2d6013b61d4a33700',1,'mim::plug::option']]],
+  ['unzx_11',['unzx',['../namespacemim_1_1plug_1_1arm__isel.html#abfe11d59cee41b31b158624022a3e029',1,'mim::plug::arm_isel::unzx'],['../namespacemim_1_1plug_1_1x86__isel.html#a28e51800870f992655acd143f09343b2',1,'mim::plug::x86_isel::unzx']]]
 ];

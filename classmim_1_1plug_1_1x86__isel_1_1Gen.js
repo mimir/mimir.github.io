@@ -4,5 +4,7 @@ var classmim_1_1plug_1_1x86__isel_1_1Gen =
     [ "catalog", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#aa5dd745736b1266c1c6b97117acc897d", null ],
     [ "cost", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a7b8e78a8a00e2164df4685872ce80409", null ],
     [ "is_reg", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#ae86268dc433ff1ae39e58cbd029a45a1", null ],
-    [ "tied", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a96aa0937eeaab3d703eeec2af7a70ecf", null ]
+    [ "tie", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#acc3b9c99436333d8c38938b3316f3a75", null ],
+    [ "tied", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a96aa0937eeaab3d703eeec2af7a70ecf", null ],
+    [ "twin", "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a593c3f5d0e3ccb5722d66517686f9a54", null ]
 ];

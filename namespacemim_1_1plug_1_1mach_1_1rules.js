@@ -11,6 +11,12 @@ var namespacemim_1_1plug_1_1mach_1_1rules =
     [ "BuildFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1", null ],
     [ "CheckFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#adbaa7d22a0280c75c431deb1bcdda11d", null ],
     [ "MatchFn", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab705e6ab7515205d0454b843c9f3f917", null ],
+    [ "Other", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1d", [
+      [ "Select", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1dae0626222614bdee31951d84c64e5e9ff", null ],
+      [ "Lane", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1da1a79a39f343f2224748ec987ccf8431f", null ],
+      [ "Tuple", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1daafcbeb58fca053cad573bd9efda1dc5b", null ],
+      [ "Pack", "namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1da4492081ca02b059f9e8af4ddaf0f7292", null ]
+    ] ],
     [ "Ref", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae", [
       [ "Value", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aea689202409e48743b914713f96d93947c", null ],
       [ "Mem", "namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aeadba5553473d129a7985fb532dc249ff4", null ]
@@ -24,7 +30,6 @@ var namespacemim_1_1plug_1_1mach_1_1rules =
     [ "literal_of", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa33f7e98eb4a2845a4a1ea5027107f5d", null ],
     [ "reg_want", "namespacemim_1_1plug_1_1mach_1_1rules.html#acb2c8ab06fe389fcceca8865921747cb", null ],
     [ "same_class", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad078c23e8be483b17d01133f167f012d", null ],
-    [ "Copy", "namespacemim_1_1plug_1_1mach_1_1rules.html#a04d97cbdeb66e489fb52d0e4412d78e2", null ],
     [ "Inf", "namespacemim_1_1plug_1_1mach_1_1rules.html#a60c58ede95a224d9c157aa8a5ac27a0e", null ],
     [ "Num_Tys", "namespacemim_1_1plug_1_1mach_1_1rules.html#a3b6271c68f04c23d0bb62e4381523188", null ]
 ];

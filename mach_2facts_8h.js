@@ -8,6 +8,11 @@ var mach_2facts_8h =
     ] ],
     [ "mim::plug::mach::Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
     [ "mim::plug::mach::Opcodes", "structmim_1_1plug_1_1mach_1_1Opcodes.html", "structmim_1_1plug_1_1mach_1_1Opcodes" ],
+    [ "mim::plug::mach::Copies", "namespacemim_1_1plug_1_1mach.html#a20cf66e8fad5c86b15f0bde831ee2fc3", null ],
+    [ "mim::plug::mach::Format", "namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a", null ],
+    [ "mim::plug::mach::column", "namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae", null ],
+    [ "mim::plug::mach::copy_column", "namespacemim_1_1plug_1_1mach.html#add92e581fc01a6ddd5430eab9646d015", null ],
+    [ "mim::plug::mach::is_vinsn", "namespacemim_1_1plug_1_1mach.html#a6ef63c0ffea811b0e2fe3f34e0b1d7c3", null ],
     [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#ae2a83c8cd53c4ea8e6c7914f777a206f", null ],
-    [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#a71112fbb5b828547e3f5eb59cfa8d443", null ]
+    [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#afb057dbd1e0091d46b9582a5014de540", null ]
 ];

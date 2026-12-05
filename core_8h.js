@@ -22,6 +22,7 @@ var core_8h =
     [ "mim::is_commutative", "namespacemim.html#ab43ced57443efca4748c2e3254568828", null ],
     [ "mim::is_commutative", "namespacemim.html#a54b5eaeee81baedf35cb803d4c39b222", null ],
     [ "mim::is_commutative", "namespacemim.html#a1189caa65b6a3177f4f13793dcd0fa26", null ],
+    [ "mim::is_commutative", "namespacemim.html#af606327ba81dacc7c12feafc2323efe7", null ],
     [ "mim::is_commutative", "namespacemim.html#a0bdcde6a7d8c95ba967b0d003a60aa6b", null ],
     [ "mim::plug::core::is_unsigned", "namespacemim_1_1plug_1_1core.html#a59f2ea7dd59e00093d98718bdf960afb", null ],
     [ "mim::plug::core::isa_mem", "namespacemim_1_1plug_1_1core.html#a153015a4f894c1d3dfdc9f596f9f6d6a", null ],
@@ -37,8 +38,10 @@ var core_8h =
     [ "mim::plug::core::op", "namespacemim_1_1plug_1_1core.html#a5c14a5971107e0e3158eaf0c29bef4ca", null ],
     [ "mim::plug::core::op", "namespacemim_1_1plug_1_1core.html#a927f40ea1451c951c7e434c881f2f6ee", null ],
     [ "mim::plug::core::pointee", "namespacemim_1_1plug_1_1core.html#a66bb966b460d43a27279dacb69860af5", null ],
+    [ "mim::plug::core::saturating", "namespacemim_1_1plug_1_1core.html#a9a5d5850e304d4508e8b7760bfbf68d6", null ],
     [ "mim::plug::core::strip_mem_ty", "namespacemim_1_1plug_1_1core.html#aa094c752c5f61284d2ec02f9818bb740", null ],
     [ "mim::plug::core::widen_idx", "namespacemim_1_1plug_1_1core.html#a18f69c76a785c406fb57b6624e76e92d", null ],
+    [ "mim::plug::core::wrapping", "namespacemim_1_1plug_1_1core.html#acfe50a92991efaa728fc58203bb1617c", null ],
     [ "mim::plug::core::zext", "namespacemim_1_1plug_1_1core.html#a6a70712a47e2ebdd9405db61ab297876", null ],
     [ "mim::plug::core::icmp_mask", "namespacemim_1_1plug_1_1core.html#afdcd692c2efec3c0b4d8b7a5618dda34", null ]
 ];

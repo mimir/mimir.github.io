@@ -19,6 +19,7 @@ var mach_2catalog_8h =
     [ "mim::plug::mach::fill", "namespacemim_1_1plug_1_1mach.html#a81308ac446f1bfe9b1b9e6b5e0f30d96", null ],
     [ "mim::plug::mach::fill", "namespacemim_1_1plug_1_1mach.html#a4a23dccff947afd7e59863e7b785d7a4", null ],
     [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#ab86046fcf3d7572507513c898a329642", null ],
+    [ "mim::plug::mach::opcode_cost", "namespacemim_1_1plug_1_1mach.html#abb8e4a481d04fb8853a41ba3a3e1de31", null ],
     [ "mim::plug::mach::operands", "namespacemim_1_1plug_1_1mach.html#a7061d0bcd8bd4c273d9a7a52f67cb9d4", null ],
     [ "mim::plug::mach::operands", "namespacemim_1_1plug_1_1mach.html#a796dd28ff2c451b4d1a49c11f5c5bf69", null ],
     [ "mim::plug::mach::print", "namespacemim_1_1plug_1_1mach.html#a8b8e08aa9afdb7b947bc1dff5833373d", null ],

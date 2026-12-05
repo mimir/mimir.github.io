@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('x86.html','','
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2x86"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1x86.html" title="The x86 Plugin">mim::plug::x86</a></dd></dl>
 <p>The native x86-64 backend. Loading this plugin (<span class="tt"><a class="el" href="namespacemim.html">mim</a> foo.mim -p x86</span>) appends instruction selection, register allocation, and emission to the compilation pipeline. Instruction selection rewrites <span class="tt">core</span>, <span class="tt">math</span>, and <span class="tt">mem</span> into the axioms below and <span class="tt">mach.slot</span>; register allocation is the phases of <span class="tt">mach</span>. A literal operand of an instruction is an immediate and has to fit its encoding; <span class="tt">mov</span> puts any other constant into a register. Registers are no concern of these types; register allocation introduces them later. The schedule is the <span class="tt">mem.M 0</span> chain: memory instructions sit on it, and scheduling threads all other instructions onto it via <span class="tt">sched</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md750"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md777"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin mem;</div>
@@ -184,45 +184,45 @@ Dependencies</h1>
 <div class="line">plugin opt;</div>
 <div class="line">plugin refly;</div>
 <div class="line">import compile;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md751"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md778"></a>
 Operand Sizes</h1>
 <p>Instructions are polymorphic in the operand size <span class="tt">s</span> and state which sizes they support via <span class="tt">refly.check</span> in their codomain. A literal <span class="tt">s</span> folds the check away; an unsupported one is an error.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam is (s n: Nat): Bool = core.ncmp.e (s, n);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md752"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md779"></a>
 gpr</h2>
 <p><span class="tt">i8</span>, <span class="tt">i16</span>, <span class="tt">i32</span>, or <span class="tt">i64</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam is_gpr (s: Nat): Bool = core.bit2.or 0 (core.bit2.or 0 (is (s, i8), is (s, i16)), core.bit2.or 0 (is (s, i32), is (s, i64)));</div>
 <div class="line">anx lam gpr (s: Nat): Nat = refly.check (is_gpr s, s, &quot;x86: operand size must be i8, i16, i32, or i64&quot;);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md753"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md780"></a>
 gpr16</h2>
 <p><span class="tt">i16</span>, <span class="tt">i32</span>, or <span class="tt">i64</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam gpr16 (s: Nat): Nat =</div>
 <div class="line">    let ok = core.bit2.or 0 (is (s, i16), core.bit2.or 0 (is (s, i32), is (s, i64)));</div>
 <div class="line">    refly.check (ok, s, &quot;x86: operand size must be i16, i32, or i64&quot;);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md754"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md781"></a>
 logic</h2>
 <p><span class="tt">Bool</span> or a gpr size.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam logic (s: Nat): Nat =</div>
 <div class="line">    let ok = core.bit2.or 0 (is (s, 2), core.bit2.or 0 (core.bit2.or 0 (is (s, i8), is (s, i16)), core.bit2.or 0 (is (s, i32), is (s, i64))));</div>
 <div class="line">    refly.check (ok, s, &quot;x86: operand size must be Bool, i8, i16, i32, or i64&quot;);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md755"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md782"></a>
 Instruction Forms</h1>
 <p>The plugin pretends that x86 uses three-address code and copes with x86's two-address code later on. However, some artifacts shine through: for two-address instructions the tied value operand comes first; the tie is only a register-assignment constraint (<span class="tt">add (a, b)</span> computes <span class="tt">a + b</span>), and <span class="tt">x86.emit</span> reverses the value operands for its AT&amp;T output.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md756"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md783"></a>
 rm</h2>
 <p><span class="tt">op r, addr</span>: <span class="tt">rm f (m, a, addr)</span> is <span class="tt">f (a, b)</span> with <span class="tt">b</span> loaded from <span class="tt">addr</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm rm: {T C: *, i: Bool} → («2; T» → C) → [mem.M 0, T, mach.Addr i] → [mem.M 0, C];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md757"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md784"></a>
 rm1</h2>
 <p><span class="tt">op r, addr</span> of a unary operation: <span class="tt">rm1 f (m, addr)</span> is <span class="tt">f b</span> with <span class="tt">b</span> loaded from <span class="tt">addr</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm rm1: {T C: *, i: Bool} → (T → C) → [mem.M 0, mach.Addr i] → [mem.M 0, C];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md758"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md785"></a>
 mr</h2>
 <p><span class="tt">op addr, r</span>: <span class="tt">mr f (m, addr, b)</span> stores <span class="tt">f (a, b)</span> to <span class="tt">addr</span> with <span class="tt">a</span> loaded from <span class="tt">addr</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm mr: {s: Nat, C: *, i: Bool} → («2; Idx s» → C) → [mem.M 0, mach.Addr i, Idx s] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md759"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md786"></a>
 Registers</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md760"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md787"></a>
 reg</h2>
 <p>The general-purpose registers in hardware encoding order, as the register <span class="tt">r</span> of <span class="tt">mach.in r v</span>; the operand size selects the subregister. A register's subtag is its hardware encoding, so they have to stay in this order.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod reg</div>
@@ -243,7 +243,7 @@ reg</h2>
 <div class="line">    anx let r14 = 14I4;</div>
 <div class="line">    anx let r15 = 15I4;</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md761"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md788"></a>
 xmm</h2>
 <p>The floating-point registers in hardware encoding order, as the register <span class="tt">r</span> of <span class="tt">mach.in r v</span> for a <span class="tt">math.F pe</span> value <span class="tt">v</span>. A register's subtag is its hardware encoding, so they have to stay in this order.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod xmm</div>
@@ -264,59 +264,72 @@ xmm</h2>
 <div class="line">    anx let xmm14 = 14I4;</div>
 <div class="line">    anx let xmm15 = 15I4;</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md762"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md789"></a>
+kreg</h2>
+<p>The AVX-512 mask registers in hardware encoding order, as the register <span class="tt">r</span> of <span class="tt">mach.in r v</span> for a <span class="tt">mach.Pred 1 n</span> value <span class="tt">v</span>; <span class="tt">k0</span> is no writemask and thus reserved.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod kreg</div>
+<div class="line">    anx let k0 = 0I3;</div>
+<div class="line">    anx let k1 = 1I3;</div>
+<div class="line">    anx let k2 = 2I3;</div>
+<div class="line">    anx let k3 = 3I3;</div>
+<div class="line">    anx let k4 = 4I3;</div>
+<div class="line">    anx let k5 = 5I3;</div>
+<div class="line">    anx let k6 = 6I3;</div>
+<div class="line">    anx let k7 = 7I3;</div>
+<div class="line">end</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md790"></a>
 Instructions</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md763"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md791"></a>
 lea</h2>
 <p><span class="tt">lea r, addr</span> materializes an address as a value. The address <span class="tt">mach.addr (0, b)</span> is <span class="tt">b</span>, and <span class="tt">mach.addr (d, 0)</span> the literal <span class="tt">d</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm lea: {i: Bool} → mach.Addr i → I64, normalize_lea;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md764"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md792"></a>
 absolute</h2>
 <p>The literal <span class="tt">x</span> as an address: the displacement <span class="tt">mach.addr (x, 0)</span> if it fits a sign-extended <span class="tt">i32</span>, else <span class="tt">mach.addr (0, mov x)</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absolute: I64 → mach.Base, normalize_absolute;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md765"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md793"></a>
 mov</h2>
 <p><span class="tt">mov r, imm</span> materializes a constant.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm mov: {s: Nat} → Idx s → Idx (logic s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md766"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md794"></a>
 load</h2>
 <p><span class="tt">mov r, addr</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm load: [s: Nat] → {i: Bool} → [mem.M 0, mach.Addr i] → [mem.M 0, Idx (gpr s)];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md767"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md795"></a>
 store</h2>
 <p><span class="tt">mov addr, r</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm store: {s: Nat, i: Bool} → [mem.M 0, mach.Addr i, Idx s] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md768"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md796"></a>
 Arithmetic</h2>
 <p>Two-address arithmetic <span class="tt">op r, r/imm</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (add, sub):     {s: Nat} → «2; Idx s» → Idx (gpr   s);</div>
 <div class="line">axm (and, or, xor): {s: Nat} → «2; Idx s» → Idx (logic s);</div>
 <div class="line">axm imul:           {s: Nat} → «2; Idx s» → Idx (gpr16 s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md769"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md797"></a>
 add3</h2>
 <p>Three-address <span class="tt">add</span> as <span class="tt">lea</span>, so neither operand is overwritten; it leaves the flags alone.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm add3: {s: Nat} → «2; Idx s» → Idx (gpr s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md770"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md798"></a>
 rsub</h2>
 <p><span class="tt">rsub (a, b)</span> is <span class="tt">a - b</span> overwriting <span class="tt">b</span> instead of <span class="tt">a</span>, as <span class="tt">neg b; add a, b</span>. Only <span class="tt">mach.constrain</span> introduces it, where <span class="tt">a</span> stays live and <span class="tt">b</span> dies.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm rsub: {s: Nat} → «2; Idx s» → Idx (gpr s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md771"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md799"></a>
 imul3</h2>
 <p><span class="tt">imul3 (a, b)</span> is <span class="tt">imul $b, a, r</span>: a product with the literal <span class="tt">b</span> that does not overwrite <span class="tt">a</span>. Only <span class="tt">mach.constrain</span> introduces it, where <span class="tt">a</span> stays live.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm imul3: {s: Nat} → «2; Idx s» → Idx (gpr16 s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md772"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md800"></a>
 inc, dec</h2>
 <p><span class="tt">inc r</span> and <span class="tt">dec r</span>, i.e., <span class="tt">a + 1</span> and <span class="tt">a - 1</span> in place.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (inc, dec): {s: Nat} → Idx s → Idx (gpr s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md773"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md801"></a>
 Division</h2>
 <p><span class="tt">div</span>/<span class="tt">idiv</span> yield the quotient (<span class="tt">rax</span>) and the remainder (<span class="tt">rdx</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (div, idiv): {s: Nat} → «2; Idx s» → «2; Idx (gpr16 s)»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md774"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md802"></a>
 Shifts</h2>
 <p>Shifts by <span class="tt">cl</span> or an immediate.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (shl, shr, sar): {s: Nat} → «2; Idx s» → Idx (gpr s);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md775"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md803"></a>
 Conversions</h2>
 <p><span class="tt">movzx</span>, <span class="tt">movsx</span>, and truncation to the low bits of the register; they fold a literal. The extensions take their source size explicitly, since a folded load (<span class="tt">x86.rm1</span>) leaves no operand to infer it from.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm movzx: [s: Nat] → [d: Nat] → Idx s → Idx d, normalize_movzx;</div>
@@ -324,11 +337,11 @@ Conversions</h2>
 <div class="line">axm trunc: {s: Nat} → [d: Nat] → Idx s → Idx d, normalize_trunc;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">zero x</span> is <span class="tt">x</span> with the bits of its register above <span class="tt">s</span> cleared, as <span class="tt">mach.zext</span> expects.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm zero: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md776"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md804"></a>
 Comparisons</h2>
 <p><span class="tt">cmp r, r/imm</span> and <span class="tt">test r, r/imm</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (cmp, test): {s: Nat} → «2; Idx s» → mach.Flags;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md777"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md805"></a>
 Condition Codes</h2>
 <p>The condition codes in hardware encoding order:</p>
 <table class="markdownTable">
@@ -367,39 +380,88 @@ Condition Codes</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">g</span>  </td><td class="markdownTableBodyNone">15  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md778"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md806"></a>
 cc</h3>
 <p>Tests a condition code on the flags: <span class="tt">jcc</span> as a branch condition, <span class="tt">setcc</span> otherwise.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm cc.(o, no, b, ae, e, ne, be, a, s, ns, p, np, l, ge, le, g): mach.Flags → Bool;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md779"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md807"></a>
 cmovcc</h3>
 <p><span class="tt">cmovcc.l (f, x, y)</span> yields <span class="tt">y</span> if <span class="tt">l</span> holds on <span class="tt">f</span>, else <span class="tt">x</span>, like <span class="tt">(x, y)#cond</span>.</p>
 <p><span class="tt">cmovcc.ne (test (cc.l f, cc.l f), x, y)</span> normalizes to <span class="tt">cmovcc.l (f, x, y)</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm cmovcc.(o, no, b, ae, e, ne, be, a, s, ns, p, np, l, ge, le, g): {s: Nat} → [mach.Flags, Idx s, Idx s] → Idx (gpr16 s), normalize_cmovcc;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md780"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md808"></a>
 Floating-Point Instructions</h1>
 <p>Floating-point values live in the XMM registers; the type <span class="tt">math.F pe</span> is one value, so its format depends on <span class="tt">pe</span>. An operand is never an immediate: a literal is materialized by <span class="tt">fmov</span> first.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md781"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md809"></a>
+Vectors</h2>
+<p>An instruction generic in the lane count <span class="tt">n</span> takes <span class="tt">«n; math.F pe»</span>, which is <span class="tt">math.F pe</span> for <span class="tt">n = 1</span>: the scalar form (<span class="tt">addss</span>), otherwise the packed one (<span class="tt">addps</span>). <span class="tt">vec (n, pe)</span> is <span class="tt">n</span> if <span class="tt">n</span> is 1 or the <span class="tt">n</span> lanes fill 128, 256, or 512 bits; <span class="tt">vok (n, pe) x</span> is the same check for a codomain that does not name <span class="tt">n</span>. Which widths the Target encodes is no concern of these types.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam is_vec (n: Nat, pe: «2; Nat»): Bool =</div>
+<div class="line">    let (p, e) = pe;</div>
+<div class="line">    let b      = core.nat.mul (n, core.nat.add (core.nat.add (p, e), 1));</div>
+<div class="line">    core.bit2.or 0 (core.bit2.or 0 (is (n, 1), is (b, 128)), core.bit2.or 0 (is (b, 256), is (b, 512)));</div>
+<div class="line">anx lam vok {T: *} (n: Nat, pe: «2; Nat») (x: T): T = refly.check (is_vec (n, pe), x, &quot;x86: a vector must have one lane or 128, 256, or 512 bits&quot;);</div>
+<div class="line">anx lam vec (n: Nat, pe: «2; Nat»): Nat = vok (n, pe) n;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md810"></a>
 fmov</h2>
-<p><span class="tt">mov r, imm</span> materializes a floating-point constant from the constant pool.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fmov: {pe: «2; Nat»} → math.F pe → math.F (mach.fpe pe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md782"></a>
+<p><span class="tt">mov r, imm</span> materializes a floating-point constant or a vector of literals from the constant pool; a vector of zeros or of ones takes no load.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fmov: {T: *} → T → T;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md811"></a>
 fload</h2>
-<p><span class="tt">movss</span>/<span class="tt">movsd r, addr</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fload: [pe: «2; Nat»] → {i: Bool} → [mem.M 0, mach.Addr i] → [mem.M 0, math.F (mach.fpe pe)];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md783"></a>
+<p><span class="tt">movss</span>/<span class="tt">movsd</span>/<span class="tt">movups</span>/<span class="tt">vmovups r, addr</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fload: [n: Nat] → [pe: «2; Nat»] → {i: Bool} → [mem.M 0, mach.Addr i] → [mem.M 0, «vec (n, pe); math.F (mach.fpe pe)»];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md812"></a>
 fstore</h2>
-<p><span class="tt">movss</span>/<span class="tt">movsd addr, r</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fstore: {pe: «2; Nat», i: Bool} → [mem.M 0, mach.Addr i, math.F pe] → mem.M (mach.fok pe 0);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md784"></a>
+<p><span class="tt">movss</span>/<span class="tt">movsd</span>/<span class="tt">movups</span>/<span class="tt">vmovups addr, r</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fstore: {n: Nat} → {pe: «2; Nat»} → {i: Bool} → [mem.M 0, mach.Addr i, «n; math.F pe»] → mem.M (vok (n, pe) (mach.fok pe 0));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md813"></a>
 Floating-Point Arithmetic</h2>
-<p>Two-address arithmetic <span class="tt">op r, r</span>.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fadd, fsub, fmul, fdiv): {pe: «2; Nat»} → «2; math.F pe» → math.F (mach.fpe pe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md785"></a>
+<p>Two-address arithmetic <span class="tt">op r, r</span> on <span class="tt">n</span> lanes; the VEX and EVEX forms of 256 and 512 bits are tied alike.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fadd, fsub, fmul, fdiv): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md814"></a>
+Lanes</h2>
+<p><span class="tt">funpckl (a, b)</span> interleaves the low halves of <span class="tt">a</span> and <span class="tt">b</span> (<span class="tt">unpcklps</span>/<span class="tt">unpcklpd</span>), and <span class="tt">fmovlh (a, b)</span> puts the low half of <span class="tt">b</span> above that of <span class="tt">a</span> (<span class="tt">movlhps</span>). <span class="tt">pshufd (v, imm)</span> takes each 32-bit lane of the result from the lane of <span class="tt">v</span> that two bits of <span class="tt">imm</span> name. <span class="tt">fextract m (v, k)</span> is the <span class="tt">k</span>-th group of <span class="tt">m</span> lanes of <span class="tt">v</span> (<span class="tt">vextractf128</span>/<span class="tt">vextractf32x4</span>), and <span class="tt">finsert (v, x, k)</span> is <span class="tt">v</span> with its <span class="tt">k</span>-th group of lanes replaced by <span class="tt">x</span> (<span class="tt">vinsertf128</span>/<span class="tt">vinsertf64x4</span>). <span class="tt">fbcast n x</span> puts <span class="tt">x</span> into each of <span class="tt">n</span> lanes (<span class="tt">vbroadcastss</span>/<span class="tt">vbroadcastsd</span>). With <span class="tt">mach.view</span>, they build a vector from scalars and extract a lane.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (funpckl, fmovlh): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm pshufd: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», I8] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm fextract: [m: Nat] → {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», I8] → «vec (m, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm finsert: {n: Nat} → {m: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «m; math.F pe», I8] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm fbcast: [n: Nat] → {pe: «2; Nat»} → math.F pe → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md815"></a>
+Predicates</h2>
+<p><span class="tt">fcmpp (a, b, c)</span> compares the lanes of <span class="tt">a</span> and <span class="tt">b</span> under the <span class="tt">cmpps</span> predicate <span class="tt">c</span>, an immediate, into a <span class="tt">mach.Pred</span> of their width; above 7, <span class="tt">c</span> needs VEX. <span class="tt">pand</span>, <span class="tt">por</span>, <span class="tt">pxor</span>, and <span class="tt">pandn</span> (<span class="tt">¬a ∧ b</span>) combine predicates bitwise (<span class="tt">andps</span>, …, <span class="tt">andnps</span>), and <span class="tt">movmsk p</span> has bit <span class="tt">i</span> set where lane <span class="tt">i</span> of <span class="tt">p</span> holds (<span class="tt">movmskps</span>). <span class="tt">blendv (x, y, p)</span> is <span class="tt">y</span> where <span class="tt">p</span> holds and <span class="tt">x</span> elsewhere (<span class="tt">vblendvps</span>, VEX only); the predicate comes last, since only the lanes determine <span class="tt">pe</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fcmpp: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe», I8] → mach.Pred (mach.lbits (mach.fpe pe)) (vec (n, pe));</div>
+<div class="line">axm (pand, por, pxor, pandn): {w n: Nat} → «2; mach.Pred w n» → mach.Pred w n;</div>
+<div class="line">axm movmsk: {w n: Nat} → mach.Pred w n → Idx (mach.pbsize n);</div>
+<div class="line">axm blendv: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe», mach.Pred (mach.lbits pe) n] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>A predicate changes its width with <span class="tt">pmovsx m v</span>, which sign-extends the low <span class="tt">m</span> 32-bit lanes of <span class="tt">v</span> (<span class="tt">vpmovsxdq</span>), <span class="tt">shufps (a, b, imm)</span> (<span class="tt">shufps $0x88</span> keeps the low half of each 64-bit lane), and <span class="tt">permpd (v, imm)</span> (<span class="tt">vpermpd</span>). <span class="tt">pfrombits w n x</span> is the predicate whose lane <span class="tt">i</span> holds where bit <span class="tt">i</span> of <span class="tt">x</span> is set: a broadcast compared with the bit of each lane.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm pmovsx: [m: Nat] → «4; math.F32» → «m; math.F64»;</div>
+<div class="line">axm shufps: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe», I8] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm permpd: [«4; math.F64», I8] → «4; math.F64»;</div>
+<div class="line">axm pfrombits: [w: Nat] → [n: Nat] → Idx (mach.pbsize n) → mach.Pred w n;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md816"></a>
+AVX-512 Masks</h2>
+<p>A <span class="tt">mach.Pred 1 n</span> is a <span class="tt">k</span> mask with bit <span class="tt">i</span> for lane <span class="tt">i</span>; the bits above <span class="tt">n</span> are zero if <span class="tt">n &lt; 8</span>, else no instruction reads them. <span class="tt">kcmp (a, b, c)</span> compares like <span class="tt">fcmpp</span> into a mask (<span class="tt">vcmpps …, k</span>); <span class="tt">kand</span>, <span class="tt">kor</span>, <span class="tt">kxor</span>, and <span class="tt">kandn</span> combine masks (<span class="tt">kandb</span>, <span class="tt">kandw</span>, …), <span class="tt">kmovr p</span> reads one into a register and <span class="tt">kmovk n x</span> writes one (<span class="tt">kmovw</span>, <span class="tt">kmovq</span> beyond 32 lanes), <span class="tt">kshr (p, imm)</span> shifts one right (<span class="tt">kshiftrw</span>), and <span class="tt">kunpck (a, b)</span> puts the bits of <span class="tt">a</span> below those of <span class="tt">b</span> (<span class="tt">kunpckbw</span>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm kcmp: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe», I8] → mach.Pred 1 (vec (n, pe));</div>
+<div class="line">axm (kand, kor, kxor, kandn): {n: Nat} → «2; mach.Pred 1 n» → mach.Pred 1 n;</div>
+<div class="line">axm kmovr: {n: Nat} → mach.Pred 1 n → Idx (mach.pbsize n);</div>
+<div class="line">axm kmovk: [n: Nat] → Idx (mach.pbsize n) → mach.Pred 1 n;</div>
+<div class="line">axm kshr: {n: Nat} → [mach.Pred 1 n, I8] → mach.Pred 1 n;</div>
+<div class="line">axm kunpck: {n: Nat} → «2; mach.Pred 1 n» → mach.Pred 1 (core.nat.add (n, n));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">mask f (p, c, (a, b))</span> is <span class="tt">f (a, b)</span> in the lanes where the mask <span class="tt">p</span> holds and <span class="tt">c</span> elsewhere (<span class="tt">vaddps …, zmm {k1}</span>), tied to <span class="tt">c</span>; <span class="tt">maskz f (p, (a, b))</span> has zeros elsewhere (<span class="tt">{k1} {z}</span>). <span class="tt">blendm (x, y, p)</span> is <span class="tt">y</span> where <span class="tt">p</span> holds and <span class="tt">x</span> elsewhere (<span class="tt">vblendmps</span>). <span class="tt">kfload (m, a, p, c)</span> loads the lanes where <span class="tt">p</span> holds and keeps <span class="tt">c</span> elsewhere, tied to <span class="tt">c</span>, <span class="tt">kfloadz (m, a, p)</span> has zeros elsewhere, and <span class="tt">kfstore (m, a, p, x)</span> stores only the lanes where <span class="tt">p</span> holds (<span class="tt">vmovups</span> with <span class="tt">{k1}</span>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm mask: {T C: *} → {n: Nat} → («2; T» → C) → [mach.Pred 1 n, C, «2; T»] → C;</div>
+<div class="line">axm maskz: {T C: *} → {n: Nat} → («2; T» → C) → [mach.Pred 1 n, «2; T»] → C;</div>
+<div class="line">axm blendm: {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe», mach.Pred 1 n] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+<div class="line">axm kfload: {n: Nat} → {pe: «2; Nat»} → {i: Bool} → [mem.M 0, mach.Addr i, mach.Pred 1 n, «n; math.F pe»] → [mem.M 0, «vec (n, pe); math.F (mach.fpe pe)»];</div>
+<div class="line">axm kfloadz: [n: Nat] → [pe: «2; Nat»] → {i: Bool} → [mem.M 0, mach.Addr i, mach.Pred 1 n] → [mem.M 0, «vec (n, pe); math.F (mach.fpe pe)»];</div>
+<div class="line">axm kfstore: {n: Nat} → {pe: «2; Nat»} → {i: Bool} → [mem.M 0, mach.Addr i, mach.Pred 1 n, «n; math.F pe»] → mem.M (vok (n, pe) (mach.fok pe 0));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md817"></a>
+Fused Multiply-Add</h2>
+<p><span class="tt">fma (c, a, b)</span> is <span class="tt">c + a * b</span> (<span class="tt">vfmadd231ss</span>/<span class="tt">vfmadd231ps</span>), which overwrites <span class="tt">c</span>; x86-64-v3 has FMA.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fma: {n: Nat} → {pe: «2; Nat»} → «3; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md818"></a>
 Floating-Point Unary</h2>
-<p><span class="tt">sqrtss</span>/<span class="tt">sqrtsd</span> and <span class="tt">andps</span>/<span class="tt">andpd</span> with a mask clearing the sign bit.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fsqrt, fabs): {pe: «2; Nat»} → math.F pe → math.F (mach.fpe pe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md786"></a>
+<p><span class="tt">sqrtss</span>/<span class="tt">sqrtps</span> and <span class="tt">andps</span> with a 128-bit pool mask clearing the sign bits, on <span class="tt">n</span> lanes.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fsqrt, fabs): {n: Nat} → {pe: «2; Nat»} → «n; math.F pe» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md819"></a>
 fcmp</h2>
 <p>Floating-point comparison; the predicates are those of <span class="tt">math.cmp</span> in its order:</p>
 <table class="markdownTable">
@@ -439,11 +501,11 @@ fcmp</h2>
 <td class="markdownTableBodyNone"><span class="tt">t</span>  </td><td class="markdownTableBodyNone">always true  </td></tr>
 </table>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fcmp.(f, e, l, le, g, ge, ne, o, u, ue, ul, ule, ug, uge, une, t): {pe: «2; Nat»} → «2; math.F pe» → Idx (mach.fok pe 2);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md787"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md820"></a>
 fsel</h2>
 <p><span class="tt">fsel (c, x, y)</span> yields <span class="tt">y</span> if <span class="tt">c</span> holds, else <span class="tt">x</span>, like <span class="tt">(x, y)#c</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fsel: {pe: «2; Nat»} → [Bool, math.F pe, math.F pe] → math.F (mach.fpe pe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md788"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md821"></a>
 Floating-Point Conversions</h2>
 <p>Both formats and sizes are explicit, since a folded load (<span class="tt">x86.rm1</span>) leaves no operand to infer them from. The instances of <span class="tt">x86_isel</span> name the sizes; only <span class="tt">i32</span> and <span class="tt">i64</span> are supported.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm i2f: [s: Nat] → [pe: «2; Nat»] → Idx s → math.F (mach.fpe pe);</div>
@@ -451,13 +513,60 @@ Floating-Point Conversions</h2>
 <div class="line">axm f2i: [pe: «2; Nat»] → [s: Nat] → math.F pe → Idx (mach.fok pe s);</div>
 <div class="line">axm f2u: [pe: «2; Nat»] → [s: Nat] → math.F pe → Idx (mach.fok pe s);</div>
 <div class="line">axm f2f: [spe: «2; Nat»] → [dpe: «2; Nat»] → math.F spe → math.F (mach.fpe dpe);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md789"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md822"></a>
+Integer Vector Instructions</h1>
+<p>A vector of integers <span class="tt">«n; Idx s»</span> of lanes of 8, 16, 32, or 64 bits lives in an XMM, YMM, or ZMM register like a vector of floats. <span class="tt">lbits s</span> is the width of a lane of <span class="tt">Idx s</span>, <span class="tt">ivec (n, s)</span> is <span class="tt">n</span> if the <span class="tt">n</span> lanes of <span class="tt">Idx s</span> fill 128, 256, or 512 bits, and <span class="tt">ivok (n, s) x</span> is the same check for a codomain that does not name <span class="tt">n</span>. The two-address forms tie their first operand, the VEX and EVEX ones none.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam lbits (s: Nat): Nat = ((((0, 8)#(is (s, i8)), 16)#(is (s, i16)), 32)#(is (s, i32)), 64)#(is (s, i64));</div>
+<div class="line">anx lam is_ivec (n s: Nat): Bool =</div>
+<div class="line">    let b = core.nat.mul (n, lbits s);</div>
+<div class="line">    core.bit2.and 0 (core.ncmp.ne (lbits s, 0), core.bit2.or 0 (core.bit2.or 0 (is (b, 128), is (b, 256)), is (b, 512)));</div>
+<div class="line">anx lam ivok {T: *} (n s: Nat) (x: T): T = refly.check (is_ivec (n, s), x, &quot;x86: a vector of integers must have lanes of 8, 16, 32, or 64 bits and 128, 256, or 512 bits&quot;);</div>
+<div class="line">anx lam ivec (n s: Nat): Nat = ivok (n, s) n;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md823"></a>
+vload, vstore</h2>
+<p><span class="tt">movdqu</span>/<span class="tt">vmovdqu r, addr</span> and <span class="tt">movdqu</span>/<span class="tt">vmovdqu addr, r</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vload: [n: Nat] → [s: Nat] → {i: Bool} → [mem.M 0, mach.Addr i] → [mem.M 0, «ivec (n, s); Idx s»];</div>
+<div class="line">axm vstore: {n s: Nat} → {i: Bool} → [mem.M 0, mach.Addr i, «n; Idx s»] → mem.M (ivok (n, s) 0);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md824"></a>
+Arithmetic</h2>
+<p>Lane-wise <span class="tt">padd</span>, <span class="tt">psub</span>, and <span class="tt">pmull</span>, which has no 8-bit form and a 64-bit one only with AVX-512; <span class="tt">padds</span>/<span class="tt">paddus</span> and <span class="tt">psubs</span>/<span class="tt">psubus</span> saturate signed and unsigned lanes of 8 or 16 bits. <span class="tt">pand</span>, <span class="tt">por</span>, <span class="tt">pxor</span>, and <span class="tt">pandn</span> (<span class="tt">¬a ∧ b</span>), and the signed and unsigned minimum and maximum, <span class="tt">pmins</span>, <span class="tt">pminu</span>, <span class="tt">pmaxs</span>, and <span class="tt">pmaxu</span>, which have a 64-bit form only with AVX-512.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vadd, vsub, vmul, vadds, vaddus, vsubs, vsubus, vand, vor, vxor, vandn, vmins, vminu, vmaxs, vmaxu):</div>
+<div class="line">    {n s: Nat} → «2; «n; Idx s»» → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md825"></a>
+Shifts</h2>
+<p><span class="tt">psll</span>, <span class="tt">psrl</span>, and <span class="tt">psra</span> of each lane by the same immediate <span class="tt">c</span>; none has an 8-bit form, and <span class="tt">psra</span> a 64-bit one only with AVX-512.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vshl, vshr, vsar): {n s: Nat} → [«n; Idx s», Idx s] → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">vshlv</span>, <span class="tt">vshrv</span>, and <span class="tt">vsarv</span> shift each lane by its own count (<span class="tt">vpsllv</span>, <span class="tt">vpsrlv</span>, <span class="tt">vpsrav</span>): AVX2 has them for lanes of 32 and 64 bits except <span class="tt">vpsravq</span>, AVX-512 for all but bytes.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vshlv, vshrv, vsarv): {n s: Nat} → «2; «n; Idx s»» → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">vshlx</span>, <span class="tt">vshrx</span>, and <span class="tt">vsarx</span> shift each lane by the count in the low 64 bits of the second operand (<span class="tt">psll</span>, <span class="tt">psrl</span>, <span class="tt">psra</span> with a register).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vshlx, vshrx, vsarx): {n s: Nat} → «2; «n; Idx s»» → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md826"></a>
+Lanes</h2>
+<p>Each keeps the type of the whole vector, as an <span class="tt">«2; I64»</span> would be no vector. <span class="tt">vlane0 v</span> is lane 0 of <span class="tt">v</span> in a general-purpose register (<span class="tt">movd</span>/<span class="tt">movq</span>), and <span class="tt">vextract (v, i)</span> lane <span class="tt">i</span> of the low 128 bits (<span class="tt">pextrb</span>, …, <span class="tt">pextrq</span>). <span class="tt">vmovd n x</span> is the vector whose lane 0 is <span class="tt">x</span> and whose other lanes are zero (<span class="tt">movd</span>/<span class="tt">movq</span>), and <span class="tt">vinsert (v, x, i)</span> replaces lane <span class="tt">i</span> of the low 128 bits by <span class="tt">x</span> (<span class="tt">pinsrb</span>, …, <span class="tt">pinsrq</span>), which zeroes the bits above 128 under VEX. <span class="tt">iextract (v, k)</span> moves the <span class="tt">k</span>-th 128 bits of <span class="tt">v</span> to its low 128 bits (<span class="tt">vextracti128</span>/<span class="tt">vextracti32x4</span>), <span class="tt">iinsert (v, x, k)</span> replaces the <span class="tt">k</span>-th 128 bits of <span class="tt">v</span> by the low ones of <span class="tt">x</span> (<span class="tt">vinserti128</span>/<span class="tt">vinserti32x4</span>), and <span class="tt">ibcast v</span> puts lane 0 of <span class="tt">v</span> into each lane (<span class="tt">vpbroadcastb</span>, …).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vlane0: {n s: Nat} → «n; Idx s» → Idx (ivok (n, s) s);</div>
+<div class="line">axm vextract: {n s: Nat} → [«n; Idx s», I8] → Idx (ivok (n, s) s);</div>
+<div class="line">axm vmovd: [n: Nat] → {s: Nat} → Idx s → «ivec (n, s); Idx s»;</div>
+<div class="line">axm vinsert: {n s: Nat} → [«n; Idx s», Idx s, I8] → «ivec (n, s); Idx s»;</div>
+<div class="line">axm iextract: {n s: Nat} → [«n; Idx s», I8] → «ivec (n, s); Idx s»;</div>
+<div class="line">axm iinsert: {n s: Nat} → [«n; Idx s», «n; Idx s», I8] → «ivec (n, s); Idx s»;</div>
+<div class="line">axm ibcast: {n s: Nat} → «n; Idx s» → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md827"></a>
+Comparisons</h2>
+<p><span class="tt">pcmpeq (a, b)</span> and <span class="tt">pcmpgt (a, b)</span> compare the lanes of <span class="tt">a</span> and <span class="tt">b</span> for equality and for signed greater into a <span class="tt">mach.Pred</span> of their width (<span class="tt">pcmpeqb</span>, …, <span class="tt">pcmpgtq</span>). <span class="tt">vflip v</span> flips the sign bit of each lane, so that a signed comparison of flipped lanes is an unsigned one, and <span class="tt">pnot p</span> complements a predicate; both <span class="tt">pxor</span> a constant from the pool. <span class="tt">iblendv (x, y, p)</span> is <span class="tt">y</span> where <span class="tt">p</span> holds and <span class="tt">x</span> elsewhere (<span class="tt">vpblendvb</span>, VEX only), and <span class="tt">packss (a, b)</span> packs the lanes of two predicates of 16 bits into bytes within each 128 bits (<span class="tt">packsswb</span>). With AVX-512, <span class="tt">kicmp (a, b, c)</span> and <span class="tt">kicmpu (a, b, c)</span> compare signed and unsigned lanes under the <span class="tt">vpcmp</span> predicate <span class="tt">c</span> into a mask, and <span class="tt">iblendm (x, y, p)</span> blends by one (<span class="tt">vpblendmb</span>, …).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (pcmpeq, pcmpgt): {n s: Nat} → «2; «n; Idx s»» → mach.Pred (lbits s) (ivec (n, s));</div>
+<div class="line">axm vflip: {n s: Nat} → «n; Idx s» → «ivec (n, s); Idx s»;</div>
+<div class="line">axm pnot: {w n: Nat} → mach.Pred w n → mach.Pred w n;</div>
+<div class="line">axm iblendv: {n s: Nat} → [«n; Idx s», «n; Idx s», mach.Pred (lbits s) n] → «ivec (n, s); Idx s»;</div>
+<div class="line">axm packss: {n: Nat} → «2; mach.Pred 16 n» → mach.Pred 8 (core.nat.add (n, n));</div>
+<div class="line">axm (kicmp, kicmpu): {n s: Nat} → [«n; Idx s», «n; Idx s», I8] → mach.Pred 1 (ivec (n, s));</div>
+<div class="line">axm iblendm: {n s: Nat} → [«n; Idx s», «n; Idx s», mach.Pred 1 n] → «ivec (n, s); Idx s»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md828"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md790"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md829"></a>
 isel</h2>
 <p>Instruction selection. <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:isel-dot=&lt;file&gt;</span> writes the PBQP graph in Graphviz DOT format, with the chosen options highlighted.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm isel: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md791"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md830"></a>
 emit</h2>
 <p>Emits GNU assembler code (AT&amp;T syntax) to <span class="tt">&lt;world&gt;.s</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm emit: compile.Phase;</div>

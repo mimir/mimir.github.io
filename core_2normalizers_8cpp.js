@@ -1,5 +1,11 @@
 var core_2normalizers_8cpp =
 [
+    [ "mim::plug::core::fuse_sat_add", "namespacemim_1_1plug_1_1core.html#a3b3aaefc2c02364fb279d51ee4c35aa4", null ],
+    [ "mim::plug::core::fuse_sat_conv", "namespacemim_1_1plug_1_1core.html#a79de4272f48627bcab7ced6b79b61a16", null ],
+    [ "mim::plug::core::fuse_sat_sub", "namespacemim_1_1plug_1_1core.html#a80b1ab3eb614a31b7a906699680b5c96", null ],
+    [ "mim::plug::core::is", "namespacemim_1_1plug_1_1core.html#a910fce931ed6d1ec020ac79eb479cdc5", null ],
+    [ "mim::plug::core::is_max_minus", "namespacemim_1_1plug_1_1core.html#acbd5614f102369fa1900e8775c866f78", null ],
+    [ "mim::plug::core::narrow_operand", "namespacemim_1_1plug_1_1core.html#accc57a6e69fb90b7cea17711a50c1cac", null ],
     [ "mim::plug::core::normalize_abs", "namespacemim_1_1plug_1_1core.html#a93d18c05e754c8b3cb2469ebf571698c", null ],
     [ "mim::plug::core::normalize_bit1", "namespacemim_1_1plug_1_1core.html#a50a122d64b700aa0aeb9554ac1239416", null ],
     [ "mim::plug::core::normalize_bit2", "namespacemim_1_1plug_1_1core.html#a5781804ba7f77e602e4f1239bf877a5b", null ],
@@ -15,8 +21,11 @@ var core_2normalizers_8cpp =
     [ "mim::plug::core::normalize_ncmp", "namespacemim_1_1plug_1_1core.html#ac5e6745c0724f9ad515f710379700abe", null ],
     [ "mim::plug::core::normalize_pe", "namespacemim_1_1plug_1_1core.html#a1c1bc54436049519a58d20e2c92d0945", null ],
     [ "mim::plug::core::normalize_rem", "namespacemim_1_1plug_1_1core.html#a8d9a6cbfcf899500e217d7ca17eb0b6e", null ],
+    [ "mim::plug::core::normalize_sat", "namespacemim_1_1plug_1_1core.html#a43f4996199d979659fe906043ae5a71c", null ],
     [ "mim::plug::core::normalize_shr", "namespacemim_1_1plug_1_1core.html#af9d9013ee2de9117cc3576555e8df6c5", null ],
     [ "mim::plug::core::normalize_trait", "namespacemim_1_1plug_1_1core.html#a75e69f99817e9657fd72561f0b40c3c3", null ],
     [ "mim::plug::core::normalize_wrap", "namespacemim_1_1plug_1_1core.html#a67845d51427dee2eba8a9b9c6399d7b7", null ],
-    [ "mim::plug::core::ptr_size", "namespacemim_1_1plug_1_1core.html#a7458033805f8bf583b1e13d7ccbc00f9", null ]
+    [ "mim::plug::core::ptr_size", "namespacemim_1_1plug_1_1core.html#a7458033805f8bf583b1e13d7ccbc00f9", null ],
+    [ "mim::plug::core::slit", "namespacemim_1_1plug_1_1core.html#ad688c5cd867748c99e93ec7a9037b78a", null ],
+    [ "mim::plug::core::trivial", "namespacemim_1_1plug_1_1core.html#ae54af942aee58124a73c104cc48419ea", null ]
 ];

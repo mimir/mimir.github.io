@@ -220,14 +220,18 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db">clobbers</a> = 0x80006
 , <br />
 &#160;&#160;<a class="el" href="#aad9ac436a6dbc7af187d20aaf54cb600ab5ee8f02360ab1c9ef6bed62d3e81913">opcodes</a> = 0x80007
+, <br />
+&#160;&#160;<a class="el" href="#aad9ac436a6dbc7af187d20aaf54cb600a27a2cffd6b66d25e1d2ef2068960f1e9">vopcodes</a> = 0x80008
+, <br />
+&#160;&#160;<a class="el" href="#aad9ac436a6dbc7af187d20aaf54cb600abd0b3e6e8d0a4cf50d9e38ed509f257c">copies</a> = 0x80009
 <br />
  }</td></tr>
 <tr id="enum-members-8" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.alu&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aa145cd21a74ada1d022dc3e6c9cbf55c" id="r_aa145cd21a74ada1d022dc3e6c9cbf55c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa145cd21a74ada1d022dc3e6c9cbf55c">alu</a> : u32 </td></tr>
 <tr id="enum-members-9" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.shift&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ab9ccb83b30e8a1111a0d50750d0bc297" id="r_ab9ccb83b30e8a1111a0d50750d0bc297"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab9ccb83b30e8a1111a0d50750d0bc297">shift</a> : u32 </td></tr>
-<tr id="enum-members-10" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.neg&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a2b7f457522abba15bce37c68e7c919e2" id="r_a2b7f457522abba15bce37c68e7c919e2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2b7f457522abba15bce37c68e7c919e2">neg</a> : u32 </td></tr>
+<tr id="enum-members-10" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.not&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:afc257406ee92c4e69ffb50aacc60d798" id="r_afc257406ee92c4e69ffb50aacc60d798"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#afc257406ee92c4e69ffb50aacc60d798">not_</a> : u32 </td></tr>
 <tr id="enum-members-11" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.inc&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aa7daa653b8dcb91b4cd49cd7f22f7936" id="r_aa7daa653b8dcb91b4cd49cd7f22f7936"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa7daa653b8dcb91b4cd49cd7f22f7936">inc</a> : u32 </td></tr>
 <tr id="enum-members-12" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.dec&lt;/tt&gt;</div></td></tr>
@@ -252,123 +256,293 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a72b88fc7c1ac85ba76f72ed01e5b6054" id="r_a72b88fc7c1ac85ba76f72ed01e5b6054"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a72b88fc7c1ac85ba76f72ed01e5b6054">rem64</a> : u32 </td></tr>
 <tr id="enum-members-22" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.trunc&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a261eb5d16e71cb5fe2535665d3e96338" id="r_a261eb5d16e71cb5fe2535665d3e96338"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a261eb5d16e71cb5fe2535665d3e96338">trunc</a> : u32 </td></tr>
-<tr id="enum-members-23" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.strunc&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a472d1727de624da3aa5921fd26039fbb" id="r_a472d1727de624da3aa5921fd26039fbb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a472d1727de624da3aa5921fd26039fbb">strunc</a> : u32 </td></tr>
-<tr id="enum-members-24" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.zext&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-23" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.zext&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ae0fd3ccf52f8911713427050b53c4238" id="r_ae0fd3ccf52f8911713427050b53c4238"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae0fd3ccf52f8911713427050b53c4238">zext</a> : u32 </td></tr>
-<tr id="enum-members-25" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sext&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-24" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sext&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a807ae12284cb6251b3cd636d408efc95" id="r_a807ae12284cb6251b3cd636d408efc95"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a807ae12284cb6251b3cd636d408efc95">sext</a> : u32 </td></tr>
-<tr id="enum-members-26" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.cast_trunc&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a9457ddcb670dfb4ffd32bdd13d867a36" id="r_a9457ddcb670dfb4ffd32bdd13d867a36"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9457ddcb670dfb4ffd32bdd13d867a36">cast_trunc</a> : u32 </td></tr>
-<tr id="enum-members-27" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.cast_zext&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:add9284c2265279e605443bdb4a1235d5" id="r_add9284c2265279e605443bdb4a1235d5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#add9284c2265279e605443bdb4a1235d5">cast_zext</a> : u32 </td></tr>
-<tr id="enum-members-28" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.icmp&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-25" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.bsext8&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a0983ea6864bf175e73389e943cc3422a" id="r_a0983ea6864bf175e73389e943cc3422a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0983ea6864bf175e73389e943cc3422a">bsext8</a> : u32 </td></tr>
+<tr id="enum-members-26" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.bsext16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a09f89c1fc0c87b68de81c3ef320f647e" id="r_a09f89c1fc0c87b68de81c3ef320f647e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a09f89c1fc0c87b68de81c3ef320f647e">bsext16</a> : u32 </td></tr>
+<tr id="enum-members-27" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.bsext32&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a7e07b4d6cae612b61c82ec74c6a05d83" id="r_a7e07b4d6cae612b61c82ec74c6a05d83"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a7e07b4d6cae612b61c82ec74c6a05d83">bsext32</a> : u32 </td></tr>
+<tr id="enum-members-28" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.bsext64&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ae32643552272d0102bea5a0341b4c0df" id="r_ae32643552272d0102bea5a0341b4c0df"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae32643552272d0102bea5a0341b4c0df">bsext64</a> : u32 </td></tr>
+<tr id="enum-members-29" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.icmp&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a069c65c86ac057e157d89282dd5e7194" id="r_a069c65c86ac057e157d89282dd5e7194"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a069c65c86ac057e157d89282dd5e7194">icmp</a> : u32 </td></tr>
-<tr id="enum-members-29" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.icmp0&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-30" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.icmp0&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ab496016fc5c18128f19540beceedce4f" id="r_ab496016fc5c18128f19540beceedce4f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab496016fc5c18128f19540beceedce4f">icmp0</a> : u32 </td></tr>
-<tr id="enum-members-30" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.select&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-31" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.select&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:acbacd38effd3eb593841dd3a4adae428" id="r_acbacd38effd3eb593841dd3a4adae428"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#acbacd38effd3eb593841dd3a4adae428">select</a> : u32 </td></tr>
-<tr id="enum-members-31" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.select8&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-32" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.select8&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a98fe5d0c5b59c2a6ae7d85defb9fe371" id="r_a98fe5d0c5b59c2a6ae7d85defb9fe371"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a98fe5d0c5b59c2a6ae7d85defb9fe371">select8</a> : u32 </td></tr>
-<tr id="enum-members-32" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.frm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-33" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.frm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a76cd9403b187c90070312b8c591ff2a3" id="r_a76cd9403b187c90070312b8c591ff2a3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a76cd9403b187c90070312b8c591ff2a3">frm</a> : u32 </td></tr>
-<tr id="enum-members-33" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fsqrt_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-34" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fsqrt_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ab561f99febab27949908f5525614dbbd" id="r_ab561f99febab27949908f5525614dbbd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab561f99febab27949908f5525614dbbd">fsqrt_rm</a> : u32 </td></tr>
-<tr id="enum-members-34" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.farithmetic&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-35" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.farithmetic&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a5e549979ff2bf0e41be6729ae38f900d" id="r_a5e549979ff2bf0e41be6729ae38f900d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5e549979ff2bf0e41be6729ae38f900d">farithmetic</a> : u32 </td></tr>
-<tr id="enum-members-35" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcmp&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-36" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcmp&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ad55072f6772b8dbfc92586a367002c7b" id="r_ad55072f6772b8dbfc92586a367002c7b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad55072f6772b8dbfc92586a367002c7b">fcmp</a> : u32 </td></tr>
-<tr id="enum-members-36" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fswap&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-37" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fswap&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ac0f7de0d5830b89d48defc955d64d698" id="r_ac0f7de0d5830b89d48defc955d64d698"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ac0f7de0d5830b89d48defc955d64d698">fswap</a> : u32 </td></tr>
-<tr id="enum-members-37" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcmp_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-38" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcmp_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ad0702cd1cf05568ae183007bfb2797ca" id="r_ad0702cd1cf05568ae183007bfb2797ca"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad0702cd1cf05568ae183007bfb2797ca">fcmp_rm</a> : u32 </td></tr>
-<tr id="enum-members-38" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fswap_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-39" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fswap_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a8a7e095df3185827ea18da53f229abae" id="r_a8a7e095df3185827ea18da53f229abae"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8a7e095df3185827ea18da53f229abae">fswap_rm</a> : u32 </td></tr>
-<tr id="enum-members-39" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcomparisons&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-40" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fcomparisons&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:abd6b1ac99a42210bda0cb5148b74851f" id="r_abd6b1ac99a42210bda0cb5148b74851f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#abd6b1ac99a42210bda0cb5148b74851f">fcomparisons</a> : u32 </td></tr>
-<tr id="enum-members-40" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fselect&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-41" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vfcmp&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a83c77298e5f819c2e8b4a0c42d4bd93c" id="r_a83c77298e5f819c2e8b4a0c42d4bd93c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a83c77298e5f819c2e8b4a0c42d4bd93c">vfcmp</a> : u32 </td></tr>
+<tr id="enum-members-42" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vfswap&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a2f0be869c9aeb31c3ca3748d9ed6cd5c" id="r_a2f0be869c9aeb31c3ca3748d9ed6cd5c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2f0be869c9aeb31c3ca3748d9ed6cd5c">vfswap</a> : u32 </td></tr>
+<tr id="enum-members-43" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vplogic&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa5b913e4892f35d9481a51b094380835" id="r_aa5b913e4892f35d9481a51b094380835"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa5b913e4892f35d9481a51b094380835">vplogic</a> : u32 </td></tr>
+<tr id="enum-members-44" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vpbits&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a8404fa0d60882079d30a471d93185bbf" id="r_a8404fa0d60882079d30a471d93185bbf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8404fa0d60882079d30a471d93185bbf">vpbits</a> : u32 </td></tr>
+<tr id="enum-members-45" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vselect&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a17cdc5692e87ffe11d95441c8cec89bb" id="r_a17cdc5692e87ffe11d95441c8cec89bb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a17cdc5692e87ffe11d95441c8cec89bb">vselect</a> : u32 </td></tr>
+<tr id="enum-members-46" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vselect_sse&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a01e832659d68788c6042308f844451ee" id="r_a01e832659d68788c6042308f844451ee"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a01e832659d68788c6042308f844451ee">vselect_sse</a> : u32 </td></tr>
+<tr id="enum-members-47" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.wid4&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ae40b05156f1d5444086ea6e8b3c7e160" id="r_ae40b05156f1d5444086ea6e8b3c7e160"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae40b05156f1d5444086ea6e8b3c7e160">wid4</a> : u32 </td></tr>
+<tr id="enum-members-48" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.wid2lo&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ae26dedb2ae2249a5cdc8da12f740a9bc" id="r_ae26dedb2ae2249a5cdc8da12f740a9bc"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae26dedb2ae2249a5cdc8da12f740a9bc">wid2lo</a> : u32 </td></tr>
+<tr id="enum-members-49" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.wid2hi&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a68d0a91563fc2b2bb6a388b7bb7406b5" id="r_a68d0a91563fc2b2bb6a388b7bb7406b5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a68d0a91563fc2b2bb6a388b7bb7406b5">wid2hi</a> : u32 </td></tr>
+<tr id="enum-members-50" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.wid8lo&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aef6c61940e96e2bcfd933dcab2b917d5" id="r_aef6c61940e96e2bcfd933dcab2b917d5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aef6c61940e96e2bcfd933dcab2b917d5">wid8lo</a> : u32 </td></tr>
+<tr id="enum-members-51" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.wid8hi&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a78615057a7fd8b8f465c80e2b3ccdbee" id="r_a78615057a7fd8b8f465c80e2b3ccdbee"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a78615057a7fd8b8f465c80e2b3ccdbee">wid8hi</a> : u32 </td></tr>
+<tr id="enum-members-52" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.nar4&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a020935fced36b70298c77b9f4ba1b317" id="r_a020935fced36b70298c77b9f4ba1b317"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a020935fced36b70298c77b9f4ba1b317">nar4</a> : u32 </td></tr>
+<tr id="enum-members-53" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.nar8&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:adbe2b8e67af8465f943b43909cf334dd" id="r_adbe2b8e67af8465f943b43909cf334dd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#adbe2b8e67af8465f943b43909cf334dd">nar8</a> : u32 </td></tr>
+<tr id="enum-members-54" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.nar4y&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a2ba231524344a2cfc2d3f0a4c42fa80b" id="r_a2ba231524344a2cfc2d3f0a4c42fa80b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2ba231524344a2cfc2d3f0a4c42fa80b">nar4y</a> : u32 </td></tr>
+<tr id="enum-members-55" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vpunbits&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a59be61a1efa327ae5df7b6c97828978e" id="r_a59be61a1efa327ae5df7b6c97828978e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a59be61a1efa327ae5df7b6c97828978e">vpunbits</a> : u32 </td></tr>
+<tr id="enum-members-56" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.predicates&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aec56ff3d306d65e7099c87ebcd673847" id="r_aec56ff3d306d65e7099c87ebcd673847"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aec56ff3d306d65e7099c87ebcd673847">predicates</a> : u32 </td></tr>
+<tr id="enum-members-57" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kfcmp&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ac285d1351338b88b50529dbe7d70e68a" id="r_ac285d1351338b88b50529dbe7d70e68a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ac285d1351338b88b50529dbe7d70e68a">kfcmp</a> : u32 </td></tr>
+<tr id="enum-members-58" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kfswap&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa6991ef514913578c324b5dbbe27d4fb" id="r_aa6991ef514913578c324b5dbbe27d4fb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa6991ef514913578c324b5dbbe27d4fb">kfswap</a> : u32 </td></tr>
+<tr id="enum-members-59" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kplogic&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a205dffcc68700b9adab085608eeb2dbe" id="r_a205dffcc68700b9adab085608eeb2dbe"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a205dffcc68700b9adab085608eeb2dbe">kplogic</a> : u32 </td></tr>
+<tr id="enum-members-60" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kpbits&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a15e0db984f3edb53779750be235d76fc" id="r_a15e0db984f3edb53779750be235d76fc"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a15e0db984f3edb53779750be235d76fc">kpbits</a> : u32 </td></tr>
+<tr id="enum-members-61" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kpunbits&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a93d8cc5c1041b3f2d4d2ff27c93c7ad6" id="r_a93d8cc5c1041b3f2d4d2ff27c93c7ad6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a93d8cc5c1041b3f2d4d2ff27c93c7ad6">kpunbits</a> : u32 </td></tr>
+<tr id="enum-members-62" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kselect&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a1d120af130f441fc3f3b1a90988f7503" id="r_a1d120af130f441fc3f3b1a90988f7503"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1d120af130f441fc3f3b1a90988f7503">kselect</a> : u32 </td></tr>
+<tr id="enum-members-63" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kmask&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a1fb4589b5f58724ac5491761afa00604" id="r_a1fb4589b5f58724ac5491761afa00604"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1fb4589b5f58724ac5491761afa00604">kmask</a> : u32 </td></tr>
+<tr id="enum-members-64" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kmaskz&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a58518d8590e904d332bdb1f00a873f9f" id="r_a58518d8590e904d332bdb1f00a873f9f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a58518d8590e904d332bdb1f00a873f9f">kmaskz</a> : u32 </td></tr>
+<tr id="enum-members-65" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kload&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a805c3d78bbff80afbd2d950822eb3c14" id="r_a805c3d78bbff80afbd2d950822eb3c14"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a805c3d78bbff80afbd2d950822eb3c14">kload</a> : u32 </td></tr>
+<tr id="enum-members-66" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kloadz&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a6682874b75697911a012073c3206051a" id="r_a6682874b75697911a012073c3206051a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6682874b75697911a012073c3206051a">kloadz</a> : u32 </td></tr>
+<tr id="enum-members-67" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kstore&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:adc87e3e1034de0bb36211da2eaba7852" id="r_adc87e3e1034de0bb36211da2eaba7852"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#adc87e3e1034de0bb36211da2eaba7852">kstore</a> : u32 </td></tr>
+<tr id="enum-members-68" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kwidlo&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a50ed319d0491d77754c64008ebadff0d" id="r_a50ed319d0491d77754c64008ebadff0d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a50ed319d0491d77754c64008ebadff0d">kwidlo</a> : u32 </td></tr>
+<tr id="enum-members-69" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kwidhi&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a23a167e3b99854e2680e9d41659d9a27" id="r_a23a167e3b99854e2680e9d41659d9a27"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a23a167e3b99854e2680e9d41659d9a27">kwidhi</a> : u32 </td></tr>
+<tr id="enum-members-70" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.knarrow&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:afd35700aed466820c27481926fde6278" id="r_afd35700aed466820c27481926fde6278"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#afd35700aed466820c27481926fde6278">knarrow</a> : u32 </td></tr>
+<tr id="enum-members-71" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.masks&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a1b35c4ad6aa15c1ea253681278284962" id="r_a1b35c4ad6aa15c1ea253681278284962"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1b35c4ad6aa15c1ea253681278284962">masks</a> : u32 </td></tr>
+<tr id="enum-members-72" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fselect&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a6bd46f84906017056a2de2dc41e47eb7" id="r_a6bd46f84906017056a2de2dc41e47eb7"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6bd46f84906017056a2de2dc41e47eb7">fselect</a> : u32 </td></tr>
-<tr id="enum-members-41" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fload&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-73" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fload&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a164359ad11561043487576c0c6d063bf" id="r_a164359ad11561043487576c0c6d063bf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a164359ad11561043487576c0c6d063bf">fload</a> : u32 </td></tr>
-<tr id="enum-members-42" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fstore&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-74" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fstore&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a6ae27dad3a41687ad6ab6ea9bd1fa22f" id="r_a6ae27dad3a41687ad6ab6ea9bd1fa22f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6ae27dad3a41687ad6ab6ea9bd1fa22f">fstore</a> : u32 </td></tr>
-<tr id="enum-members-43" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.s2f&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-75" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vfload&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a8e2b758758d2d250b1ace74ae7c13776" id="r_a8e2b758758d2d250b1ace74ae7c13776"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8e2b758758d2d250b1ace74ae7c13776">vfload</a> : u32 </td></tr>
+<tr id="enum-members-76" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vfstore&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a45ad529f5fbb43bf7c57c0fb1c91cac5" id="r_a45ad529f5fbb43bf7c57c0fb1c91cac5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a45ad529f5fbb43bf7c57c0fb1c91cac5">vfstore</a> : u32 </td></tr>
+<tr id="enum-members-77" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fvmemory&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a506726409a75b5fbab7174be5dd4799e" id="r_a506726409a75b5fbab7174be5dd4799e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a506726409a75b5fbab7174be5dd4799e">fvmemory</a> : u32 </td></tr>
+<tr id="enum-members-78" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lane0&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a36f96cfd093abdd757bbb4c1d5a55504" id="r_a36f96cfd093abdd757bbb4c1d5a55504"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a36f96cfd093abdd757bbb4c1d5a55504">lane0</a> : u32 </td></tr>
+<tr id="enum-members-79" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lane&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a066c1bda748ca7e030a2143f822c0ba6" id="r_a066c1bda748ca7e030a2143f822c0ba6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a066c1bda748ca7e030a2143f822c0ba6">lane</a> : u32 </td></tr>
+<tr id="enum-members-80" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lanex0&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:acb91d493c4c2ee0d45f40526e32b5f0e" id="r_acb91d493c4c2ee0d45f40526e32b5f0e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#acb91d493c4c2ee0d45f40526e32b5f0e">lanex0</a> : u32 </td></tr>
+<tr id="enum-members-81" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lanex&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a00469300330e88c42d4f2fd472ff2e53" id="r_a00469300330e88c42d4f2fd472ff2e53"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a00469300330e88c42d4f2fd472ff2e53">lanex</a> : u32 </td></tr>
+<tr id="enum-members-82" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vpack&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ab2f570e364dc3e8c2987970c061bb5f2" id="r_ab2f570e364dc3e8c2987970c061bb5f2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab2f570e364dc3e8c2987970c061bb5f2">vpack</a> : u32 </td></tr>
+<tr id="enum-members-83" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vbcast&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:abc556652dccbab4c7b75a61d6b6e26ea" id="r_abc556652dccbab4c7b75a61d6b6e26ea"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#abc556652dccbab4c7b75a61d6b6e26ea">vbcast</a> : u32 </td></tr>
+<tr id="enum-members-84" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple2&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ab40584cc45eff987c0af7de7041c7add" id="r_ab40584cc45eff987c0af7de7041c7add"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab40584cc45eff987c0af7de7041c7add">vtuple2</a> : u32 </td></tr>
+<tr id="enum-members-85" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple4&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ae076265089ccbc0fb871cdc44d68ab06" id="r_ae076265089ccbc0fb871cdc44d68ab06"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae076265089ccbc0fb871cdc44d68ab06">vtuple4</a> : u32 </td></tr>
+<tr id="enum-members-86" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple4d&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a2230037f0d3fbf915c710eb10d4de417" id="r_a2230037f0d3fbf915c710eb10d4de417"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2230037f0d3fbf915c710eb10d4de417">vtuple4d</a> : u32 </td></tr>
+<tr id="enum-members-87" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple8&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ac649d65be095d61f79205f4845316390" id="r_ac649d65be095d61f79205f4845316390"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ac649d65be095d61f79205f4845316390">vtuple8</a> : u32 </td></tr>
+<tr id="enum-members-88" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple8d&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a5520d35738786d60026ed9165d8f2f4b" id="r_a5520d35738786d60026ed9165d8f2f4b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5520d35738786d60026ed9165d8f2f4b">vtuple8d</a> : u32 </td></tr>
+<tr id="enum-members-89" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vtuple16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a2a86c829a85de983731c52d1c7022096" id="r_a2a86c829a85de983731c52d1c7022096"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2a86c829a85de983731c52d1c7022096">vtuple16</a> : u32 </td></tr>
+<tr id="enum-members-90" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.flanes&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ae181b7040c1913b424eb5d6e2e6a9a90" id="r_ae181b7040c1913b424eb5d6e2e6a9a90"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae181b7040c1913b424eb5d6e2e6a9a90">flanes</a> : u32 </td></tr>
+<tr id="enum-members-91" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viandn&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a4db72be6adedf3335e4f1b33035b9916" id="r_a4db72be6adedf3335e4f1b33035b9916"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4db72be6adedf3335e4f1b33035b9916">viandn</a> : u32 </td></tr>
+<tr id="enum-members-92" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vish&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a5da030d7f2075400c278548a0bfddd74" id="r_a5da030d7f2075400c278548a0bfddd74"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5da030d7f2075400c278548a0bfddd74">vish</a> : u32 </td></tr>
+<tr id="enum-members-93" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vishx&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a683f010e92d3f6f1fb37a6d2cd8fc609" id="r_a683f010e92d3f6f1fb37a6d2cd8fc609"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a683f010e92d3f6f1fb37a6d2cd8fc609">vishx</a> : u32 </td></tr>
+<tr id="enum-members-94" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viload&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa058233fcd10ece42abf3a799ae771c9" id="r_aa058233fcd10ece42abf3a799ae771c9"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa058233fcd10ece42abf3a799ae771c9">viload</a> : u32 </td></tr>
+<tr id="enum-members-95" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vistore&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa85671f1c39dc1c5ac867f4a1d5427cd" id="r_aa85671f1c39dc1c5ac867f4a1d5427cd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa85671f1c39dc1c5ac867f4a1d5427cd">vistore</a> : u32 </td></tr>
+<tr id="enum-members-96" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ilane0&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a4d74c2d5dc1763affb5ea1a00999fa9b" id="r_a4d74c2d5dc1763affb5ea1a00999fa9b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4d74c2d5dc1763affb5ea1a00999fa9b">ilane0</a> : u32 </td></tr>
+<tr id="enum-members-97" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ilane&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a079361516aedbd832bb037501d18f832" id="r_a079361516aedbd832bb037501d18f832"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a079361516aedbd832bb037501d18f832">ilane</a> : u32 </td></tr>
+<tr id="enum-members-98" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ilanex&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a3eacc708709b5d968e174baca0fe3130" id="r_a3eacc708709b5d968e174baca0fe3130"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a3eacc708709b5d968e174baca0fe3130">ilanex</a> : u32 </td></tr>
+<tr id="enum-members-99" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ibcast&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a82cc2d9e5bffbbf005cdea1bb98da262" id="r_a82cc2d9e5bffbbf005cdea1bb98da262"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a82cc2d9e5bffbbf005cdea1bb98da262">ibcast</a> : u32 </td></tr>
+<tr id="enum-members-100" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple16_8&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a0963757951299cb5e0cdadcc1a31de1a" id="r_a0963757951299cb5e0cdadcc1a31de1a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0963757951299cb5e0cdadcc1a31de1a">ituple16_8</a> : u32 </td></tr>
+<tr id="enum-members-101" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ipack16_8&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a3a26c4f245b490b6ec6d6669859ba12a" id="r_a3a26c4f245b490b6ec6d6669859ba12a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a3a26c4f245b490b6ec6d6669859ba12a">ipack16_8</a> : u32 </td></tr>
+<tr id="enum-members-102" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple8_16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aaa3a09c2c5ea330cccd44707245f14d2" id="r_aaa3a09c2c5ea330cccd44707245f14d2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aaa3a09c2c5ea330cccd44707245f14d2">ituple8_16</a> : u32 </td></tr>
+<tr id="enum-members-103" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ipack8_16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a67d5f8d2038add40416b5d7b9aeb19fd" id="r_a67d5f8d2038add40416b5d7b9aeb19fd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a67d5f8d2038add40416b5d7b9aeb19fd">ipack8_16</a> : u32 </td></tr>
+<tr id="enum-members-104" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple4_32&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a0da05c03e6f9d54bd84053640e32a025" id="r_a0da05c03e6f9d54bd84053640e32a025"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0da05c03e6f9d54bd84053640e32a025">ituple4_32</a> : u32 </td></tr>
+<tr id="enum-members-105" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ipack4_32&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:af523eee07e331fe69daa4dadfa9d6ffb" id="r_af523eee07e331fe69daa4dadfa9d6ffb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#af523eee07e331fe69daa4dadfa9d6ffb">ipack4_32</a> : u32 </td></tr>
+<tr id="enum-members-106" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple16_16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a8c5a7c9d5b898751405b635c7cfb2b94" id="r_a8c5a7c9d5b898751405b635c7cfb2b94"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8c5a7c9d5b898751405b635c7cfb2b94">ituple16_16</a> : u32 </td></tr>
+<tr id="enum-members-107" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple8_32&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a87c682e337d95bdf7f1892ce28b1be5d" id="r_a87c682e337d95bdf7f1892ce28b1be5d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a87c682e337d95bdf7f1892ce28b1be5d">ituple8_32</a> : u32 </td></tr>
+<tr id="enum-members-108" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple4_64&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:af706be680d13be46e531d763cdfe9f66" id="r_af706be680d13be46e531d763cdfe9f66"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#af706be680d13be46e531d763cdfe9f66">ituple4_64</a> : u32 </td></tr>
+<tr id="enum-members-109" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple16_32&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aed29373b37293c1b29c9163861432994" id="r_aed29373b37293c1b29c9163861432994"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aed29373b37293c1b29c9163861432994">ituple16_32</a> : u32 </td></tr>
+<tr id="enum-members-110" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ituple8_64&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a5df8f3e6ba763283b53c4ae83ebf0b7f" id="r_a5df8f3e6ba763283b53c4ae83ebf0b7f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5df8f3e6ba763283b53c4ae83ebf0b7f">ituple8_64</a> : u32 </td></tr>
+<tr id="enum-members-111" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ivectors&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a19dc51e142c5ebe0697462187660e119" id="r_a19dc51e142c5ebe0697462187660e119"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a19dc51e142c5ebe0697462187660e119">ivectors</a> : u32 </td></tr>
+<tr id="enum-members-112" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ilanes&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a98b810dcdaea5273ae356d0ee05ac67c" id="r_a98b810dcdaea5273ae356d0ee05ac67c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a98b810dcdaea5273ae356d0ee05ac67c">ilanes</a> : u32 </td></tr>
+<tr id="enum-members-113" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vicmp&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a207132b4d864b691d25a13905cb3b729" id="r_a207132b4d864b691d25a13905cb3b729"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a207132b4d864b691d25a13905cb3b729">vicmp</a> : u32 </td></tr>
+<tr id="enum-members-114" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viswap&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a3e7674f4df6df3e21ea2c773791b179c" id="r_a3e7674f4df6df3e21ea2c773791b179c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a3e7674f4df6df3e21ea2c773791b179c">viswap</a> : u32 </td></tr>
+<tr id="enum-members-115" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vinot&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ad1cc504a3e53b501e565f79de1bc493f" id="r_ad1cc504a3e53b501e565f79de1bc493f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad1cc504a3e53b501e565f79de1bc493f">vinot</a> : u32 </td></tr>
+<tr id="enum-members-116" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vinswap&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a96c7cccf0f84bc3daeac7aa744d2cb67" id="r_a96c7cccf0f84bc3daeac7aa744d2cb67"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a96c7cccf0f84bc3daeac7aa744d2cb67">vinswap</a> : u32 </td></tr>
+<tr id="enum-members-117" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viflip&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a57b719ba8d0e319713460114a64f6235" id="r_a57b719ba8d0e319713460114a64f6235"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a57b719ba8d0e319713460114a64f6235">viflip</a> : u32 </td></tr>
+<tr id="enum-members-118" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vinflip&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a379a820c77724f147f9cd184d893287e" id="r_a379a820c77724f147f9cd184d893287e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a379a820c77724f147f9cd184d893287e">vinflip</a> : u32 </td></tr>
+<tr id="enum-members-119" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viminmax&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa28846a9140372e62ccca504d3504ae1" id="r_aa28846a9140372e62ccca504d3504ae1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa28846a9140372e62ccca504d3504ae1">viminmax</a> : u32 </td></tr>
+<tr id="enum-members-120" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viselect&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ad96034486408c351f449f0b96b84d271" id="r_ad96034486408c351f449f0b96b84d271"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad96034486408c351f449f0b96b84d271">viselect</a> : u32 </td></tr>
+<tr id="enum-members-121" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.viselect_sse&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a18b4b5c5f09a4faba987d85525247c46" id="r_a18b4b5c5f09a4faba987d85525247c46"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a18b4b5c5f09a4faba987d85525247c46">viselect_sse</a> : u32 </td></tr>
+<tr id="enum-members-122" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vpbits16&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a40755ade512a5c312a58e35f230c8a1e" id="r_a40755ade512a5c312a58e35f230c8a1e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a40755ade512a5c312a58e35f230c8a1e">vpbits16</a> : u32 </td></tr>
+<tr id="enum-members-123" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.vpbits16y&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a9f52e02b4097a1257e80c129899ff97b" id="r_a9f52e02b4097a1257e80c129899ff97b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9f52e02b4097a1257e80c129899ff97b">vpbits16y</a> : u32 </td></tr>
+<tr id="enum-members-124" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.ipredicates&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:afe537015d730d6e33f5c2542be3ec1b9" id="r_afe537015d730d6e33f5c2542be3ec1b9"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#afe537015d730d6e33f5c2542be3ec1b9">ipredicates</a> : u32 </td></tr>
+<tr id="enum-members-125" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kicmp&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:af44428d293613423337f725351d5b215" id="r_af44428d293613423337f725351d5b215"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#af44428d293613423337f725351d5b215">kicmp</a> : u32 </td></tr>
+<tr id="enum-members-126" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.kiselect&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a65762e49634604bb40eb1b1d60ca63a8" id="r_a65762e49634604bb40eb1b1d60ca63a8"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a65762e49634604bb40eb1b1d60ca63a8">kiselect</a> : u32 </td></tr>
+<tr id="enum-members-127" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.imasks&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:acc6977c45c7d63b01aec4ccbb920c5e0" id="r_acc6977c45c7d63b01aec4ccbb920c5e0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#acc6977c45c7d63b01aec4ccbb920c5e0">imasks</a> : u32 </td></tr>
+<tr id="enum-members-128" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.s2f&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ad49a07d67b1ec0ef181c8b4c2b60ebb3" id="r_ad49a07d67b1ec0ef181c8b4c2b60ebb3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad49a07d67b1ec0ef181c8b4c2b60ebb3">s2f</a> : u32 </td></tr>
-<tr id="enum-members-44" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.u2f&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-129" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.u2f&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a6fbf32604e701c824d883ea65a15ea67" id="r_a6fbf32604e701c824d883ea65a15ea67"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6fbf32604e701c824d883ea65a15ea67">u2f</a> : u32 </td></tr>
-<tr id="enum-members-45" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2s&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-130" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2s&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a1ee727d60e65a6b96af3067caad409b4" id="r_a1ee727d60e65a6b96af3067caad409b4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1ee727d60e65a6b96af3067caad409b4">f2s</a> : u32 </td></tr>
-<tr id="enum-members-46" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2u&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-131" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2u&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a5e91e47fbddad871a4b369feb5e85ee7" id="r_a5e91e47fbddad871a4b369feb5e85ee7"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5e91e47fbddad871a4b369feb5e85ee7">f2u</a> : u32 </td></tr>
-<tr id="enum-members-47" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2f&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-132" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2f&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aad907ed745b4e9c6d6d5bd8fa1015b50" id="r_aad907ed745b4e9c6d6d5bd8fa1015b50"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aad907ed745b4e9c6d6d5bd8fa1015b50">f2f</a> : u32 </td></tr>
-<tr id="enum-members-48" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.s2f_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-133" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.s2f_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a2a459378c9b878b6d64e94d50d806398" id="r_a2a459378c9b878b6d64e94d50d806398"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2a459378c9b878b6d64e94d50d806398">s2f_rm</a> : u32 </td></tr>
-<tr id="enum-members-49" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2s_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-134" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2s_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:af290b2ce6490415eb3a5f272330317fb" id="r_af290b2ce6490415eb3a5f272330317fb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#af290b2ce6490415eb3a5f272330317fb">f2s_rm</a> : u32 </td></tr>
-<tr id="enum-members-50" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2u_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-135" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2u_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aeb7efd16b2722b9bbfa22743e2f647d8" id="r_aeb7efd16b2722b9bbfa22743e2f647d8"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aeb7efd16b2722b9bbfa22743e2f647d8">f2u_rm</a> : u32 </td></tr>
-<tr id="enum-members-51" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2f_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-136" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.f2f_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a4b870f8d6ed24bbab3b23d646214b3b1" id="r_a4b870f8d6ed24bbab3b23d646214b3b1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4b870f8d6ed24bbab3b23d646214b3b1">f2f_rm</a> : u32 </td></tr>
-<tr id="enum-members-52" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fconversions&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-137" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fconversions&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a0ac0d239f8ce4c021fc76be7a08ef0c1" id="r_a0ac0d239f8ce4c021fc76be7a08ef0c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0ac0d239f8ce4c021fc76be7a08ef0c1">fconversions</a> : u32 </td></tr>
-<tr id="enum-members-53" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.load&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-138" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.load&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a75f2a196d1f34ee8378b1a7640166252" id="r_a75f2a196d1f34ee8378b1a7640166252"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a75f2a196d1f34ee8378b1a7640166252">load</a> : u32 </td></tr>
-<tr id="enum-members-54" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.store&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-139" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.store&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a29bec80b8d6b31d18c05cbcfffa8e057" id="r_a29bec80b8d6b31d18c05cbcfffa8e057"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a29bec80b8d6b31d18c05cbcfffa8e057">store</a> : u32 </td></tr>
-<tr id="enum-members-55" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sext_rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-140" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sext_rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a5a12ce84fa4c7d2d19b4697bb3001cc6" id="r_a5a12ce84fa4c7d2d19b4697bb3001cc6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5a12ce84fa4c7d2d19b4697bb3001cc6">sext_rm</a> : u32 </td></tr>
-<tr id="enum-members-56" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.rm&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-141" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.rm&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a6cfac9c639f3a78ec469cb64f6f492c2" id="r_a6cfac9c639f3a78ec469cb64f6f492c2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6cfac9c639f3a78ec469cb64f6f492c2">rm</a> : u32 </td></tr>
-<tr id="enum-members-57" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mr&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-142" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mr&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a0dde29beb4fce6dff7eefea9e5960c14" id="r_a0dde29beb4fce6dff7eefea9e5960c14"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0dde29beb4fce6dff7eefea9e5960c14">mr</a> : u32 </td></tr>
-<tr id="enum-members-58" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.scale&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-143" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.scale&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:abdae9e22e3873683e69ca8b6d2a62827" id="r_abdae9e22e3873683e69ca8b6d2a62827"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#abdae9e22e3873683e69ca8b6d2a62827">scale</a> : u32 </td></tr>
-<tr id="enum-members-59" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.base&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-144" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.base&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aaa37bc8b0fe3d78a1de489b5520d8680" id="r_aaa37bc8b0fe3d78a1de489b5520d8680"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aaa37bc8b0fe3d78a1de489b5520d8680">base</a> : u32 </td></tr>
-<tr id="enum-members-60" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.abs&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-145" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.abs&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aa7a02a602768dcb864d6658ea656f707" id="r_aa7a02a602768dcb864d6658ea656f707"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa7a02a602768dcb864d6658ea656f707">abs</a> : u32 </td></tr>
-<tr id="enum-members-61" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mov&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-146" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mov&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ad8ed15824019eeff082c3d258bc1574c" id="r_ad8ed15824019eeff082c3d258bc1574c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad8ed15824019eeff082c3d258bc1574c">mov</a> : u32 </td></tr>
-<tr id="enum-members-62" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.movz&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-147" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.movz&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a819c5d5d50d91b98a7f82327feea832f" id="r_a819c5d5d50d91b98a7f82327feea832f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a819c5d5d50d91b98a7f82327feea832f">movz</a> : u32 </td></tr>
-<tr id="enum-members-63" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fmov&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-148" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.fmov&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:abe62b5f6a67da203d6b5c731823f14b1" id="r_abe62b5f6a67da203d6b5c731823f14b1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#abe62b5f6a67da203d6b5c731823f14b1">fmov</a> : u32 </td></tr>
-<tr id="enum-members-64" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lea&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-149" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.lea&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:acca00d6b1c7d297e99130f82fbf52bcc" id="r_acca00d6b1c7d297e99130f82fbf52bcc"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#acca00d6b1c7d297e99130f82fbf52bcc">lea</a> : u32 </td></tr>
-<tr id="enum-members-65" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.scale1&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-150" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.scale1&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a6c5fe257132bf712e9f1575d6795eec2" id="r_a6c5fe257132bf712e9f1575d6795eec2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6c5fe257132bf712e9f1575d6795eec2">scale1</a> : u32 </td></tr>
-<tr id="enum-members-66" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.unscale&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-151" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.unscale&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aade6ea3ec6c928adbe0dd4b590e5ac63" id="r_aade6ea3ec6c928adbe0dd4b590e5ac63"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aade6ea3ec6c928adbe0dd4b590e5ac63">unscale</a> : u32 </td></tr>
-<tr id="enum-members-67" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.zero&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-152" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.zero&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a7ae611e1e346b0c3373d67b72f50ae4d" id="r_a7ae611e1e346b0c3373d67b72f50ae4d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a7ae611e1e346b0c3373d67b72f50ae4d">zero</a> : u32 </td></tr>
-<tr id="enum-members-68" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.unzx&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-153" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.unzx&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a28e51800870f992655acd143f09343b2" id="r_a28e51800870f992655acd143f09343b2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a28e51800870f992655acd143f09343b2">unzx</a> : u32 </td></tr>
-<tr id="enum-members-69" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.formats&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-154" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.formats&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a8454fd2ff14b2e60f1f3fa1c32031e75" id="r_a8454fd2ff14b2e60f1f3fa1c32031e75"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8454fd2ff14b2e60f1f3fa1c32031e75">formats</a> : u32 </td></tr>
-<tr id="enum-members-70" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sizes&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-155" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.sizes&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a9815034ce94a4ab8665c5dadd4a9700b" id="r_a9815034ce94a4ab8665c5dadd4a9700b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9815034ce94a4ab8665c5dadd4a9700b">sizes</a> : u32 </td></tr>
-<tr id="enum-members-71" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.arithmetic&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-156" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.arithmetic&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a49e421dd3f7f891ac64dff9bfcb6958e" id="r_a49e421dd3f7f891ac64dff9bfcb6958e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a49e421dd3f7f891ac64dff9bfcb6958e">arithmetic</a> : u32 </td></tr>
-<tr id="enum-members-72" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.index_disp&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-157" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.index_disp&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a9635d914d817b7bedd133773b3ad59c2" id="r_a9635d914d817b7bedd133773b3ad59c2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9635d914d817b7bedd133773b3ad59c2">index_disp</a> : u32 </td></tr>
-<tr id="enum-members-73" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.base_index&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-158" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.base_index&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ad7962ad51b1f630714c974340830bf33" id="r_ad7962ad51b1f630714c974340830bf33"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad7962ad51b1f630714c974340830bf33">base_index</a> : u32 </td></tr>
-<tr id="enum-members-74" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.disp&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-159" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.disp&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:af2782ecfdd5e3e28ece9f66a83269f3d" id="r_af2782ecfdd5e3e28ece9f66a83269f3d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#af2782ecfdd5e3e28ece9f66a83269f3d">disp</a> : u32 </td></tr>
-<tr id="enum-members-75" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.index&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-160" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.index&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ada57298d339564507281d89645317666" id="r_ada57298d339564507281d89645317666"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ada57298d339564507281d89645317666">index</a> : u32 </td></tr>
-<tr id="enum-members-76" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.compares&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-161" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.compares&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a9adffa53a6fd46878918c0eb64352888" id="r_a9adffa53a6fd46878918c0eb64352888"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9adffa53a6fd46878918c0eb64352888">compares</a> : u32 </td></tr>
-<tr id="enum-members-77" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.division&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-162" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.division&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:a2b57ce2fd7078bf4e9afd9c69019cd0f" id="r_a2b57ce2fd7078bf4e9afd9c69019cd0f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2b57ce2fd7078bf4e9afd9c69019cd0f">division</a> : u32 </td></tr>
-<tr id="enum-members-78" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.nonterminals&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-163" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.nonterminals&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:afd89971f587717b0af9b2f1b198d975e" id="r_afd89971f587717b0af9b2f1b198d975e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#afd89971f587717b0af9b2f1b198d975e">nonterminals</a> : u32 </td></tr>
-<tr id="enum-members-79" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.addresses&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-164" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.addresses&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ac83c68d53c655156578d31a9f584c445" id="r_ac83c68d53c655156578d31a9f584c445"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ac83c68d53c655156578d31a9f584c445">addresses</a> : u32 </td></tr>
-<tr id="enum-members-80" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mem_ops&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-165" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.mem_ops&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ab9c62fb7f39fd2525f0f740521d6b33c" id="r_ab9c62fb7f39fd2525f0f740521d6b33c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ab9c62fb7f39fd2525f0f740521d6b33c">mem_ops</a> : u32 </td></tr>
-<tr id="enum-members-81" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.gen&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-166" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;x86_isel.gen&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:aa5252cc9e774449124c451c6b775655b" id="r_aa5252cc9e774449124c451c6b775655b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa5252cc9e774449124c451c6b775655b">gen</a> : u32 </td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -407,7 +581,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00450">450</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01047">1047</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -455,7 +629,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00583">583</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01180">1180</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -479,7 +653,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00086">86</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00088">88</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -503,7 +677,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00527">527</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01124">1124</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -527,7 +701,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00443">443</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01040">1040</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -551,12 +725,12 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00541">541</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01138">1138</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
-<a id="a9457ddcb670dfb4ffd32bdd13d867a36" name="a9457ddcb670dfb4ffd32bdd13d867a36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9457ddcb670dfb4ffd32bdd13d867a36">&#9670;&#160;</a></span>cast_trunc</h2>
+<a id="a09f89c1fc0c87b68de81c3ef320f647e" name="a09f89c1fc0c87b68de81c3ef320f647e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09f89c1fc0c87b68de81c3ef320f647e">&#9670;&#160;</a></span>bsext16</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -565,7 +739,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#a9457ddcb670dfb4ffd32bdd13d867a36">mim::plug::x86_isel::cast_trunc</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+          <td class="memname">enum class <a class="el" href="#a09f89c1fc0c87b68de81c3ef320f647e">mim::plug::x86_isel::bsext16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
         </tr>
       </table>
   </td>
@@ -575,12 +749,12 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00212">212</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00214">214</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
-<a id="add9284c2265279e605443bdb4a1235d5" name="add9284c2265279e605443bdb4a1235d5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add9284c2265279e605443bdb4a1235d5">&#9670;&#160;</a></span>cast_zext</h2>
+<a id="a7e07b4d6cae612b61c82ec74c6a05d83" name="a7e07b4d6cae612b61c82ec74c6a05d83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e07b4d6cae612b61c82ec74c6a05d83">&#9670;&#160;</a></span>bsext32</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -589,7 +763,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#add9284c2265279e605443bdb4a1235d5">mim::plug::x86_isel::cast_zext</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+          <td class="memname">enum class <a class="el" href="#a7e07b4d6cae612b61c82ec74c6a05d83">mim::plug::x86_isel::bsext32</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
         </tr>
       </table>
   </td>
@@ -599,7 +773,55 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00219">219</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00221">221</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ae32643552272d0102bea5a0341b4c0df" name="ae32643552272d0102bea5a0341b4c0df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae32643552272d0102bea5a0341b4c0df">&#9670;&#160;</a></span>bsext64</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae32643552272d0102bea5a0341b4c0df">mim::plug::x86_isel::bsext64</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00228">228</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a0983ea6864bf175e73389e943cc3422a" name="a0983ea6864bf175e73389e943cc3422a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0983ea6864bf175e73389e943cc3422a">&#9670;&#160;</a></span>bsext8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a0983ea6864bf175e73389e943cc3422a">mim::plug::x86_isel::bsext8</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00207">207</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -647,7 +869,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00562">562</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01159">1159</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -671,7 +893,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00114">114</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00116">116</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -695,7 +917,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00121">121</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00123">123</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -719,7 +941,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00548">548</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01145">1145</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -743,7 +965,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00135">135</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00137">137</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -767,7 +989,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00569">569</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01166">1166</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -791,7 +1013,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00359">359</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00956">956</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -815,7 +1037,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00387">387</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00984">984</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -839,7 +1061,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00345">345</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00942">942</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -863,7 +1085,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00373">373</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00970">970</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -887,7 +1109,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00352">352</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00949">949</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -911,7 +1133,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00380">380</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00977">977</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -943,6 +1165,8 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b" name="aad9ac436a6dbc7af187d20aaf54cb600a53e61336bb49ec978968786b07dea50b"></a>results&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db" name="aad9ac436a6dbc7af187d20aaf54cb600ac4fc891cb44b1b535829c61c259188db"></a>clobbers&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aad9ac436a6dbc7af187d20aaf54cb600ab5ee8f02360ab1c9ef6bed62d3e81913" name="aad9ac436a6dbc7af187d20aaf54cb600ab5ee8f02360ab1c9ef6bed62d3e81913"></a>opcodes&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aad9ac436a6dbc7af187d20aaf54cb600a27a2cffd6b66d25e1d2ef2068960f1e9" name="aad9ac436a6dbc7af187d20aaf54cb600a27a2cffd6b66d25e1d2ef2068960f1e9"></a>vopcodes&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aad9ac436a6dbc7af187d20aaf54cb600abd0b3e6e8d0a4cf50d9e38ed509f257c" name="aad9ac436a6dbc7af187d20aaf54cb600abd0b3e6e8d0a4cf50d9e38ed509f257c"></a>copies&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00071">71</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
@@ -969,7 +1193,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00268">268</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00277">277</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -993,7 +1217,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00275">275</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00284">284</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1017,7 +1241,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00289">289</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00298">298</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1041,7 +1265,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00303">303</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00312">312</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1065,7 +1289,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00394">394</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00991">991</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ae181b7040c1913b424eb5d6e2e6a9a90" name="ae181b7040c1913b424eb5d6e2e6a9a90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae181b7040c1913b424eb5d6e2e6a9a90">&#9670;&#160;</a></span>flanes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae181b7040c1913b424eb5d6e2e6a9a90">mim::plug::x86_isel::flanes</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00662">662</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1089,7 +1337,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00317">317</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00543">543</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1113,7 +1361,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00471">471</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01068">1068</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1137,7 +1385,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00513">513</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01110">1110</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1161,7 +1409,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00254">254</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00263">263</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1185,7 +1433,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00310">310</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00536">536</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1457,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00261">261</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00270">270</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1233,7 +1481,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00324">324</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00550">550</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1257,7 +1505,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00282">282</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00291">291</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1529,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00296">296</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00305">305</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a506726409a75b5fbab7174be5dd4799e" name="a506726409a75b5fbab7174be5dd4799e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a506726409a75b5fbab7174be5dd4799e">&#9670;&#160;</a></span>fvmemory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a506726409a75b5fbab7174be5dd4799e">mim::plug::x86_isel::fvmemory</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00571">571</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1305,7 +1577,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00597">597</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01194">1194</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a82cc2d9e5bffbbf005cdea1bb98da262" name="a82cc2d9e5bffbbf005cdea1bb98da262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82cc2d9e5bffbbf005cdea1bb98da262">&#9670;&#160;</a></span>ibcast</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a82cc2d9e5bffbbf005cdea1bb98da262">mim::plug::x86_isel::ibcast</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00725">725</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1329,7 +1625,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00226">226</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00235">235</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1353,7 +1649,127 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00233">233</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00242">242</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a079361516aedbd832bb037501d18f832" name="a079361516aedbd832bb037501d18f832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a079361516aedbd832bb037501d18f832">&#9670;&#160;</a></span>ilane</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a079361516aedbd832bb037501d18f832">mim::plug::x86_isel::ilane</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00711">711</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a4d74c2d5dc1763affb5ea1a00999fa9b" name="a4d74c2d5dc1763affb5ea1a00999fa9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d74c2d5dc1763affb5ea1a00999fa9b">&#9670;&#160;</a></span>ilane0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4d74c2d5dc1763affb5ea1a00999fa9b">mim::plug::x86_isel::ilane0</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00704">704</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a98b810dcdaea5273ae356d0ee05ac67c" name="a98b810dcdaea5273ae356d0ee05ac67c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98b810dcdaea5273ae356d0ee05ac67c">&#9670;&#160;</a></span>ilanes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a98b810dcdaea5273ae356d0ee05ac67c">mim::plug::x86_isel::ilanes</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00816">816</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a3eacc708709b5d968e174baca0fe3130" name="a3eacc708709b5d968e174baca0fe3130"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eacc708709b5d968e174baca0fe3130">&#9670;&#160;</a></span>ilanex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a3eacc708709b5d968e174baca0fe3130">mim::plug::x86_isel::ilanex</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00718">718</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="acc6977c45c7d63b01aec4ccbb920c5e0" name="acc6977c45c7d63b01aec4ccbb920c5e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc6977c45c7d63b01aec4ccbb920c5e0">&#9670;&#160;</a></span>imasks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#acc6977c45c7d63b01aec4ccbb920c5e0">mim::plug::x86_isel::imasks</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00921">921</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1401,7 +1817,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00107">107</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00109">109</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1425,7 +1841,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00555">555</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01152">1152</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1449,7 +1865,799 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00534">534</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01131">1131</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a3a26c4f245b490b6ec6d6669859ba12a" name="a3a26c4f245b490b6ec6d6669859ba12a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a26c4f245b490b6ec6d6669859ba12a">&#9670;&#160;</a></span>ipack16_8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a3a26c4f245b490b6ec6d6669859ba12a">mim::plug::x86_isel::ipack16_8</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00739">739</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="af523eee07e331fe69daa4dadfa9d6ffb" name="af523eee07e331fe69daa4dadfa9d6ffb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af523eee07e331fe69daa4dadfa9d6ffb">&#9670;&#160;</a></span>ipack4_32</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#af523eee07e331fe69daa4dadfa9d6ffb">mim::plug::x86_isel::ipack4_32</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00767">767</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a67d5f8d2038add40416b5d7b9aeb19fd" name="a67d5f8d2038add40416b5d7b9aeb19fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67d5f8d2038add40416b5d7b9aeb19fd">&#9670;&#160;</a></span>ipack8_16</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a67d5f8d2038add40416b5d7b9aeb19fd">mim::plug::x86_isel::ipack8_16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00753">753</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="afe537015d730d6e33f5c2542be3ec1b9" name="afe537015d730d6e33f5c2542be3ec1b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe537015d730d6e33f5c2542be3ec1b9">&#9670;&#160;</a></span>ipredicates</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#afe537015d730d6e33f5c2542be3ec1b9">mim::plug::x86_isel::ipredicates</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00900">900</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a8c5a7c9d5b898751405b635c7cfb2b94" name="a8c5a7c9d5b898751405b635c7cfb2b94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c5a7c9d5b898751405b635c7cfb2b94">&#9670;&#160;</a></span>ituple16_16</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a8c5a7c9d5b898751405b635c7cfb2b94">mim::plug::x86_isel::ituple16_16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00774">774</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aed29373b37293c1b29c9163861432994" name="aed29373b37293c1b29c9163861432994"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed29373b37293c1b29c9163861432994">&#9670;&#160;</a></span>ituple16_32</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aed29373b37293c1b29c9163861432994">mim::plug::x86_isel::ituple16_32</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00795">795</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a0963757951299cb5e0cdadcc1a31de1a" name="a0963757951299cb5e0cdadcc1a31de1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0963757951299cb5e0cdadcc1a31de1a">&#9670;&#160;</a></span>ituple16_8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a0963757951299cb5e0cdadcc1a31de1a">mim::plug::x86_isel::ituple16_8</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00732">732</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a0da05c03e6f9d54bd84053640e32a025" name="a0da05c03e6f9d54bd84053640e32a025"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0da05c03e6f9d54bd84053640e32a025">&#9670;&#160;</a></span>ituple4_32</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a0da05c03e6f9d54bd84053640e32a025">mim::plug::x86_isel::ituple4_32</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00760">760</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="af706be680d13be46e531d763cdfe9f66" name="af706be680d13be46e531d763cdfe9f66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af706be680d13be46e531d763cdfe9f66">&#9670;&#160;</a></span>ituple4_64</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#af706be680d13be46e531d763cdfe9f66">mim::plug::x86_isel::ituple4_64</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00788">788</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aaa3a09c2c5ea330cccd44707245f14d2" name="aaa3a09c2c5ea330cccd44707245f14d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa3a09c2c5ea330cccd44707245f14d2">&#9670;&#160;</a></span>ituple8_16</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aaa3a09c2c5ea330cccd44707245f14d2">mim::plug::x86_isel::ituple8_16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00746">746</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a87c682e337d95bdf7f1892ce28b1be5d" name="a87c682e337d95bdf7f1892ce28b1be5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87c682e337d95bdf7f1892ce28b1be5d">&#9670;&#160;</a></span>ituple8_32</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a87c682e337d95bdf7f1892ce28b1be5d">mim::plug::x86_isel::ituple8_32</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00781">781</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a5df8f3e6ba763283b53c4ae83ebf0b7f" name="a5df8f3e6ba763283b53c4ae83ebf0b7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5df8f3e6ba763283b53c4ae83ebf0b7f">&#9670;&#160;</a></span>ituple8_64</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a5df8f3e6ba763283b53c4ae83ebf0b7f">mim::plug::x86_isel::ituple8_64</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00802">802</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a19dc51e142c5ebe0697462187660e119" name="a19dc51e142c5ebe0697462187660e119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19dc51e142c5ebe0697462187660e119">&#9670;&#160;</a></span>ivectors</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a19dc51e142c5ebe0697462187660e119">mim::plug::x86_isel::ivectors</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00809">809</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ac285d1351338b88b50529dbe7d70e68a" name="ac285d1351338b88b50529dbe7d70e68a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac285d1351338b88b50529dbe7d70e68a">&#9670;&#160;</a></span>kfcmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ac285d1351338b88b50529dbe7d70e68a">mim::plug::x86_isel::kfcmp</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00431">431</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa6991ef514913578c324b5dbbe27d4fb" name="aa6991ef514913578c324b5dbbe27d4fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6991ef514913578c324b5dbbe27d4fb">&#9670;&#160;</a></span>kfswap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa6991ef514913578c324b5dbbe27d4fb">mim::plug::x86_isel::kfswap</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00438">438</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="af44428d293613423337f725351d5b215" name="af44428d293613423337f725351d5b215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af44428d293613423337f725351d5b215">&#9670;&#160;</a></span>kicmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#af44428d293613423337f725351d5b215">mim::plug::x86_isel::kicmp</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00907">907</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a65762e49634604bb40eb1b1d60ca63a8" name="a65762e49634604bb40eb1b1d60ca63a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65762e49634604bb40eb1b1d60ca63a8">&#9670;&#160;</a></span>kiselect</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a65762e49634604bb40eb1b1d60ca63a8">mim::plug::x86_isel::kiselect</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00914">914</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a805c3d78bbff80afbd2d950822eb3c14" name="a805c3d78bbff80afbd2d950822eb3c14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a805c3d78bbff80afbd2d950822eb3c14">&#9670;&#160;</a></span>kload</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a805c3d78bbff80afbd2d950822eb3c14">mim::plug::x86_isel::kload</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00487">487</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a6682874b75697911a012073c3206051a" name="a6682874b75697911a012073c3206051a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6682874b75697911a012073c3206051a">&#9670;&#160;</a></span>kloadz</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6682874b75697911a012073c3206051a">mim::plug::x86_isel::kloadz</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00494">494</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a1fb4589b5f58724ac5491761afa00604" name="a1fb4589b5f58724ac5491761afa00604"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb4589b5f58724ac5491761afa00604">&#9670;&#160;</a></span>kmask</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1fb4589b5f58724ac5491761afa00604">mim::plug::x86_isel::kmask</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00473">473</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a58518d8590e904d332bdb1f00a873f9f" name="a58518d8590e904d332bdb1f00a873f9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58518d8590e904d332bdb1f00a873f9f">&#9670;&#160;</a></span>kmaskz</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a58518d8590e904d332bdb1f00a873f9f">mim::plug::x86_isel::kmaskz</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00480">480</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="afd35700aed466820c27481926fde6278" name="afd35700aed466820c27481926fde6278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd35700aed466820c27481926fde6278">&#9670;&#160;</a></span>knarrow</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#afd35700aed466820c27481926fde6278">mim::plug::x86_isel::knarrow</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00522">522</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a15e0db984f3edb53779750be235d76fc" name="a15e0db984f3edb53779750be235d76fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15e0db984f3edb53779750be235d76fc">&#9670;&#160;</a></span>kpbits</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a15e0db984f3edb53779750be235d76fc">mim::plug::x86_isel::kpbits</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00452">452</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a205dffcc68700b9adab085608eeb2dbe" name="a205dffcc68700b9adab085608eeb2dbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a205dffcc68700b9adab085608eeb2dbe">&#9670;&#160;</a></span>kplogic</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a205dffcc68700b9adab085608eeb2dbe">mim::plug::x86_isel::kplogic</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00445">445</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a93d8cc5c1041b3f2d4d2ff27c93c7ad6" name="a93d8cc5c1041b3f2d4d2ff27c93c7ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93d8cc5c1041b3f2d4d2ff27c93c7ad6">&#9670;&#160;</a></span>kpunbits</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a93d8cc5c1041b3f2d4d2ff27c93c7ad6">mim::plug::x86_isel::kpunbits</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00459">459</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a1d120af130f441fc3f3b1a90988f7503" name="a1d120af130f441fc3f3b1a90988f7503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d120af130f441fc3f3b1a90988f7503">&#9670;&#160;</a></span>kselect</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1d120af130f441fc3f3b1a90988f7503">mim::plug::x86_isel::kselect</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00466">466</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="adc87e3e1034de0bb36211da2eaba7852" name="adc87e3e1034de0bb36211da2eaba7852"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc87e3e1034de0bb36211da2eaba7852">&#9670;&#160;</a></span>kstore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#adc87e3e1034de0bb36211da2eaba7852">mim::plug::x86_isel::kstore</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00501">501</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a23a167e3b99854e2680e9d41659d9a27" name="a23a167e3b99854e2680e9d41659d9a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23a167e3b99854e2680e9d41659d9a27">&#9670;&#160;</a></span>kwidhi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a23a167e3b99854e2680e9d41659d9a27">mim::plug::x86_isel::kwidhi</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00515">515</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a50ed319d0491d77754c64008ebadff0d" name="a50ed319d0491d77754c64008ebadff0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ed319d0491d77754c64008ebadff0d">&#9670;&#160;</a></span>kwidlo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a50ed319d0491d77754c64008ebadff0d">mim::plug::x86_isel::kwidlo</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00508">508</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a066c1bda748ca7e030a2143f822c0ba6" name="a066c1bda748ca7e030a2143f822c0ba6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a066c1bda748ca7e030a2143f822c0ba6">&#9670;&#160;</a></span>lane</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a066c1bda748ca7e030a2143f822c0ba6">mim::plug::x86_isel::lane</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00585">585</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a36f96cfd093abdd757bbb4c1d5a55504" name="a36f96cfd093abdd757bbb4c1d5a55504"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36f96cfd093abdd757bbb4c1d5a55504">&#9670;&#160;</a></span>lane0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a36f96cfd093abdd757bbb4c1d5a55504">mim::plug::x86_isel::lane0</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00578">578</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a00469300330e88c42d4f2fd472ff2e53" name="a00469300330e88c42d4f2fd472ff2e53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00469300330e88c42d4f2fd472ff2e53">&#9670;&#160;</a></span>lanex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a00469300330e88c42d4f2fd472ff2e53">mim::plug::x86_isel::lanex</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00599">599</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="acb91d493c4c2ee0d45f40526e32b5f0e" name="acb91d493c4c2ee0d45f40526e32b5f0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb91d493c4c2ee0d45f40526e32b5f0e">&#9670;&#160;</a></span>lanex0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#acb91d493c4c2ee0d45f40526e32b5f0e">mim::plug::x86_isel::lanex0</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00592">592</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1473,7 +2681,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00478">478</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01075">1075</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1497,7 +2705,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00401">401</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00998">998</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1525,6 +2733,30 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a1b35c4ad6aa15c1ea253681278284962" name="a1b35c4ad6aa15c1ea253681278284962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b35c4ad6aa15c1ea253681278284962">&#9670;&#160;</a></span>masks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1b35c4ad6aa15c1ea253681278284962">mim::plug::x86_isel::masks</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00529">529</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
 <a id="ab9c62fb7f39fd2525f0f740521d6b33c" name="ab9c62fb7f39fd2525f0f740521d6b33c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9c62fb7f39fd2525f0f740521d6b33c">&#9670;&#160;</a></span>mem_ops</h2>
 
@@ -1545,7 +2777,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00590">590</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01187">1187</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1569,7 +2801,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00457">457</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01054">1054</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1593,7 +2825,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00464">464</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01061">1061</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1617,7 +2849,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00429">429</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01026">1026</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1641,12 +2873,12 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00128">128</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00130">130</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
-<a id="a2b7f457522abba15bce37c68e7c919e2" name="a2b7f457522abba15bce37c68e7c919e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b7f457522abba15bce37c68e7c919e2">&#9670;&#160;</a></span>neg</h2>
+<a id="a020935fced36b70298c77b9f4ba1b317" name="a020935fced36b70298c77b9f4ba1b317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a020935fced36b70298c77b9f4ba1b317">&#9670;&#160;</a></span>nar4</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1655,7 +2887,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#a2b7f457522abba15bce37c68e7c919e2">mim::plug::x86_isel::neg</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+          <td class="memname">enum class <a class="el" href="#a020935fced36b70298c77b9f4ba1b317">mim::plug::x86_isel::nar4</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
         </tr>
       </table>
   </td>
@@ -1665,7 +2897,55 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00100">100</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00396">396</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2ba231524344a2cfc2d3f0a4c42fa80b" name="a2ba231524344a2cfc2d3f0a4c42fa80b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ba231524344a2cfc2d3f0a4c42fa80b">&#9670;&#160;</a></span>nar4y</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2ba231524344a2cfc2d3f0a4c42fa80b">mim::plug::x86_isel::nar4y</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00410">410</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="adbe2b8e67af8465f943b43909cf334dd" name="adbe2b8e67af8465f943b43909cf334dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbe2b8e67af8465f943b43909cf334dd">&#9670;&#160;</a></span>nar8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#adbe2b8e67af8465f943b43909cf334dd">mim::plug::x86_isel::nar8</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00403">403</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1689,7 +2969,55 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00576">576</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01173">1173</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="afc257406ee92c4e69ffb50aacc60d798" name="afc257406ee92c4e69ffb50aacc60d798"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc257406ee92c4e69ffb50aacc60d798">&#9670;&#160;</a></span>not_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#afc257406ee92c4e69ffb50aacc60d798">mim::plug::x86_isel::not_</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00102">102</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aec56ff3d306d65e7099c87ebcd673847" name="aec56ff3d306d65e7099c87ebcd673847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec56ff3d306d65e7099c87ebcd673847">&#9670;&#160;</a></span>predicates</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aec56ff3d306d65e7099c87ebcd673847">mim::plug::x86_isel::predicates</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00424">424</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1761,7 +3089,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00163">163</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00165">165</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1785,7 +3113,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00170">170</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00172">172</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1809,7 +3137,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00177">177</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00179">179</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1833,7 +3161,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00156">156</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00158">158</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1857,7 +3185,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00422">422</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01019">1019</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1881,7 +3209,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00331">331</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00928">928</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1905,7 +3233,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00366">366</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00963">963</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1929,7 +3257,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00436">436</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01033">1033</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1953,7 +3281,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00485">485</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01082">1082</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2001,7 +3329,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00149">149</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00151">151</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2025,7 +3353,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00240">240</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00249">249</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2049,7 +3377,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00247">247</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00256">256</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2073,7 +3401,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00205">205</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00200">200</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2097,7 +3425,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00415">415</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01012">1012</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2121,7 +3449,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00093">93</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00095">95</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2145,7 +3473,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00520">520</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01117">1117</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2169,31 +3497,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00408">408</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
-
-</div>
-</div>
-<a id="a472d1727de624da3aa5921fd26039fbb" name="a472d1727de624da3aa5921fd26039fbb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a472d1727de624da3aa5921fd26039fbb">&#9670;&#160;</a></span>strunc</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum class <a class="el" href="#a472d1727de624da3aa5921fd26039fbb">mim::plug::x86_isel::strunc</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00191">191</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01005">1005</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2217,7 +3521,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00184">184</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00186">186</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2241,7 +3545,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00338">338</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00935">935</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2265,7 +3569,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00142">142</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00144">144</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2289,7 +3593,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00492">492</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01089">1089</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2313,7 +3617,799 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00506">506</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01103">1103</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="abc556652dccbab4c7b75a61d6b6e26ea" name="abc556652dccbab4c7b75a61d6b6e26ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc556652dccbab4c7b75a61d6b6e26ea">&#9670;&#160;</a></span>vbcast</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#abc556652dccbab4c7b75a61d6b6e26ea">mim::plug::x86_isel::vbcast</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00613">613</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a83c77298e5f819c2e8b4a0c42d4bd93c" name="a83c77298e5f819c2e8b4a0c42d4bd93c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83c77298e5f819c2e8b4a0c42d4bd93c">&#9670;&#160;</a></span>vfcmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a83c77298e5f819c2e8b4a0c42d4bd93c">mim::plug::x86_isel::vfcmp</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00319">319</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a8e2b758758d2d250b1ace74ae7c13776" name="a8e2b758758d2d250b1ace74ae7c13776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e2b758758d2d250b1ace74ae7c13776">&#9670;&#160;</a></span>vfload</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a8e2b758758d2d250b1ace74ae7c13776">mim::plug::x86_isel::vfload</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00557">557</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a45ad529f5fbb43bf7c57c0fb1c91cac5" name="a45ad529f5fbb43bf7c57c0fb1c91cac5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45ad529f5fbb43bf7c57c0fb1c91cac5">&#9670;&#160;</a></span>vfstore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a45ad529f5fbb43bf7c57c0fb1c91cac5">mim::plug::x86_isel::vfstore</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00564">564</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2f0be869c9aeb31c3ca3748d9ed6cd5c" name="a2f0be869c9aeb31c3ca3748d9ed6cd5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f0be869c9aeb31c3ca3748d9ed6cd5c">&#9670;&#160;</a></span>vfswap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2f0be869c9aeb31c3ca3748d9ed6cd5c">mim::plug::x86_isel::vfswap</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00326">326</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a4db72be6adedf3335e4f1b33035b9916" name="a4db72be6adedf3335e4f1b33035b9916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4db72be6adedf3335e4f1b33035b9916">&#9670;&#160;</a></span>viandn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4db72be6adedf3335e4f1b33035b9916">mim::plug::x86_isel::viandn</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00669">669</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a207132b4d864b691d25a13905cb3b729" name="a207132b4d864b691d25a13905cb3b729"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a207132b4d864b691d25a13905cb3b729">&#9670;&#160;</a></span>vicmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a207132b4d864b691d25a13905cb3b729">mim::plug::x86_isel::vicmp</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00823">823</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a57b719ba8d0e319713460114a64f6235" name="a57b719ba8d0e319713460114a64f6235"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57b719ba8d0e319713460114a64f6235">&#9670;&#160;</a></span>viflip</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a57b719ba8d0e319713460114a64f6235">mim::plug::x86_isel::viflip</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00851">851</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa058233fcd10ece42abf3a799ae771c9" name="aa058233fcd10ece42abf3a799ae771c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa058233fcd10ece42abf3a799ae771c9">&#9670;&#160;</a></span>viload</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa058233fcd10ece42abf3a799ae771c9">mim::plug::x86_isel::viload</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00690">690</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa28846a9140372e62ccca504d3504ae1" name="aa28846a9140372e62ccca504d3504ae1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa28846a9140372e62ccca504d3504ae1">&#9670;&#160;</a></span>viminmax</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa28846a9140372e62ccca504d3504ae1">mim::plug::x86_isel::viminmax</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00865">865</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a379a820c77724f147f9cd184d893287e" name="a379a820c77724f147f9cd184d893287e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a379a820c77724f147f9cd184d893287e">&#9670;&#160;</a></span>vinflip</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a379a820c77724f147f9cd184d893287e">mim::plug::x86_isel::vinflip</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00858">858</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ad1cc504a3e53b501e565f79de1bc493f" name="ad1cc504a3e53b501e565f79de1bc493f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1cc504a3e53b501e565f79de1bc493f">&#9670;&#160;</a></span>vinot</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ad1cc504a3e53b501e565f79de1bc493f">mim::plug::x86_isel::vinot</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00837">837</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a96c7cccf0f84bc3daeac7aa744d2cb67" name="a96c7cccf0f84bc3daeac7aa744d2cb67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96c7cccf0f84bc3daeac7aa744d2cb67">&#9670;&#160;</a></span>vinswap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a96c7cccf0f84bc3daeac7aa744d2cb67">mim::plug::x86_isel::vinswap</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00844">844</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ad96034486408c351f449f0b96b84d271" name="ad96034486408c351f449f0b96b84d271"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad96034486408c351f449f0b96b84d271">&#9670;&#160;</a></span>viselect</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ad96034486408c351f449f0b96b84d271">mim::plug::x86_isel::viselect</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00872">872</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a18b4b5c5f09a4faba987d85525247c46" name="a18b4b5c5f09a4faba987d85525247c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18b4b5c5f09a4faba987d85525247c46">&#9670;&#160;</a></span>viselect_sse</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a18b4b5c5f09a4faba987d85525247c46">mim::plug::x86_isel::viselect_sse</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00879">879</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a5da030d7f2075400c278548a0bfddd74" name="a5da030d7f2075400c278548a0bfddd74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5da030d7f2075400c278548a0bfddd74">&#9670;&#160;</a></span>vish</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a5da030d7f2075400c278548a0bfddd74">mim::plug::x86_isel::vish</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00676">676</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a683f010e92d3f6f1fb37a6d2cd8fc609" name="a683f010e92d3f6f1fb37a6d2cd8fc609"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a683f010e92d3f6f1fb37a6d2cd8fc609">&#9670;&#160;</a></span>vishx</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a683f010e92d3f6f1fb37a6d2cd8fc609">mim::plug::x86_isel::vishx</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00683">683</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa85671f1c39dc1c5ac867f4a1d5427cd" name="aa85671f1c39dc1c5ac867f4a1d5427cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa85671f1c39dc1c5ac867f4a1d5427cd">&#9670;&#160;</a></span>vistore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa85671f1c39dc1c5ac867f4a1d5427cd">mim::plug::x86_isel::vistore</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00697">697</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a3e7674f4df6df3e21ea2c773791b179c" name="a3e7674f4df6df3e21ea2c773791b179c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e7674f4df6df3e21ea2c773791b179c">&#9670;&#160;</a></span>viswap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a3e7674f4df6df3e21ea2c773791b179c">mim::plug::x86_isel::viswap</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00830">830</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ab2f570e364dc3e8c2987970c061bb5f2" name="ab2f570e364dc3e8c2987970c061bb5f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2f570e364dc3e8c2987970c061bb5f2">&#9670;&#160;</a></span>vpack</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ab2f570e364dc3e8c2987970c061bb5f2">mim::plug::x86_isel::vpack</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00606">606</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a8404fa0d60882079d30a471d93185bbf" name="a8404fa0d60882079d30a471d93185bbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8404fa0d60882079d30a471d93185bbf">&#9670;&#160;</a></span>vpbits</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a8404fa0d60882079d30a471d93185bbf">mim::plug::x86_isel::vpbits</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00340">340</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a40755ade512a5c312a58e35f230c8a1e" name="a40755ade512a5c312a58e35f230c8a1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40755ade512a5c312a58e35f230c8a1e">&#9670;&#160;</a></span>vpbits16</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a40755ade512a5c312a58e35f230c8a1e">mim::plug::x86_isel::vpbits16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00886">886</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a9f52e02b4097a1257e80c129899ff97b" name="a9f52e02b4097a1257e80c129899ff97b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f52e02b4097a1257e80c129899ff97b">&#9670;&#160;</a></span>vpbits16y</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a9f52e02b4097a1257e80c129899ff97b">mim::plug::x86_isel::vpbits16y</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00893">893</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa5b913e4892f35d9481a51b094380835" name="aa5b913e4892f35d9481a51b094380835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5b913e4892f35d9481a51b094380835">&#9670;&#160;</a></span>vplogic</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa5b913e4892f35d9481a51b094380835">mim::plug::x86_isel::vplogic</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00333">333</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a59be61a1efa327ae5df7b6c97828978e" name="a59be61a1efa327ae5df7b6c97828978e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be61a1efa327ae5df7b6c97828978e">&#9670;&#160;</a></span>vpunbits</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a59be61a1efa327ae5df7b6c97828978e">mim::plug::x86_isel::vpunbits</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00417">417</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a17cdc5692e87ffe11d95441c8cec89bb" name="a17cdc5692e87ffe11d95441c8cec89bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17cdc5692e87ffe11d95441c8cec89bb">&#9670;&#160;</a></span>vselect</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a17cdc5692e87ffe11d95441c8cec89bb">mim::plug::x86_isel::vselect</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00347">347</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a01e832659d68788c6042308f844451ee" name="a01e832659d68788c6042308f844451ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01e832659d68788c6042308f844451ee">&#9670;&#160;</a></span>vselect_sse</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a01e832659d68788c6042308f844451ee">mim::plug::x86_isel::vselect_sse</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00354">354</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2a86c829a85de983731c52d1c7022096" name="a2a86c829a85de983731c52d1c7022096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a86c829a85de983731c52d1c7022096">&#9670;&#160;</a></span>vtuple16</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2a86c829a85de983731c52d1c7022096">mim::plug::x86_isel::vtuple16</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00655">655</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ab40584cc45eff987c0af7de7041c7add" name="ab40584cc45eff987c0af7de7041c7add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab40584cc45eff987c0af7de7041c7add">&#9670;&#160;</a></span>vtuple2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ab40584cc45eff987c0af7de7041c7add">mim::plug::x86_isel::vtuple2</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00620">620</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ae076265089ccbc0fb871cdc44d68ab06" name="ae076265089ccbc0fb871cdc44d68ab06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae076265089ccbc0fb871cdc44d68ab06">&#9670;&#160;</a></span>vtuple4</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae076265089ccbc0fb871cdc44d68ab06">mim::plug::x86_isel::vtuple4</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00627">627</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2230037f0d3fbf915c710eb10d4de417" name="a2230037f0d3fbf915c710eb10d4de417"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2230037f0d3fbf915c710eb10d4de417">&#9670;&#160;</a></span>vtuple4d</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2230037f0d3fbf915c710eb10d4de417">mim::plug::x86_isel::vtuple4d</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00634">634</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ac649d65be095d61f79205f4845316390" name="ac649d65be095d61f79205f4845316390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac649d65be095d61f79205f4845316390">&#9670;&#160;</a></span>vtuple8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ac649d65be095d61f79205f4845316390">mim::plug::x86_isel::vtuple8</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00641">641</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a5520d35738786d60026ed9165d8f2f4b" name="a5520d35738786d60026ed9165d8f2f4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5520d35738786d60026ed9165d8f2f4b">&#9670;&#160;</a></span>vtuple8d</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a5520d35738786d60026ed9165d8f2f4b">mim::plug::x86_isel::vtuple8d</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00648">648</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2344,6 +4440,126 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a68d0a91563fc2b2bb6a388b7bb7406b5" name="a68d0a91563fc2b2bb6a388b7bb7406b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68d0a91563fc2b2bb6a388b7bb7406b5">&#9670;&#160;</a></span>wid2hi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a68d0a91563fc2b2bb6a388b7bb7406b5">mim::plug::x86_isel::wid2hi</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00375">375</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ae26dedb2ae2249a5cdc8da12f740a9bc" name="ae26dedb2ae2249a5cdc8da12f740a9bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae26dedb2ae2249a5cdc8da12f740a9bc">&#9670;&#160;</a></span>wid2lo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae26dedb2ae2249a5cdc8da12f740a9bc">mim::plug::x86_isel::wid2lo</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00368">368</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="ae40b05156f1d5444086ea6e8b3c7e160" name="ae40b05156f1d5444086ea6e8b3c7e160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae40b05156f1d5444086ea6e8b3c7e160">&#9670;&#160;</a></span>wid4</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae40b05156f1d5444086ea6e8b3c7e160">mim::plug::x86_isel::wid4</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00361">361</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a78615057a7fd8b8f465c80e2b3ccdbee" name="a78615057a7fd8b8f465c80e2b3ccdbee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78615057a7fd8b8f465c80e2b3ccdbee">&#9670;&#160;</a></span>wid8hi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a78615057a7fd8b8f465c80e2b3ccdbee">mim::plug::x86_isel::wid8hi</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00389">389</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aef6c61940e96e2bcfd933dcab2b917d5" name="aef6c61940e96e2bcfd933dcab2b917d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef6c61940e96e2bcfd933dcab2b917d5">&#9670;&#160;</a></span>wid8lo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aef6c61940e96e2bcfd933dcab2b917d5">mim::plug::x86_isel::wid8lo</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00382">382</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
 <a id="a7ae611e1e346b0c3373d67b72f50ae4d" name="a7ae611e1e346b0c3373d67b72f50ae4d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7ae611e1e346b0c3373d67b72f50ae4d">&#9670;&#160;</a></span>zero</h2>
 
@@ -2364,7 +4580,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00499">499</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l01096">1096</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2388,7 +4604,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00198">198</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2autogen_8h_source.html#l00193">193</a> of file <a class="el" href="x86__isel_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -2443,7 +4659,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">9</a> of file <a class="el" href="x86__isel_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00032">mim::plug::x86::fits_imm()</a>, <a class="el" href="def_8h_source.html#l00981">mim::Lit::isa()</a>, and <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">normalize_imm()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00035">mim::plug::x86::fits_imm()</a>, <a class="el" href="def_8h_source.html#l00981">mim::Lit::isa()</a>, and <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">normalize_imm()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">normalize_imm()</a>.</p>
 

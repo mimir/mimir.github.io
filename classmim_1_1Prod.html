@@ -196,6 +196,10 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae857a44f3d04be350cffcffdd96def34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splices <code class="param">a</code> and <code class="param">b</code> <em>completely</em>, with <code class="param">n</code> / <code class="param">m</code> from <a class="el" href="classmim_1_1Def.html#ae51857d275509b1b70aa8f696cee3a0a" title="Number of elements available to Extract / Insert (may be dynamic).">Def::arity</a>.  <br /></td></tr>
 <tr class="memitem:a727af7d74db2207a478c21a9821917e7" id="r_a727af7d74db2207a478c21a9821917e7"><td class="memItemLeft">static <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>&#160;</td><td class="memItemRight"><a class="el" href="#a727af7d74db2207a478c21a9821917e7">cat_projs</a> (<a class="el" href="namespacemim.html#af40c1ec684e9edd79b02c97a715ff18c">nat_t</a> n, <a class="el" href="namespacemim.html#af40c1ec684e9edd79b02c97a715ff18c">nat_t</a> m, const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *a, const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *b)</td></tr>
 <tr class="memdesc:a727af7d74db2207a478c21a9821917e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The spliced components themselves - for when you want to build something other than a <a class="el" href="classmim_1_1Prod.html" title="Base class for Sigma and Tuple.">Prod</a> from them.  <br /></td></tr>
+<tr id="pub-static-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Flattening</div></td></tr>
+<tr class="memitem:a120a98a0ede95340288fe73e75570d9c" id="r_a120a98a0ede95340288fe73e75570d9c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a120a98a0ede95340288fe73e75570d9c">flatten</a> (<a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> &amp;ops, const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *def, const std::function&lt; bool(const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *)&gt; &amp;split)</td></tr>
+<tr class="memitem:a87f13c5bfc6153c4fd4c8e540c26e109" id="r_a87f13c5bfc6153c4fd4c8e540c26e109"><td class="memItemLeft">static const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a87f13c5bfc6153c4fd4c8e540c26e109">unflatten</a> (const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *type, <a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a> ops, size_t &amp;i, const std::function&lt; bool(const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *)&gt; &amp;split)</td></tr>
+<tr class="memdesc:a87f13c5bfc6153c4fd4c8e540c26e109"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1Tuple.html" title="Data constructor for a Sigma.">Tuple</a> of <code class="param">type</code> that <a class="el" href="#a120a98a0ede95340288fe73e75570d9c">Prod::flatten</a> split by <code class="param">split</code> into <code class="param">ops</code>, taken from <code class="param">i</code> on.  <br /></td></tr>
 <tr class="inherit_header pub_static_methods_classmim_1_1Def"><td colspan="2">Static Public Member Functions inherited from <a class="el" href="classmim_1_1Def.html">mim::Def</a></td></tr>
 <tr class="memitem:ad05a164140ecb2c8ce14e3faf9bf38ac pub_static_methods_classmim_1_1Def" id="r_ad05a164140ecb2c8ce14e3faf9bf38ac"><td class="memItemLeft">static <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#ad05a164140ecb2c8ce14e3faf9bf38ac">zonk</a> (<a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a> defs)</td></tr>
 <tr class="memdesc:ad05a164140ecb2c8ce14e3faf9bf38ac pub_static_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">zonks all <code class="param">defs</code> and returns a new <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>.  <br /></td></tr>
@@ -490,7 +494,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Base class for <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> and <a class="el" href="classmim_1_1Tuple.html" title="Data constructor for a Sigma.">Tuple</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00013">13</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00014">14</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ae857a44f3d04be350cffcffdd96def34" name="ae857a44f3d04be350cffcffdd96def34"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae857a44f3d04be350cffcffdd96def34">&#9670;&#160;</a></span>cat() <span class="overload">[1/2]</span></h2>
@@ -579,7 +583,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="reference">References <a class="el" href="tuple_8cpp_source.html#l00146">cat_projs()</a>, <a class="el" href="def_8cpp_source.html#l00029">Def()</a>, <a class="el" href="def_8h_source.html#l00342">mim::Def::is_intro()</a>, and <a class="el" href="def_8h_source.html#l00981">mim::Lit::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tuple_8cpp_source.html#l00161">cat()</a>, <a class="el" href="tuple_8h_source.html#l00073">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00072">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00093">mim::Tuple::cat()</a>, and <a class="el" href="tuple_8h_source.html#l00092">mim::Tuple::cat()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tuple_8cpp_source.html#l00161">cat()</a>, <a class="el" href="tuple_8h_source.html#l00083">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00082">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00103">mim::Tuple::cat()</a>, and <a class="el" href="tuple_8h_source.html#l00102">mim::Tuple::cat()</a>.</p>
 
 </div>
 </div>
@@ -799,7 +803,48 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="def_8cpp_source.html#l00293">293</a> of file <a class="el" href="def_8cpp_source.html">def.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tuple_8cpp_source.html#l00161">cat()</a>, <a class="el" href="tuple_8cpp_source.html#l00150">cat()</a>, <a class="el" href="tuple_8h_source.html#l00073">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00072">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00093">mim::Tuple::cat()</a>, <a class="el" href="tuple_8h_source.html#l00092">mim::Tuple::cat()</a>, <a class="el" href="tuple_8cpp_source.html#l00146">cat_projs()</a>, <a class="el" href="check_8cpp_source.html#l00498">mim::Sigma::infer()</a>, <a class="el" href="check_8cpp_source.html#l00494">mim::Tuple::infer()</a>, and <a class="el" href="tuple_8h_source.html#l00051">mim::Sigma::set()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tuple_8cpp_source.html#l00161">cat()</a>, <a class="el" href="tuple_8cpp_source.html#l00150">cat()</a>, <a class="el" href="tuple_8h_source.html#l00083">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00082">mim::Sigma::cat()</a>, <a class="el" href="tuple_8h_source.html#l00103">mim::Tuple::cat()</a>, <a class="el" href="tuple_8h_source.html#l00102">mim::Tuple::cat()</a>, <a class="el" href="tuple_8cpp_source.html#l00146">cat_projs()</a>, <a class="el" href="tuple_8cpp_source.html#l00167">flatten()</a>, <a class="el" href="check_8cpp_source.html#l00498">mim::Sigma::infer()</a>, <a class="el" href="check_8cpp_source.html#l00494">mim::Tuple::infer()</a>, <a class="el" href="tuple_8h_source.html#l00061">mim::Sigma::set()</a>, and <a class="el" href="tuple_8cpp_source.html#l00176">unflatten()</a>.</p>
+
+</div>
+</div>
+<a id="a120a98a0ede95340288fe73e75570d9c" name="a120a98a0ede95340288fe73e75570d9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a120a98a0ede95340288fe73e75570d9c">&#9670;&#160;</a></span>flatten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::Prod::flatten </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ops</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; bool(const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>split</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Appends the components of <code class="param">def</code>, a term or a type, to <code class="param">ops</code>, recursively splitting each one for which <code class="param">split</code> holds. </p>
+
+<p class="definition">Definition at line <a class="el" href="tuple_8cpp_source.html#l00167">167</a> of file <a class="el" href="tuple_8cpp_source.html">tuple.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00029">Def()</a>, <a class="el" href="tuple_8cpp_source.html#l00167">flatten()</a>, <a class="el" href="def_8h_source.html#l00369">mim::Def::ops()</a>, and <a class="el" href="def_8h_source.html#l00452">mim::Def::projs()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="tuple_8cpp_source.html#l00167">flatten()</a>, and <a class="el" href="close_8cpp_source.html#l00136">mim::plug::mach::Close::visit()</a>.</p>
 
 </div>
 </div>
@@ -828,11 +873,56 @@ Additional Inherited Members</h2></td></tr>
 
 <p><a class="el" href="classmim_1_1Prod.html" title="Base class for Sigma and Tuple.">Prod</a> groups <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> and <a class="el" href="classmim_1_1Tuple.html" title="Data constructor for a Sigma.">Tuple</a>; see fe::NodeSetable. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00019">19</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00020">20</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
 
 <p class="reference">References <a class="el" href="def_8h_source.html#l00123">mim::Sigma</a>, and <a class="el" href="def_8h_source.html#l00123">mim::Tuple</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00218">mim::is_flex()</a>.</p>
+
+</div>
+</div>
+<a id="a87f13c5bfc6153c4fd4c8e540c26e109" name="a87f13c5bfc6153c4fd4c8e540c26e109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f13c5bfc6153c4fd4c8e540c26e109">&#9670;&#160;</a></span>unflatten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> * mim::Prod::unflatten </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a></td>          <td class="paramname"><span class="paramname"><em>ops</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; bool(const <a class="el" href="#ae59703ead7befb26e835d4d9793e2786">Def</a> *)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>split</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="classmim_1_1Tuple.html" title="Data constructor for a Sigma.">Tuple</a> of <code class="param">type</code> that <a class="el" href="#a120a98a0ede95340288fe73e75570d9c">Prod::flatten</a> split by <code class="param">split</code> into <code class="param">ops</code>, taken from <code class="param">i</code> on. </p>
+
+<p class="definition">Definition at line <a class="el" href="tuple_8cpp_source.html#l00176">176</a> of file <a class="el" href="tuple_8cpp_source.html">tuple.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00029">Def()</a>, <a class="el" href="def_8h_source.html#l00369">mim::Def::ops()</a>, and <a class="el" href="def_8h_source.html#l01123">mim::Def::type()</a>.</p>
 
 </div>
 </div>
@@ -857,7 +947,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00034">34</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8h_source.html#l00044">44</a> of file <a class="el" href="tuple_8h_source.html">tuple.h</a>.</p>
 
 </div>
 </div>

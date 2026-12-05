@@ -175,52 +175,53 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('x86_isel.html'
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2x86__isel"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1x86__isel.html" title="The x86_isel Plugin">mim::plug::x86_isel</a></dd></dl>
 <p>The instruction-selection rules of the <span class="tt">x86</span> backend. <span class="tt">gen</span> writes them as C++ that the <span class="tt">x86</span> plugin compiles in, so the compiler itself never loads this plugin.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md792"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md831"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin math;</div>
 <div class="line">plugin mach;</div>
 <div class="line">import compile;</div>
 <div class="line">import mem;</div>
+<div class="line">import vec;</div>
 <div class="line">import x86;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md793"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md832"></a>
 Guards</h1>
 <p>A guard is <span class="tt">tt</span> after instantiation or a conjunction of <span class="tt">mach.lit</span> and these atoms on meta variables.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md794"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md833"></a>
 imm</h2>
 <p>A literal that fits a sign-extended 32-bit immediate; stuck on anything but a literal.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm imm: {s: Nat} → Idx s → Bool, normalize_imm;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md795"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md834"></a>
 Operands</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md796"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md835"></a>
 addr</h2>
 <p>The address <span class="tt">p</span> as an address operand. isel picks its form, <span class="tt">mach.Base</span> or <span class="tt">mach.Index</span>, and the builder infers which.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm addr: I64 → mach.Base;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md797"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md836"></a>
 reg_imm</h2>
 <p>The operand <span class="tt">x</span> in a register or, if it is a literal that fits, as a sign-extended 32-bit immediate.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reg_imm: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md798"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md837"></a>
 reg_sh</h2>
 <p>The shift count <span class="tt">x</span> in a register or, if it is a literal, as an immediate, since x86 masks it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reg_sh: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md799"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md838"></a>
 log2</h2>
 <p>The base-2 logarithm of <span class="tt">x</span> as an immediate shift count, if <span class="tt">x</span> is a literal power of two.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm log2: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md800"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md839"></a>
 scaled</h2>
 <p>The <span class="tt">I64</span> <span class="tt">i</span> as an index with its scale.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm scaled: I64 → [I64, I2];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md801"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md840"></a>
 zx</h2>
 <p><span class="tt">x</span> in a register that holds it zero-extended, which <span class="tt">mach.zext</span> reads as a wider value; a rhs <span class="tt">zx e</span> yields one.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm zx: {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md802"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md841"></a>
 Commutativity</h1>
 <p>The operations whose two operands a rule also matches swapped.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let commutes = (core.wrap.add, core.wrap.mul, math.arith.add, math.arith.mul, core.bit2.and, core.bit2.or, core.bit2.xor, core.bit2.nand, core.bit2.nor, core.bit2.nxor);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md803"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md842"></a>
 Machine Facts</h1>
 <p>What the <span class="tt">x86</span> backend knows about its instructions beyond their types; <span class="tt">gen</span> checks them against their types and writes them as C++ to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86_isel:facts=&lt;file&gt;</span>. A member of a family, such as <span class="tt">x86.cc.o</span>, stands for the whole family.</p>
 <table class="markdownTable">
@@ -240,11 +241,15 @@ Machine Facts</h1>
 <td class="markdownTableBodyNone"><span class="tt">clobbers</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, r)</span>  </td><td class="markdownTableBodyNone">it writes <span class="tt">r</span> while the operands still occupy theirs  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">opcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, ops)</span>  </td><td class="markdownTableBodyNone"><span class="tt">x86.emit</span> prints <span class="tt">insn</span> in the form <span class="tt">f</span> as the LLVM opcodes <span class="tt">ops</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">vopcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, pe, ops)</span>  </td><td class="markdownTableBodyNone">the same for the lanes of format <span class="tt">pe</span> of an instruction generic in the lane count, or <span class="tt">(0, w)</span> for integer lanes of <span class="tt">w</span> bits  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">copies</span>  </td><td class="markdownTableBodyNone"><span class="tt">(gpr, vec, mask)</span>  </td><td class="markdownTableBodyNone"><span class="tt">x86.emit</span> copies a register of class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, or <span class="tt">Mask</span> as the LLVM opcode in <span class="tt">ops</span>  </td></tr>
 </table>
-<p><span class="tt">ops</span> names the opcode for a register width of 8, 16, 32, and 64 bits, <span class="tt">""</span> for none, and <span class="tt">+</span> joins a sequence. <span class="tt">gen</span> checks each opcode against the catalog of LLVM's opcodes, <span class="tt"><a class="el" href="x86__isel_2catalog_8h.html">mim/plug/x86_isel/catalog.h</a></span>, and a single one also against the facts above. It derives <span class="tt">tied0</span>, <span class="tt">tied1</span>, <span class="tt">commutes</span>, and <span class="tt">keeps_flags</span> from the catalog for an instruction with <span class="tt">opcodes</span>, so these tables only list what a sequence or an instruction without opcodes needs. Which register holds which operand or result is no fact of an LLVM opcode, so <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span> stay explicit. The forms of a binary instruction are <span class="tt">rr</span>, <span class="tt">ri</span>, <span class="tt">rm</span>, <span class="tt">mr</span>, and <span class="tt">mi</span>, with <span class="tt">m</span> for a memory and <span class="tt">i</span> for an immediate operand; a unary one has <span class="tt">rr</span> and <span class="tt">rm</span>. A conversion indexes <span class="tt">ops</span> by its source and appends the width of its destination to the form; one to a register no wider is a copy. <span class="tt">ri64</span> is <span class="tt">mov</span> of an immediate that does not fit 32 bits, <span class="tt">rem</span> <span class="tt">trunc</span> to a size that is no power of two. x86 has no 8-bit <span class="tt">imul</span> and <span class="tt">cmov</span>; the other 8- and 16-bit instructions that ignore the upper bits write 32, see <span class="tt">wide</span> in <span class="tt">x86.emit</span>.</p>
+<p><span class="tt">ops</span> names the opcode for a register width of 8, 16, 32, and 64 bits, <span class="tt">""</span> for none, and <span class="tt">+</span> joins a sequence. In <span class="tt">vopcodes</span> and <span class="tt">copies</span>, <span class="tt">ops</span> names it for one lane and for 128, 256, and 512 bits; a copy of class <span class="tt">Gpr</span> or <span class="tt">Mask</span> takes the first. <span class="tt">gen</span> checks each opcode against the catalog of LLVM's opcodes, <span class="tt"><a class="el" href="x86__isel_2catalog_8h.html">mim/plug/x86_isel/catalog.h</a></span>, and a single one also against the facts above. It derives <span class="tt">tied0</span>, <span class="tt">tied1</span>, <span class="tt">commutes</span>, and <span class="tt">keeps_flags</span> from the catalog for an instruction with <span class="tt">opcodes</span>, so these tables only list what a sequence or an instruction without opcodes needs. Which register holds which operand or result is no fact of an LLVM opcode, so <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span> stay explicit. The forms of a binary instruction are <span class="tt">rr</span>, <span class="tt">ri</span>, <span class="tt">rm</span>, <span class="tt">mr</span>, and <span class="tt">mi</span>, with <span class="tt">m</span> for a memory and <span class="tt">i</span> for an immediate operand; a unary one has <span class="tt">rr</span> and <span class="tt">rm</span>. A conversion indexes <span class="tt">ops</span> by its source and appends the width of its destination to the form; one to a register no wider is a copy. <span class="tt">ri64</span> is <span class="tt">mov</span> of an immediate that does not fit 32 bits, <span class="tt">rem</span> <span class="tt">trunc</span> to a size that is no power of two. x86 has no 8-bit <span class="tt">imul</span> and <span class="tt">cmov</span>; the other 8- and 16-bit instructions that ignore the upper bits write 32, see <span class="tt">wide</span> in <span class="tt">x86.emit</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod facts</div>
 <div class="line">    anx let tied0       = ();</div>
-<div class="line">    anx let tied1       = (x86.fsel, x86.rsub);</div>
+<div class="line">    anx let tied1       = (x86.fsel, x86.rsub, x86.mask);</div>
 <div class="line">    anx let commutes    = ();</div>
 <div class="line">    anx let keeps_flags = (mach.spill, mach.reload, mach.slot);</div>
 <div class="line">    anx let operands = (</div>
@@ -320,20 +325,7 @@ Machine Facts</h1>
 <div class="line">        (x86.load,  &quot;rm&quot;, (&quot;MOVZX32rm8&quot;, &quot;MOVZX32rm16&quot;, &quot;MOV32rm&quot;, &quot;MOV64rm&quot;)),</div>
 <div class="line">        (x86.store, &quot;mr&quot;, (&quot;MOV8mr&quot;,     &quot;MOV16mr&quot;,     &quot;MOV32mr&quot;, &quot;MOV64mr&quot;)),</div>
 <div class="line">        (x86.store, &quot;mi&quot;, (&quot;MOV8mi&quot;,     &quot;MOV16mi&quot;,     &quot;MOV32mi&quot;, &quot;MOV64mi32&quot;)),</div>
-<div class="line">        (x86.fadd,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;ADDSSrr&quot;, &quot;ADDSDrr&quot;)),</div>
-<div class="line">        (x86.fadd,  &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;ADDSSrm&quot;, &quot;ADDSDrm&quot;)),</div>
-<div class="line">        (x86.fsub,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;SUBSSrr&quot;, &quot;SUBSDrr&quot;)),</div>
-<div class="line">        (x86.fsub,  &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;SUBSSrm&quot;, &quot;SUBSDrm&quot;)),</div>
-<div class="line">        (x86.fmul,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;MULSSrr&quot;, &quot;MULSDrr&quot;)),</div>
-<div class="line">        (x86.fmul,  &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;MULSSrm&quot;, &quot;MULSDrm&quot;)),</div>
-<div class="line">        (x86.fdiv,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;DIVSSrr&quot;, &quot;DIVSDrr&quot;)),</div>
-<div class="line">        (x86.fdiv,  &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;DIVSSrm&quot;, &quot;DIVSDrm&quot;)),</div>
-<div class="line">        (x86.fsqrt, &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;SQRTSSr&quot;, &quot;SQRTSDr&quot;)),</div>
-<div class="line">        (x86.fsqrt, &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;SQRTSSm&quot;, &quot;SQRTSDm&quot;)),</div>
-<div class="line">        (x86.fabs,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;ANDPSrm&quot;, &quot;ANDPDrm&quot;)),</div>
 <div class="line">        (x86.fmov,  &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;MOVSSrm&quot;, &quot;MOVSDrm&quot;)),</div>
-<div class="line">        (x86.fload, &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;MOVSSrm&quot;, &quot;MOVSDrm&quot;)),</div>
-<div class="line">        (x86.fstore, &quot;mr&quot;, (&quot;&quot;, &quot;&quot;, &quot;MOVSSmr&quot;, &quot;MOVSDmr&quot;)),</div>
 <div class="line">        (x86.fcmp.o, &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;UCOMISSrr+SETCCr&quot;, &quot;UCOMISDrr+SETCCr&quot;)),</div>
 <div class="line">        (x86.fcmp.o, &quot;rm&quot;, (&quot;&quot;, &quot;&quot;, &quot;UCOMISSrm+SETCCr&quot;, &quot;UCOMISDrm+SETCCr&quot;)),</div>
 <div class="line">        (x86.fsel,  &quot;rr&quot;, (&quot;&quot;, &quot;&quot;, &quot;TEST8rr+JCC_1+MOVAPSrr&quot;, &quot;TEST8rr+JCC_1+MOVAPSrr&quot;)),</div>
@@ -352,22 +344,277 @@ Machine Facts</h1>
 <div class="line">        (x86.f2f, &quot;rr32&quot;, (&quot;&quot;, &quot;&quot;, &quot;&quot;,           &quot;CVTSD2SSrr&quot;)),</div>
 <div class="line">        (x86.f2f, &quot;rr64&quot;, (&quot;&quot;, &quot;&quot;, &quot;CVTSS2SDrr&quot;, &quot;&quot;)),</div>
 <div class="line">        (x86.f2f, &quot;rm32&quot;, (&quot;&quot;, &quot;&quot;, &quot;&quot;,           &quot;CVTSD2SSrm&quot;)),</div>
-<div class="line">        (x86.f2f, &quot;rm64&quot;, (&quot;&quot;, &quot;&quot;, &quot;CVTSS2SDrm&quot;, &quot;&quot;)));</div>
+<div class="line">        (x86.f2f, &quot;rm64&quot;, (&quot;&quot;, &quot;&quot;, &quot;CVTSS2SDrm&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.kand,   &quot;rr&quot;, (&quot;KANDBkk&quot;,    &quot;KANDWkk&quot;,    &quot;KANDDkk&quot;,    &quot;KANDQkk&quot;)),</div>
+<div class="line">        (x86.kor,    &quot;rr&quot;, (&quot;KORBkk&quot;,     &quot;KORWkk&quot;,     &quot;KORDkk&quot;,     &quot;KORQkk&quot;)),</div>
+<div class="line">        (x86.kxor,   &quot;rr&quot;, (&quot;KXORBkk&quot;,    &quot;KXORWkk&quot;,    &quot;KXORDkk&quot;,    &quot;KXORQkk&quot;)),</div>
+<div class="line">        (x86.kandn,  &quot;rr&quot;, (&quot;KANDNBkk&quot;,   &quot;KANDNWkk&quot;,   &quot;KANDNDkk&quot;,   &quot;KANDNQkk&quot;)),</div>
+<div class="line">        (x86.kmovr,  &quot;rr&quot;, (&quot;KMOVBrk&quot;,    &quot;KMOVWrk&quot;,    &quot;KMOVDrk&quot;,    &quot;KMOVQrk&quot;)),</div>
+<div class="line">        (x86.kmovk,  &quot;rr&quot;, (&quot;KMOVBkr&quot;,    &quot;KMOVWkr&quot;,    &quot;KMOVDkr&quot;,    &quot;KMOVQkr&quot;)),</div>
+<div class="line">        (x86.kshr,   &quot;ri&quot;, (&quot;KSHIFTRBki&quot;, &quot;KSHIFTRWki&quot;, &quot;KSHIFTRDki&quot;, &quot;KSHIFTRQki&quot;)),</div>
+<div class="line">        (x86.kunpck, &quot;rr&quot;, (&quot;&quot;,           &quot;KUNPCKBWkk&quot;, &quot;KUNPCKWDkk&quot;, &quot;KUNPCKDQkk&quot;)));</div>
+<div class="line">    anx let vopcodes = (</div>
+<div class="line">        (x86.fadd,     &quot;rr&quot;,    math.f32, (&quot;ADDSSrr&quot;,  &quot;ADDPSrr&quot;,     &quot;VADDPSYrr&quot;,        &quot;VADDPSZrr&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rr&quot;,    math.f64, (&quot;ADDSDrr&quot;,  &quot;ADDPDrr&quot;,     &quot;VADDPDYrr&quot;,        &quot;VADDPDZrr&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rm&quot;,    math.f32, (&quot;ADDSSrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rm&quot;,    math.f64, (&quot;ADDSDrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rr&quot;,    math.f32, (&quot;SUBSSrr&quot;,  &quot;SUBPSrr&quot;,     &quot;VSUBPSYrr&quot;,        &quot;VSUBPSZrr&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rr&quot;,    math.f64, (&quot;SUBSDrr&quot;,  &quot;SUBPDrr&quot;,     &quot;VSUBPDYrr&quot;,        &quot;VSUBPDZrr&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rm&quot;,    math.f32, (&quot;SUBSSrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rm&quot;,    math.f64, (&quot;SUBSDrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rr&quot;,    math.f32, (&quot;MULSSrr&quot;,  &quot;MULPSrr&quot;,     &quot;VMULPSYrr&quot;,        &quot;VMULPSZrr&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rr&quot;,    math.f64, (&quot;MULSDrr&quot;,  &quot;MULPDrr&quot;,     &quot;VMULPDYrr&quot;,        &quot;VMULPDZrr&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rm&quot;,    math.f32, (&quot;MULSSrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rm&quot;,    math.f64, (&quot;MULSDrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rr&quot;,    math.f32, (&quot;DIVSSrr&quot;,  &quot;DIVPSrr&quot;,     &quot;VDIVPSYrr&quot;,        &quot;VDIVPSZrr&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rr&quot;,    math.f64, (&quot;DIVSDrr&quot;,  &quot;DIVPDrr&quot;,     &quot;VDIVPDYrr&quot;,        &quot;VDIVPDZrr&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rm&quot;,    math.f32, (&quot;DIVSSrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rm&quot;,    math.f64, (&quot;DIVSDrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fload,    &quot;rm&quot;,    math.f32, (&quot;MOVSSrm&quot;,  &quot;MOVUPSrm&quot;,    &quot;VMOVUPSYrm&quot;,       &quot;VMOVUPSZrm&quot;)),</div>
+<div class="line">        (x86.fload,    &quot;rm&quot;,    math.f64, (&quot;MOVSDrm&quot;,  &quot;MOVUPSrm&quot;,    &quot;VMOVUPSYrm&quot;,       &quot;VMOVUPSZrm&quot;)),</div>
+<div class="line">        (x86.fstore,   &quot;mr&quot;,    math.f32, (&quot;MOVSSmr&quot;,  &quot;MOVUPSmr&quot;,    &quot;VMOVUPSYmr&quot;,       &quot;VMOVUPSZmr&quot;)),</div>
+<div class="line">        (x86.fstore,   &quot;mr&quot;,    math.f64, (&quot;MOVSDmr&quot;,  &quot;MOVUPSmr&quot;,    &quot;VMOVUPSYmr&quot;,       &quot;VMOVUPSZmr&quot;)),</div>
+<div class="line">        (x86.fma,      &quot;rr&quot;,    math.f32, (&quot;VFMADD231SSr&quot;, &quot;VFMADD231PSr&quot;, &quot;VFMADD231PSYr&quot;,  &quot;VFMADD231PSZr&quot;)),</div>
+<div class="line">        (x86.fma,      &quot;rr&quot;,    math.f64, (&quot;VFMADD231SDr&quot;, &quot;VFMADD231PDr&quot;, &quot;VFMADD231PDYr&quot;,  &quot;VFMADD231PDZr&quot;)),</div>
+<div class="line">        (x86.fsqrt,    &quot;rr&quot;,    math.f32, (&quot;SQRTSSr&quot;,  &quot;SQRTPSr&quot;,     &quot;VSQRTPSYr&quot;,        &quot;VSQRTPSZr&quot;)),</div>
+<div class="line">        (x86.fsqrt,    &quot;rr&quot;,    math.f64, (&quot;SQRTSDr&quot;,  &quot;SQRTPDr&quot;,     &quot;VSQRTPDYr&quot;,        &quot;VSQRTPDZr&quot;)),</div>
+<div class="line">        (x86.fsqrt,    &quot;rm&quot;,    math.f32, (&quot;SQRTSSm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fsqrt,    &quot;rm&quot;,    math.f64, (&quot;SQRTSDm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fabs,     &quot;rr&quot;,    math.f32, (&quot;ANDPSrm&quot;,  &quot;ANDPSrm&quot;,     &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fabs,     &quot;rr&quot;,    math.f64, (&quot;ANDPDrm&quot;,  &quot;ANDPDrm&quot;,     &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.funpckl,  &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;UNPCKLPSrr&quot;,  &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.funpckl,  &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;UNPCKLPDrr&quot;,  &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fmovlh,   &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;MOVLHPSrr&quot;,   &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.pshufd,   &quot;ri&quot;,    math.f32, (&quot;&quot;,         &quot;PSHUFDri&quot;,    &quot;VPSHUFDYri&quot;,       &quot;VPSHUFDZri&quot;)),</div>
+<div class="line">        (x86.pshufd,   &quot;ri&quot;,    math.f64, (&quot;&quot;,         &quot;PSHUFDri&quot;,    &quot;VPSHUFDYri&quot;,       &quot;VPSHUFDZri&quot;)),</div>
+<div class="line">        (x86.fextract, &quot;ri128&quot;, math.f32, (&quot;&quot;,         &quot;&quot;,            &quot;VEXTRACTF128rri&quot;,  &quot;VEXTRACTF32X4Zrri&quot;)),</div>
+<div class="line">        (x86.fextract, &quot;ri128&quot;, math.f64, (&quot;&quot;,         &quot;&quot;,            &quot;VEXTRACTF128rri&quot;,  &quot;VEXTRACTF32X4Zrri&quot;)),</div>
+<div class="line">        (x86.finsert,  &quot;ri&quot;,    math.f32, (&quot;&quot;,         &quot;&quot;,            &quot;VINSERTF128rri&quot;,   &quot;VINSERTF64X4Zrri&quot;)),</div>
+<div class="line">        (x86.finsert,  &quot;ri&quot;,    math.f64, (&quot;&quot;,         &quot;&quot;,            &quot;VINSERTF128rri&quot;,   &quot;VINSERTF64X4Zrri&quot;)),</div>
+<div class="line">        (x86.fbcast,   &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;&quot;,            &quot;VBROADCASTSSYrr&quot;,  &quot;VBROADCASTSSZrr&quot;)),</div>
+<div class="line">        (x86.fbcast,   &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;&quot;,            &quot;VBROADCASTSDYrr&quot;,  &quot;VBROADCASTSDZrr&quot;)),</div>
+<div class="line">        (x86.fcmpp,    &quot;ri&quot;,    math.f32, (&quot;&quot;,         &quot;CMPPSrri&quot;,    &quot;VCMPPSYrri&quot;,       &quot;&quot;)),</div>
+<div class="line">        (x86.fcmpp,    &quot;ri&quot;,    math.f64, (&quot;&quot;,         &quot;CMPPDrri&quot;,    &quot;VCMPPDYrri&quot;,       &quot;&quot;)),</div>
+<div class="line">        (x86.pand,     &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;ANDPSrr&quot;,     &quot;VANDPSYrr&quot;,        &quot;&quot;)),</div>
+<div class="line">        (x86.pand,     &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;ANDPDrr&quot;,     &quot;VANDPDYrr&quot;,        &quot;&quot;)),</div>
+<div class="line">        (x86.por,      &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;ORPSrr&quot;,      &quot;VORPSYrr&quot;,         &quot;&quot;)),</div>
+<div class="line">        (x86.por,      &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;ORPDrr&quot;,      &quot;VORPDYrr&quot;,         &quot;&quot;)),</div>
+<div class="line">        (x86.pxor,     &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;XORPSrr&quot;,     &quot;VXORPSYrr&quot;,        &quot;&quot;)),</div>
+<div class="line">        (x86.pxor,     &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;XORPDrr&quot;,     &quot;VXORPDYrr&quot;,        &quot;&quot;)),</div>
+<div class="line">        (x86.pandn,    &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;ANDNPSrr&quot;,    &quot;VANDNPSYrr&quot;,       &quot;&quot;)),</div>
+<div class="line">        (x86.pandn,    &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;ANDNPDrr&quot;,    &quot;VANDNPDYrr&quot;,       &quot;&quot;)),</div>
+<div class="line">        (x86.movmsk,   &quot;rr32&quot;,  math.f32, (&quot;&quot;,         &quot;MOVMSKPSrr&quot;,  &quot;VMOVMSKPSYrr&quot;,     &quot;&quot;)),</div>
+<div class="line">        (x86.movmsk,   &quot;rr32&quot;,  math.f64, (&quot;&quot;,         &quot;MOVMSKPDrr&quot;,  &quot;VMOVMSKPDYrr&quot;,     &quot;&quot;)),</div>
+<div class="line">        (x86.blendv,   &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;VBLENDVPSrrr&quot;, &quot;VBLENDVPSYrrr&quot;,   &quot;&quot;)),</div>
+<div class="line">        (x86.blendv,   &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;VBLENDVPDrrr&quot;, &quot;VBLENDVPDYrrr&quot;,   &quot;&quot;)),</div>
+<div class="line">        (x86.pmovsx,   &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;PMOVSXDQrr&quot;,  &quot;VPMOVSXDQYrr&quot;,     &quot;&quot;)),</div>
+<div class="line">        (x86.shufps,   &quot;ri&quot;,    math.f32, (&quot;&quot;,         &quot;SHUFPSrri&quot;,   &quot;VSHUFPSYrri&quot;,      &quot;&quot;)),</div>
+<div class="line">        (x86.permpd,   &quot;ri&quot;,    math.f64, (&quot;&quot;,         &quot;&quot;,            &quot;VPERMPDYri&quot;,       &quot;&quot;)),</div>
+<div class="line">        (x86.pfrombits, &quot;rr32&quot;, math.f32, (&quot;&quot;,         &quot;MOVDI2PDIrr&quot;, &quot;VPBROADCASTDYrr&quot;,  &quot;&quot;)),</div>
+<div class="line">        (x86.pfrombits, &quot;rr32&quot;, math.f64, (&quot;&quot;,         &quot;MOVDI2PDIrr&quot;, &quot;VPBROADCASTQYrr&quot;,  &quot;&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rrk&quot;,   math.f32, (&quot;&quot;,         &quot;VADDPSZ128rrk&quot;,    &quot;VADDPSZ256rrk&quot;,    &quot;VADDPSZrrk&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rrkz&quot;,  math.f32, (&quot;&quot;,         &quot;VADDPSZ128rrkz&quot;,   &quot;VADDPSZ256rrkz&quot;,   &quot;VADDPSZrrkz&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rrk&quot;,   math.f64, (&quot;&quot;,         &quot;VADDPDZ128rrk&quot;,    &quot;VADDPDZ256rrk&quot;,    &quot;VADDPDZrrk&quot;)),</div>
+<div class="line">        (x86.fadd,     &quot;rrkz&quot;,  math.f64, (&quot;&quot;,         &quot;VADDPDZ128rrkz&quot;,   &quot;VADDPDZ256rrkz&quot;,   &quot;VADDPDZrrkz&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rrk&quot;,   math.f32, (&quot;&quot;,         &quot;VSUBPSZ128rrk&quot;,    &quot;VSUBPSZ256rrk&quot;,    &quot;VSUBPSZrrk&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rrkz&quot;,  math.f32, (&quot;&quot;,         &quot;VSUBPSZ128rrkz&quot;,   &quot;VSUBPSZ256rrkz&quot;,   &quot;VSUBPSZrrkz&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rrk&quot;,   math.f64, (&quot;&quot;,         &quot;VSUBPDZ128rrk&quot;,    &quot;VSUBPDZ256rrk&quot;,    &quot;VSUBPDZrrk&quot;)),</div>
+<div class="line">        (x86.fsub,     &quot;rrkz&quot;,  math.f64, (&quot;&quot;,         &quot;VSUBPDZ128rrkz&quot;,   &quot;VSUBPDZ256rrkz&quot;,   &quot;VSUBPDZrrkz&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rrk&quot;,   math.f32, (&quot;&quot;,         &quot;VMULPSZ128rrk&quot;,    &quot;VMULPSZ256rrk&quot;,    &quot;VMULPSZrrk&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rrkz&quot;,  math.f32, (&quot;&quot;,         &quot;VMULPSZ128rrkz&quot;,   &quot;VMULPSZ256rrkz&quot;,   &quot;VMULPSZrrkz&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rrk&quot;,   math.f64, (&quot;&quot;,         &quot;VMULPDZ128rrk&quot;,    &quot;VMULPDZ256rrk&quot;,    &quot;VMULPDZrrk&quot;)),</div>
+<div class="line">        (x86.fmul,     &quot;rrkz&quot;,  math.f64, (&quot;&quot;,         &quot;VMULPDZ128rrkz&quot;,   &quot;VMULPDZ256rrkz&quot;,   &quot;VMULPDZrrkz&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rrk&quot;,   math.f32, (&quot;&quot;,         &quot;VDIVPSZ128rrk&quot;,    &quot;VDIVPSZ256rrk&quot;,    &quot;VDIVPSZrrk&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rrkz&quot;,  math.f32, (&quot;&quot;,         &quot;VDIVPSZ128rrkz&quot;,   &quot;VDIVPSZ256rrkz&quot;,   &quot;VDIVPSZrrkz&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rrk&quot;,   math.f64, (&quot;&quot;,         &quot;VDIVPDZ128rrk&quot;,    &quot;VDIVPDZ256rrk&quot;,    &quot;VDIVPDZrrk&quot;)),</div>
+<div class="line">        (x86.fdiv,     &quot;rrkz&quot;,  math.f64, (&quot;&quot;,         &quot;VDIVPDZ128rrkz&quot;,   &quot;VDIVPDZ256rrkz&quot;,   &quot;VDIVPDZrrkz&quot;)),</div>
+<div class="line">        (x86.blendm,   &quot;rr&quot;,    math.f32, (&quot;&quot;,         &quot;VBLENDMPSZ128rrk&quot;, &quot;VBLENDMPSZ256rrk&quot;, &quot;VBLENDMPSZrrk&quot;)),</div>
+<div class="line">        (x86.blendm,   &quot;rr&quot;,    math.f64, (&quot;&quot;,         &quot;VBLENDMPDZ128rrk&quot;, &quot;VBLENDMPDZ256rrk&quot;, &quot;VBLENDMPDZrrk&quot;)),</div>
+<div class="line">        (x86.kcmp,     &quot;ri&quot;,    math.f32, (&quot;&quot;,         &quot;VCMPPSZ128rri&quot;,    &quot;VCMPPSZ256rri&quot;,    &quot;VCMPPSZrri&quot;)),</div>
+<div class="line">        (x86.kcmp,     &quot;ri&quot;,    math.f64, (&quot;&quot;,         &quot;VCMPPDZ128rri&quot;,    &quot;VCMPPDZ256rri&quot;,    &quot;VCMPPDZrri&quot;)),</div>
+<div class="line">        (x86.kfload,   &quot;rmk&quot;,   math.f32, (&quot;&quot;,         &quot;VMOVUPSZ128rmk&quot;,   &quot;VMOVUPSZ256rmk&quot;,   &quot;VMOVUPSZrmk&quot;)),</div>
+<div class="line">        (x86.kfload,   &quot;rmk&quot;,   math.f64, (&quot;&quot;,         &quot;VMOVUPDZ128rmk&quot;,   &quot;VMOVUPDZ256rmk&quot;,   &quot;VMOVUPDZrmk&quot;)),</div>
+<div class="line">        (x86.kfloadz,  &quot;rmkz&quot;,  math.f32, (&quot;&quot;,         &quot;VMOVUPSZ128rmkz&quot;,  &quot;VMOVUPSZ256rmkz&quot;,  &quot;VMOVUPSZrmkz&quot;)),</div>
+<div class="line">        (x86.kfloadz,  &quot;rmkz&quot;,  math.f64, (&quot;&quot;,         &quot;VMOVUPDZ128rmkz&quot;,  &quot;VMOVUPDZ256rmkz&quot;,  &quot;VMOVUPDZrmkz&quot;)),</div>
+<div class="line">        (x86.kfstore,  &quot;mrk&quot;,   math.f32, (&quot;&quot;,         &quot;VMOVUPSZ128mrk&quot;,   &quot;VMOVUPSZ256mrk&quot;,   &quot;VMOVUPSZmrk&quot;)),</div>
+<div class="line">        (x86.kfstore,  &quot;mrk&quot;,   math.f64, (&quot;&quot;,         &quot;VMOVUPDZ128mrk&quot;,   &quot;VMOVUPDZ256mrk&quot;,   &quot;VMOVUPDZmrk&quot;)),</div>
+<div class="line">        (x86.vadd, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PADDBrr&quot;, &quot;VPADDBYrr&quot;, &quot;VPADDBZrr&quot;)),</div>
+<div class="line">        (x86.vadd, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PADDWrr&quot;, &quot;VPADDWYrr&quot;, &quot;VPADDWZrr&quot;)),</div>
+<div class="line">        (x86.vadd, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PADDDrr&quot;, &quot;VPADDDYrr&quot;, &quot;VPADDDZrr&quot;)),</div>
+<div class="line">        (x86.vadd, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PADDQrr&quot;, &quot;VPADDQYrr&quot;, &quot;VPADDQZrr&quot;)),</div>
+<div class="line">        (x86.vsub, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PSUBBrr&quot;, &quot;VPSUBBYrr&quot;, &quot;VPSUBBZrr&quot;)),</div>
+<div class="line">        (x86.vsub, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSUBWrr&quot;, &quot;VPSUBWYrr&quot;, &quot;VPSUBWZrr&quot;)),</div>
+<div class="line">        (x86.vsub, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PSUBDrr&quot;, &quot;VPSUBDYrr&quot;, &quot;VPSUBDZrr&quot;)),</div>
+<div class="line">        (x86.vsub, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PSUBQrr&quot;, &quot;VPSUBQYrr&quot;, &quot;VPSUBQZrr&quot;)),</div>
+<div class="line">        (x86.vmul, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PMULLWrr&quot;, &quot;VPMULLWYrr&quot;, &quot;VPMULLWZrr&quot;)),</div>
+<div class="line">        (x86.vmul, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PMULLDrr&quot;, &quot;VPMULLDYrr&quot;, &quot;VPMULLDZrr&quot;)),</div>
+<div class="line">        (x86.vmul, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPMULLQZ128rr&quot;, &quot;VPMULLQZ256rr&quot;, &quot;VPMULLQZrr&quot;)),</div>
+<div class="line">        (x86.vadds, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PADDSBrr&quot;, &quot;VPADDSBYrr&quot;, &quot;VPADDSBZrr&quot;)),</div>
+<div class="line">        (x86.vadds, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PADDSWrr&quot;, &quot;VPADDSWYrr&quot;, &quot;VPADDSWZrr&quot;)),</div>
+<div class="line">        (x86.vaddus, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PADDUSBrr&quot;, &quot;VPADDUSBYrr&quot;, &quot;VPADDUSBZrr&quot;)),</div>
+<div class="line">        (x86.vaddus, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PADDUSWrr&quot;, &quot;VPADDUSWYrr&quot;, &quot;VPADDUSWZrr&quot;)),</div>
+<div class="line">        (x86.vsubs, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PSUBSBrr&quot;, &quot;VPSUBSBYrr&quot;, &quot;VPSUBSBZrr&quot;)),</div>
+<div class="line">        (x86.vsubs, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSUBSWrr&quot;, &quot;VPSUBSWYrr&quot;, &quot;VPSUBSWZrr&quot;)),</div>
+<div class="line">        (x86.vsubus, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PSUBUSBrr&quot;, &quot;VPSUBUSBYrr&quot;, &quot;VPSUBUSBZrr&quot;)),</div>
+<div class="line">        (x86.vsubus, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSUBUSWrr&quot;, &quot;VPSUBUSWYrr&quot;, &quot;VPSUBUSWZrr&quot;)),</div>
+<div class="line">        (x86.vand, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;VPANDQZrr&quot;)),</div>
+<div class="line">        (x86.vand, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;VPANDQZrr&quot;)),</div>
+<div class="line">        (x86.vand, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;VPANDQZrr&quot;)),</div>
+<div class="line">        (x86.vand, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;VPANDQZrr&quot;)),</div>
+<div class="line">        (x86.vor, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;VPORQZrr&quot;)),</div>
+<div class="line">        (x86.vor, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;VPORQZrr&quot;)),</div>
+<div class="line">        (x86.vor, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;VPORQZrr&quot;)),</div>
+<div class="line">        (x86.vor, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;VPORQZrr&quot;)),</div>
+<div class="line">        (x86.vxor, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;VPXORQZrr&quot;)),</div>
+<div class="line">        (x86.vxor, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;VPXORQZrr&quot;)),</div>
+<div class="line">        (x86.vxor, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;VPXORQZrr&quot;)),</div>
+<div class="line">        (x86.vxor, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;VPXORQZrr&quot;)),</div>
+<div class="line">        (x86.vandn, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;VPANDNQZrr&quot;)),</div>
+<div class="line">        (x86.vandn, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;VPANDNQZrr&quot;)),</div>
+<div class="line">        (x86.vandn, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;VPANDNQZrr&quot;)),</div>
+<div class="line">        (x86.vandn, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;VPANDNQZrr&quot;)),</div>
+<div class="line">        (x86.vmins, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PMINSBrr&quot;, &quot;VPMINSBYrr&quot;, &quot;VPMINSBZrr&quot;)),</div>
+<div class="line">        (x86.vmins, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PMINSWrr&quot;, &quot;VPMINSWYrr&quot;, &quot;VPMINSWZrr&quot;)),</div>
+<div class="line">        (x86.vmins, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PMINSDrr&quot;, &quot;VPMINSDYrr&quot;, &quot;VPMINSDZrr&quot;)),</div>
+<div class="line">        (x86.vmins, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPMINSQZ128rr&quot;, &quot;VPMINSQZ256rr&quot;, &quot;VPMINSQZrr&quot;)),</div>
+<div class="line">        (x86.vminu, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PMINUBrr&quot;, &quot;VPMINUBYrr&quot;, &quot;VPMINUBZrr&quot;)),</div>
+<div class="line">        (x86.vminu, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PMINUWrr&quot;, &quot;VPMINUWYrr&quot;, &quot;VPMINUWZrr&quot;)),</div>
+<div class="line">        (x86.vminu, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PMINUDrr&quot;, &quot;VPMINUDYrr&quot;, &quot;VPMINUDZrr&quot;)),</div>
+<div class="line">        (x86.vminu, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPMINUQZ128rr&quot;, &quot;VPMINUQZ256rr&quot;, &quot;VPMINUQZrr&quot;)),</div>
+<div class="line">        (x86.vmaxs, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PMAXSBrr&quot;, &quot;VPMAXSBYrr&quot;, &quot;VPMAXSBZrr&quot;)),</div>
+<div class="line">        (x86.vmaxs, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PMAXSWrr&quot;, &quot;VPMAXSWYrr&quot;, &quot;VPMAXSWZrr&quot;)),</div>
+<div class="line">        (x86.vmaxs, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PMAXSDrr&quot;, &quot;VPMAXSDYrr&quot;, &quot;VPMAXSDZrr&quot;)),</div>
+<div class="line">        (x86.vmaxs, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPMAXSQZ128rr&quot;, &quot;VPMAXSQZ256rr&quot;, &quot;VPMAXSQZrr&quot;)),</div>
+<div class="line">        (x86.vmaxu, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PMAXUBrr&quot;, &quot;VPMAXUBYrr&quot;, &quot;VPMAXUBZrr&quot;)),</div>
+<div class="line">        (x86.vmaxu, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PMAXUWrr&quot;, &quot;VPMAXUWYrr&quot;, &quot;VPMAXUWZrr&quot;)),</div>
+<div class="line">        (x86.vmaxu, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PMAXUDrr&quot;, &quot;VPMAXUDYrr&quot;, &quot;VPMAXUDZrr&quot;)),</div>
+<div class="line">        (x86.vmaxu, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPMAXUQZ128rr&quot;, &quot;VPMAXUQZ256rr&quot;, &quot;VPMAXUQZrr&quot;)),</div>
+<div class="line">        (x86.vshl, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;PSLLWri&quot;, &quot;VPSLLWYri&quot;, &quot;VPSLLWZri&quot;)),</div>
+<div class="line">        (x86.vshl, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;PSLLDri&quot;, &quot;VPSLLDYri&quot;, &quot;VPSLLDZri&quot;)),</div>
+<div class="line">        (x86.vshl, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;PSLLQri&quot;, &quot;VPSLLQYri&quot;, &quot;VPSLLQZri&quot;)),</div>
+<div class="line">        (x86.vshr, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;PSRLWri&quot;, &quot;VPSRLWYri&quot;, &quot;VPSRLWZri&quot;)),</div>
+<div class="line">        (x86.vshr, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;PSRLDri&quot;, &quot;VPSRLDYri&quot;, &quot;VPSRLDZri&quot;)),</div>
+<div class="line">        (x86.vshr, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;PSRLQri&quot;, &quot;VPSRLQYri&quot;, &quot;VPSRLQZri&quot;)),</div>
+<div class="line">        (x86.vsar, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;PSRAWri&quot;, &quot;VPSRAWYri&quot;, &quot;VPSRAWZri&quot;)),</div>
+<div class="line">        (x86.vsar, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;PSRADri&quot;, &quot;VPSRADYri&quot;, &quot;VPSRADZri&quot;)),</div>
+<div class="line">        (x86.vsar, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;VPSRAQZ128ri&quot;, &quot;VPSRAQZ256ri&quot;, &quot;VPSRAQZri&quot;)),</div>
+<div class="line">        (x86.vshlv, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPSLLVWZ128rr&quot;, &quot;VPSLLVWZ256rr&quot;, &quot;VPSLLVWZrr&quot;)),</div>
+<div class="line">        (x86.vshlv, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPSLLVDrr&quot;, &quot;VPSLLVDYrr&quot;, &quot;VPSLLVDZrr&quot;)),</div>
+<div class="line">        (x86.vshlv, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPSLLVQrr&quot;, &quot;VPSLLVQYrr&quot;, &quot;VPSLLVQZrr&quot;)),</div>
+<div class="line">        (x86.vshrv, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPSRLVWZ128rr&quot;, &quot;VPSRLVWZ256rr&quot;, &quot;VPSRLVWZrr&quot;)),</div>
+<div class="line">        (x86.vshrv, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPSRLVDrr&quot;, &quot;VPSRLVDYrr&quot;, &quot;VPSRLVDZrr&quot;)),</div>
+<div class="line">        (x86.vshrv, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPSRLVQrr&quot;, &quot;VPSRLVQYrr&quot;, &quot;VPSRLVQZrr&quot;)),</div>
+<div class="line">        (x86.vsarv, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPSRAVWZ128rr&quot;, &quot;VPSRAVWZ256rr&quot;, &quot;VPSRAVWZrr&quot;)),</div>
+<div class="line">        (x86.vsarv, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPSRAVDrr&quot;, &quot;VPSRAVDYrr&quot;, &quot;VPSRAVDZrr&quot;)),</div>
+<div class="line">        (x86.vsarv, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPSRAVQZ128rr&quot;, &quot;VPSRAVQZ256rr&quot;, &quot;VPSRAVQZrr&quot;)),</div>
+<div class="line">        (x86.vshlx, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSLLWrr&quot;, &quot;VPSLLWYrr&quot;, &quot;VPSLLWZrr&quot;)),</div>
+<div class="line">        (x86.vshlx, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PSLLDrr&quot;, &quot;VPSLLDYrr&quot;, &quot;VPSLLDZrr&quot;)),</div>
+<div class="line">        (x86.vshlx, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PSLLQrr&quot;, &quot;VPSLLQYrr&quot;, &quot;VPSLLQZrr&quot;)),</div>
+<div class="line">        (x86.vshrx, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSRLWrr&quot;, &quot;VPSRLWYrr&quot;, &quot;VPSRLWZrr&quot;)),</div>
+<div class="line">        (x86.vshrx, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PSRLDrr&quot;, &quot;VPSRLDYrr&quot;, &quot;VPSRLDZrr&quot;)),</div>
+<div class="line">        (x86.vshrx, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PSRLQrr&quot;, &quot;VPSRLQYrr&quot;, &quot;VPSRLQZrr&quot;)),</div>
+<div class="line">        (x86.vsarx, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PSRAWrr&quot;, &quot;VPSRAWYrr&quot;, &quot;VPSRAWZrr&quot;)),</div>
+<div class="line">        (x86.vsarx, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PSRADrr&quot;, &quot;VPSRADYrr&quot;, &quot;VPSRADZrr&quot;)),</div>
+<div class="line">        (x86.vsarx, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPSRAQZ128rr&quot;, &quot;VPSRAQZ256rr&quot;, &quot;VPSRAQZrr&quot;)),</div>
+<div class="line">        (x86.vload, &quot;rm&quot;, (0, 8), (&quot;&quot;, &quot;MOVDQUrm&quot;, &quot;VMOVDQUYrm&quot;, &quot;VMOVDQU64Zrm&quot;)),</div>
+<div class="line">        (x86.vstore, &quot;mr&quot;, (0, 8), (&quot;&quot;, &quot;MOVDQUmr&quot;, &quot;VMOVDQUYmr&quot;, &quot;VMOVDQU64Zmr&quot;)),</div>
+<div class="line">        (x86.vlane0, &quot;rrx&quot;, (0, 8), (&quot;&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;)),</div>
+<div class="line">        (x86.vextract, &quot;rix&quot;, (0, 8), (&quot;&quot;, &quot;PEXTRBrri&quot;, &quot;PEXTRBrri&quot;, &quot;PEXTRBrri&quot;)),</div>
+<div class="line">        (x86.vmovd, &quot;rrx&quot;, (0, 8), (&quot;&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;)),</div>
+<div class="line">        (x86.vinsert, &quot;rix&quot;, (0, 8), (&quot;&quot;, &quot;PINSRBrri&quot;, &quot;PINSRBrri&quot;, &quot;PINSRBrri&quot;)),</div>
+<div class="line">        (x86.iextract, &quot;rix&quot;, (0, 8), (&quot;&quot;, &quot;&quot;, &quot;VEXTRACTI128rri&quot;, &quot;VEXTRACTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.iinsert, &quot;ri&quot;, (0, 8), (&quot;&quot;, &quot;&quot;, &quot;VINSERTI128rri&quot;, &quot;VINSERTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.ibcast, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;VPBROADCASTBrr&quot;, &quot;VPBROADCASTBYrr&quot;, &quot;VPBROADCASTBZrr&quot;)),</div>
+<div class="line">        (x86.vload, &quot;rm&quot;, (0, 16), (&quot;&quot;, &quot;MOVDQUrm&quot;, &quot;VMOVDQUYrm&quot;, &quot;VMOVDQU64Zrm&quot;)),</div>
+<div class="line">        (x86.vstore, &quot;mr&quot;, (0, 16), (&quot;&quot;, &quot;MOVDQUmr&quot;, &quot;VMOVDQUYmr&quot;, &quot;VMOVDQU64Zmr&quot;)),</div>
+<div class="line">        (x86.vlane0, &quot;rrx&quot;, (0, 16), (&quot;&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;)),</div>
+<div class="line">        (x86.vextract, &quot;rix&quot;, (0, 16), (&quot;&quot;, &quot;PEXTRWrri&quot;, &quot;PEXTRWrri&quot;, &quot;PEXTRWrri&quot;)),</div>
+<div class="line">        (x86.vmovd, &quot;rrx&quot;, (0, 16), (&quot;&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;)),</div>
+<div class="line">        (x86.vinsert, &quot;rix&quot;, (0, 16), (&quot;&quot;, &quot;PINSRWrri&quot;, &quot;PINSRWrri&quot;, &quot;PINSRWrri&quot;)),</div>
+<div class="line">        (x86.iextract, &quot;rix&quot;, (0, 16), (&quot;&quot;, &quot;&quot;, &quot;VEXTRACTI128rri&quot;, &quot;VEXTRACTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.iinsert, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;&quot;, &quot;VINSERTI128rri&quot;, &quot;VINSERTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.ibcast, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPBROADCASTWrr&quot;, &quot;VPBROADCASTWYrr&quot;, &quot;VPBROADCASTWZrr&quot;)),</div>
+<div class="line">        (x86.vload, &quot;rm&quot;, (0, 32), (&quot;&quot;, &quot;MOVDQUrm&quot;, &quot;VMOVDQUYrm&quot;, &quot;VMOVDQU64Zrm&quot;)),</div>
+<div class="line">        (x86.vstore, &quot;mr&quot;, (0, 32), (&quot;&quot;, &quot;MOVDQUmr&quot;, &quot;VMOVDQUYmr&quot;, &quot;VMOVDQU64Zmr&quot;)),</div>
+<div class="line">        (x86.vlane0, &quot;rrx&quot;, (0, 32), (&quot;&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;, &quot;MOVPDI2DIrr&quot;)),</div>
+<div class="line">        (x86.vextract, &quot;rix&quot;, (0, 32), (&quot;&quot;, &quot;PEXTRDrri&quot;, &quot;PEXTRDrri&quot;, &quot;PEXTRDrri&quot;)),</div>
+<div class="line">        (x86.vmovd, &quot;rrx&quot;, (0, 32), (&quot;&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;, &quot;MOVDI2PDIrr&quot;)),</div>
+<div class="line">        (x86.vinsert, &quot;rix&quot;, (0, 32), (&quot;&quot;, &quot;PINSRDrri&quot;, &quot;PINSRDrri&quot;, &quot;PINSRDrri&quot;)),</div>
+<div class="line">        (x86.iextract, &quot;rix&quot;, (0, 32), (&quot;&quot;, &quot;&quot;, &quot;VEXTRACTI128rri&quot;, &quot;VEXTRACTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.iinsert, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;&quot;, &quot;VINSERTI128rri&quot;, &quot;VINSERTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.ibcast, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPBROADCASTDrr&quot;, &quot;VPBROADCASTDYrr&quot;, &quot;VPBROADCASTDZrr&quot;)),</div>
+<div class="line">        (x86.vload, &quot;rm&quot;, (0, 64), (&quot;&quot;, &quot;MOVDQUrm&quot;, &quot;VMOVDQUYrm&quot;, &quot;VMOVDQU64Zrm&quot;)),</div>
+<div class="line">        (x86.vstore, &quot;mr&quot;, (0, 64), (&quot;&quot;, &quot;MOVDQUmr&quot;, &quot;VMOVDQUYmr&quot;, &quot;VMOVDQU64Zmr&quot;)),</div>
+<div class="line">        (x86.vlane0, &quot;rrx&quot;, (0, 64), (&quot;&quot;, &quot;MOVPQIto64rr&quot;, &quot;MOVPQIto64rr&quot;, &quot;MOVPQIto64rr&quot;)),</div>
+<div class="line">        (x86.vextract, &quot;rix&quot;, (0, 64), (&quot;&quot;, &quot;PEXTRQrri&quot;, &quot;PEXTRQrri&quot;, &quot;PEXTRQrri&quot;)),</div>
+<div class="line">        (x86.vmovd, &quot;rrx&quot;, (0, 64), (&quot;&quot;, &quot;MOV64toPQIrr&quot;, &quot;MOV64toPQIrr&quot;, &quot;MOV64toPQIrr&quot;)),</div>
+<div class="line">        (x86.vinsert, &quot;rix&quot;, (0, 64), (&quot;&quot;, &quot;PINSRQrri&quot;, &quot;PINSRQrri&quot;, &quot;PINSRQrri&quot;)),</div>
+<div class="line">        (x86.iextract, &quot;rix&quot;, (0, 64), (&quot;&quot;, &quot;&quot;, &quot;VEXTRACTI128rri&quot;, &quot;VEXTRACTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.iinsert, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;&quot;, &quot;VINSERTI128rri&quot;, &quot;VINSERTI32X4Zrri&quot;)),</div>
+<div class="line">        (x86.ibcast, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPBROADCASTQrr&quot;, &quot;VPBROADCASTQYrr&quot;, &quot;VPBROADCASTQZrr&quot;)),</div>
+<div class="line">        (x86.pcmpeq, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PCMPEQBrr&quot;, &quot;VPCMPEQBYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pcmpgt, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PCMPGTBrr&quot;, &quot;VPCMPGTBYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.vflip, &quot;rm&quot;, (0, 8), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;VPXORQZrm&quot;)),</div>
+<div class="line">        (x86.iblendv, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;VPBLENDVBrrr&quot;, &quot;VPBLENDVBYrrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.kicmp, &quot;ri&quot;, (0, 8), (&quot;&quot;, &quot;VPCMPBZ128rri&quot;, &quot;VPCMPBZ256rri&quot;, &quot;VPCMPBZrri&quot;)),</div>
+<div class="line">        (x86.kicmpu, &quot;ri&quot;, (0, 8), (&quot;&quot;, &quot;VPCMPUBZ128rri&quot;, &quot;VPCMPUBZ256rri&quot;, &quot;VPCMPUBZrri&quot;)),</div>
+<div class="line">        (x86.iblendm, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;VPBLENDMBZ128rrk&quot;, &quot;VPBLENDMBZ256rrk&quot;, &quot;VPBLENDMBZrrk&quot;)),</div>
+<div class="line">        (x86.pcmpeq, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PCMPEQWrr&quot;, &quot;VPCMPEQWYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pcmpgt, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PCMPGTWrr&quot;, &quot;VPCMPGTWYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.vflip, &quot;rm&quot;, (0, 16), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;VPXORQZrm&quot;)),</div>
+<div class="line">        (x86.iblendv, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPBLENDVBrrr&quot;, &quot;VPBLENDVBYrrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.kicmp, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;VPCMPWZ128rri&quot;, &quot;VPCMPWZ256rri&quot;, &quot;VPCMPWZrri&quot;)),</div>
+<div class="line">        (x86.kicmpu, &quot;ri&quot;, (0, 16), (&quot;&quot;, &quot;VPCMPUWZ128rri&quot;, &quot;VPCMPUWZ256rri&quot;, &quot;VPCMPUWZrri&quot;)),</div>
+<div class="line">        (x86.iblendm, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;VPBLENDMWZ128rrk&quot;, &quot;VPBLENDMWZ256rrk&quot;, &quot;VPBLENDMWZrrk&quot;)),</div>
+<div class="line">        (x86.pcmpeq, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PCMPEQDrr&quot;, &quot;VPCMPEQDYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pcmpgt, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;PCMPGTDrr&quot;, &quot;VPCMPGTDYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.vflip, &quot;rm&quot;, (0, 32), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;VPXORQZrm&quot;)),</div>
+<div class="line">        (x86.iblendv, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPBLENDVBrrr&quot;, &quot;VPBLENDVBYrrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.kicmp, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;VPCMPDZ128rri&quot;, &quot;VPCMPDZ256rri&quot;, &quot;VPCMPDZrri&quot;)),</div>
+<div class="line">        (x86.kicmpu, &quot;ri&quot;, (0, 32), (&quot;&quot;, &quot;VPCMPUDZ128rri&quot;, &quot;VPCMPUDZ256rri&quot;, &quot;VPCMPUDZrri&quot;)),</div>
+<div class="line">        (x86.iblendm, &quot;rr&quot;, (0, 32), (&quot;&quot;, &quot;VPBLENDMDZ128rrk&quot;, &quot;VPBLENDMDZ256rrk&quot;, &quot;VPBLENDMDZrrk&quot;)),</div>
+<div class="line">        (x86.pcmpeq, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PCMPEQQrr&quot;, &quot;VPCMPEQQYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pcmpgt, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;PCMPGTQrr&quot;, &quot;VPCMPGTQYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.vflip, &quot;rm&quot;, (0, 64), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;VPXORQZrm&quot;)),</div>
+<div class="line">        (x86.iblendv, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPBLENDVBrrr&quot;, &quot;VPBLENDVBYrrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.kicmp, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;VPCMPQZ128rri&quot;, &quot;VPCMPQZ256rri&quot;, &quot;VPCMPQZrri&quot;)),</div>
+<div class="line">        (x86.kicmpu, &quot;ri&quot;, (0, 64), (&quot;&quot;, &quot;VPCMPUQZ128rri&quot;, &quot;VPCMPUQZ256rri&quot;, &quot;VPCMPUQZrri&quot;)),</div>
+<div class="line">        (x86.iblendm, &quot;rr&quot;, (0, 64), (&quot;&quot;, &quot;VPBLENDMQZ128rrk&quot;, &quot;VPBLENDMQZ256rrk&quot;, &quot;VPBLENDMQZrrk&quot;)),</div>
+<div class="line">        (x86.pand, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.por, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pxor, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pandn, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pnot, &quot;rm&quot;, (0, 8), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pand, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PANDrr&quot;, &quot;VPANDYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.por, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PORrr&quot;, &quot;VPORYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pxor, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PXORrr&quot;, &quot;VPXORYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pandn, &quot;rr&quot;, (0, 16), (&quot;&quot;, &quot;PANDNrr&quot;, &quot;VPANDNYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pnot, &quot;rm&quot;, (0, 16), (&quot;&quot;, &quot;PXORrm&quot;, &quot;VPXORYrm&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pnot, &quot;rm&quot;, math.f32, (&quot;&quot;, &quot;XORPSrm&quot;, &quot;VXORPSYrm&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pnot, &quot;rm&quot;, math.f64, (&quot;&quot;, &quot;XORPDrm&quot;, &quot;VXORPDYrm&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.movmsk, &quot;rr32&quot;, (0, 8), (&quot;&quot;, &quot;PMOVMSKBrr&quot;, &quot;VPMOVMSKBYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.packss, &quot;rr&quot;, (0, 8), (&quot;&quot;, &quot;PACKSSWBrr&quot;, &quot;VPACKSSWBYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pfrombits, &quot;rr32&quot;, (0, 8), (&quot;&quot;, &quot;MOVDI2PDIrr&quot;, &quot;VPBROADCASTDYrr&quot;, &quot;&quot;)),</div>
+<div class="line">        (x86.pfrombits, &quot;rr32&quot;, (0, 16), (&quot;&quot;, &quot;MOVDI2PDIrr&quot;, &quot;VPBROADCASTWYrr&quot;, &quot;&quot;)));</div>
+<div class="line">    anx let copies = (</div>
+<div class="line">        (&quot;MOV64rr&quot;,  &quot;&quot;,         &quot;&quot;,           &quot;&quot;),</div>
+<div class="line">        (&quot;MOVAPSrr&quot;, &quot;MOVAPSrr&quot;, &quot;VMOVAPSYrr&quot;, &quot;VMOVAPSZrr&quot;),</div>
+<div class="line">        (&quot;KMOVQkk&quot;,  &quot;&quot;,         &quot;&quot;,           &quot;&quot;));</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md804"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md843"></a>
 Rules</h1>
 <p>Each family takes the operand size as <span class="tt">{s: Nat}</span>, which gen instantiates at each of <span class="tt">sizes</span> that the <span class="tt">refly.check</span>s of its instructions and its guard admit. A meta variable that the right-hand side uses and no other meta variable's type mentions is an operand, unless it is a memory. An lhs <span class="tt">(m, e)</span> replaces <span class="tt">e</span> and, by the memory of the rhs, the memory <span class="tt">m</span> of an inner node of <span class="tt">e</span>. A family that takes a marker <span class="tt">r</span> puts its second operand under <span class="tt">reg_imm</span>, <span class="tt">reg_sh</span>, or <span class="tt">log2</span>. <span class="tt">c</span> is the size of what the instruction yields, which the frontend cannot infer.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let mark = {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md805"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md844"></a>
 ALU</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule alu   (c: Nat → Nat) (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx (c s)) (r: mark) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; insn (a, r b);</div>
 <div class="line">rule shift (op: {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx (x86.gpr s))                (r: mark) {s: Nat} (        a b: Idx s): op (a, b)   =&gt; insn (a, r b);</div>
-<div class="line">rule neg   (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx (x86.logic s))        (r: mark) {s: Nat} (m: Nat, a b: Idx s): op m (a, b) =&gt; let x = insn (a, r b); x86.xor (x, core.bit1.t 0 x);</div>
+<div class="line">rule not     {s: Nat} (m: Nat, a: Idx s): core.bit1.neg m a                       =&gt; x86.xor (a, core.bit1.t 0 a);</div>
 <div class="line">rule inc     {s: Nat} (m: Nat, a: Idx s): core.wrap.add m (a, core.idx 0 s 1)   =&gt; x86.inc a;</div>
 <div class="line">rule dec     {s: Nat} (m: Nat, a: Idx s): core.wrap.add m (a, core.bit1.t 0 a)  =&gt; x86.dec a;</div>
 <div class="line">rule dec_sub {s: Nat} (m: Nat, a: Idx s): core.wrap.sub m (a, core.idx 0 s 1)   =&gt; x86.dec a;</div>
 <div class="line">rule mul8  (m: Nat, a b: I8): core.wrap.mul m (a, b) =&gt; x86.trunc i8 (x86.imul (mach.zext i32 (zx a), x86.movzx i8 i32 (reg_imm b)));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md806"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md845"></a>
 Division</h2>
 <p><span class="tt">div</span> and <span class="tt">idiv</span> yield both the quotient and the remainder at <span class="tt">i</span>; they have no 8-bit form, so <span class="tt">i8</span> widens to <span class="tt">i32</span>. <span class="tt">core.rem</span> puts its divisor into a register with <span class="tt">x86.mov</span>, whose result type only folds for a literal size.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule div   (op: {s a: Nat} → [mem.M a, «2; Idx s»] → [mem.M a, Idx s], insn: {s: Nat} → «2; Idx s» → «2; Idx (x86.gpr16 s)», i: Idx 2) {s: Nat} (m: mem.M 0, a b: Idx s): op (m, (a, b)) =&gt; (m, (insn (a, b))#i);</div>
@@ -377,45 +624,64 @@ Division</h2>
 <div class="line">rule rem16 (d: Nat, x: I16): core.rem d x =&gt; (x86.div (x, x86.mov (core.idx 0 i16 d)))#1_2;</div>
 <div class="line">rule rem32 (d: Nat, x: I32): core.rem d x =&gt; (x86.div (x, x86.mov (core.idx 0 i32 d)))#1_2;</div>
 <div class="line">rule rem64 (d: Nat, x: I64): core.rem d x =&gt; (x86.div (x, x86.mov (core.idx 0 i64 d)))#1_2;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md807"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md846"></a>
 Conversions</h2>
-<p><span class="tt">mach.legalize</span> leaves only register sizes; each family takes the source and the destination size. A conversion between sizes of the same register width truncates; <span class="tt">rank</span> is the register width of a size.</p>
+<p><span class="tt">mach.legalize</span> leaves only register sizes; each family takes the source and the destination size. A conversion between sizes of the same register width truncates; <span class="tt">rank</span> is the register width of a size. <span class="tt">movsx</span> would read a <span class="tt">Bool</span> as <span class="tt">1</span>, so <span class="tt">bsext*</span> subtracts it from <span class="tt">0</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam rank (s: Nat): Nat = (((1, 2)#(core.ncmp.e (s, i16)), 3)#(core.ncmp.e (s, i32)), 4)#(core.ncmp.e (s, i64));</div>
 <div class="line">lam narrows (s d: Nat): Bool = core.bit2.and 0 (core.ncmp.ne (s, d), core.ncmp.le (rank d, rank s));</div>
 <div class="line">lam widens (s d: Nat): Bool = core.ncmp.l (rank s, rank d);</div>
-<div class="line">rule trunc      {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x        when narrows (s, d) =&gt; x86.trunc d x;</div>
-<div class="line">rule strunc     {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x        when narrows (s, d) =&gt; x86.trunc d x;</div>
-<div class="line">rule zext       {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x        when widens  (s, d) =&gt; mach.zext d (zx x);</div>
-<div class="line">rule sext       {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x        when widens  (s, d) =&gt; x86.movsx s d x;</div>
-<div class="line">rule cast_trunc {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when narrows (s, d) =&gt; x86.trunc d x;</div>
-<div class="line">rule cast_zext  {s: Nat} {d: Nat} (x: Idx s): core.bitcast (Idx d) x when widens  (s, d) =&gt; mach.zext d (zx x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md808"></a>
+<div class="line">rule trunc {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x when narrows (s, d) =&gt; x86.trunc d x;</div>
+<div class="line">rule zext  {s: Nat} {d: Nat} (x: Idx s): core.conv.u d x when widens  (s, d) =&gt; mach.zext d (zx x);</div>
+<div class="line">rule sext  {s: Nat} {d: Nat} (x: Idx s): core.conv.s d x when core.bit2.and 0 (widens (s, d), core.ncmp.ne (s, i1)) =&gt; x86.movsx s d x;</div>
+<div class="line">rule bsext8  (x: Bool): core.conv.s i8  x =&gt; x86.sub (x86.mov 0I8,  mach.zext i8  (zx x));</div>
+<div class="line">rule bsext16 (x: Bool): core.conv.s i16 x =&gt; x86.sub (x86.mov 0I16, mach.zext i16 (zx x));</div>
+<div class="line">rule bsext32 (x: Bool): core.conv.s i32 x =&gt; x86.sub (x86.mov 0I32, mach.zext i32 (zx x));</div>
+<div class="line">rule bsext64 (x: Bool): core.conv.s i64 x =&gt; x86.sub (x86.mov 0I64, mach.zext i64 (zx x));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md847"></a>
 Comparisons</h2>
 <p>Each family takes the predicate and its condition code. <span class="tt">test a, a</span> sets the flags as <span class="tt">cmp a, 0</span> does, in one byte less; <span class="tt">icmps</span> puts it first to win the tie.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let ICmp = {s: Nat} → «2; Idx s» → Bool;</div>
 <div class="line">rule icmp  (p: ICmp, c: mach.Flags → Bool) (s: Nat, a b: Idx s): p (a, b)              =&gt; c (x86.cmp (a, reg_imm b));</div>
 <div class="line">rule icmp0 (p: ICmp, c: mach.Flags → Bool) (s: Nat, a: Idx s):   p (a, core.idx 0 s 0) =&gt; c (x86.test (a, a));</div>
 <div class="line">lam icmp2 (p: ICmp, c: mach.Flags → Bool) = (icmp0 (p, c), icmp (p, c));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md809"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md848"></a>
 Selects</h2>
 <p><span class="tt">x86.cmovcc</span>'s normalizer fuses a condition code into it; <span class="tt">i8</span> and <span class="tt">Bool</span>, which it has no form for, go through <span class="tt">i32</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule select  {s: Nat} (x y: Idx s, c: Bool): (x, y)#c                                                 =&gt; x86.cmovcc.ne (x86.test (c, c), x, y);</div>
 <div class="line">rule select8 {s: Nat} (x y: Idx s, c: Bool): (x, y)#c when core.bit2.or 0 (core.ncmp.e (s, i1), core.ncmp.e (s, i8)) =&gt; x86.trunc s (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y)));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md810"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md849"></a>
 Floating Point</h2>
 <p>Float instructions work on <span class="tt">math.F pe</span> values in XMM registers. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule's type admits. <span class="tt">f2f</span> takes both formats explicitly, since one of the same format would convert a float to itself. A family <span class="tt">op</span> with an <span class="tt">insn</span> maps a <span class="tt">math</span> operation onto an <span class="tt">x86</span> instruction, <span class="tt">frm</span> folds a sole load into its source, and <span class="tt">fswap</span> takes the converse predicate.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let FCmp = {pe: «2; Nat»} → «2; math.F pe» → Idx (mach.fok pe 2);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md811"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md850"></a>
 Arithmetic</h3>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule frm (op: mach.FOp2, insn: mach.FInsn2) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm insn (m, a, addr p);</div>
-<div class="line">rule fsqrt_rm {pe: «2; Nat»} (k: Nat, m: mem.M 0, p: I64):                                 let (mm, v) = mach.load (math.F pe) (m, p); (mm, math.rt.sq k v) =&gt; x86.rm1 (x86.fsqrt @ pe) (m, addr p);</div>
+<p><span class="tt">farith</span> and <span class="tt">vfarith</span> are those of <span class="tt">mach</span>, see <span class="tt">mach.vfarith</span>; <span class="tt">vfabs</span> covers 128 bits only, the width of its pool mask. Only a scalar folds a load: a packed legacy-SSE memory operand faults when unaligned.</p>
+<p><span class="tt">simd (n, pe)</span> holds if the <span class="tt">n</span> lanes of format <span class="tt">pe</span> fill an XMM, YMM, or ZMM register (<span class="tt">mach.fills</span>). <span class="tt">mach.legalize</span> leaves no vector wider than <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:vec=</span>, so the rules of 256 and 512 bits need no guard on the Target.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let VInsn2 = mach.VInsn2 x86.vec;</div>
+<div class="line">lam simd (n: Nat, pe: «2; Nat»): Bool = core.bit2.or 0 (mach.fills 128 (n, pe), core.bit2.or 0 (mach.fills 256 (n, pe), mach.fills 512 (n, pe)));</div>
+<div class="line">let farith  = mach.farith x86.vec;</div>
+<div class="line">let vfarith = mach.vfarith (x86.vec, simd);</div>
+<div class="line">let vfunary = mach.vfunary (x86.vec, simd);</div>
+<div class="line">let vfabs   = mach.vfunary (x86.vec, mach.fills 128);</div>
+<div class="line">let vffma   = mach.vffma (x86.vec, simd);</div>
+<div class="line">let vffma_r = mach.vffma_r (x86.vec, simd);</div>
+<div class="line">lam vffmas (n: Nat) = (vffma n x86.fma, vffma_r n x86.fma);</div>
+<div class="line">rule frm (op: mach.FOp2, insn: VInsn2) {pe: «2; Nat»} (k: Nat, a: math.F pe, m: mem.M 0, p: I64): let (mm, v) = mach.load (math.F pe) (m, p); (mm, op k (a, v)) =&gt; x86.rm (insn @1 @pe) (m, a, addr p);</div>
+<div class="line">rule fsqrt_rm {pe: «2; Nat»} (k: Nat, m: mem.M 0, p: I64):                                 let (mm, v) = mach.load (math.F pe) (m, p); (mm, math.rt.sq k v) =&gt; x86.rm1 (x86.fsqrt @1 @pe) (m, addr p);</div>
+<div class="line">lam vfariths (n: Nat) = (</div>
+<div class="line">    vfarith n (math.arith.add, x86.fadd), vfarith n (math.arith.sub, x86.fsub),</div>
+<div class="line">    vfarith n (math.arith.mul, x86.fmul), vfarith n (math.arith.div, x86.fdiv));</div>
 <div class="line">anx let farithmetic = (</div>
-<div class="line">    mach.farith (math.arith.add, x86.fadd), mach.farith (math.arith.sub, x86.fsub),</div>
-<div class="line">    mach.farith (math.arith.mul, x86.fmul), mach.farith (math.arith.div, x86.fdiv),</div>
-<div class="line">    mach.funary (math.abs, x86.fabs),       mach.funary (math.rt.sq, x86.fsqrt),</div>
+<div class="line">    farith (math.arith.add, x86.fadd), farith (math.arith.sub, x86.fsub),</div>
+<div class="line">    farith (math.arith.mul, x86.fmul), farith (math.arith.div, x86.fdiv),</div>
+<div class="line">    vfariths 2, vfariths 4, vfariths 8, vfariths 16,</div>
+<div class="line">    mach.funary x86.vec (math.abs, x86.fabs), mach.funary x86.vec (math.rt.sq, x86.fsqrt),</div>
+<div class="line">    vfunary 2 (math.rt.sq, x86.fsqrt), vfunary 4 (math.rt.sq, x86.fsqrt), vfunary 8 (math.rt.sq, x86.fsqrt), vfunary 16 (math.rt.sq, x86.fsqrt),</div>
+<div class="line">    vfabs 2 (math.abs, x86.fabs), vfabs 4 (math.abs, x86.fabs),</div>
+<div class="line">    mach.ffma x86.vec x86.fma, vffmas 2, vffmas 4, vffmas 8, vffmas 16,</div>
 <div class="line">    frm   (math.arith.add, x86.fadd), frm   (math.arith.sub, x86.fsub),</div>
 <div class="line">    frm   (math.arith.mul, x86.fmul), frm   (math.arith.div, x86.fdiv));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md812"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md851"></a>
 Comparisons</h3>
 <p><span class="tt">ucomiss</span> compares its register operand to its source, which may be a load. <span class="tt">fswap</span> takes the converse predicate, so that <span class="tt">setcc</span> already gets the unordered case right.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fcmp     (op: mach.FPred, c: FCmp) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; c (a, b);</div>
@@ -433,12 +699,321 @@ Comparisons</h3>
 <div class="line">    fcmps  (math.cmp.ul, x86.fcmp.ul), fcmps  (math.cmp.ule, x86.fcmp.ule),</div>
 <div class="line">    fswaps (math.cmp.l,  x86.fcmp.g),  fswaps (math.cmp.le,  x86.fcmp.ge),</div>
 <div class="line">    fswaps (math.cmp.ug, x86.fcmp.ul), fswaps (math.cmp.uge, x86.fcmp.ule));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md813"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
+Predicates</h3>
+<p><span class="tt">vfcmp</span> compares <span class="tt">n</span> lanes under the <span class="tt">cmpps</span> immediate <span class="tt">c</span> into a <span class="tt">mach.Pred</span>, <span class="tt">vfswap</span> the converse with swapped operands, so only <span class="tt">ne</span> and <span class="tt">ue</span> need VEX; a lane outside the mask is undefined. <span class="tt">vplogic</span> combines predicates of <span class="tt">n</span> lanes of <span class="tt">w</span> bits, <span class="tt">vpbits</span> reads their bits, and <span class="tt">vselect</span> blends by one; <span class="tt">mach.legalize</span> gives each predicate its width and introduces <span class="tt">mach.pzip</span>, <span class="tt">pmap</span>, <span class="tt">pbits</span>, and <span class="tt">pselect</span>. Without VEX, <span class="tt">vselect_sse</span> blends bitwise, since SSE4.1's <span class="tt">blendvps</span> reads its predicate from <span class="tt">xmm0</span>, which no operand can be fixed to.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam vfits (n: Nat, pe: «2; Nat»): Bool = core.bit2.or 0 (mach.fills 128 (n, pe), mach.fills 256 (n, pe));</div>
+<div class="line">let BOp2   = Nat → {s: Nat} → «2; Idx s» → Idx s;</div>
+<div class="line">let PInsn2 = {w n: Nat} → «2; mach.Pred w n» → mach.Pred w n;</div>
+<div class="line">rule vfcmp  (n: Nat) (op: mach.FPred, c: I8) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    mach.pzip (mach.lbits pe) (op k @pe) mask (a, b) when vfits (n, pe) =&gt; x86.fcmpp (a, b, c);</div>
+<div class="line">rule vfswap (n: Nat) (op: mach.FPred, c: I8) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    mach.pzip (mach.lbits pe) (op k @pe) mask (a, b) when vfits (n, pe) =&gt; x86.fcmpp (b, a, c);</div>
+<div class="line">rule vplogic (w n: Nat) (op: BOp2, insn: PInsn2) (k: Nat, a b: mach.Pred w n): mach.pmap (op k @2) (a, b) =&gt; insn (a, b);</div>
+<div class="line">rule vpbits  (w n: Nat) (p: mach.Pred w n): mach.pbits p =&gt; x86.movmsk p;</div>
+<div class="line">rule vselect (n: Nat) {pe: «2; Nat»} (x y: «n; math.F pe», p: mach.Pred (mach.lbits pe) n):</div>
+<div class="line">    mach.pselect (p, x, y) when core.bit2.and 0 (vfits (n, pe), mach.has_vec 256) =&gt; x86.blendv (x, y, p);</div>
+<div class="line">rule vselect_sse (n: Nat) {pe: «2; Nat»} (x y: «n; math.F pe», p: mach.Pred (mach.lbits pe) n):</div>
+<div class="line">    mach.pselect (p, x, y) when vfits (n, pe) =&gt;</div>
+<div class="line">    let P = mach.Pred (mach.lbits pe) n;</div>
+<div class="line">    mach.view «n; math.F pe» (x86.por (x86.pand (p, mach.view P y), x86.pandn (p, mach.view P x)));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">wid*</span> and <span class="tt">nar*</span> change the width of a predicate where <span class="tt">mach.legalize</span> found a direct conversion, <span class="tt">vpunbits</span> builds one from bits.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let P32 = mach.Pred 32;</div>
+<div class="line">let P64 = mach.Pred 64;</div>
+<div class="line">rule wid4   (p: P32 4):  mach.pwiden 64 4 0 p =&gt; mach.view (P64 4) (x86.pmovsx 4 (mach.view «4; math.F32» p));</div>
+<div class="line">rule wid2lo (p: P32 4):  mach.pwiden 64 2 0 p =&gt; mach.view (P64 2) (x86.pmovsx 2 (mach.view «4; math.F32» p));</div>
+<div class="line">rule wid2hi (p: P32 4):  mach.pwiden 64 2 1 p =&gt; mach.view (P64 2) (x86.pmovsx 2 (x86.pshufd (mach.view «4; math.F32» p, 238I8)));</div>
+<div class="line">rule wid8lo (p: P32 8):  mach.pwiden 64 4 0 p =&gt; mach.view (P64 4) (x86.pmovsx 4 (mach.view «4; math.F32» p));</div>
+<div class="line">rule wid8hi (p: P32 8):  mach.pwiden 64 4 1 p =&gt; mach.view (P64 4) (x86.pmovsx 4 (x86.fextract 4 (mach.view «8; math.F32» p, 1I8)));</div>
+<div class="line">rule nar4   (a b: P64 2): mach.pnarrow 32 2 (a, b) =&gt;</div>
+<div class="line">    let V = «4; math.F32»;</div>
+<div class="line">    mach.view (P32 4) (x86.shufps (mach.view V a, mach.view V b, 136I8));</div>
+<div class="line">rule nar8   (a b: P64 4): mach.pnarrow 32 2 (a, b) =&gt;</div>
+<div class="line">    let V = «8; math.F32»;</div>
+<div class="line">    mach.view (P32 8) (x86.permpd (mach.view «4; math.F64» (x86.shufps (mach.view V a, mach.view V b, 136I8)), 216I8));</div>
+<div class="line">rule nar4y  (p: P64 4): mach.pnarrow 32 1 p =&gt;</div>
+<div class="line">    let V = «4; math.F32»;</div>
+<div class="line">    mach.view (P32 4) (x86.shufps (mach.view V p, mach.view V (x86.fextract 2 (mach.view «4; math.F64» p, 1I8)), 136I8));</div>
+<div class="line">rule vpunbits (w n: Nat) (x: Idx (mach.pbsize n)): mach.punbits w n x =&gt; x86.pfrombits w n x;</div>
+<div class="line">lam vfcmps (n: Nat) = (</div>
+<div class="line">    vfcmp n (math.cmp.e,   0I8), vfcmp n (math.cmp.l,   1I8), vfcmp n (math.cmp.le,  2I8), vfcmp n (math.cmp.u,  3I8),</div>
+<div class="line">    vfcmp n (math.cmp.une, 4I8), vfcmp n (math.cmp.uge, 5I8), vfcmp n (math.cmp.ug,  6I8), vfcmp n (math.cmp.o,  7I8),</div>
+<div class="line">    vfcmp n (math.cmp.ue,  8I8), vfcmp n (math.cmp.ne, 12I8),</div>
+<div class="line">    vfswap n (math.cmp.g,  1I8), vfswap n (math.cmp.ge,  2I8), vfswap n (math.cmp.ul,  6I8), vfswap n (math.cmp.ule, 5I8));</div>
+<div class="line">lam vplogics (w n: Nat) = (</div>
+<div class="line">    vplogic (w, n) (core.bit2.and, x86.pand), vplogic (w, n) (core.bit2.or, x86.por), vplogic (w, n) (core.bit2.xor, x86.pxor),</div>
+<div class="line">    vplogic (w, n) (core.bit2.nciff, x86.pandn));</div>
+<div class="line">anx let predicates = (</div>
+<div class="line">    vfcmps 2, vfcmps 4, vfcmps 8,</div>
+<div class="line">    vplogics (32, 4), vplogics (32, 8), vplogics (64, 2), vplogics (64, 4),</div>
+<div class="line">    vpbits (32, 4), vpbits (32, 8), vpbits (64, 2), vpbits (64, 4),</div>
+<div class="line">    vselect 2, vselect 4, vselect 8, vselect_sse 2, vselect_sse 4, vselect_sse 8,</div>
+<div class="line">    wid4, wid2lo, wid2hi, wid8lo, wid8hi, nar4, nar8, nar4y,</div>
+<div class="line">    vpunbits (32, 4), vpunbits (32, 8), vpunbits (64, 2), vpunbits (64, 4));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md853"></a>
+AVX-512 Masks</h3>
+<p>With AVX-512, <span class="tt">mach.legalize</span> makes every predicate a <span class="tt">k</span> mask, <span class="tt">mach.Pred 1 n</span>: <span class="tt">kfcmp</span> and <span class="tt">kfswap</span> compare into one, <span class="tt">kplogic</span> combines two, <span class="tt">kpbits</span> reads one, and <span class="tt">kpunbits</span> writes one. <span class="tt">kselect</span> blends by a mask, <span class="tt">kmask</span> writes arithmetic under one and <span class="tt">kmaskz</span> zeroes the other lanes; <span class="tt">kload</span> and <span class="tt">kloadz</span> blend a sole load, and <span class="tt">kstore</span> stores into the loaded lanes, all as one instruction. <span class="tt">kwidlo</span>, <span class="tt">kwidhi</span>, and <span class="tt">knarrow</span> split a mask of 16 lanes into two of 8 and join them.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let K      = mach.Pred 1;</div>
+<div class="line">let KInsn2 = {n: Nat} → «2; mach.Pred 1 n» → mach.Pred 1 n;</div>
+<div class="line">rule kfcmp  (n: Nat) (op: mach.FPred, c: I8) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    mach.pzip 1 (op k @pe) mask (a, b) when simd (n, pe) =&gt; x86.kcmp (a, b, c);</div>
+<div class="line">rule kfswap (n: Nat) (op: mach.FPred, c: I8) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    mach.pzip 1 (op k @pe) mask (a, b) when simd (n, pe) =&gt; x86.kcmp (b, a, c);</div>
+<div class="line">rule kplogic (n: Nat) (op: BOp2, insn: KInsn2) (k: Nat, a b: K n): mach.pmap (op k @2) (a, b) =&gt; insn (a, b);</div>
+<div class="line">rule kpbits   (n: Nat) (p: K n): mach.pbits p =&gt; x86.kmovr p;</div>
+<div class="line">rule kpunbits (n: Nat) (x: Idx (mach.pbsize n)): mach.punbits 1 n x =&gt; x86.kmovk n x;</div>
+<div class="line">rule kselect (n: Nat) {pe: «2; Nat»} (x y: «n; math.F pe», p: K n): mach.pselect (p, x, y) when simd (n, pe) =&gt; x86.blendm (x, y, p);</div>
+<div class="line">rule kmask (n: Nat) (op: mach.FOp2, insn: VInsn2) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», p: K n, c a b: «n; math.F pe»):</div>
+<div class="line">    mach.pselect (p, c, vec.mzip (op k @pe) mask (a, b)) when simd (n, pe) =&gt; x86.mask insn (p, mach.view «x86.vec (n, pe); math.F (mach.fpe pe)» c, (a, b));</div>
+<div class="line">rule kmaskz (n: Nat) (op: mach.FOp2, insn: VInsn2) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», p: K n, a b: «n; math.F pe»):</div>
+<div class="line">    mach.pselect (p, ‹n; 0:(math.F pe)›, vec.mzip (op k @pe) mask (a, b)) when simd (n, pe) =&gt; x86.maskz insn (p, (a, b));</div>
+<div class="line">rule kload (n: Nat) {pe: «2; Nat»} (m: mem.M 0, a: I64, p: K n, c: «n; math.F pe»):</div>
+<div class="line">    let (mm, v) = mach.load «n; math.F pe» (m, a); (mm, mach.pselect (p, c, v)) when simd (n, pe) =&gt; x86.kfload (m, addr a, p, c);</div>
+<div class="line">rule kloadz (n: Nat) {pe: «2; Nat»} (m: mem.M 0, a: I64, p: K n):</div>
+<div class="line">    let (mm, v) = mach.load «n; math.F pe» (m, a); (mm, mach.pselect (p, ‹n; 0:(math.F pe)›, v)) when simd (n, pe) =&gt; x86.kfloadz n pe (m, addr a, p);</div>
+<div class="line">rule kstore (n: Nat) {pe: «2; Nat»} (m: mem.M 0, a: I64, p: K n, x: «n; math.F pe»):</div>
+<div class="line">    let (mm, v) = mach.load «n; math.F pe» (m, a); mach.store (mm, a, mach.pselect (p, v, x)) when simd (n, pe) =&gt; x86.kfstore (m, addr a, p, x);</div>
+<div class="line">rule kwidlo  (p: K 16):     mach.pwiden 1 8 0 p     =&gt; mach.view (K 8) p;</div>
+<div class="line">rule kwidhi  (p: K 16):     mach.pwiden 1 8 1 p     =&gt; mach.view (K 8) (x86.kshr (p, 8I8));</div>
+<div class="line">rule knarrow (a b: K 8):    mach.pnarrow 1 2 (a, b) =&gt; x86.kunpck (a, b);</div>
+<div class="line">lam kfcmps (n: Nat) = (</div>
+<div class="line">    kfcmp n (math.cmp.e,   0I8), kfcmp n (math.cmp.l,   1I8), kfcmp n (math.cmp.le,  2I8), kfcmp n (math.cmp.u,  3I8),</div>
+<div class="line">    kfcmp n (math.cmp.une, 4I8), kfcmp n (math.cmp.uge, 5I8), kfcmp n (math.cmp.ug,  6I8), kfcmp n (math.cmp.o,  7I8),</div>
+<div class="line">    kfcmp n (math.cmp.ue,  8I8), kfcmp n (math.cmp.ne, 12I8),</div>
+<div class="line">    kfswap n (math.cmp.g,  1I8), kfswap n (math.cmp.ge,  2I8), kfswap n (math.cmp.ul,  6I8), kfswap n (math.cmp.ule, 5I8));</div>
+<div class="line">lam kmasks (n: Nat) (op: mach.FOp2, insn: VInsn2) = (kmaskz n (op, insn), kmask n (op, insn));</div>
+<div class="line">lam kmaskss (n: Nat) = (</div>
+<div class="line">    kmasks n (math.arith.add, x86.fadd), kmasks n (math.arith.sub, x86.fsub),</div>
+<div class="line">    kmasks n (math.arith.mul, x86.fmul), kmasks n (math.arith.div, x86.fdiv));</div>
+<div class="line">lam kplogics (n: Nat) = (</div>
+<div class="line">    kplogic n (core.bit2.and, x86.kand), kplogic n (core.bit2.or, x86.kor), kplogic n (core.bit2.xor, x86.kxor),</div>
+<div class="line">    kplogic n (core.bit2.nciff, x86.kandn), kpbits n, kpunbits n);</div>
+<div class="line">lam kn (n: Nat) = (kfcmps n, kplogics n, kselect n, kmaskss n, kloadz n, kload n, kstore n);</div>
+<div class="line">anx let masks = (kn 2, kn 4, kn 8, kn 16, kwidlo, kwidhi, knarrow);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md854"></a>
 Selects, Loads, and Stores</h3>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule fselect {pe: «2; Nat»} (x y: math.F pe, c: Bool):                           (x, y)#c            =&gt; x86.fsel (c, x, y);</div>
-<div class="line">rule fload   {pe: «2; Nat»} (m: mem.M 0, p: I64):               mach.load (math.F pe) (m, p) =&gt; x86.fload pe (m, addr p);</div>
-<div class="line">rule fstore  {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe): mach.store (m, p, x)         =&gt; x86.fstore (m, addr p, x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md814"></a>
+<div class="line">rule fload           {pe: «2; Nat»} (m: mem.M 0, p: I64):                   mach.load (math.F pe) (m, p)   =&gt; x86.fload 1 pe (m, addr p);</div>
+<div class="line">rule fstore          {pe: «2; Nat»} (m: mem.M 0, p: I64, x: math.F pe):     mach.store (m, p, x)           =&gt; x86.fstore (m, addr p, x);</div>
+<div class="line">rule vfload  (n: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):                   mach.load «n; math.F pe» (m, p) when simd (n, pe) =&gt; x86.fload n pe (m, addr p);</div>
+<div class="line">rule vfstore (n: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64, x: «n; math.F pe»): mach.store (m, p, x)           when simd (n, pe) =&gt; x86.fstore (m, addr p, x);</div>
+<div class="line">anx let fvmemory = (vfload 2, vfload 4, vfload 8, vfload 16, vfstore 2, vfstore 4, vfstore 8, vfstore 16);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">lane0</span> reads lane 0 of a vector of <span class="tt">b</span> bits as a scalar, <span class="tt">lane</span> another lane <span class="tt">i</span> of the low 128 bits that the <span class="tt">pshufd</span> immediate <span class="tt">imm</span> moves there. <span class="tt">lanex0</span> and <span class="tt">lanex</span> read the lane <span class="tt">i</span> of the <span class="tt">k</span>-th group of <span class="tt">m</span> lanes, which <span class="tt">fextract</span> moves to the low 128 bits. <span class="tt">vpack</span> broadcasts a scalar into 128 bits with <span class="tt">imm</span> and <span class="tt">vbcast</span> into more, and <span class="tt">vtuple2</span> to <span class="tt">vtuple16</span> build a vector from its lanes.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule lane0  (n: Nat, i: Idx n)                           {pe: «2; Nat»} (v: «n; math.F pe»): v#i when simd (n, pe) =&gt; mach.view (math.F pe) v;</div>
+<div class="line">rule lane   (n: Nat, i: Idx n, imm: I8, b: Nat)          {pe: «2; Nat»} (v: «n; math.F pe»): v#i when mach.fills b (n, pe) =&gt; mach.view (math.F pe) (x86.pshufd (v, imm));</div>
+<div class="line">rule lanex0 (n: Nat, i: Idx n, m: Nat, k: I8, b: Nat)    {pe: «2; Nat»} (v: «n; math.F pe»): v#i when mach.fills b (n, pe) =&gt; mach.view (math.F pe) (x86.fextract m (v, k));</div>
+<div class="line">rule lanex  (n: Nat, i: Idx n, m: Nat, k imm: I8, b: Nat) {pe: «2; Nat»} (v: «n; math.F pe»): v#i when mach.fills b (n, pe) =&gt;</div>
+<div class="line">    mach.view (math.F pe) (x86.pshufd (x86.fextract m (v, k), imm));</div>
+<div class="line">rule vpack  (n: Nat, imm: I8, b: Nat) {pe: «2; Nat»} (x: math.F pe): ‹n; x› when mach.fills b (n, pe) =&gt; x86.pshufd (mach.view «n; math.F pe» x, imm);</div>
+<div class="line">rule vbcast (n: Nat, b: Nat)          {pe: «2; Nat»} (x: math.F pe): ‹n; x› when mach.fills b (n, pe) =&gt; x86.fbcast n x;</div>
+<div class="line">rule vtuple2 {pe: «2; Nat»} (a b: math.F pe): (a, b) when mach.fills 128 (2, pe) =&gt;</div>
+<div class="line">    let V = «2; math.F pe»;</div>
+<div class="line">    x86.funpckl (mach.view V a, mach.view V b);</div>
+<div class="line">rule vtuple4 {pe: «2; Nat»} (a b c d: math.F pe): (a, b, c, d) when mach.fills 128 (4, pe) =&gt;</div>
+<div class="line">    let V = «4; math.F pe»;</div>
+<div class="line">    x86.fmovlh (x86.funpckl (mach.view V a, mach.view V b), x86.funpckl (mach.view V c, mach.view V d));</div>
+<div class="line">rule vtuple4d {pe: «2; Nat»} (a b c d: math.F pe): (a, b, c, d) when mach.fills 256 (4, pe) =&gt;</div>
+<div class="line">    let V = «2; math.F pe»;</div>
+<div class="line">    x86.finsert (mach.view «4; math.F pe» (x86.funpckl (mach.view V a, mach.view V b)), mach.view V (x86.funpckl (mach.view V c, mach.view V d)), 1I8);</div>
+<div class="line">rule vtuple8 {pe: «2; Nat»} (a b c d e f g h: math.F pe): (a, b, c, d, e, f, g, h) when mach.fills 256 (8, pe) =&gt;</div>
+<div class="line">    let V = «4; math.F pe»;</div>
+<div class="line">    let lo = x86.fmovlh (x86.funpckl (mach.view V a, mach.view V b), x86.funpckl (mach.view V c, mach.view V d));</div>
+<div class="line">    let hi = x86.fmovlh (x86.funpckl (mach.view V e, mach.view V f), x86.funpckl (mach.view V g, mach.view V h));</div>
+<div class="line">    x86.finsert (mach.view «8; math.F pe» lo, mach.view V hi, 1I8);</div>
+<div class="line">rule vtuple8d {pe: «2; Nat»} (a b c d e f g h: math.F pe): (a, b, c, d, e, f, g, h) when mach.fills 512 (8, pe) =&gt;</div>
+<div class="line">    let V = «2; math.F pe»;</div>
+<div class="line">    let W = «4; math.F pe»;</div>
+<div class="line">    let lo = x86.finsert (mach.view W (x86.funpckl (mach.view V a, mach.view V b)), mach.view V (x86.funpckl (mach.view V c, mach.view V d)), 1I8);</div>
+<div class="line">    let hi = x86.finsert (mach.view W (x86.funpckl (mach.view V e, mach.view V f)), mach.view V (x86.funpckl (mach.view V g, mach.view V h)), 1I8);</div>
+<div class="line">    x86.finsert (mach.view «8; math.F pe» lo, mach.view W hi, 1I8);</div>
+<div class="line">rule vtuple16 {pe: «2; Nat»} (a b c d e f g h i j k l m n o q: math.F pe): (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, q) when mach.fills 512 (16, pe) =&gt;</div>
+<div class="line">    let V = «4; math.F pe»;</div>
+<div class="line">    let W = «8; math.F pe»;</div>
+<div class="line">    let x0 = x86.fmovlh (x86.funpckl (mach.view V a, mach.view V b), x86.funpckl (mach.view V c, mach.view V d));</div>
+<div class="line">    let x1 = x86.fmovlh (x86.funpckl (mach.view V e, mach.view V f), x86.funpckl (mach.view V g, mach.view V h));</div>
+<div class="line">    let x2 = x86.fmovlh (x86.funpckl (mach.view V i, mach.view V j), x86.funpckl (mach.view V k, mach.view V l));</div>
+<div class="line">    let x3 = x86.fmovlh (x86.funpckl (mach.view V m, mach.view V n), x86.funpckl (mach.view V o, mach.view V q));</div>
+<div class="line">    let lo = x86.finsert (mach.view W x0, mach.view V x1, 1I8);</div>
+<div class="line">    let hi = x86.finsert (mach.view W x2, mach.view V x3, 1I8);</div>
+<div class="line">    x86.finsert (mach.view «16; math.F pe» lo, mach.view W hi, 1I8);</div>
+<div class="line">anx let flanes = (</div>
+<div class="line">    lane0 (2, 0_2), lane0 (4, 0_4), lane0 (8, 0_8), lane0 (16, 0_16),</div>
+<div class="line">    lane (2, 1_2, 238I8, 128), lane (4, 1_4, 238I8, 256), lane (8, 1_8, 238I8, 512),</div>
+<div class="line">    lane (4, 1_4, 1I8, 128), lane (4, 2_4, 2I8, 128), lane (4, 3_4, 3I8, 128),</div>
+<div class="line">    lane (8, 1_8, 1I8, 256), lane (8, 2_8, 2I8, 256), lane (8, 3_8, 3I8, 256),</div>
+<div class="line">    lane (16, 1_16, 1I8, 512), lane (16, 2_16, 2I8, 512), lane (16, 3_16, 3I8, 512),</div>
+<div class="line">    lanex0 (4, 2_4, 2, 1I8, 256), lanex (4, 3_4, 2, 1I8, 238I8, 256),</div>
+<div class="line">    lanex0 (8, 2_8, 2, 1I8, 512), lanex (8, 3_8, 2, 1I8, 238I8, 512), lanex0 (8, 4_8, 2, 2I8, 512), lanex (8, 5_8, 2, 2I8, 238I8, 512),</div>
+<div class="line">    lanex0 (8, 6_8, 2, 3I8, 512), lanex (8, 7_8, 2, 3I8, 238I8, 512),</div>
+<div class="line">    lanex0 (8, 4_8, 4, 1I8, 256), lanex (8, 5_8, 4, 1I8, 1I8, 256), lanex (8, 6_8, 4, 1I8, 2I8, 256), lanex (8, 7_8, 4, 1I8, 3I8, 256),</div>
+<div class="line">    lanex0 (16, 4_16, 4, 1I8, 512), lanex (16, 5_16, 4, 1I8, 1I8, 512), lanex (16, 6_16, 4, 1I8, 2I8, 512), lanex (16, 7_16, 4, 1I8, 3I8, 512),</div>
+<div class="line">    lanex0 (16, 8_16, 4, 2I8, 512), lanex (16, 9_16, 4, 2I8, 1I8, 512), lanex (16, 10_16, 4, 2I8, 2I8, 512), lanex (16, 11_16, 4, 2I8, 3I8, 512),</div>
+<div class="line">    lanex0 (16, 12_16, 4, 3I8, 512), lanex (16, 13_16, 4, 3I8, 1I8, 512), lanex (16, 14_16, 4, 3I8, 2I8, 512), lanex (16, 15_16, 4, 3I8, 3I8, 512),</div>
+<div class="line">    vpack (2, 68I8, 128), vpack (4, 0I8, 128), vbcast (4, 256), vbcast (8, 256), vbcast (8, 512), vbcast (16, 512),</div>
+<div class="line">    vtuple2, vtuple4, vtuple4d, vtuple8, vtuple8d, vtuple16);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md855"></a>
+Integer Vectors</h3>
+<p>A <span class="tt">vec.mzip</span> of a <span class="tt">core</span> operation over <span class="tt">n</span> lanes of <span class="tt">Idx s</span> maps onto an integer vector instruction where <span class="tt">ok (n, s)</span> holds: <span class="tt">isimd</span> for any lanes that fill a register, <span class="tt">no8</span> without bytes, and <span class="tt">mul</span> and <span class="tt">ext</span> for the instructions whose 64-bit form needs AVX-512. <span class="tt">mach.legalize</span> expands the <span class="tt">core.sat</span> operations that <span class="tt">padds</span>, <span class="tt">paddus</span>, <span class="tt">psubs</span>, and <span class="tt">psubus</span> do not cover. <span class="tt">core.bit2.niff (a, b)</span> is <span class="tt">a ∧ ¬b</span>, so <span class="tt">pandn</span> takes its operands swapped; <span class="tt">mach.vshl</span> and its siblings shift by an immediate or by the count in an XMM register.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let IInsn2  = mach.IInsn2 x86.ivec;</div>
+<div class="line">let IShInsn = {n s: Nat} → [«n; Idx s», Idx s] → «x86.ivec (n, s); Idx s»;</div>
+<div class="line">let IOk     = mach.IOk;</div>
+<div class="line">lam isimd (n s: Nat): Bool = x86.is_ivec (n, s);</div>
+<div class="line">lam no8   (n s: Nat): Bool = core.bit2.and 0 (isimd (n, s), core.ncmp.ne (s, i8));</div>
+<div class="line">lam sat   (n s: Nat): Bool = core.bit2.and 0 (isimd (n, s), core.bit2.or 0 (core.ncmp.e (s, i8), core.ncmp.e (s, i16)));</div>
+<div class="line">lam q512  (n s: Nat): Bool = core.bit2.or 0 (core.ncmp.ne (s, i64), mach.has_vec 512);</div>
+<div class="line">lam mul   (n s: Nat): Bool = core.bit2.and 0 (no8 (n, s), q512 (n, s));</div>
+<div class="line">lam ext   (n s: Nat): Bool = core.bit2.and 0 (isimd (n, s), q512 (n, s));</div>
+<div class="line">lam shv   (n s: Nat): Bool = core.bit2.and 0 (no8 (n, s), mach.has_vec ((512, 256)#(core.bit2.or 0 (core.ncmp.e (s, i32), core.ncmp.e (s, i64)))));</div>
+<div class="line">lam sav   (n s: Nat): Bool = core.bit2.and 0 (no8 (n, s), mach.has_vec ((512, 256)#(core.ncmp.e (s, i32))));</div>
+<div class="line">lam viarith (ok: IOk) = mach.viarith (x86.ivec, ok);</div>
+<div class="line">lam viext   (ok: IOk) = mach.viext (x86.ivec, ok);</div>
+<div class="line">let visat   = mach.visat (x86.ivec, sat);</div>
+<div class="line">let vilogic = mach.vilogic (x86.ivec, isimd);</div>
+<div class="line">rule viandn (n: Nat) {s: Nat} (m: Nat, mask: «n; Bool», a b: «n; Idx s»):</div>
+<div class="line">    vec.mzip (core.bit2.niff m @s) mask (a, b) when isimd (n, s) =&gt; x86.vandn (b, a);</div>
+<div class="line">let MShift  = {n s: Nat} → [«n; Idx s», Idx s] → «n; Idx s»;</div>
+<div class="line">rule vish  (ok: IOk) (n: Nat) (op: MShift, insn: IShInsn) {s: Nat} (a: «n; Idx s», c: Idx s): op (a, c) when core.bit2.and 0 (ok (n, s), imm c) =&gt; insn (a, c);</div>
+<div class="line">rule vishx (ok: IOk) (n: Nat) (op: MShift, insn: IInsn2) {s: Nat} (a: «n; Idx s», c: Idx s): op (a, c) when ok (n, s) =&gt; insn (a, mach.view «n; Idx s» (x86.vmovd n (zx c)));</div>
+<div class="line">lam viariths (n: Nat) = (</div>
+<div class="line">    viarith isimd n (core.wrap.add, x86.vadd), viarith isimd n (core.wrap.sub, x86.vsub), viarith mul n (core.wrap.mul, x86.vmul),</div>
+<div class="line">    visat n (core.sat.add, core.sign.s, x86.vadds), visat n (core.sat.add, core.sign.u, x86.vaddus),</div>
+<div class="line">    visat n (core.sat.sub, core.sign.s, x86.vsubs), visat n (core.sat.sub, core.sign.u, x86.vsubus),</div>
+<div class="line">    vilogic n (core.bit2.and, x86.vand), vilogic n (core.bit2.or, x86.vor), vilogic n (core.bit2.xor, x86.vxor), viandn n,</div>
+<div class="line">    viext ext n (core.extrema.smin, x86.vmins), viext ext n (core.extrema.umin, x86.vminu),</div>
+<div class="line">    viext ext n (core.extrema.smax, x86.vmaxs), viext ext n (core.extrema.umax, x86.vmaxu),</div>
+<div class="line">    vish no8 n (mach.vshl, x86.vshl), vish no8 n (mach.vshr, x86.vshr), vish mul n (mach.vsar, x86.vsar),</div>
+<div class="line">    vishx no8 n (mach.vshl, x86.vshlx), vishx no8 n (mach.vshr, x86.vshrx), vishx mul n (mach.vsar, x86.vsarx),</div>
+<div class="line">    viarith shv n (core.wrap.shl, x86.vshlv), viext shv n (core.shr.l, x86.vshrv), viext sav n (core.shr.a, x86.vsarv));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">viload</span> and <span class="tt">vistore</span> move a whole vector; <span class="tt">ilane0</span> reads lane 0, <span class="tt">ilane</span> lane <span class="tt">i</span> of the low 128 bits at the <span class="tt">pextr</span> immediate <span class="tt">j</span>, and <span class="tt">ilanex</span> lane <span class="tt">j</span> of the <span class="tt">k</span>-th 128 bits. <span class="tt">ibcast</span> broadcasts a scalar with AVX2, <span class="tt">ipack*</span> inserts it into each lane of 128 bits otherwise, and <span class="tt">ituple*</span> builds a vector of up to 16 lanes from its lanes, 128 bits at a time.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule viload  (n: Nat) {s: Nat} (m: mem.M 0, p: I64):                    mach.load «n; Idx s» (m, p) when isimd (n, s) =&gt; x86.vload n s (m, addr p);</div>
+<div class="line">rule vistore (n: Nat) {s: Nat} (m: mem.M 0, p: I64, x: «n; Idx s»):     mach.store (m, p, x)        when isimd (n, s) =&gt; x86.vstore (m, addr p, x);</div>
+<div class="line">rule ilane0 (n s: Nat, i: Idx n)               (v: «n; Idx s»): v#i =&gt; x86.vlane0 v;</div>
+<div class="line">rule ilane  (n s: Nat, i: Idx n, j: I8)        (v: «n; Idx s»): v#i =&gt; x86.vextract (v, j);</div>
+<div class="line">rule ilanex (n s: Nat, i: Idx n, k j: I8)      (v: «n; Idx s»): v#i =&gt; x86.vextract (x86.iextract (v, k), j);</div>
+<div class="line">rule ibcast (n: Nat) {s: Nat} (x: Idx s): ‹n; x› when core.bit2.and 0 (isimd (n, s), mach.has_vec 256) =&gt; x86.ibcast (x86.vmovd n x);</div>
+<div class="line">rule ituple16_8 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15: I8): (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15) =&gt;</div>
+<div class="line">    x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x0, x1, 1I8), x2, 2I8), x3, 3I8), x4, 4I8), x5, 5I8), x6, 6I8), x7, 7I8), x8, 8I8), x9, 9I8), x10, 10I8), x11, 11I8), x12, 12I8), x13, 13I8), x14, 14I8), x15, 15I8);</div>
+<div class="line">rule ipack16_8 (x: I8): ‹16; x› =&gt; x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x, x, 1I8), x, 2I8), x, 3I8), x, 4I8), x, 5I8), x, 6I8), x, 7I8), x, 8I8), x, 9I8), x, 10I8), x, 11I8), x, 12I8), x, 13I8), x, 14I8), x, 15I8);</div>
+<div class="line">rule ituple8_16 (x0 x1 x2 x3 x4 x5 x6 x7: I16): (x0, x1, x2, x3, x4, x5, x6, x7) =&gt;</div>
+<div class="line">    x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 8 x0, x1, 1I8), x2, 2I8), x3, 3I8), x4, 4I8), x5, 5I8), x6, 6I8), x7, 7I8);</div>
+<div class="line">rule ipack8_16 (x: I16): ‹8; x› =&gt; x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 8 x, x, 1I8), x, 2I8), x, 3I8), x, 4I8), x, 5I8), x, 6I8), x, 7I8);</div>
+<div class="line">rule ituple4_32 (x0 x1 x2 x3: I32): (x0, x1, x2, x3) =&gt;</div>
+<div class="line">    x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 4 x0, x1, 1I8), x2, 2I8), x3, 3I8);</div>
+<div class="line">rule ipack4_32 (x: I32): ‹4; x› =&gt; x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 4 x, x, 1I8), x, 2I8), x, 3I8);</div>
+<div class="line">rule ituple16_16 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15: I16): (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15) =&gt;</div>
+<div class="line">    let c0 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x0, x1, 1I8), x2, 2I8), x3, 3I8), x4, 4I8), x5, 5I8), x6, 6I8), x7, 7I8);</div>
+<div class="line">    let c1 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x8, x9, 1I8), x10, 2I8), x11, 3I8), x12, 4I8), x13, 5I8), x14, 6I8), x15, 7I8);</div>
+<div class="line">    x86.iinsert (c0, c1, 1I8);</div>
+<div class="line">rule ituple8_32 (x0 x1 x2 x3 x4 x5 x6 x7: I32): (x0, x1, x2, x3, x4, x5, x6, x7) =&gt;</div>
+<div class="line">    let c0 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 8 x0, x1, 1I8), x2, 2I8), x3, 3I8);</div>
+<div class="line">    let c1 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 8 x4, x5, 1I8), x6, 2I8), x7, 3I8);</div>
+<div class="line">    x86.iinsert (c0, c1, 1I8);</div>
+<div class="line">rule ituple4_64 (x0 x1 x2 x3: I64): (x0, x1, x2, x3) =&gt;</div>
+<div class="line">    let c0 = x86.vinsert (x86.vmovd 4 x0, x1, 1I8);</div>
+<div class="line">    let c1 = x86.vinsert (x86.vmovd 4 x2, x3, 1I8);</div>
+<div class="line">    x86.iinsert (c0, c1, 1I8);</div>
+<div class="line">rule ituple16_32 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15: I32): (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15) =&gt;</div>
+<div class="line">    let c0 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x0, x1, 1I8), x2, 2I8), x3, 3I8);</div>
+<div class="line">    let c1 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x4, x5, 1I8), x6, 2I8), x7, 3I8);</div>
+<div class="line">    let c2 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x8, x9, 1I8), x10, 2I8), x11, 3I8);</div>
+<div class="line">    let c3 = x86.vinsert (x86.vinsert (x86.vinsert (x86.vmovd 16 x12, x13, 1I8), x14, 2I8), x15, 3I8);</div>
+<div class="line">    x86.iinsert (x86.iinsert (x86.iinsert (c0, c1, 1I8), c2, 2I8), c3, 3I8);</div>
+<div class="line">rule ituple8_64 (x0 x1 x2 x3 x4 x5 x6 x7: I64): (x0, x1, x2, x3, x4, x5, x6, x7) =&gt;</div>
+<div class="line">    let c0 = x86.vinsert (x86.vmovd 8 x0, x1, 1I8);</div>
+<div class="line">    let c1 = x86.vinsert (x86.vmovd 8 x2, x3, 1I8);</div>
+<div class="line">    let c2 = x86.vinsert (x86.vmovd 8 x4, x5, 1I8);</div>
+<div class="line">    let c3 = x86.vinsert (x86.vmovd 8 x6, x7, 1I8);</div>
+<div class="line">    x86.iinsert (x86.iinsert (x86.iinsert (c0, c1, 1I8), c2, 2I8), c3, 3I8);</div>
+<div class="line">anx let ivectors = (</div>
+<div class="line">    viariths 4, viariths 8, viariths 16, viariths 32, viariths 64,</div>
+<div class="line">    viload 4, viload 8, viload 16, viload 32, viload 64, vistore 4, vistore 8, vistore 16, vistore 32, vistore 64,</div>
+<div class="line">    ibcast 4, ibcast 8, ibcast 16, ibcast 32, ibcast 64,</div>
+<div class="line">    ituple16_8, ipack16_8, ituple8_16, ipack8_16, ituple4_32, ipack4_32, ituple16_16, ituple8_32, ituple4_64, ituple16_32, ituple8_64);</div>
+<div class="line">anx let ilanes = (</div>
+<div class="line">    ilane0 (16, i8, 0_16), ilane (16, i8, 1_16, 1I8), ilane (16, i8, 2_16, 2I8), ilane (16, i8, 3_16, 3I8), ilane (16, i8, 4_16, 4I8), ilane (16, i8, 5_16, 5I8),</div>
+<div class="line">    ilane (16, i8, 6_16, 6I8), ilane (16, i8, 7_16, 7I8), ilane (16, i8, 8_16, 8I8), ilane (16, i8, 9_16, 9I8), ilane (16, i8, 10_16, 10I8), ilane (16, i8, 11_16, 11I8),</div>
+<div class="line">    ilane (16, i8, 12_16, 12I8), ilane (16, i8, 13_16, 13I8), ilane (16, i8, 14_16, 14I8), ilane (16, i8, 15_16, 15I8), ilane0 (8, i16, 0_8), ilane (8, i16, 1_8, 1I8),</div>
+<div class="line">    ilane (8, i16, 2_8, 2I8), ilane (8, i16, 3_8, 3I8), ilane (8, i16, 4_8, 4I8), ilane (8, i16, 5_8, 5I8), ilane (8, i16, 6_8, 6I8), ilane (8, i16, 7_8, 7I8),</div>
+<div class="line">    ilane0 (4, i32, 0_4), ilane (4, i32, 1_4, 1I8), ilane (4, i32, 2_4, 2I8), ilane (4, i32, 3_4, 3I8), ilane0 (32, i8, 0_32), ilane (32, i8, 1_32, 1I8),</div>
+<div class="line">    ilane (32, i8, 2_32, 2I8), ilane (32, i8, 3_32, 3I8), ilane (32, i8, 4_32, 4I8), ilane (32, i8, 5_32, 5I8), ilane (32, i8, 6_32, 6I8), ilane (32, i8, 7_32, 7I8),</div>
+<div class="line">    ilane (32, i8, 8_32, 8I8), ilane (32, i8, 9_32, 9I8), ilane (32, i8, 10_32, 10I8), ilane (32, i8, 11_32, 11I8), ilane (32, i8, 12_32, 12I8), ilane (32, i8, 13_32, 13I8),</div>
+<div class="line">    ilane (32, i8, 14_32, 14I8), ilane (32, i8, 15_32, 15I8), ilanex (32, i8, 16_32, 1I8, 0I8), ilanex (32, i8, 17_32, 1I8, 1I8), ilanex (32, i8, 18_32, 1I8, 2I8), ilanex (32, i8, 19_32, 1I8, 3I8),</div>
+<div class="line">    ilanex (32, i8, 20_32, 1I8, 4I8), ilanex (32, i8, 21_32, 1I8, 5I8), ilanex (32, i8, 22_32, 1I8, 6I8), ilanex (32, i8, 23_32, 1I8, 7I8), ilanex (32, i8, 24_32, 1I8, 8I8), ilanex (32, i8, 25_32, 1I8, 9I8),</div>
+<div class="line">    ilanex (32, i8, 26_32, 1I8, 10I8), ilanex (32, i8, 27_32, 1I8, 11I8), ilanex (32, i8, 28_32, 1I8, 12I8), ilanex (32, i8, 29_32, 1I8, 13I8), ilanex (32, i8, 30_32, 1I8, 14I8), ilanex (32, i8, 31_32, 1I8, 15I8),</div>
+<div class="line">    ilane0 (16, i16, 0_16), ilane (16, i16, 1_16, 1I8), ilane (16, i16, 2_16, 2I8), ilane (16, i16, 3_16, 3I8), ilane (16, i16, 4_16, 4I8), ilane (16, i16, 5_16, 5I8),</div>
+<div class="line">    ilane (16, i16, 6_16, 6I8), ilane (16, i16, 7_16, 7I8), ilanex (16, i16, 8_16, 1I8, 0I8), ilanex (16, i16, 9_16, 1I8, 1I8), ilanex (16, i16, 10_16, 1I8, 2I8), ilanex (16, i16, 11_16, 1I8, 3I8),</div>
+<div class="line">    ilanex (16, i16, 12_16, 1I8, 4I8), ilanex (16, i16, 13_16, 1I8, 5I8), ilanex (16, i16, 14_16, 1I8, 6I8), ilanex (16, i16, 15_16, 1I8, 7I8), ilane0 (8, i32, 0_8), ilane (8, i32, 1_8, 1I8),</div>
+<div class="line">    ilane (8, i32, 2_8, 2I8), ilane (8, i32, 3_8, 3I8), ilanex (8, i32, 4_8, 1I8, 0I8), ilanex (8, i32, 5_8, 1I8, 1I8), ilanex (8, i32, 6_8, 1I8, 2I8), ilanex (8, i32, 7_8, 1I8, 3I8),</div>
+<div class="line">    ilane0 (4, i64, 0_4), ilane (4, i64, 1_4, 1I8), ilanex (4, i64, 2_4, 1I8, 0I8), ilanex (4, i64, 3_4, 1I8, 1I8), ilane0 (64, i8, 0_64), ilane (64, i8, 1_64, 1I8),</div>
+<div class="line">    ilane (64, i8, 2_64, 2I8), ilane (64, i8, 3_64, 3I8), ilane (64, i8, 4_64, 4I8), ilane (64, i8, 5_64, 5I8), ilane (64, i8, 6_64, 6I8), ilane (64, i8, 7_64, 7I8),</div>
+<div class="line">    ilane (64, i8, 8_64, 8I8), ilane (64, i8, 9_64, 9I8), ilane (64, i8, 10_64, 10I8), ilane (64, i8, 11_64, 11I8), ilane (64, i8, 12_64, 12I8), ilane (64, i8, 13_64, 13I8),</div>
+<div class="line">    ilane (64, i8, 14_64, 14I8), ilane (64, i8, 15_64, 15I8), ilanex (64, i8, 16_64, 1I8, 0I8), ilanex (64, i8, 17_64, 1I8, 1I8), ilanex (64, i8, 18_64, 1I8, 2I8), ilanex (64, i8, 19_64, 1I8, 3I8),</div>
+<div class="line">    ilanex (64, i8, 20_64, 1I8, 4I8), ilanex (64, i8, 21_64, 1I8, 5I8), ilanex (64, i8, 22_64, 1I8, 6I8), ilanex (64, i8, 23_64, 1I8, 7I8), ilanex (64, i8, 24_64, 1I8, 8I8), ilanex (64, i8, 25_64, 1I8, 9I8),</div>
+<div class="line">    ilanex (64, i8, 26_64, 1I8, 10I8), ilanex (64, i8, 27_64, 1I8, 11I8), ilanex (64, i8, 28_64, 1I8, 12I8), ilanex (64, i8, 29_64, 1I8, 13I8), ilanex (64, i8, 30_64, 1I8, 14I8), ilanex (64, i8, 31_64, 1I8, 15I8),</div>
+<div class="line">    ilanex (64, i8, 32_64, 2I8, 0I8), ilanex (64, i8, 33_64, 2I8, 1I8), ilanex (64, i8, 34_64, 2I8, 2I8), ilanex (64, i8, 35_64, 2I8, 3I8), ilanex (64, i8, 36_64, 2I8, 4I8), ilanex (64, i8, 37_64, 2I8, 5I8),</div>
+<div class="line">    ilanex (64, i8, 38_64, 2I8, 6I8), ilanex (64, i8, 39_64, 2I8, 7I8), ilanex (64, i8, 40_64, 2I8, 8I8), ilanex (64, i8, 41_64, 2I8, 9I8), ilanex (64, i8, 42_64, 2I8, 10I8), ilanex (64, i8, 43_64, 2I8, 11I8),</div>
+<div class="line">    ilanex (64, i8, 44_64, 2I8, 12I8), ilanex (64, i8, 45_64, 2I8, 13I8), ilanex (64, i8, 46_64, 2I8, 14I8), ilanex (64, i8, 47_64, 2I8, 15I8), ilanex (64, i8, 48_64, 3I8, 0I8), ilanex (64, i8, 49_64, 3I8, 1I8),</div>
+<div class="line">    ilanex (64, i8, 50_64, 3I8, 2I8), ilanex (64, i8, 51_64, 3I8, 3I8), ilanex (64, i8, 52_64, 3I8, 4I8), ilanex (64, i8, 53_64, 3I8, 5I8), ilanex (64, i8, 54_64, 3I8, 6I8), ilanex (64, i8, 55_64, 3I8, 7I8),</div>
+<div class="line">    ilanex (64, i8, 56_64, 3I8, 8I8), ilanex (64, i8, 57_64, 3I8, 9I8), ilanex (64, i8, 58_64, 3I8, 10I8), ilanex (64, i8, 59_64, 3I8, 11I8), ilanex (64, i8, 60_64, 3I8, 12I8), ilanex (64, i8, 61_64, 3I8, 13I8),</div>
+<div class="line">    ilanex (64, i8, 62_64, 3I8, 14I8), ilanex (64, i8, 63_64, 3I8, 15I8), ilane0 (32, i16, 0_32), ilane (32, i16, 1_32, 1I8), ilane (32, i16, 2_32, 2I8), ilane (32, i16, 3_32, 3I8),</div>
+<div class="line">    ilane (32, i16, 4_32, 4I8), ilane (32, i16, 5_32, 5I8), ilane (32, i16, 6_32, 6I8), ilane (32, i16, 7_32, 7I8), ilanex (32, i16, 8_32, 1I8, 0I8), ilanex (32, i16, 9_32, 1I8, 1I8),</div>
+<div class="line">    ilanex (32, i16, 10_32, 1I8, 2I8), ilanex (32, i16, 11_32, 1I8, 3I8), ilanex (32, i16, 12_32, 1I8, 4I8), ilanex (32, i16, 13_32, 1I8, 5I8), ilanex (32, i16, 14_32, 1I8, 6I8), ilanex (32, i16, 15_32, 1I8, 7I8),</div>
+<div class="line">    ilanex (32, i16, 16_32, 2I8, 0I8), ilanex (32, i16, 17_32, 2I8, 1I8), ilanex (32, i16, 18_32, 2I8, 2I8), ilanex (32, i16, 19_32, 2I8, 3I8), ilanex (32, i16, 20_32, 2I8, 4I8), ilanex (32, i16, 21_32, 2I8, 5I8),</div>
+<div class="line">    ilanex (32, i16, 22_32, 2I8, 6I8), ilanex (32, i16, 23_32, 2I8, 7I8), ilanex (32, i16, 24_32, 3I8, 0I8), ilanex (32, i16, 25_32, 3I8, 1I8), ilanex (32, i16, 26_32, 3I8, 2I8), ilanex (32, i16, 27_32, 3I8, 3I8),</div>
+<div class="line">    ilanex (32, i16, 28_32, 3I8, 4I8), ilanex (32, i16, 29_32, 3I8, 5I8), ilanex (32, i16, 30_32, 3I8, 6I8), ilanex (32, i16, 31_32, 3I8, 7I8), ilane0 (16, i32, 0_16), ilane (16, i32, 1_16, 1I8),</div>
+<div class="line">    ilane (16, i32, 2_16, 2I8), ilane (16, i32, 3_16, 3I8), ilanex (16, i32, 4_16, 1I8, 0I8), ilanex (16, i32, 5_16, 1I8, 1I8), ilanex (16, i32, 6_16, 1I8, 2I8), ilanex (16, i32, 7_16, 1I8, 3I8),</div>
+<div class="line">    ilanex (16, i32, 8_16, 2I8, 0I8), ilanex (16, i32, 9_16, 2I8, 1I8), ilanex (16, i32, 10_16, 2I8, 2I8), ilanex (16, i32, 11_16, 2I8, 3I8), ilanex (16, i32, 12_16, 3I8, 0I8), ilanex (16, i32, 13_16, 3I8, 1I8),</div>
+<div class="line">    ilanex (16, i32, 14_16, 3I8, 2I8), ilanex (16, i32, 15_16, 3I8, 3I8), ilane0 (8, i64, 0_8), ilane (8, i64, 1_8, 1I8), ilanex (8, i64, 2_8, 1I8, 0I8), ilanex (8, i64, 3_8, 1I8, 1I8),</div>
+<div class="line">    ilanex (8, i64, 4_8, 2I8, 0I8), ilanex (8, i64, 5_8, 2I8, 1I8), ilanex (8, i64, 6_8, 3I8, 0I8), ilanex (8, i64, 7_8, 3I8, 1I8));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md856"></a>
+Integer Predicates</h3>
+<p><span class="tt">vicmp</span> compares integer lanes with <span class="tt">pcmpeq</span> or <span class="tt">pcmpgt</span>, <span class="tt">viswap</span> with swapped operands, and <span class="tt">vinot</span> and <span class="tt">vinswap</span> complement these. An unsigned comparison compares flipped lanes (<span class="tt">viflip</span>, <span class="tt">vinflip</span>) or, for <span class="tt">ule</span> and <span class="tt">uge</span> where <span class="tt">pmaxu</span> and <span class="tt">pminu</span> exist, tests whether the maximum or minimum of <span class="tt">a</span> and <span class="tt">b</span> is <span class="tt">b</span> (<span class="tt">viminmax</span>). <span class="tt">viselect</span> blends integers with <span class="tt">vpblendvb</span>, <span class="tt">viselect_sse</span> bitwise, and <span class="tt">vpbits16</span> reads the bits of a predicate of words by packing it into bytes first.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam ivfits (n s: Nat): Bool = core.bit2.and 0 (isimd (n, s), core.ncmp.le (core.nat.mul (n, x86.lbits s), 256));</div>
+<div class="line">let IPInsn2 = {n s: Nat} → «2; «n; Idx s»» → mach.Pred (x86.lbits s) (x86.ivec (n, s));</div>
+<div class="line">rule vicmp   (n: Nat) (op: ICmp, insn: IPInsn2) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»): mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; insn (a, b);</div>
+<div class="line">rule viswap  (n: Nat) (op: ICmp, insn: IPInsn2) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»): mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; insn (b, a);</div>
+<div class="line">rule vinot   (n: Nat) (op: ICmp, insn: IPInsn2) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»): mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; x86.pnot (insn (a, b));</div>
+<div class="line">rule vinswap (n: Nat) (op: ICmp, insn: IPInsn2) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»): mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; x86.pnot (insn (b, a));</div>
+<div class="line">rule viflip  (n: Nat) (op: ICmp, swap: Bool) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»):</div>
+<div class="line">    mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; let (x, y) = ((a, b), (b, a))#swap; x86.pcmpgt (x86.vflip x, x86.vflip y);</div>
+<div class="line">rule vinflip (n: Nat) (op: ICmp, swap: Bool) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»):</div>
+<div class="line">    mach.pzip (x86.lbits s) (op @s) mask (a, b) when ivfits (n, s) =&gt; let (x, y) = ((a, b), (b, a))#swap; x86.pnot (x86.pcmpgt (x86.vflip x, x86.vflip y));</div>
+<div class="line">rule viminmax (n: Nat) (op: ICmp, insn: IInsn2) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»):</div>
+<div class="line">    mach.pzip (x86.lbits s) (op @s) mask (a, b) when core.bit2.and 0 (ext (n, s), ivfits (n, s)) =&gt; x86.pcmpeq (mach.view «n; Idx s» (insn (a, b)), b);</div>
+<div class="line">rule viselect (n: Nat) {s: Nat} (x y: «n; Idx s», p: mach.Pred (x86.lbits s) n):</div>
+<div class="line">    mach.pselect (p, x, y) when core.bit2.and 0 (ivfits (n, s), mach.has_vec 256) =&gt; x86.iblendv (x, y, p);</div>
+<div class="line">rule viselect_sse (n: Nat) {s: Nat} (x y: «n; Idx s», p: mach.Pred (x86.lbits s) n):</div>
+<div class="line">    mach.pselect (p, x, y) when ivfits (n, s) =&gt;</div>
+<div class="line">    let P = mach.Pred (x86.lbits s) n;</div>
+<div class="line">    mach.view «n; Idx s» (x86.por (x86.pand (p, mach.view P y), x86.pandn (p, mach.view P x)));</div>
+<div class="line">rule vpbits16  (p: mach.Pred 16 8):  mach.pbits p =&gt; x86.and (x86.movmsk (x86.packss (p, p)), 255I32);</div>
+<div class="line">rule vpbits16y (p: mach.Pred 16 16): mach.pbits p =&gt;</div>
+<div class="line">    x86.and (x86.movmsk (mach.view (mach.Pred 8 32) (x86.permpd (mach.view «4; math.F64» (x86.packss (p, p)), 216I8))), 65535I32);</div>
+<div class="line">lam vicmps (n: Nat) = (</div>
+<div class="line">    vicmp n (core.icmp.e,  x86.pcmpeq), vinot   n (core.icmp.ne,  x86.pcmpeq),</div>
+<div class="line">    vicmp n (core.icmp.sg, x86.pcmpgt), viswap  n (core.icmp.sl,  x86.pcmpgt),</div>
+<div class="line">    vinot n (core.icmp.sle, x86.pcmpgt), vinswap n (core.icmp.sge, x86.pcmpgt),</div>
+<div class="line">    viflip n (core.icmp.ug, ff), viflip n (core.icmp.ul, tt), vinflip n (core.icmp.ule, ff), vinflip n (core.icmp.uge, tt),</div>
+<div class="line">    viminmax n (core.icmp.ule, x86.vmaxu), viminmax n (core.icmp.uge, x86.vminu),</div>
+<div class="line">    viselect n, viselect_sse n);</div>
+<div class="line">anx let ipredicates = (</div>
+<div class="line">    vicmps 4, vicmps 8, vicmps 16, vicmps 32,</div>
+<div class="line">    vplogics (8, 16), vplogics (8, 32), vplogics (16, 8), vplogics (16, 16),</div>
+<div class="line">    vpbits (8, 16), vpbits (8, 32), vpbits16, vpbits16y,</div>
+<div class="line">    vpunbits (8, 16), vpunbits (8, 32), vpunbits (16, 8), vpunbits (16, 16));</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>With AVX-512, <span class="tt">kicmp</span> compares integer lanes into a mask under the <span class="tt">vpcmp</span> predicate <span class="tt">c</span>, signed or unsigned per <span class="tt">insn</span>, and <span class="tt">kiselect</span> blends by one.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let KIInsn = {n s: Nat} → [«n; Idx s», «n; Idx s», I8] → mach.Pred 1 (x86.ivec (n, s));</div>
+<div class="line">rule kicmp (n: Nat) (op: ICmp, insn: KIInsn, c: I8) {s: Nat} (mask: «n; Bool», a b: «n; Idx s»): mach.pzip 1 (op @s) mask (a, b) when isimd (n, s) =&gt; insn (a, b, c);</div>
+<div class="line">rule kiselect (n: Nat) {s: Nat} (x y: «n; Idx s», p: K n): mach.pselect (p, x, y) when isimd (n, s) =&gt; x86.iblendm (x, y, p);</div>
+<div class="line">lam kicmps (n: Nat) = (</div>
+<div class="line">    kicmp n (core.icmp.e,  x86.kicmp,  0I8), kicmp n (core.icmp.ne,  x86.kicmp,  4I8),</div>
+<div class="line">    kicmp n (core.icmp.sl, x86.kicmp,  1I8), kicmp n (core.icmp.sle, x86.kicmp,  2I8),</div>
+<div class="line">    kicmp n (core.icmp.sg, x86.kicmp,  6I8), kicmp n (core.icmp.sge, x86.kicmp,  5I8),</div>
+<div class="line">    kicmp n (core.icmp.ul, x86.kicmpu, 1I8), kicmp n (core.icmp.ule, x86.kicmpu, 2I8),</div>
+<div class="line">    kicmp n (core.icmp.ug, x86.kicmpu, 6I8), kicmp n (core.icmp.uge, x86.kicmpu, 5I8),</div>
+<div class="line">    kiselect n);</div>
+<div class="line">anx let imasks = (kicmps 4, kicmps 8, kicmps 16, kicmps 32, kicmps 64, kplogics 32, kplogics 64);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md857"></a>
 Conversions</h3>
 <p>The integer size is a family parameter, since neither side determines it. A float of the same format converts to itself, so <span class="tt">f2f</span> only has the two mixed pairs. <span class="tt">u2f</span> and <span class="tt">f2u</span> have only the <span class="tt">i32</span> form: not every <span class="tt">u64</span> is an exact <span class="tt">f64</span>; <span class="tt">u2f</span> reads its operand twice, so it folds no load.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule s2f (s: Nat) {pe: «2; Nat»} (x: Idx s):             math.conv.s2f pe x  =&gt; x86.i2f s pe x;</div>
@@ -457,22 +1032,22 @@ Conversions</h3>
 <div class="line">    s2f_rm i32, s2f_rm i64,</div>
 <div class="line">    f2s_rm i32, f2s_rm i64, f2u_rm i32,</div>
 <div class="line">    f2f_rm (math.f32, math.f64), f2f_rm (math.f64, math.f32));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md815"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md858"></a>
 Loads and Stores</h2>
 <p><span class="tt">mach.legalize</span> has turned every pointer into an <span class="tt">I64</span> and every <span class="tt">mem.load</span> and <span class="tt">mem.store</span> into a <span class="tt">mach.load</span> and <span class="tt">mach.store</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule load  {s: Nat} (m: mem.M 0, p: I64):          mach.load (Idx s) (m, p) =&gt; let (mm, v) = x86.load s (m, addr p); (mm, zx v);</div>
 <div class="line">rule store (s: Nat, m: mem.M 0, p: I64, x: Idx s): mach.store (m, p, x)     =&gt; x86.store (m, addr p, reg_imm x);</div>
 <div class="line">rule sext_rm {s: Nat} {d: Nat} (m: mem.M 0, p: I64): let (mm, v) = mach.load (Idx s) (m, p); (mm, core.conv.s d v) when core.bit2.and 0 (widens (s, d), x86.is_gpr s) =&gt; x86.rm1 (x86.movsx s d) (m, addr p);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md816"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md859"></a>
 Memory Operands</h2>
 <p><span class="tt">op r, m</span> folds a load into the second operand; <span class="tt">op m, r</span> also stores to the address it loads from. Either takes only a size that <span class="tt">x86.load</span> takes.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule rm (c: Nat → Nat) (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx (c s)) {s: Nat} (k: Nat, a: Idx s, m: mem.M 0, p: I64): let (mm, v) = mach.load (Idx s) (m, p); (mm, op k (a, v))              when x86.is_gpr s =&gt; x86.rm insn (m, a, addr p);</div>
 <div class="line">rule mr (c: Nat → Nat) (op: Nat → {s: Nat} → «2; Idx s» → Idx s, insn: {s: Nat} → «2; Idx s» → Idx (c s)) {s: Nat} (k: Nat, b: Idx s, m: mem.M 0, p: I64): let (mm, v) = mach.load (Idx s) (m, p); mach.store (mm, p, op k (v, b)) when x86.is_gpr s =&gt; x86.mr (insn @ s) (m, addr p, reg_imm b);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md817"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md860"></a>
 Addresses</h2>
-<p>A product with 2, 4, or 8, or a left shift by 1, 2, or 3, is an index with its scale; an address takes any index as one, scaled by 1 if need be. Of two matches that cost the same, isel keeps the first, so larger patterns come first. The <span class="tt">core.wrap.add</span> normalizer pulls a literal out of a nested sum, so a displacement sits outermost.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule scale (op: Nat → {s: Nat} → «2; Idx s» → Idx s, k: I64, sc: I2) (n: Nat, i: I64): op n (i, k) =&gt; (i, sc);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md818"></a>
+<p>A product with 2, 4, or 8 is an index with its scale; an address takes any index as one, scaled by 1 if need be. Of two matches that cost the same, isel keeps the first, so larger patterns come first. The <span class="tt">core.wrap.add</span> normalizer pulls a literal out of a nested sum, so a displacement sits outermost.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule scale (k: I64, sc: I2) (n: Nat, i: I64): core.wrap.mul n (i, k) =&gt; (i, sc);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md861"></a>
 Non-Terminals</h2>
 <p>A rule whose lhs is all of its meta variables converts between non-terminals; isel chains them. <span class="tt">x86.absolute</span> and <span class="tt">x86.lea</span> normalize away what a literal makes trivial. A literal converts by <span class="tt">mach.lit</span>: into an absolute address for free, else into a register first; the builder of <span class="tt">mov</span> takes any size. A register becomes Zx by <span class="tt">zero</span>, and Zx a register for free; a load and <span class="tt">mov</span> yield Zx, as <span class="tt">x86.emit</span> zero-extends them.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule base (x: I64): x                 =&gt; mach.addr (0I64, x);</div>
@@ -485,7 +1060,7 @@ Non-Terminals</h2>
 <div class="line">rule unscale (s: [I64, I2]): s =&gt; x86.lea (mach.index (mach.addr (0I64, 0I64)) s);</div>
 <div class="line">rule zero (s: Nat) (x: Idx s): x =&gt; zx (x86.zero x);</div>
 <div class="line">rule unzx (s: Nat) (x: Idx s): zx x =&gt; x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md819"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md862"></a>
 Instances</h1>
 <p>The values of a family's <span class="tt">{pe: «2; Nat»}</span>; the <span class="tt">mach.fpe</span>s in its rule's type keep those x86 supports.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let formats = (math.f16, math.f32, math.f64, math.bf16, math.nvtf32, math.amdfp24, math.pxr24);</div>
@@ -495,7 +1070,7 @@ Instances</h1>
 <div class="line">    icmp2 (core.icmp.e,  x86.cc.e), icmp2 (core.icmp.ne,  x86.cc.ne), icmp2 (core.icmp.ul, x86.cc.b), icmp2 (core.icmp.ule, x86.cc.be),</div>
 <div class="line">    icmp2 (core.icmp.ug, x86.cc.a), icmp2 (core.icmp.uge, x86.cc.ae), icmp2 (core.icmp.sl, x86.cc.l), icmp2 (core.icmp.sle, x86.cc.le),</div>
 <div class="line">    icmp2 (core.icmp.sg, x86.cc.g), icmp2 (core.icmp.sge, x86.cc.ge));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">imul</span> has no 8-bit form, so <span class="tt">mul8</span> widens to <span class="tt">i32</span>; the logical instructions also take <span class="tt">Bool</span>. x86 has no negated logical instructions, so <span class="tt">nand</span>, <span class="tt">nor</span>, and <span class="tt">nxor</span> complement with an <span class="tt">xor</span>.</p>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">imul</span> has no 8-bit form, so <span class="tt">mul8</span> widens to <span class="tt">i32</span>; the logical instructions also take <span class="tt">Bool</span>. A complement is an <span class="tt">xor</span> with all ones.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let arithmetic = (</div>
 <div class="line">    alu x86.gpr   (core.wrap.add, x86.add)  reg_imm,</div>
 <div class="line">    alu x86.gpr   (core.wrap.add, x86.add3) reg_imm,</div>
@@ -505,9 +1080,7 @@ Instances</h1>
 <div class="line">    alu x86.logic (core.bit2.and, x86.and)  reg_imm,</div>
 <div class="line">    alu x86.logic (core.bit2.or,  x86.or)   reg_imm,</div>
 <div class="line">    alu x86.logic (core.bit2.xor, x86.xor)  reg_imm,</div>
-<div class="line">    neg (core.bit2.nand, x86.and) reg_imm,</div>
-<div class="line">    neg (core.bit2.nor,  x86.or)  reg_imm,</div>
-<div class="line">    neg (core.bit2.nxor, x86.xor) reg_imm,</div>
+<div class="line">    not,</div>
 <div class="line">    alu x86.gpr   (core.wrap.mul, x86.shl)  log2,</div>
 <div class="line">    alu x86.gpr   (core.wrap.shl, x86.shl)  reg_sh,</div>
 <div class="line">    shift (core.shr.l, x86.shr) reg_sh,</div>
@@ -526,8 +1099,7 @@ Instances</h1>
 <div class="line">    rem8, rem16, rem32, rem64);</div>
 <div class="line">anx let nonterminals = (base, abs, mov, fmov math.f32, fmov math.f64, lea ff, lea tt, scale1, unscale, movz, zero i8, unzx i8);</div>
 <div class="line">anx let addresses = (</div>
-<div class="line">    scale (core.wrap.mul, 2I64, mach.scale_2), scale (core.wrap.mul, 4I64, mach.scale_4), scale (core.wrap.mul, 8I64, mach.scale_8),</div>
-<div class="line">    scale (core.wrap.shl, 1I64, mach.scale_2), scale (core.wrap.shl, 2I64, mach.scale_4), scale (core.wrap.shl, 3I64, mach.scale_8),</div>
+<div class="line">    scale (2I64, mach.scale_2), scale (4I64, mach.scale_4), scale (8I64, mach.scale_8),</div>
 <div class="line">    index_disp, base_index, disp, index);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">imul</span> has no <span class="tt">op m, r</span> form.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let mem_ops = (</div>
@@ -542,9 +1114,9 @@ Instances</h1>
 <div class="line">    mr x86.logic (core.bit2.and, x86.and ),</div>
 <div class="line">    mr x86.logic (core.bit2.or,  x86.or  ),</div>
 <div class="line">    mr x86.logic (core.bit2.xor, x86.xor ));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md820"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md863"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md821"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md864"></a>
 gen</h2>
 <p>Writes the closed rules of this plugin as C++ matchers and builders (<a class="el" href="namespacemim_1_1plug_1_1x86_1_1rules.html">mim::plug::x86::rules</a>) to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86_isel:o=&lt;file&gt;</span>, or to stdout.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm gen: compile.Phase;</div>
