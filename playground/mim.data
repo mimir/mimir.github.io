@@ -1134,12 +1134,6 @@ axm null: Phase;
 ///
 axm ret_wrap: Phase;
 ///
-/// ### scalarize
-///
-/// Flattens function signatures (mim::Scalarize).
-///
-axm scalarize: Phase;
-///
 /// ### sccp
 ///
 /// Sparse Conditional Constant Propagation; propagates arbitrary expressions, not just constants (mim::SCCP).
@@ -1334,6 +1328,19 @@ axm shr.(a, l): {s: Nat} → «2; Idx s» → Idx s, normalize_shr;
 axm wrap.(add, sub, mul, shl): [m: Nat] → {s: Nat} → «2; Idx s» → Idx s, normalize_wrap;
 
 anx lam minus (m: Nat) {s: Nat} (a: Idx s): Idx s = wrap.sub m (idx 0 s 0, a);
+///
+/// ### sat
+///
+/// Saturating integer operations: like `core.wrap`, but an overflowing result clamps to the bounds of the signed range if `signed`, else of the unsigned range, like `paddsb` and `paddusb`.
+///
+axm sat.(add, sub, mul, shl): [signed: Bool] → {s: Nat} → «2; Idx s» → Idx s, normalize_sat;
+///
+/// `sign.s` and `sign.u` spell `signed`, as in `core.sat.add core.sign.s (a, b)`.
+///
+pub mod sign
+    anx let s = tt;
+    anx let u = ff;
+end
 ///
 /// ### div
 ///
@@ -2533,6 +2540,12 @@ axm heap2stack: compile.Phase;
 ///
 axm seo: compile.Phase;
 ///
+/// ### scalarize
+///
+/// Flattens function signatures (see mim::plug::mem::phase::Scalarize); an external or bodyless `Cn` with a memory token is a C function and keeps its aggregates.
+///
+axm scalarize: compile.Phase;
+///
 /// ### sink_args
 ///
 /// Lets every dispatch pass nothing but memory: each target becomes a wrapper that takes the memory and jumps to it with the other arguments (see mim::plug::mem::phase::SinkArgs).
@@ -2597,7 +2610,7 @@ extern lam _default_compile (): compile.Phase =
     let optimize =
         // fixed-point iteration off by default; enable with `-X compile:aggr`
         compile.phases (compile.aggr ff) (
-            compile.scalarize,
+            mem.scalarize,
             compile.phases tt (
                 compile.beta_red,
                 compile.eta_conv,
@@ -2644,7 +2657,7 @@ extern lam _default_compile (): compile.Phase =
         // clos conv
         let clos_opt_phases =
             compile.phases ff (
-                compile.scalarize,
+                mem.scalarize,
                 compile.named "clos.branch_clos",
                 mem.seo,
             );
@@ -2692,6 +2705,7 @@ extern lam _default_compile (): compile.Phase =
                 mem.add_mem,
                 core.legalize_dyn_idx,
                 compile.named "mach.legalize",
+                compile.named "mach.abi",
                 compile.named "x86.isel",
                 compile.named "mach.schedule",
                 compile.named "mach.close",
@@ -2709,6 +2723,7 @@ extern lam _default_compile (): compile.Phase =
                 mem.add_mem,
                 core.legalize_dyn_idx,
                 compile.named "mach.legalize",
+                compile.named "mach.abi",
                 compile.named "arm.isel",
                 compile.named "mach.schedule",
                 compile.named "mach.close",
@@ -4841,7 +4856,25 @@ end
 /// [Combines](https://en.wikipedia.org/wiki/Zipping_(computer_science)) multiple vectors element-wise using the provided function.
 /// Given `ni` vectors of length `n`, and a function `f` that takes one element from each vector, `vec.zip` produces a new vector of length `n` where each element is the result of applying `f`.
 ///
-axm zip: {ni n: Nat} → {Is: «ni; *», R: *} → [f: «i: ni; Is#i» → R] → [«i: ni; «n; Is#i»»] → «n; R», normalize_zip;
+/// `vec.mzip f mask vs` is the same in the lanes where `mask` holds; the other lanes are undefined, so a backend may compute them anyway, as `f` is pure.
+/// `vec.zip f vs` is `vec.mzip f ‹n; tt› vs`.
+///
+axm mzip: {ni n: Nat} → {Is: «ni; *», R: *} → [f: «i: ni; Is#i» → R] → [mask: «n; Bool»] → [«i: ni; «n; Is#i»»] → «n; R», normalize_zip;
+anx lam zip {ni n: Nat} {Is: «ni; *», R: *} (f: «i: ni; Is#i» → R) (vs: «i: ni; «n; Is#i»»): «n; R» = mzip f ‹n; tt› vs;
+///
+/// ### select
+///
+/// `vec.select (c, x, y)` is `(x#i, y#i)#(c#i)` in each lane `i`, i.e. `y` where `c` holds.
+///
+axm select: {n: Nat} → {T: *} → [«n; Bool», «n; T», «n; T»] → «n; T», normalize_select;
+///
+/// ### bits / unbits
+///
+/// `vec.bits s v` packs the lanes of `v` into an `Idx s`, lane `i` as bit `i`, modulo `s`.
+/// `vec.unbits n x` is the `n` lanes of the bits of `x`.
+///
+axm bits: [s: Nat] → {n: Nat} → «n; Bool» → Idx s, normalize_bits;
+axm unbits: [n: Nat] → {s: Nat} → Idx s → «n; Bool», normalize_unbits;
 ///
 /// ## Scanning
 ///
