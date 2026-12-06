@@ -1,6 +1,5 @@
 var NAVTREEINDEX38 =
 {
-"namespacemim_1_1plug_1_1nvptx.html#structmim_1_1plug_1_1nvptx_1_1DeviceEmitFlags":[6,0,3,1,2,16,0,0,0],
 "namespacemim_1_1plug_1_1opt.html":[3,0,4,2,17],
 "namespacemim_1_1plug_1_1opt.html#a0987aaf63a0209e71b7fcea95c848951":[3,0,4,2,17,0],
 "namespacemim_1_1plug_1_1option.html":[3,0,4,2,18],
@@ -249,5 +248,6 @@ var NAVTREEINDEX38 =
 "namespacemim_1_1plug_1_1tensor_1_1phase.html#structmim_1_1plug_1_1tensor_1_1phase_1_1Split":[6,0,3,1,2,22,0,5,0],
 "namespacemim_1_1plug_1_1tuple.html":[3,0,4,2,23],
 "namespacemim_1_1plug_1_1tuple.html#a034be40374e498d6c49083374cbd9738":[3,0,4,2,23,2],
-"namespacemim_1_1plug_1_1tuple.html#a057b9daeb00650d256f3f1c018901e5f":[3,0,4,2,23,3]
+"namespacemim_1_1plug_1_1tuple.html#a057b9daeb00650d256f3f1c018901e5f":[3,0,4,2,23,3],
+"namespacemim_1_1plug_1_1tuple.html#a0d35f6f6fa6c41576ef37a9f1db552c3":[3,0,4,2,23,1]
 };

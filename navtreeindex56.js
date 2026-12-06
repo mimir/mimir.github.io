@@ -1,6 +1,5 @@
 var NAVTREEINDEX56 =
 {
-"structmim_1_1plug_1_1mach_1_1Reg.html#af86ca6cd9fee20110c4d4b2b2e8573ae":[5,0,1,2,11,29,1],
 "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html":[3,0,4,2,13,0,6],
 "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html":[5,0,1,2,11,0,6],
 "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html#a04aa0a0c74946e33621035ba64417d84":[3,0,4,2,13,0,6,1],

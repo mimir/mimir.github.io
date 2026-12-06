@@ -1,6 +1,5 @@
 var NAVTREEINDEX52 =
 {
-"namespacemim_1_1plug_1_1x86__isel.html#a683f010e92d3f6f1fb37a6d2cd8fc609":[3,0,4,2,26,145],
 "namespacemim_1_1plug_1_1x86__isel.html#a68d0a91563fc2b2bb6a388b7bb7406b5":[3,0,4,2,26,163],
 "namespacemim_1_1plug_1_1x86__isel.html#a6ae27dad3a41687ad6ab6ea9bd1fa22f":[3,0,4,2,26,39],
 "namespacemim_1_1plug_1_1x86__isel.html#a6bd46f84906017056a2de2dc41e47eb7":[3,0,4,2,26,37],
@@ -249,5 +248,6 @@ var NAVTREEINDEX52 =
 "plug_2arm_2target_8h.html":[6,0,3,1,2,1,2],
 "plug_2arm_2target_8h_source.html":[6,0,3,1,2,1,2],
 "plug_2mach_2emit_8cpp.html":[6,0,4,1,3,13,4],
-"plug_2mach_2emit_8cpp_source.html":[6,0,4,1,3,13,4]
+"plug_2mach_2emit_8cpp_source.html":[6,0,4,1,3,13,4],
+"plug_2mach_2phase_8h.html":[6,0,3,1,2,13,15]
 };
