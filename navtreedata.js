@@ -63,9 +63,11 @@ var NAVTREE =
       [ "tuple", "tuple.html", null ],
       [ "vec", "vec.html", null ],
       [ "arm", "arm.html", null ],
-      [ "arm_isel", "arm_isel.html", null ],
       [ "mach", "mach.html", null ],
-      [ "x86", "x86.html", null ],
+      [ "x86", "x86.html", null ]
+    ] ],
+    [ "🔨 Bootstrap Plugins", "usergroup2.html", [
+      [ "arm_isel", "arm_isel.html", null ],
       [ "x86_isel", "x86_isel.html", null ]
     ] ],
     [ "📦 Namespaces", "namespaces.html", [

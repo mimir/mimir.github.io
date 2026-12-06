@@ -366,6 +366,17 @@ Create a New In-Tree Plugin</h1>
 <li><span class="tt">include/mim/plug/&lt;plugin&gt;/&lt;plugin&gt;.h</span></li>
 <li><span class="tt">lit/&lt;plugin&gt;/const.<a class="el" href="namespacemim.html">mim</a></span></li>
 </ul>
+<h1 class="doxsection"><a class="anchor" id="bootstrap_plugins"></a>
+Build-Only Plugins</h1>
+<p>A plugin that only the build loads passes <span class="tt">BOOTSTRAP</span> to <a class="el" href="add_mim_plugin_cmake.html" title="add_mim_plugin"><span class="tt">add_mim_plugin</span></a>:</p>
+<div class="fragment"><div class="line">add_mim_plugin(x86_isel</div>
+<div class="line">    BOOTSTRAP</div>
+<div class="line">    SOURCES</div>
+<div class="line">        x86_isel.cpp</div>
+<div class="line">        gen.cpp</div>
+<div class="line">        normalizers.cpp</div>
+<div class="line">)</div>
+</div><!-- fragment --><p>Such a plugin is built and documented like any other, but it is not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; its documentation appears under <em>Bootstrap Plugins</em> rather than <em>Plugins</em>. The instruction-selection rules of the native backends are build-only plugins: they generate the tables that <span class="tt">x86</span> and <span class="tt">arm</span> compile in, and the compiler itself never loads them.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 Create a Third-Party Plugin</h1>
 <p>To create a self-contained third-party plugin repository in <span class="tt">extra/</span>, use:</p>

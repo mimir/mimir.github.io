@@ -39,7 +39,7 @@ var searchData=
   ['plugin_20environment_20variables_36',['Plugin Environment Variables',['../cli.html#envs',1,'']]],
   ['plugin_20registry_37',['Plugin Registry',['../plugins.html#autotoc_md137',1,'']]],
   ['plugin_20story_20is_20worse_20not_20better_38',['The plugin story is worse, not better',['../md_docs_2why-cpp.html#autotoc_md184',1,'']]],
-  ['plugins_39',['Plugins',['../index.html#autotoc_md153',1,'🧩 Plugins'],['../python.html#pyplugins',1,'Loading Plugins'],['../plugins.html',1,'Plugins'],['../cli.html#autotoc_md22',1,'Plugins'],['../mimir.html#mimir_plugins',1,'Plugins']]],
+  ['plugins_39',['Plugins',['../index.html#autotoc_md153',1,'🧩 Plugins'],['../plugins.html#bootstrap_plugins',1,'Build-Only Plugins'],['../python.html#pyplugins',1,'Loading Plugins'],['../plugins.html',1,'Plugins'],['../cli.html#autotoc_md22',1,'Plugins'],['../mimir.html#mimir_plugins',1,'Plugins']]],
   ['pmap_20pselect_40',['pzip / pmap / pselect',['../mach.html#autotoc_md483',1,'']]],
   ['pnarrow_41',['punbits / pwiden / pnarrow',['../mach.html#autotoc_md482',1,'']]],
   ['point_42',['Point',['../arm_isel.html#autotoc_md277',1,'Floating Point'],['../x86_isel.html#autotoc_md849',1,'Floating Point']]],

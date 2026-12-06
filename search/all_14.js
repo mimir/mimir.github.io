@@ -117,7 +117,7 @@ var searchData=
   ['plugin_5ft_114',['plugin_t',['../namespacemim.html#a845655ef27efdc92d4c196110448cd20',1,'mim']]],
   ['pluginarg_115',['PluginArg',['../namespacemim.html#structmim_1_1PluginArg',1,'mim']]],
   ['pluginenv_116',['PluginEnv',['../namespacemim.html#structmim_1_1PluginEnv',1,'mim']]],
-  ['plugins_117',['Plugins',['../index.html#autotoc_md153',1,'🧩 Plugins'],['../python.html#pyplugins',1,'Loading Plugins'],['../plugins.html',1,'Plugins'],['../cli.html#autotoc_md22',1,'Plugins'],['../mimir.html#mimir_plugins',1,'Plugins']]],
+  ['plugins_117',['Plugins',['../index.html#autotoc_md153',1,'🧩 Plugins'],['../plugins.html#bootstrap_plugins',1,'Build-Only Plugins'],['../python.html#pyplugins',1,'Loading Plugins'],['../plugins.html',1,'Plugins'],['../cli.html#autotoc_md22',1,'Plugins'],['../mimir.html#mimir_plugins',1,'Plugins']]],
   ['plugins_118',['plugins',['../namespacemim.html#ac13cd2b0186feb9ee29356b96aaf1b38',1,'mim::Manifest']]],
   ['plugins_2emd_119',['plugins.md',['../plugins_8md.html',1,'']]],
   ['pluginsym_120',['PluginSym',['../namespacemim.html#structmim_1_1PluginSym',1,'mim']]],

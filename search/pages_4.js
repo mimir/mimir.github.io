@@ -46,9 +46,10 @@ var searchData=
   ['buffer_20plugin_43',['The buffer Plugin',['../buffer.html',1,'']]],
   ['bufptr_44',['BufPtr',['../clos.html#autotoc_md351',1,'']]],
   ['build_45',['Configure and build',['../playground.html#autotoc_md128',1,'']]],
-  ['build_20options_46',['Build Options',['../coding.html#autotoc_md23',1,'']]],
-  ['building_47',['Building',['../playground.html#autotoc_md125',1,'']]],
-  ['builds_48',['Standalone Third-Party Builds',['../plugins.html#autotoc_md141',1,'']]],
-  ['built_20ins_49',['Downcasts for Built-ins',['../dev.html#cast_builtin',1,'']]],
-  ['builtin_20types_50',['Builtin Types',['../langref.html#autotoc_md78',1,'Kinds and Builtin Types'],['../tutorial.html#autotoc_md189',1,'Kinds and Builtin Types']]]
+  ['build_20only_20plugins_46',['Build-Only Plugins',['../plugins.html#bootstrap_plugins',1,'']]],
+  ['build_20options_47',['Build Options',['../coding.html#autotoc_md23',1,'']]],
+  ['building_48',['Building',['../playground.html#autotoc_md125',1,'']]],
+  ['builds_49',['Standalone Third-Party Builds',['../plugins.html#autotoc_md141',1,'']]],
+  ['built_20ins_50',['Downcasts for Built-ins',['../dev.html#cast_builtin',1,'']]],
+  ['builtin_20types_51',['Builtin Types',['../langref.html#autotoc_md78',1,'Kinds and Builtin Types'],['../tutorial.html#autotoc_md189',1,'Kinds and Builtin Types']]]
 ];

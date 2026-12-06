@@ -208,7 +208,7 @@ Usage</h1>
 <td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:isel-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The instruction-selection PBQP as Graphviz DOT.  </td></tr>
 </table>
 <p>The full lists are generated from the plugins: <a class="el" href="cli.html#xarg_x86" title="@ref x86 &quot;x86&quot;"><span class="tt">-X x86:&lt;arg&gt;</span></a> and <a class="el" href="cli.html#xarg_arm" title="@ref arm &quot;arm&quot;"><span class="tt">-X arm:&lt;arg&gt;</span></a>.</p>
-<p>The backends exist only if the build can run the <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> it builds (<span class="tt">MIM_NATIVE_BACKENDS</span>), because generating the rule tables needs it; static builds (<span class="tt">MIM_STATIC_PLUGINS</span>) and cross builds (<span class="tt">MIM_NATIVE_MIM</span>) have none.</p>
+<p>The backends exist whenever the build has a <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> that can generate the rule tables (<span class="tt">MIM_NATIVE_BACKENDS</span>): its own, or a native one given by <span class="tt">MIM_NATIVE_MIM</span>. A native static build runs a dedicated <span class="tt">mim_aux</span> executable that links the build-only isel plugins without the backends they generate rules for; a cross build uses <span class="tt">MIM_NATIVE_MIM</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
 Example</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
@@ -315,7 +315,7 @@ Instruction Tables</h1>
 <p><span class="tt">arm</span>/<span class="tt">arm_isel</span>/<span class="tt">AArch64.td</span> work the same way.</p>
 <h2 class="doxsection"><a class="anchor" id="backend_isel_plugin"></a>
 The Isel Plugin</h2>
-<p><span class="tt">x86_isel.mim</span> and <span class="tt">arm_isel.mim</span> are plugins of their own that only the build loads; the compiler never does, so they can import <span class="tt">x86</span> without loading its library, which is built from their output. Each is organized in the same sections:</p>
+<p><span class="tt">x86_isel.mim</span> and <span class="tt">arm_isel.mim</span> are plugins of their own that only the build loads; the compiler never does, so they can import <span class="tt">x86</span> without loading its library, which is built from their output. They are declared <span class="tt">BOOTSTRAP</span>, so they are documented but neither installed nor linked into a static <span class="tt"><a class="el" href="namespacemim.html">mim</a></span>. Each is organized in the same sections:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Section  </th><th class="markdownTableHeadNone">Contents  </th></tr>

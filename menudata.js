@@ -61,9 +61,10 @@ var menudata={children:[
 {text:"tuple",url:"tuple.html"},
 {text:"vec",url:"vec.html"},
 {text:"arm",url:"arm.html"},
-{text:"arm_isel",url:"arm_isel.html"},
 {text:"mach",url:"mach.html"},
-{text:"x86",url:"x86.html"},
+{text:"x86",url:"x86.html"}]},
+{text:"🔨 Bootstrap Plugins",url:"usergroup2.html",children:[
+{text:"arm_isel",url:"arm_isel.html"},
 {text:"x86_isel",url:"x86_isel.html"}]},
 {text:"📦 Namespaces",url:"namespaces.html",children:[
 {text:"Namespace List",url:"namespaces.html"},
