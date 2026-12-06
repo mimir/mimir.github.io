@@ -424,17 +424,11 @@ follow_types = false</td>
 <td class="fielddoc">
 Follow <a class="el" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c" title="Yields the &quot;raw&quot; type of this Def (maybe nullptr).">Def::type()</a> dependencies. </td></tr>
 <tr><td class="fieldtype">
-<a id="a3fc8356942a5cd09c359640a23897867" name="a3fc8356942a5cd09c359640a23897867"></a>bool</td>
-<td class="fieldname">
-inline_consts = false</td>
-<td class="fielddoc">
-Wire up literals, axioms, etc. with normal edges instead of detaching them. </td></tr>
-<tr><td class="fieldtype">
 <a id="acaa35768c4b7133803c062227060c512" name="acaa35768c4b7133803c062227060c512"></a>bool</td>
 <td class="fieldname">
 lean_labels = false</td>
 <td class="fielddoc">
-Label a node <span class="tt">&lt;node_name&gt; &lt;unique_name&gt;</span> instead of the HTML table. <p>This drops the per-op ports, so its edges dock at the node itself. </p>
+Label a node <span class="tt">&lt;node_name&gt; &lt;unique_name&gt;</span> instead of the HTML table. <p>This drops the per-op cells, so its edges dock at the node and leaves become nodes. </p>
 </td></tr>
 <tr><td class="fieldtype">
 <a id="a472ea1eba4d59fb1743c2087de458c1b" name="a472ea1eba4d59fb1743c2087de458c1b"></a><a class="el" href="namespace_3globalScope_4.html#classint">int</a></td>
@@ -442,6 +436,12 @@ Label a node <span class="tt">&lt;node_name&gt; &lt;unique_name&gt;</span> inste
 max = std::numeric_limits&lt;<a class="el" href="namespace_3globalScope_4.html#classint">int</a>&gt;::max()</td>
 <td class="fielddoc">
 Maximum recursion depth. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8eea1dd922a18f96350a0b90d57693d9" name="a8eea1dd922a18f96350a0b90d57693d9"></a>bool</td>
+<td class="fieldname">
+no_nest = false</td>
+<td class="fielddoc">
+Don't group the nodes into nested clusters by their <a class="el" href="classmim_1_1Nest.html#af2faece0446f04a1cb881ab0894aca88a1dec90af1a623cee26f9b2a40d9f648b">Nest::Place::Early</a> placement. </td></tr>
 <tr><td class="fieldtype">
 <a id="a64c933b41d9c8162537d22966b3ad303" name="a64c933b41d9c8162537d22966b3ad303"></a>bool</td>
 <td class="fieldname">
@@ -453,7 +453,7 @@ Omit the per-node tooltip; it is by far the bulkiest part of the output. </td></
 <td class="fieldname">
 show_hidden = false</td>
 <td class="fielddoc">
-Render otherwise-transparent detached edges (Var→binder back-edges, shared literals/axioms, type edges) with a visible color. </td></tr>
+Render otherwise-transparent detached edges (Var→binder back-edges, type edges, and with lean_labels shared leaves) with a visible color. </td></tr>
 </table>
 
 </div>
