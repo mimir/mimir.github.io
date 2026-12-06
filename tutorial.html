@@ -452,6 +452,15 @@ LLVM</h1>
 <div class="line">mim myprogram.mim -p ll -X ll:o=myoutput.ll      # shortcut</div>
 <div class="line">mim myprogram.mim -p ll -X ll:o=-</div>
 </div><!-- fragment --><p>Every plugin declares its own <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a></span> arguments; see <a class="el" href="cli.html#clipluginargs" title="Arguments">Plugin Arguments</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md202"></a>
+Native x86-64 and AArch64</h1>
+<p>Besides LLVM, MimIR has two native backends that emit GNU assembler text directly: <a class="el" href="x86.html" title="The x86 Plugin"><span class="tt">x86</span></a> for x86-64 and <a class="el" href="arm.html" title="The ARM Plugin"><span class="tt">arm</span></a> for AArch64. Load one of them and name the output file:</p>
+<div class="fragment"><div class="line">mim myprogram.mim -p x86 -X x86:o=myprogram.s</div>
+<div class="line">clang myprogram.s -o myprogram</div>
+<div class="line">mim myprogram.mim -p arm -X arm:o=myprogram.s</div>
+<div class="line">clang myprogram.s -o myprogram</div>
+</div><!-- fragment --><p>As with <span class="tt">ll</span>, <span class="tt">-p</span> loads the backend and appends its phases to the pipeline. Without <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:o=</span>, the assembly goes to <span class="tt">&lt;world&gt;.s</span>, and <span class="tt">-</span> is stdout. The AArch64 assembly needs at least an AArch64 <span class="tt">as</span> (or a cross <span class="tt">clang</span>), and running it needs an AArch64 machine or an emulator such as <span class="tt">qemu-aarch64</span>. Loading <span class="tt">x86</span> together with <span class="tt">arm</span> is an error, since both register the same target-independent phases.</p>
+<p>Every backend has its own <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a></span> arguments; see <a class="el" href="cli.html#xarg_x86" title="@ref x86 &quot;x86&quot;"><span class="tt">-X x86:&lt;arg&gt;</span></a>, <a class="el" href="cli.html#xarg_arm" title="@ref arm &quot;arm&quot;"><span class="tt">-X arm:&lt;arg&gt;</span></a>, and <a class="el" href="backend.html" title="Native Backends">Native Backends</a>.</p>
 <div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
