@@ -158,6 +158,7 @@ var annotated_dup =
           [ "ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1ArgLoc_dup" ],
           [ "AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", "classmim_1_1plug_1_1mach_1_1AsmEmit" ],
           [ "Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
+          [ "BlockRewriter", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html", "classmim_1_1plug_1_1mach_1_1BlockRewriter" ],
           [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
@@ -168,7 +169,10 @@ var annotated_dup =
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
           [ "Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Facts_dup" ],
           [ "Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
+          [ "FunBase", "classmim_1_1plug_1_1mach_1_1FunBase.html", "classmim_1_1plug_1_1mach_1_1FunBase" ],
           [ "FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", "classmim_1_1plug_1_1mach_1_1FunPhase" ],
+          [ "Funs", "classmim_1_1plug_1_1mach_1_1Funs.html", "classmim_1_1plug_1_1mach_1_1Funs" ],
+          [ "FunWalk", "classmim_1_1plug_1_1mach_1_1FunWalk.html", "classmim_1_1plug_1_1mach_1_1FunWalk" ],
           [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
           [ "Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", "structmim_1_1plug_1_1mach_1_1Layout" ],
@@ -340,5 +344,6 @@ var annotated_dup =
       [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
       [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ]
     ] ],
-    [ "Named", "classNamed.html", "classNamed" ]
+    [ "Named", "classNamed.html", "classNamed" ],
+    [ "P", "classP.html", null ]
 ];

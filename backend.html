@@ -219,12 +219,9 @@ Example</h2>
 <div class="line">extern fun f(a b: I64): I64 = return ((a + b) * 3I64);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">-p x86</span> yields</p>
 <div class="fragment"><div class="line">f:</div>
-<div class="line">    pushq %rbp</div>
-<div class="line">    movq %rsp, %rbp</div>
 <div class="line">    movq %rdi, %rax</div>
 <div class="line">    addq %rsi, %rax</div>
-<div class="line">    imulq $3, %rax</div>
-<div class="line">    leave</div>
+<div class="line">    imulq $3, %rax, %rax</div>
 <div class="line">    ret</div>
 </div><!-- fragment --><p>and <span class="tt">-p arm</span></p>
 <div class="fragment"><div class="line">f:</div>
@@ -278,17 +275,17 @@ Pipeline</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">&lt;backend&gt;.isel</span>  </td><td class="markdownTableBodyNone"><span class="tt">RWPhase</span>  </td><td class="markdownTableBodyNone">Covers <span class="tt">core</span>/<span class="tt">mach</span>/<span class="tt">math</span> operations with machine instructions by PBQP.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">mach.schedule</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Places every instruction and threads it onto its block's <span class="tt">mem.M</span> chain.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mach.schedule</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Places every instruction and threads it onto its block's <span class="tt">mem.M</span> chain.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">mach.close</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Closes every join over the values it uses, so liveness is local to a tree of nested blocks.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mach.close</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Closes every join over the values it uses, so liveness is local to a tree of nested blocks.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">mach.regalloc</span>  </td><td class="markdownTableBodyNone">in place  </td><td class="markdownTableBodyNone">Per function, callees first: spills, splits live ranges, and assigns registers by PBQP.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">mach.regalloc</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Per function, callees first: spills, splits live ranges, and assigns registers by PBQP.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">mach.peephole</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Rewrites short instruction sequences where the target allows it, e.g. drops a <span class="tt">cmp</span> whose flags an earlier instruction already left (x86 only so far).  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">&lt;backend&gt;.emit</span>  </td><td class="markdownTableBodyNone">output  </td><td class="markdownTableBodyNone">Writes the assembly.  </td></tr>
 </table>
-<p>Only <span class="tt">core.legalize_dyn_idx</span>, <span class="tt">mach.legalize</span>, and isel change types; the later phases rewrite each function (see <a class="el" href="#backend_funs" title="Closed Blocks and Functions">Closed Blocks and Functions</a>) in place and create a new continuation only where a block's signature changes or a live range is split.</p>
+<p>Only <span class="tt">core.legalize_dyn_idx</span>, <span class="tt">mach.legalize</span>, and isel change types; the later phases build a new version of each function (see <a class="el" href="#backend_funs" title="Closed Blocks and Functions">Closed Blocks and Functions</a>) and then rebuild the whole World with it, without changing types.</p>
 <h1 class="doxsection"><a class="anchor" id="backend_insns"></a>
 Instructions as Axioms</h1>
 <p>A machine instruction is an axiom typed over plain integers and floats, e.g.</p>
@@ -505,7 +502,7 @@ Functions</h2>
 <p>The backend phases work per <em>function</em>: a closed <span class="tt">Cn</span> with a body, with or without a return continuation.</p>
 <ul>
 <li>A block that can still return refers to its function's return continuation, so it stays nested in its function; only a block that never returns, e.g. one that ends in <span class="tt">exit</span>, may be closed and thus a function of its own, like a <span class="tt">[[noreturn]]</span> function in C.</li>
-<li><span class="tt">mach::FunPhase</span> visits the functions bottom-up, each before the functions that call or jump to it, in reverse <a class="el" href="classmim_1_1Nest.html#a28861e992a39c7c6c4f168b78cb92c95" title="mim::Nest::pre_order"><span class="tt">Nest::pre_order</span></a>; <span class="tt">mach::AsmEmit</span> emits them in the same order.</li>
+<li><span class="tt">mach::FunPhase</span> visits the functions bottom-up, each before the functions that call or jump to it, in reverse <a class="el" href="classmim_1_1Nest.html#a28861e992a39c7c6c4f168b78cb92c95" title="mim::Nest::pre_order"><span class="tt">Nest::pre_order</span></a>; <span class="tt">mach::AsmEmit</span> emits them in the same order. Each visit builds a new version of the function in the old World, and the rewrite into the new World puts it in place of the function everywhere.</li>
 <li>A jump to another function or to a bodyless <span class="tt">Cn</span> passes its arguments like a call, drops the frame, and jumps to the symbol.</li>
 <li>A function that is neither external nor recursive and is only ever called or jumped to is <em>known</em>: it has no ABI but a convention of its own (<span class="tt">mach::Conv</span>). Its parameters arrive where it computes on them, in caller-saved registers, and a call of it clobbers only the registers it actually writes (interprocedural register allocation). Its callers, handled after it, pass its arguments in those registers and keep values across a call of it in any register outside its clobber set. The emitter reads the parameter registers back from the callee's <span class="tt">mach.in</span>s, so nothing but the IR crosses from register allocation to emission.</li>
 </ul>
@@ -541,7 +538,7 @@ Constraints</h2>
 Coloring</h2>
 <p>The last step builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
 <ul>
-<li>Each value is a node with one option per register; reserved registers (<span class="tt">rsp</span>, <span class="tt">rbp</span>, <span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span>) cost ∞, callee-saved ones a little.</li>
+<li>Each value is a node with one option per register; reserved registers (<span class="tt">rsp</span>, <span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span>) cost ∞, callee-saved ones a little.</li>
 <li>Interfering values get ∞ on the diagonal, a two-address result and its tied operand ∞ off it.</li>
 <li>Fixed operands and results are precolored, clobbers and values live across a call cost ∞ on the affected registers.</li>
 <li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register (a known function has none), a call argument and its callee's parameter register, a returned value and the result register.</li>
@@ -589,7 +586,7 @@ Emission</h1>
 <ul>
 <li><b>Blocks</b> are laid out by chasing each block's last jump, so a block falls through to its successor where possible.</li>
 <li><b>Jumps, calls, returns, and the entry are parallel copies</b>, which is where SSA destruction happens: spill slots first, then register moves in dependency order, breaking cycles with <span class="tt">xchg</span> (x86) or a scratch register (AArch64), then immediates. A call copies its arguments into the ABI registers or a known callee's parameter registers, and its return continuation's parameter out of the result register.</li>
-<li><b>The frame</b> holds the callee-saved registers in use, one slot per <span class="tt">mach.Spill</span> value, and the <span class="tt">mach.slot</span> areas, keeping the stack 16-byte aligned at calls.</li>
+<li><b>The frame</b> holds the callee-saved registers in use, the spill slots, and the <span class="tt">mach.slot</span> areas, keeping the stack 16-byte aligned at calls. Spilled values that do not interfere share slots, and a vector of 16, 32, or 64 bytes gets a slot aligned to its size. x86 addresses the frame from <span class="tt">rsp</span> without a frame pointer, keeps a leaf's slots in the red zone, and realigns <span class="tt">rsp</span> with <span class="tt">andq</span> for a wider slot. AArch64 builds the frame record of <span class="tt">x29</span> and <span class="tt">x30</span> only in a function that calls.</li>
 <li><b>Flags</b> are emitted where scheduling and spilling placed the comparison; see <a class="el" href="#backend_flags" title="Flags">Flags</a>.</li>
 <li><b>Float literals</b> come from a <span class="tt">.rodata</span> constant pool (x86) or an <span class="tt">fmov</span> immediate or a general-purpose register (AArch64).</li>
 </ul>
@@ -603,7 +600,7 @@ x86-64 and AArch64 Compared</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Assembly  </td><td class="markdownTableBodyNone">GAS, AT&amp;T syntax  </td><td class="markdownTableBodyNone">GAS  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Registers  </td><td class="markdownTableBodyNone">14 general-purpose (<span class="tt">rsp</span>, <span class="tt">rbp</span> reserved), 16 XMM, all caller-saved  </td><td class="markdownTableBodyNone">26 general-purpose (<span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span> reserved), <span class="tt">d0</span>–<span class="tt">d30</span> (<span class="tt">d31</span> reserved)  </td></tr>
+<td class="markdownTableBodyNone">Registers  </td><td class="markdownTableBodyNone">15 general-purpose (<span class="tt">rsp</span> reserved), 16 XMM, all caller-saved  </td><td class="markdownTableBodyNone">26 general-purpose (<span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span> reserved), <span class="tt">d0</span>–<span class="tt">d30</span> (<span class="tt">d31</span> reserved)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Operand form  </td><td class="markdownTableBodyNone">two-address, so the constraint step ties results  </td><td class="markdownTableBodyNone">three-address, so no constraints  </td></tr>
 <tr class="markdownTableRowOdd">

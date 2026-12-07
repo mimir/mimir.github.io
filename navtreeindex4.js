@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"classmim_1_1Driver.html#a9b37e4f106cdfda15ffc8a3d70b952b5":[3,0,4,20,6],
 "classmim_1_1Driver.html#a9b37e4f106cdfda15ffc8a3d70b952b5":[5,0,1,20,6],
 "classmim_1_1Driver.html#a9da4ca3384f62706a603bacad94e98e6":[3,0,4,20,32],
 "classmim_1_1Driver.html#a9da4ca3384f62706a603bacad94e98e6":[5,0,1,20,32],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "classmim_1_1LMax.html#a55417ee77252c1e3b680bcef9da4ebb8":[5,0,1,38,2],
 "classmim_1_1LMax.html#a7b4bcdf992c21ae83363f25df05b1d25":[3,0,4,38,0],
 "classmim_1_1LMax.html#a7b4bcdf992c21ae83363f25df05b1d25":[5,0,1,38,0],
-"classmim_1_1LMax.html#ab36c614baa7f61939710db28da06e038":[3,0,4,38,1],
-"classmim_1_1LMax.html#ab36c614baa7f61939710db28da06e038":[5,0,1,38,1]
+"classmim_1_1LMax.html#ab36c614baa7f61939710db28da06e038":[3,0,4,38,1]
 };

@@ -201,7 +201,7 @@ Options</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-p, --plugin &lt;plugin&gt;</span>  </td><td class="markdownTableBodyNone">Dynamically loads a plugin; <span class="tt">foo/bar</span> finds <span class="tt">libmim_bar</span> in each search path's <span class="tt">foo</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">-P, --plugin-path &lt;path&gt;</span>  </td><td class="markdownTableBodyNone">Path to search for plugins; also searched for imports.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="classP.html">P</a>, --plugin-path &lt;path&gt;</span>  </td><td class="markdownTableBodyNone">Path to search for plugins; also searched for imports.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-I, --import-path &lt;path&gt;</span>  </td><td class="markdownTableBodyNone">Path to search for imports.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -337,7 +337,7 @@ Environment Variables</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Variable  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">MIM_PLUGIN_PATH</span>  </td><td class="markdownTableBodyNone">Colon-separated list of plugin search paths; adds to the <span class="tt">plugin-path</span>s of the <span class="tt">--config</span> file; <span class="tt">-P</span> paths are searched first.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">MIM_PLUGIN_PATH</span>  </td><td class="markdownTableBodyNone">Colon-separated list of plugin search paths; adds to the <span class="tt">plugin-path</span>s of the <span class="tt">--config</span> file; <span class="tt">-<a class="el" href="classP.html">P</a></span> paths are searched first.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">MIM_IMPORT_PATH</span>  </td><td class="markdownTableBodyNone">Colon-separated list of import search paths; adds to the <span class="tt">import-path</span>s of the <span class="tt">--config</span> file; <span class="tt">-I</span> paths are searched first.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -485,7 +485,7 @@ Search Paths</h2>
 <p><a class="el" href="namespaceMim.html">Mim</a> keeps three separate lookups, because the artifacts they find are different in kind: a plugin library is host-native code, a <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> is portable source, and a backend runtime belongs to the target.</p>
 <p>Two kinds of entry feed them:</p>
 <ul>
-<li>A <em>plain directory</em> is probed as-is and is what <span class="tt">-P</span>, <span class="tt">-I</span>, their environment variables, and the <span class="tt">--config</span> file add.</li>
+<li>A <em>plain directory</em> is probed as-is and is what <span class="tt">-<a class="el" href="classP.html">P</a></span>, <span class="tt">-I</span>, their environment variables, and the <span class="tt">--config</span> file add.</li>
 <li>A <em>prefix root</em> stands for an install tree and derives <span class="tt">&lt;root&gt;/lib/mim</span>, <span class="tt">&lt;root&gt;/share/mim</span>, and <span class="tt">&lt;root&gt;/lib/mim/rt</span> from itself.</li>
 </ul>
 <p><span class="tt">--prefix-path</span> / <span class="tt">MIM_PREFIX_PATH</span> add a prefix root, as do the install prefix and the tree <span class="tt">libmim</span> was loaded from.</p>
@@ -494,7 +494,7 @@ Search Paths</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Looking for  </th><th class="markdownTableHeadNone">Order  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">libmim_&lt;name&gt;</span>  </td><td class="markdownTableBodyNone">cwd, the plugin search paths (<span class="tt">-P</span>, then <span class="tt">MIM_PLUGIN_PATH</span>, then the <span class="tt">--config</span> file's <span class="tt">plugin-path</span>), then each root's <span class="tt">lib/mim</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">libmim_&lt;name&gt;</span>  </td><td class="markdownTableBodyNone">cwd, the plugin search paths (<span class="tt">-<a class="el" href="classP.html">P</a></span>, then <span class="tt">MIM_PLUGIN_PATH</span>, then the <span class="tt">--config</span> file's <span class="tt">plugin-path</span>), then each root's <span class="tt">lib/mim</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">&lt;name&gt;.<a class="el" href="namespacemim.html">mim</a></span>  </td><td class="markdownTableBodyNone">cwd, the import search paths (<span class="tt">-I</span>, then <span class="tt">MIM_IMPORT_PATH</span>, then the <span class="tt">--config</span> file's <span class="tt">import-path</span>), the plugin search paths, then each root's <span class="tt">share/mim</span> and <span class="tt">lib/mim</span>  </td></tr>
 <tr class="markdownTableRowOdd">

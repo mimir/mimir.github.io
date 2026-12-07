@@ -64,6 +64,7 @@ var hierarchy =
     [ "mim::Flags", "structmim_1_1Flags.html", null ],
     [ "mim::ast::AST::ForeignAlias", "classmim_1_1ast_1_1AST.html#structmim_1_1ast_1_1AST_1_1ForeignAlias", null ],
     [ "mim::plug::clos::phase::FreeDefAna", "classmim_1_1plug_1_1clos_1_1phase_1_1FreeDefAna.html", null ],
+    [ "mim::plug::mach::Funs", "classmim_1_1plug_1_1mach_1_1Funs.html", null ],
     [ "mim::GIDHash&lt; T &gt;", "structmim_1_1GIDHash.html", null ],
     [ "mim::GIDLt&lt; T &gt;", "structmim_1_1GIDLt.html", null ],
     [ "pbqp::Graph", "classpbqp_1_1Graph.html", null ],
@@ -99,6 +100,9 @@ var hierarchy =
     [ "mim::plug::mach::Opcodes", "structmim_1_1plug_1_1mach_1_1Opcodes.html", null ],
     [ "mim::plug::option::Opt_ctor", "structmim_1_1plug_1_1option_1_1Opt__ctor.html", null ],
     [ "mim::Out", "classmim_1_1Out.html", null ],
+    [ "P", "classP.html", [
+      [ "mim::plug::mach::FunBase< P >", "classmim_1_1plug_1_1mach_1_1FunBase.html", null ]
+    ] ],
     [ "fe::Parser", null, [
       [ "mim::ast::Parser", "classmim_1_1ast_1_1Parser.html", null ],
       [ "mim::manifest::Parser", "classmim_1_1manifest_1_1Parser.html", null ]
@@ -130,6 +134,14 @@ var hierarchy =
       ] ],
       [ "mim::Importer", "classmim_1_1Importer.html", null ],
       [ "mim::RWPhase", "classmim_1_1RWPhase.html", [
+        [ "mim::plug::mach::FunBase< RWPhase >", "classmim_1_1plug_1_1mach_1_1FunBase.html", [
+          [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
+            [ "mim::plug::mach::Close", "classmim_1_1plug_1_1mach_1_1Close.html", null ],
+            [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
+            [ "mim::plug::mach::RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", null ],
+            [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
+          ] ]
+        ] ],
         [ "mim::ADCE", "classmim_1_1ADCE.html", null ],
         [ "mim::BetaRed", "classmim_1_1BetaRed.html", null ],
         [ "mim::Cleanup", "classmim_1_1Cleanup.html", null ],
@@ -170,6 +182,7 @@ var hierarchy =
         [ "mim::plug::mach::ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", null ],
         [ "mim::plug::mach::Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", null ],
         [ "mim::plug::mach::Peephole", "classmim_1_1plug_1_1mach_1_1Peephole.html", null ],
+        [ "mim::plug::mach::Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", null ],
         [ "mim::plug::mem::phase::AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", null ],
         [ "mim::plug::mem::phase::FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", null ],
         [ "mim::plug::mem::phase::Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", null ],
@@ -184,9 +197,10 @@ var hierarchy =
       ] ],
       [ "mim::VarRewriter", "classmim_1_1VarRewriter.html", null ],
       [ "mim::Zonker", "classmim_1_1Zonker.html", null ],
-      [ "mim::plug::mach::Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", null ],
-      [ "mim::plug::mach::Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", null ],
-      [ "mim::plug::mach::Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", null ]
+      [ "mim::plug::mach::BlockRewriter", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html", [
+        [ "mim::plug::mach::Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", null ],
+        [ "mim::plug::mach::Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", null ]
+      ] ]
     ] ],
     [ "mim::plug::btensor::Ring_field", "structmim_1_1plug_1_1btensor_1_1Ring__field.html", null ],
     [ "mim::plug::mach::rules::Root", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Root", null ],
@@ -237,6 +251,15 @@ var hierarchy =
         [ "mim::ClosedMutPhase< Def >", "classmim_1_1ClosedMutPhase.html", [
           [ "mim::NestPhase< P, M >", "classmim_1_1NestPhase.html", null ]
         ] ],
+        [ "mim::plug::mach::FunBase< Phase >", "classmim_1_1plug_1_1mach_1_1FunBase.html", [
+          [ "mim::plug::mach::FunWalk", "classmim_1_1plug_1_1mach_1_1FunWalk.html", [
+            [ "mim::plug::mach::AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", [
+              [ "mim::plug::arm::Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", null ],
+              [ "mim::plug::x86::Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", null ]
+            ] ],
+            [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ]
+          ] ]
+        ] ],
         [ "Named", "classNamed.html", null ],
         [ "mim::Analysis", "classmim_1_1Analysis.html", null ],
         [ "mim::ClosedMutPhase< M >", "classmim_1_1ClosedMutPhase.html", [
@@ -244,24 +267,12 @@ var hierarchy =
             [ "mim::plug::ll::Emitter", "classmim_1_1plug_1_1ll_1_1Emitter.html", [
               [ "mim::plug::nvptx::DeviceEmitter", "classmim_1_1plug_1_1nvptx_1_1DeviceEmitter.html", null ],
               [ "mim::plug::nvptx::HostEmitter", "classmim_1_1plug_1_1nvptx_1_1HostEmitter.html", null ]
-            ] ],
-            [ "mim::plug::mach::Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", null ]
+            ] ]
           ] ]
         ] ],
         [ "mim::PhaseMan", "classmim_1_1PhaseMan.html", null ],
         [ "mim::RWPhase", "classmim_1_1RWPhase.html", null ],
         [ "mim::plug::ll::Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", null ],
-        [ "mim::plug::mach::FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", [
-          [ "mim::plug::mach::AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", [
-            [ "mim::plug::arm::Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", null ],
-            [ "mim::plug::x86::Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", null ]
-          ] ],
-          [ "mim::plug::mach::Close", "classmim_1_1plug_1_1mach_1_1Close.html", null ],
-          [ "mim::plug::mach::Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", null ],
-          [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ],
-          [ "mim::plug::mach::RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", null ],
-          [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
-        ] ],
         [ "mim::plug::mach::Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", [
           [ "mim::plug::arm_isel::Gen", "classmim_1_1plug_1_1arm__isel_1_1Gen.html", null ],
           [ "mim::plug::x86_isel::Gen", "classmim_1_1plug_1_1x86__isel_1_1Gen.html", null ]

@@ -19,6 +19,7 @@ var liveness_8h =
       [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a599195c8f3007ba0931f1183a5ca4089", null ],
       [ "insn", "classmim_1_1plug_1_1mach_1_1Liveness.html#a3b98e8ff8460fde162692ce43771daff", null ]
     ] ],
+    [ "mim::plug::mach::BlockRewriter", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html", "classmim_1_1plug_1_1mach_1_1BlockRewriter" ],
     [ "mim::plug::mach::Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
     [ "mim::plug::mach::ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", [
       [ "reg", "namespacemim_1_1plug_1_1mach.html#a568bc69b65cf8d7f803909d3480a93aa", null ],
@@ -27,6 +28,7 @@ var liveness_8h =
     [ "mim::plug::mach::Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
     [ "mim::plug::mach::arg_locs", "namespacemim_1_1plug_1_1mach.html#aeaecae801cb987eb84bda3dbe80da704", null ],
     [ "mim::plug::mach::call_cont", "namespacemim_1_1plug_1_1mach.html#a478bc177dff3eb55b3005d822f462fa5", null ],
+    [ "mim::plug::mach::called", "namespacemim_1_1plug_1_1mach.html#abcc41ba2217cfe9f4da5b53bf85720fd", null ],
     [ "mim::plug::mach::callee_conv", "namespacemim_1_1plug_1_1mach.html#adc4e08010840ec0a7f9ba2175fc585fa", null ],
     [ "mim::plug::mach::clobbered", "namespacemim_1_1plug_1_1mach.html#aad334d1586226b70f1eee34f1e72eddd", null ],
     [ "mim::plug::mach::for_each_succ", "namespacemim_1_1plug_1_1mach.html#a5d3d05367a8cd7652f37f5f5055f535d", null ],
@@ -35,6 +37,5 @@ var liveness_8h =
     [ "mim::plug::mach::is_value", "namespacemim_1_1plug_1_1mach.html#a2fde9a8cd72cb8fc0a81dfff12f60ff7", null ],
     [ "mim::plug::mach::num_params", "namespacemim_1_1plug_1_1mach.html#a385c4e6800d4e1fa4e79d0d4cbcaa406", null ],
     [ "mim::plug::mach::param_regs", "namespacemim_1_1plug_1_1mach.html#af9b393773eeeefc03aec607d2a0127ab", null ],
-    [ "mim::plug::mach::ret_locs", "namespacemim_1_1plug_1_1mach.html#a9eebd01b7235f3ab1b0bea777e9e9358", null ],
-    [ "mim::plug::mach::rewrite_blocks", "namespacemim_1_1plug_1_1mach.html#aa9102c3b0758462549485944bf94c205", null ]
+    [ "mim::plug::mach::ret_locs", "namespacemim_1_1plug_1_1mach.html#a9eebd01b7235f3ab1b0bea777e9e9358", null ]
 ];
