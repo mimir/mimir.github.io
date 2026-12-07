@@ -7,7 +7,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "borrows", "classmim_1_1plug_1_1mach_1_1Emitter.html#aee560ca0d944008a4cf3073986a0b55d", null ],
     [ "branch_cc", "classmim_1_1plug_1_1mach_1_1Emitter.html#a9194e7c5a585dadd6e686d0dfe7b10b1", null ],
     [ "branch_if", "classmim_1_1plug_1_1mach_1_1Emitter.html#a2372d9221c5da6c49cd4702d29ba65ca", null ],
-    [ "call_insn", "classmim_1_1plug_1_1mach_1_1Emitter.html#acffa8f5df959a54815499a2e8c910c09", null ],
+    [ "call_insn", "classmim_1_1plug_1_1mach_1_1Emitter.html#aa76e2443e3a528f0ee943b89541fad1d", null ],
     [ "calls", "classmim_1_1plug_1_1mach_1_1Emitter.html#ad51a2dc9cd214a9b81d7a002ad51ec12", null ],
     [ "copy_slots", "classmim_1_1plug_1_1mach_1_1Emitter.html#a11a899d1457a10a3d9b1fc6d8840b4f1", null ],
     [ "def_reg", "classmim_1_1plug_1_1mach_1_1Emitter.html#acdbfb2180c7204005250e158e5e4a7a9", null ],
