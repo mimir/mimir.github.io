@@ -2728,7 +2728,7 @@ reg = {}</td>
 
 <p class="definition">Definition at line <a class="el" href="spilling_8cpp_source.html#l00525">525</a> of file <a class="el" href="spilling_8cpp_source.html">spilling.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="spilling_8cpp_source.html#l00525">arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00228">mim::Driver::arg_nat()</a>, <a class="el" href="driver_8h_source.html#l00080">mim::Driver::log()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
+<p class="reference">References <a class="el" href="spilling_8cpp_source.html#l00525">arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00229">mim::Driver::arg_nat()</a>, <a class="el" href="driver_8h_source.html#l00080">mim::Driver::log()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00525">arg_k()</a>, <a class="el" href="regalloc_8h_source.html#l00076">mim::plug::mach::RegAlloc::RegAlloc()</a>, and <a class="el" href="regalloc_8h_source.html#l00053">mim::plug::mach::Spilling::Spilling()</a>.</p>
 
@@ -4020,13 +4020,13 @@ template&lt;class Keep, class F&gt; </div>
 </div><div class="memdoc">
 
 <p>Schedules the blocks of <code class="param">live</code>. </p>
-<p>A block in <code class="param">skip</code> is only a jump without moves; it is not placed unless it is part of a cycle of such blocks. Each block is followed by the one it falls through to, where possible. A loop whose header tests for its exit and is no <a class="el" href="structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e" title="A block that only tests and branches; a jump to it that cannot fall through emits it in place.">Layout::dup</a> is rotated: it is entered by a jump to its header, which follows the latch and falls through to the exit. </p>
+<p>A block in <code class="param">skip</code> is only a jump without moves; it is not placed unless it is part of a cycle of such blocks. Each block is followed by the one it falls through to, where possible: at a select, an unplaced target that does not end its chain and lies in the deeper loop, else the select's ff target; a block that ends its chain without a successor is scheduled last. A loop whose header tests for its exit and is no <a class="el" href="structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e" title="A block that only tests and branches; a jump to it that cannot fall through emits it in place.">Layout::dup</a> is rotated: it is entered by a jump to its header, which follows the latch and falls through to the exit. </p>
 
-<p class="definition">Definition at line <a class="el" href="layout_8cpp_source.html#l00028">28</a> of file <a class="el" href="layout_8cpp_source.html">layout.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="layout_8cpp_source.html#l00054">54</a> of file <a class="el" href="layout_8cpp_source.html">layout.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00249">mim::App::callee()</a>, <a class="el" href="lam_8h_source.html#l00142">mim::Lam::isa_mut_basicblock()</a>, <a class="el" href="layout_8cpp_source.html#l00028">layout()</a>, and <a class="el" href="tuple_8cpp_source.html#l00092">mim::Select::Select()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00249">mim::App::callee()</a>, <a class="el" href="lam_8h_source.html#l00142">mim::Lam::isa_mut_basicblock()</a>, <a class="el" href="layout_8cpp_source.html#l00054">layout()</a>, and <a class="el" href="tuple_8cpp_source.html#l00092">mim::Select::Select()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="layout_8cpp_source.html#l00028">layout()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="layout_8cpp_source.html#l00054">layout()</a>.</p>
 
 </div>
 </div>

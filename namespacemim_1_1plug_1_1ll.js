@@ -13,7 +13,7 @@ var namespacemim_1_1plug_1_1ll =
     [ "fmath_flags", "namespacemim_1_1plug_1_1ll.html#ac1b299962452670eed200d4f6fdfbd99", null ],
     [ "icmp_pred", "namespacemim_1_1plug_1_1ll.html#a829d2ff7cdef719da61fb85553fb3223", null ],
     [ "idx_bitwidth", "namespacemim_1_1plug_1_1ll.html#a9eb95e419e92671d41cfbbae58df3d46", null ],
-    [ "intrinsic_suffix", "namespacemim_1_1plug_1_1ll.html#a1b312a318a200a0515a65d4bff5aa762", null ],
+    [ "intrinsic_suffix", "namespacemim_1_1plug_1_1ll.html#a4076ea96ddfeb150ab53ada93ce8dbf2", null ],
     [ "is_simd", "namespacemim_1_1plug_1_1ll.html#a03f0cd076f43b618bd51d9a8158d1352", null ],
     [ "mim_ll_convert", "namespacemim_1_1plug_1_1ll.html#a5709117c1c7e2f0202ba3c2e12f8b859", null ],
     [ "mim_ll_emit_bb", "namespacemim_1_1plug_1_1ll.html#adb15d93ae000eb338a9ac9393b46871f", null ],
