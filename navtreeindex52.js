@@ -1,5 +1,6 @@
 var NAVTREEINDEX52 =
 {
+"namespacemim_1_1plug_1_1x86__isel.html#a15e0db984f3edb53779750be235d76fc":[3,0,4,2,26,78],
 "namespacemim_1_1plug_1_1x86__isel.html#a164359ad11561043487576c0c6d063bf":[3,0,4,2,26,33],
 "namespacemim_1_1plug_1_1x86__isel.html#a17cdc5692e87ffe11d95441c8cec89bb":[3,0,4,2,26,154],
 "namespacemim_1_1plug_1_1x86__isel.html#a18b4b5c5f09a4faba987d85525247c46":[3,0,4,2,26,143],
@@ -248,6 +249,5 @@ var NAVTREEINDEX52 =
 "option.html":[1,15],
 "option_2autogen_8h.html":[6,0,0,1,0,0,18,0],
 "option_2autogen_8h.html#a674fa50276bc320e0052ec6e1af992d7":[6,0,0,1,0,0,18,0,1],
-"option_2autogen_8h_source.html":[6,0,0,1,0,0,18,0],
-"option_2normalizers_8cpp.html":[6,0,4,1,3,18,0]
+"option_2autogen_8h_source.html":[6,0,0,1,0,0,18,0]
 };

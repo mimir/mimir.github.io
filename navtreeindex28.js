@@ -1,5 +1,6 @@
 var NAVTREEINDEX28 =
 {
+"namespacemim.html#ac5dd027fef8a0cc98781eb4780fa1669":[3,0,4,132],
 "namespacemim.html#ac7b90f780e11bddea979ae71b81c2ace":[6,0,3,1,14,1,0],
 "namespacemim.html#ac81e38f7fe20dc6057c9ba0678e13fd8":[6,0,3,1,14,1,1],
 "namespacemim.html#ac8e771be2e47e2503c4a1f2a241437fd":[3,0,4,206],
@@ -248,6 +249,5 @@ var NAVTREEINDEX28 =
 "namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a29bfe372865737fe2bfcfd3618b1da7d":[3,0,4,2,1,21,4],
 "namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a44ba5ca65651b4f36f1927576dd35436":[3,0,4,2,1,21,9],
 "namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a49f68a5c8493ec2c0bf489821c21fc3b":[3,0,4,2,1,21,8],
-"namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a95cc64dd2825f9df13ec4ad683ecf339":[3,0,4,2,1,21,2],
-"namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a97282b278e5d51866f8e57204e4820e5":[3,0,4,2,1,21,14]
+"namespacemim_1_1plug_1_1arm.html#a4f917d0e2a0fa5ab8581ab262bbe2bd1a95cc64dd2825f9df13ec4ad683ecf339":[3,0,4,2,1,21,2]
 };

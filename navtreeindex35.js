@@ -1,5 +1,6 @@
 var NAVTREEINDEX35 =
 {
+"namespacemim_1_1plug_1_1core.html#a396dfab0bc0419786662b82f269f96fe":[3,0,4,2,8,13],
 "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565":[3,0,4,2,8,27],
 "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a34ec78fcc91ffb1e54cd85e4a0924332":[3,0,4,2,8,27,0],
 "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a353942263d1bedfbe06b7bfa78226253":[3,0,4,2,8,27,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX35 =
 "namespacemim_1_1plug_1_1gpu.html#af0112bd001638a547b855d54209b9cee":[3,0,4,2,11,31],
 "namespacemim_1_1plug_1_1gpu.html#af9eb48ddc074d45af3082ed700ef6514":[3,0,4,2,11,21],
 "namespacemim_1_1plug_1_1gpu.html#afa00d994c3a287d7453a34e759a03535":[3,0,4,2,11,9],
-"namespacemim_1_1plug_1_1gpu.html#afe340569a2bc7f55325552116a04d48c":[3,0,4,2,11,35],
-"namespacemim_1_1plug_1_1gpu_1_1phase.html":[3,0,4,2,11,0]
+"namespacemim_1_1plug_1_1gpu.html#afe340569a2bc7f55325552116a04d48c":[3,0,4,2,11,35]
 };

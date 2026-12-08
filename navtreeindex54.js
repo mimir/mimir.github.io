@@ -1,5 +1,6 @@
 var NAVTREEINDEX54 =
 {
+"structmim_1_1DefKey.html#a0df0cfe0875a4facff861c8a155ff99c":[5,0,1,15,1],
 "structmim_1_1DefKey.html#a900256219076685754e9761ac4831302":[3,0,4,15,0],
 "structmim_1_1DefKey.html#a900256219076685754e9761ac4831302":[5,0,1,15,0],
 "structmim_1_1Flags.html":[3,0,4,26],
@@ -248,6 +249,5 @@ var NAVTREEINDEX54 =
 "structmim_1_1ast_1_1S.html#ae8dfc330f52aaf22f73a44b973b6ef12":[3,0,4,0,42,2],
 "structmim_1_1ast_1_1S.html#ae8dfc330f52aaf22f73a44b973b6ef12":[5,0,1,0,42,2],
 "structmim_1_1plug_1_1arm_1_1Reg.html":[3,0,4,2,1,3],
-"structmim_1_1plug_1_1arm_1_1Reg.html":[5,0,1,2,1,1],
-"structmim_1_1plug_1_1arm_1_1Reg.html#a65613724330594d7b90e9845709a066d":[3,0,4,2,1,3,0]
+"structmim_1_1plug_1_1arm_1_1Reg.html":[5,0,1,2,1,1]
 };

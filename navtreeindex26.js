@@ -1,5 +1,6 @@
 var NAVTREEINDEX26 =
 {
+"functions_enum.html":[5,3,4],
 "functions_eval.html":[5,3,5],
 "functions_f.html":[5,3,0,6],
 "functions_func.html":[5,3,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX26 =
 "math_2autogen_8h.html#aa3a622e75d2f229978e39b7910d07c84":[6,0,0,1,0,0,14,0,0],
 "math_2autogen_8h_source.html":[6,0,0,1,0,0,14,0],
 "math_2normalizers_8cpp.html":[6,0,4,1,3,14,1],
-"math_2normalizers_8cpp.html#a48da5e6acc28b0cfe9f3402f29ae9a1c":[6,0,4,1,3,14,1,1],
-"math_2normalizers_8cpp.html#af6be01806f24236e9a6add4259a7a0f3":[6,0,4,1,3,14,1,0]
+"math_2normalizers_8cpp.html#a48da5e6acc28b0cfe9f3402f29ae9a1c":[6,0,4,1,3,14,1,1]
 };

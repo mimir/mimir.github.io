@@ -1,5 +1,6 @@
 var NAVTREEINDEX56 =
 {
+"structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749":[3,0,4,2,13,24,3],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749":[5,0,1,2,11,24,3],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a92b082e68aafc76365e2f8511061f34c":[3,0,4,2,13,24,0],
 "structmim_1_1plug_1_1mach_1_1Layout.html#a92b082e68aafc76365e2f8511061f34c":[5,0,1,2,11,24,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX56 =
 "vec_2normalizers_8cpp_source.html":[6,0,4,1,3,24,0],
 "vec_8cpp.html":[6,0,4,1,3,24,1],
 "vec_8cpp.html#a246238100182aeb6772d66aba3ad719d":[6,0,4,1,3,24,1,0],
-"vec_8cpp_source.html":[6,0,4,1,3,24,1],
-"vec_8h.html":[6,0,3,1,2,24,0]
+"vec_8cpp_source.html":[6,0,4,1,3,24,1]
 };
