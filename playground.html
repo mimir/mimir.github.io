@@ -269,8 +269,14 @@ Dark mode</h2>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 CI</h1>
 <p><span class="tt">.github/workflows/playground.yml</span> does all of the above on every push, compiles a program with the binary it just built — a wasm-only regression such as the one behind <span class="tt">Def::ops_ptr</span> fails there instead of silently shipping — and uploads <span class="tt">build-wasm/playground/</span> as an artifact.</p>
-<p>A push to <span class="tt">master</span> also deploys that directory into <span class="tt">playground/</span> of the <a href="https://github.com/mimir/mimir.github.io">site repository</a>, next to the Doxygen output, via <span class="tt"><a class="el" href="deploy_8py.html">docs/deploy.py</a> --subdir playground</span>. A tag deploys into <span class="tt">playground/&lt;tag&gt;/</span> instead, and every playground deploy rewrites <span class="tt">playground/versions.json</span>, which is what the version picker lists. Dispatching <span class="tt">playground.yml</span> by hand with a tag input rebuilds an older release whose tagged workflow predates this layout, such as <span class="tt">v0.4</span>. The docs deploy sweeps the site root, so <span class="tt">playground/</span> only survives by being listed in that script's <span class="tt">FOREIGN_DIRS</span>. Both workflows push to the same repository from their own concurrency group and rely on the script's rebase retry; they never write the same paths. </p>
-</div></div><!-- contents -->
+<p>A push to <span class="tt">master</span> also deploys that directory into <span class="tt">playground/</span> of the <a href="https://github.com/mimir/mimir.github.io">site repository</a>, next to the Doxygen output, via <span class="tt"><a class="el" href="deploy_8py.html">docs/deploy.py</a> --subdir playground</span>. A tag deploys into <span class="tt">playground/&lt;tag&gt;/</span> instead, and every playground deploy rewrites <span class="tt">playground/versions.json</span>, which is what the version picker lists. Dispatching <span class="tt">playground.yml</span> by hand with a tag input rebuilds an older release whose tagged workflow predates this layout, such as <span class="tt">v0.4</span>. The docs deploy sweeps the site root, so <span class="tt">playground/</span> only survives by being listed in that script's <span class="tt">FOREIGN_DIRS</span>. Both workflows push to the same repository from their own concurrency group and rely on the script's rebase retry; they never write the same paths.</p>
+<div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><a class="el" href="python.html" title="Python Bindings">Python Bindings</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
