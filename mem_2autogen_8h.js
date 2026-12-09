@@ -14,6 +14,7 @@ var mem_2autogen_8h =
     [ "mim::plug::mem::free_locals", "namespacemim_1_1plug_1_1mem.html#ac54d76584639c169f5737ca9a93a638d", null ],
     [ "mim::plug::mem::fresh", "namespacemim_1_1plug_1_1mem.html#a6aa24af7ba1f2706a088ce47cf9e51a0", null ],
     [ "mim::plug::mem::heap2stack", "namespacemim_1_1plug_1_1mem.html#ae373f3444e6fc39454c6d89b2b2dde8a", null ],
+    [ "mim::plug::mem::hoist_slots", "namespacemim_1_1plug_1_1mem.html#ab99baf440a63253884295dec51fdd4b5", null ],
     [ "mim::plug::mem::lea", "namespacemim_1_1plug_1_1mem.html#aa96919a0ce9d763127cc6dceeeb4ab20", null ],
     [ "mim::plug::mem::load", "namespacemim_1_1plug_1_1mem.html#ac12d7794680f3310be3f6e5990a73bb5", null ],
     [ "mim::plug::mem::malloc", "namespacemim_1_1plug_1_1mem.html#aa7df474a3b295862d363e392960b5a7c", null ],

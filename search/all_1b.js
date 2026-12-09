@@ -34,7 +34,7 @@ var searchData=
   ['width_31',['width',['../classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357',1,'mim::plug::mach::Gen']]],
   ['wins_32',['Where Rust genuinely wins',['../md_docs_2why-cpp.html#autotoc_md183',1,'']]],
   ['wire_33',['wire',['../classmim_1_1DS2CPS.html#a1e24e88d023a9d121085f8ce3ddbd7cd',1,'mim::DS2CPS']]],
-  ['wise_20operations_34',['Element-wise Operations',['../tensor.html#autotoc_md666',1,'']]],
+  ['wise_20operations_34',['Element-wise Operations',['../tensor.html#autotoc_md667',1,'']]],
   ['with_20arena_20rollback_35',['Speculative construction with arena rollback',['../md_docs_2why-cpp.html#autotoc_md170',1,'']]],
   ['with_20indices_36',['Working with Indices',['../dev.html#autotoc_md63',1,'']]],
   ['with_20subtags_37',['With Subtags',['../dev.html#autotoc_md61',1,'']]],

@@ -1,14 +1,14 @@
 var searchData=
 [
   ['effects_0',['Effects',['../mem.html#autotoc_md549',1,'Operations w/ Side Effects'],['../mem.html#autotoc_md558',1,'Operations w/o Side Effects']]],
-  ['element_20access_20and_20rank_200_20conversion_1',['Element access and rank-0 conversion',['../tensor.html#autotoc_md640',1,'']]],
-  ['element_20wise_20operations_2',['Element-wise Operations',['../tensor.html#autotoc_md666',1,'']]],
+  ['element_20access_20and_20rank_200_20conversion_1',['Element access and rank-0 conversion',['../tensor.html#autotoc_md641',1,'']]],
+  ['element_20wise_20operations_2',['Element-wise Operations',['../tensor.html#autotoc_md667',1,'']]],
   ['elsewhere_3',['Why this is hard elsewhere',['../phases.html#autotoc_md123',1,'']]],
   ['embedded_20python_20dsl_4',['Embedded Python DSL',['../python.html#autotoc_md146',1,'']]],
   ['emission_5',['Emission',['../backend.html#backend_emit',1,'']]],
-  ['emit_6',['emit',['../arm.html#autotoc_md260',1,'emit'],['../ll.html#autotoc_md468',1,'emit'],['../nvptx.html#autotoc_md574',1,'emit'],['../x86.html#autotoc_md831',1,'emit']]],
+  ['emit_6',['emit',['../arm.html#autotoc_md260',1,'emit'],['../ll.html#autotoc_md468',1,'emit'],['../nvptx.html#autotoc_md575',1,'emit'],['../x86.html#autotoc_md832',1,'emit']]],
   ['empirical_20argument_7',['The empirical argument',['../md_docs_2why-cpp.html#autotoc_md176',1,'']]],
-  ['empty_8',['empty',['../regex.html#autotoc_md630',1,'']]],
+  ['empty_8',['empty',['../regex.html#autotoc_md631',1,'']]],
   ['emscripten_9',['Emscripten',['../playground.html#autotoc_md126',1,'']]],
   ['environment_20variables_10',['Environment Variables',['../cli.html#autotoc_md21',1,'Environment Variables'],['../cli.html#clipluginenv',1,'Environment Variables'],['../cli.html#envs',1,'Plugin Environment Variables']]],
   ['eon_20bic_20and_20orn_11',['mvn, eon, bic, and orn',['../arm.html#autotoc_md231',1,'']]],

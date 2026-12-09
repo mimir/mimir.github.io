@@ -270,8 +270,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:a153015a4f894c1d3dfdc9f596f9f6d6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If <code class="param">def</code> is a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span>-typed value, yields its memory type <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a> a</span>; otherwise <span class="tt">nullptr</span>.  <br /></td></tr>
 <tr class="memitem:a8938e009dbeb34a5b0c03063f0fe5109" id="r_a8938e009dbeb34a5b0c03063f0fe5109"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a8938e009dbeb34a5b0c03063f0fe5109">mem_def</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
 <tr class="memdesc:a8938e009dbeb34a5b0c03063f0fe5109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <code class="param">def</code> if it is a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a> a</span>, or else its first projection that is.  <br /></td></tr>
+<tr class="memitem:aea145ebb90c1baf854e91227dbbae161" id="r_aea145ebb90c1baf854e91227dbbae161"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aea145ebb90c1baf854e91227dbbae161">mem_def</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, const <a class="el" href="classmim_1_1Def.html">Def</a> *a)</td></tr>
+<tr class="memdesc:aea145ebb90c1baf854e91227dbbae161"><td class="mdescLeft">&#160;</td><td class="mdescRight">As above, but only a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> of address space <code class="param">a</code>.  <br /></td></tr>
 <tr class="memitem:a946b8805ec30391b47968e3d183f6395" id="r_a946b8805ec30391b47968e3d183f6395"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a946b8805ec30391b47968e3d183f6395">mem_var</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam)</td></tr>
 <tr class="memdesc:a946b8805ec30391b47968e3d183f6395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the memory argument of a function if it has one.  <br /></td></tr>
+<tr class="memitem:a589313033799aae8ff9abc658ee0f087" id="r_a589313033799aae8ff9abc658ee0f087"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a589313033799aae8ff9abc658ee0f087">mem_var</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *a)</td></tr>
+<tr class="memdesc:a589313033799aae8ff9abc658ee0f087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the memory argument of a function in address space <code class="param">a</code> if it has one.  <br /></td></tr>
 <tr class="memitem:a219271eb2c5863473b39356d1bddecd0" id="r_a219271eb2c5863473b39356d1bddecd0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a219271eb2c5863473b39356d1bddecd0">has_mem_ty</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
 <tr class="memdesc:a219271eb2c5863473b39356d1bddecd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> with a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> component?  <br /></td></tr>
 <tr class="memitem:aa094c752c5f61284d2ec02f9818bb740" id="r_aa094c752c5f61284d2ec02f9818bb740"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa094c752c5f61284d2ec02f9818bb740">strip_mem_ty</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
@@ -1773,11 +1777,11 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p>Is <code class="param">type</code> <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> with a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> component? </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00170">170</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00186">186</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00170">has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_8h_source.html#l00096">op()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00186">has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_8h_source.html#l00096">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00170">has_mem_ty()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00186">has_mem_ty()</a>.</p>
 
 </div>
 </div>
@@ -1908,7 +1912,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00157">mem_def()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, <a class="el" href="core_8h_source.html#l00168">mem_def()</a>, and <a class="el" href="core_8h_source.html#l00173">mem_def()</a>.</p>
 
 </div>
 </div>
@@ -2049,7 +2053,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 </div>
 </div>
 <a id="a8938e009dbeb34a5b0c03063f0fe5109" name="a8938e009dbeb34a5b0c03063f0fe5109"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8938e009dbeb34a5b0c03063f0fe5109">&#9670;&#160;</a></span>mem_def()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8938e009dbeb34a5b0c03063f0fe5109">&#9670;&#160;</a></span>mem_def() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2074,16 +2078,51 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 <p>Returns <code class="param">def</code> if it is a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a> a</span>, or else its first projection that is. </p>
 <p>A memory is never nested deeper, which also keeps this from unfolding a recursive type. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00157">157</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00168">168</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, <a class="el" href="core_8h_source.html#l00157">mem_def()</a>, <a class="el" href="def_8h_source.html#l01143">mim::Def::num_projs()</a>, <a class="el" href="def_8h_source.html#l00451">mim::Def::projs()</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00168">mem_def()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00157">mem_def()</a>, and <a class="el" href="core_8h_source.html#l00167">mem_var()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00168">mem_def()</a>, <a class="el" href="core_8h_source.html#l00173">mem_def()</a>, <a class="el" href="core_8h_source.html#l00181">mem_var()</a>, and <a class="el" href="core_8h_source.html#l00183">mem_var()</a>.</p>
+
+</div>
+</div>
+<a id="aea145ebb90c1baf854e91227dbbae161" name="aea145ebb90c1baf854e91227dbbae161"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea145ebb90c1baf854e91227dbbae161">&#9670;&#160;</a></span>mem_def() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::core::mem_def </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>As above, but only a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> of address space <code class="param">a</code>. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00173">173</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00139">a</a>, <a class="el" href="core_8h_source.html#l00153">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00168">mem_def()</a>.</p>
 
 </div>
 </div>
 <a id="a946b8805ec30391b47968e3d183f6395" name="a946b8805ec30391b47968e3d183f6395"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a946b8805ec30391b47968e3d183f6395">&#9670;&#160;</a></span>mem_var()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a946b8805ec30391b47968e3d183f6395">&#9670;&#160;</a></span>mem_var() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2107,11 +2146,46 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p>Returns the memory argument of a function if it has one. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00167">167</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00181">181</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00157">mem_def()</a>, <a class="el" href="core_8h_source.html#l00167">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00168">mem_def()</a>, <a class="el" href="core_8h_source.html#l00181">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00167">mem_var()</a>, and <a class="el" href="abi_8cpp_source.html#l00219">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00181">mem_var()</a>, <a class="el" href="core_8h_source.html#l00183">mem_var()</a>, and <a class="el" href="abi_8cpp_source.html#l00219">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
+
+</div>
+</div>
+<a id="a589313033799aae8ff9abc658ee0f087" name="a589313033799aae8ff9abc658ee0f087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a589313033799aae8ff9abc658ee0f087">&#9670;&#160;</a></span>mem_var() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::core::mem_var </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the memory argument of a function in address space <code class="param">a</code> if it has one. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00183">183</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00139">a</a>, <a class="el" href="core_8h_source.html#l00168">mem_def()</a>, <a class="el" href="core_8h_source.html#l00181">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
 </div>
 </div>
@@ -2948,7 +3022,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00096">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00302">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00951">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00170">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00074">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00109">layout()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00741">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01269">normalize_trait()</a>, <a class="el" href="core_8h_source.html#l00126">op()</a>, <a class="el" href="core_8h_source.html#l00096">op()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="core_8h_source.html#l00178">strip_mem_ty()</a>, and <a class="el" href="aggregate_8h_source.html#l00012">mim::plug::mach::trait()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00302">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00951">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00186">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00074">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00109">layout()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00741">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01269">normalize_trait()</a>, <a class="el" href="core_8h_source.html#l00126">op()</a>, <a class="el" href="core_8h_source.html#l00096">op()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="core_8h_source.html#l00194">strip_mem_ty()</a>, and <a class="el" href="aggregate_8h_source.html#l00012">mim::plug::mach::trait()</a>.</p>
 
 </div>
 </div>
@@ -2975,11 +3049,11 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00197">197</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00213">213</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00140">mim::Axm::as()</a>, <a class="el" href="core_8h_source.html#l00197">pointee()</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00140">mim::Axm::as()</a>, <a class="el" href="core_8h_source.html#l00213">pointee()</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00197">pointee()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00213">pointee()</a>.</p>
 
 </div>
 </div>
@@ -3120,11 +3194,11 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>Removes recusively all occurences of mem from a type (sigma). </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00178">178</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00194">194</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00096">op()</a>, <a class="el" href="core_8h_source.html#l00178">strip_mem_ty()</a>, and <a class="el" href="def_8h_source.html#l01108">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00096">op()</a>, <a class="el" href="core_8h_source.html#l00194">strip_mem_ty()</a>, and <a class="el" href="def_8h_source.html#l01108">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00178">strip_mem_ty()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00194">strip_mem_ty()</a>.</p>
 
 </div>
 </div>

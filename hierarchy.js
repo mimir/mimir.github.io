@@ -186,6 +186,7 @@ var hierarchy =
         [ "mim::plug::mem::phase::AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", null ],
         [ "mim::plug::mem::phase::FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", null ],
         [ "mim::plug::mem::phase::Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", null ],
+        [ "mim::plug::mem::phase::HoistSlots", "classmim_1_1plug_1_1mem_1_1phase_1_1HoistSlots.html", null ],
         [ "mim::plug::mem::phase::SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", null ],
         [ "mim::plug::mem::phase::Scalarize", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html", null ],
         [ "mim::plug::mem::phase::SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", null ],

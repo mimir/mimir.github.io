@@ -3,6 +3,7 @@ var namespacemim_1_1plug_1_1mem_1_1phase =
     [ "AddMem", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem.html", "classmim_1_1plug_1_1mem_1_1phase_1_1AddMem" ],
     [ "FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals" ],
     [ "Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack" ],
+    [ "HoistSlots", "classmim_1_1plug_1_1mem_1_1phase_1_1HoistSlots.html", "classmim_1_1plug_1_1mem_1_1phase_1_1HoistSlots" ],
     [ "Scalarize", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize" ],
     [ "SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO" ],
     [ "SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs" ],

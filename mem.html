@@ -269,18 +269,22 @@ heap2stack</h2>
 <p>Turns a small <span class="tt">mem.alloc</span> that does not escape its function into a <span class="tt">mem.slot</span> (see <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html" title="Turns a mem.alloc that does not escape its function (see mem::EscapeAnalysis) into a mem....">mim::plug::mem::phase::Heap2Stack</a>). <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> mem:heap2stack=&lt;n&gt;</span> sets the maximum number of elements to stack-allocate; <span class="tt">0</span> disables it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm heap2stack: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md568"></a>
+hoist_slots</h2>
+<p>Hoists every <span class="tt">mem.mslot</span> to the entry of its function, so that a slot in a loop is taken once (see <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1HoistSlots.html" title="Hoists every mem.mslot to the entry of its function, so that a loop takes its slots once.">mim::plug::mem::phase::HoistSlots</a>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm hoist_slots: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md569"></a>
 seo</h2>
 <p>Symbolic Expression Optimization — SSA construction, expression propagation, and GVN in one fixed point (see <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html" title="Symbolic Expression Optimization.">mim::plug::mem::phase::SEO</a>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm seo: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md569"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md570"></a>
 scalarize</h2>
 <p>Flattens function signatures (see <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html" title="Scalarization (= argument simplification):">mim::plug::mem::phase::Scalarize</a>); an external or bodyless <span class="tt">Cn</span> with a memory token is a C function and keeps its aggregates.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm scalarize: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md570"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md571"></a>
 sink_args</h2>
 <p>Lets every dispatch pass nothing but memory: each target becomes a wrapper that takes the memory and jumps to it with the other arguments (see <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html" title="Lets every Dispatch pass nothing but memory.">mim::plug::mem::phase::SinkArgs</a>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm sink_args: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md571"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md572"></a>
 alloc2malloc_repl</h2>
 <p>Rewrites <span class="tt">mem.alloc</span> / <span class="tt">mem.slot</span> into <span class="tt">mem.malloc</span> / <span class="tt">mem.mslot</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm alloc2malloc_repl: compile.Phase;</div>
