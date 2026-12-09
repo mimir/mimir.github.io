@@ -230,23 +230,30 @@ extrema</h2>
 <p>Minimum and maximum:</p>
 <ul>
 <li><span class="tt">m</span>in or <span class="tt">M</span>ax</li>
-<li><span class="tt">i</span>: Follows the behavior of libm's fmin/fmax. If either operand is a NaN, returns the other non-NaN operand. Returns NaN only if both operands are NaN; the returned NaN is always quiet. If the operands compare equal, returns a value that compares equal to both operands. This means that <span class="tt">fmin(+/-0.0, +/-0.0)</span> could return either <span class="tt">-0.0</span> or <span class="tt">0.0</span>.</li>
+<li><span class="tt">i</span>: Follows the behavior of libm's fmin/fmax. If either operand is a NaN, returns the other non-NaN operand. Returns NaN only if both operands are NaN. If the operands compare equal, returns a value that compares equal to both operands. This means that <span class="tt">fmin(+/-0.0, +/-0.0)</span> could return either <span class="tt">-0.0</span> or <span class="tt">0.0</span>.</li>
 <li><span class="tt">I</span>: Follows IEEE 754-2019 <span class="tt">minimum</span>/<span class="tt">maximum</span> (LLVM's <span class="tt">llvm.minimum</span>/<span class="tt">llvm.maximum</span>). If either operand is a NaN, returns NaN. Otherwise, returns the lesser/greater of the two arguments. <span class="tt">-0.0</span> is considered to be less than <span class="tt">+0.0</span>.</li>
+<li><span class="tt">N</span>: Follows IEEE 754-2019 <span class="tt">minimumNumber</span>/<span class="tt">maximumNumber</span> (LLVM's <span class="tt">llvm.minimumnum</span>/<span class="tt">llvm.maximumnum</span>). If either operand is a NaN, returns the other non-NaN operand. Otherwise, returns the lesser/greater of the two arguments. <span class="tt">-0.0</span> is considered to be less than <span class="tt">+0.0</span>.</li>
 </ul>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Subtag  </th><th class="markdownTableHeadNone">Alias  </th><th class="markdownTableHeadNone">I  </th><th class="markdownTableHeadNone">M  </th></tr>
+<th class="markdownTableHeadNone">Subtag  </th><th class="markdownTableHeadNone">Alias  </th><th class="markdownTableHeadNone">NaN  </th><th class="markdownTableHeadNone">Zero tie  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">im</span>  </td><td class="markdownTableBodyNone"><span class="tt">fmin</span>  </td><td class="markdownTableBodyNone">o  </td><td class="markdownTableBodyNone">o  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">im</span>  </td><td class="markdownTableBodyNone"><span class="tt">fmin</span>  </td><td class="markdownTableBodyNone">other  </td><td class="markdownTableBodyNone">either  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">iM</span>  </td><td class="markdownTableBodyNone"><span class="tt">fmax</span>  </td><td class="markdownTableBodyNone">o  </td><td class="markdownTableBodyNone">x  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">iM</span>  </td><td class="markdownTableBodyNone"><span class="tt">fmax</span>  </td><td class="markdownTableBodyNone">other  </td><td class="markdownTableBodyNone">either  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Im</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754min</span>  </td><td class="markdownTableBodyNone">x  </td><td class="markdownTableBodyNone">o  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">Im</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754min</span>  </td><td class="markdownTableBodyNone">propagates  </td><td class="markdownTableBodyNone"><span class="tt">-0.0</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">IM</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754max</span>  </td><td class="markdownTableBodyNone">x  </td><td class="markdownTableBodyNone">x  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">IM</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754max</span>  </td><td class="markdownTableBodyNone">propagates  </td><td class="markdownTableBodyNone"><span class="tt">+0.0</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Nm</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754minnumber</span>  </td><td class="markdownTableBodyNone">other  </td><td class="markdownTableBodyNone"><span class="tt">-0.0</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">NM</span>  </td><td class="markdownTableBodyNone"><span class="tt">ieee754maxnumber</span>  </td><td class="markdownTableBodyNone">other  </td><td class="markdownTableBodyNone"><span class="tt">+0.0</span>  </td></tr>
 </table>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm extrema.(im = fmin,       iM = fmax,</div>
-<div class="line">             Im = ieee754min, IM = ieee754max):</div>
+<p>Whether a signaling NaN propagates is target-defined.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm extrema.(im = fmin,             iM = fmax,</div>
+<div class="line">             Im = ieee754min,       IM = ieee754max,</div>
+<div class="line">             Nm = ieee754minnumber, NM = ieee754maxnumber):</div>
 <div class="line">    Nat → {pe: «2; Nat»} → «2; F pe» → F pe, normalize_extrema;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md528"></a>
 tri</h2>

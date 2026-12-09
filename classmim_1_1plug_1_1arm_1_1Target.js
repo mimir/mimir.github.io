@@ -7,6 +7,7 @@ var classmim_1_1plug_1_1arm_1_1Target =
     [ "constraint", "classmim_1_1plug_1_1arm_1_1Target.html#ad0b77f1c8f636955bef2bb445d942228", null ],
     [ "fits_imm", "classmim_1_1plug_1_1arm_1_1Target.html#a0bac6b0a00cc53546a4251bd78cbc167", null ],
     [ "fits_mask", "classmim_1_1plug_1_1arm_1_1Target.html#af3b834dbb4db5b76fe2ea2beacbd2379", null ],
+    [ "has_extrema", "classmim_1_1plug_1_1arm_1_1Target.html#afdf1159c6918a3d00260ccb9cb4305dc", null ],
     [ "has_ivecs", "classmim_1_1plug_1_1arm_1_1Target.html#a18132444a8642835bc8b035dfcb90dad", null ],
     [ "has_preds", "classmim_1_1plug_1_1arm_1_1Target.html#a50339300b4057f50bd68c77c1ad83a06", null ],
     [ "has_sat", "classmim_1_1plug_1_1arm_1_1Target.html#adc4a473bec79341cb3b54701fbac5a60", null ],

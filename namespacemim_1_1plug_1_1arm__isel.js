@@ -26,6 +26,7 @@ var namespacemim_1_1plug_1_1arm__isel =
       [ "tied0", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a98f64569640bc66d8818c2340817fc02", null ],
       [ "tied1", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a6f2662339abf435134eea28e827cf82a", null ],
       [ "commutes", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a3547de72fa26e075391aeef6adf7f98a", null ],
+      [ "noncommutes", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a1e313fef593d37813d7384e1b59d7fdd", null ],
       [ "keeps_flags", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f", null ],
       [ "operands", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2abe978bca4b8bac4436f08243d93c8bf4", null ],
       [ "results", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a53e61336bb49ec978968786b07dea50b", null ],

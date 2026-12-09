@@ -389,6 +389,8 @@ fstore</h2>
 Floating-Point Arithmetic</h2>
 <p><span class="tt">fadd</span>, <span class="tt">fsub</span>, <span class="tt">fmul</span>, and <span class="tt">fdiv</span> on <span class="tt">n</span> lanes.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fadd, fsub, fmul, fdiv): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fmin</span>/<span class="tt">fmax</span> emit <span class="tt">fminnm</span>/<span class="tt">fmaxnm</span> (IEEE maxNum/minNum, also <span class="tt">minimumNumber</span>/<span class="tt">maximumNumber</span>); <span class="tt">ieee754min</span>/<span class="tt">ieee754max</span> emit <span class="tt">fmin</span>/<span class="tt">fmax</span> (IEEE 754-2019 <span class="tt">minimum</span>/<span class="tt">maximum</span>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fmin, fmax, ieee754min, ieee754max): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fmadd (c, a, b)</span> is <span class="tt">c + a * b</span> on one lane (<span class="tt">fmadd</span>), <span class="tt">fmla</span> on 128 bits, where it overwrites <span class="tt">c</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fmadd, fmla): {n: Nat} → {pe: «2; Nat»} → «3; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>

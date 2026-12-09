@@ -77,6 +77,8 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::finsert", "namespacemim_1_1plug_1_1x86.html#a0e7809950a4b1d2a4b761dd2b063b08d", null ],
     [ "mim::plug::x86::fload", "namespacemim_1_1plug_1_1x86.html#aecb42fe4ab5449323a1f9a821e0acdc2", null ],
     [ "mim::plug::x86::fma", "namespacemim_1_1plug_1_1x86.html#a9433775b89326c76f9540a4884664b2c", null ],
+    [ "mim::plug::x86::fmax", "namespacemim_1_1plug_1_1x86.html#a5f537c18a64e311cd9bbde1ccc3d1e3f", null ],
+    [ "mim::plug::x86::fmin", "namespacemim_1_1plug_1_1x86.html#a9fb14a4116720ba309b66c8322dc4b4e", null ],
     [ "mim::plug::x86::fmov", "namespacemim_1_1plug_1_1x86.html#a900bb29d38a3c47b74660fab2ad2c0c4", null ],
     [ "mim::plug::x86::fmovlh", "namespacemim_1_1plug_1_1x86.html#a25827077949922566da0cde3fb2e5df6", null ],
     [ "mim::plug::x86::fmul", "namespacemim_1_1plug_1_1x86.html#a42870958040adbab6fd3c5c6242f6e7a", null ],

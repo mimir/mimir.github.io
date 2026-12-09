@@ -224,6 +224,7 @@ Machine Facts</h1>
 <div class="line">    anx let tied0       = (arm.trunc);</div>
 <div class="line">    anx let tied1       = ();</div>
 <div class="line">    anx let commutes    = ();</div>
+<div class="line">    anx let noncommutes = ();</div>
 <div class="line">    anx let keeps_flags = (arm.trunc, mach.spill, mach.reload, mach.slot);</div>
 <div class="line">    anx let operands    = ();</div>
 <div class="line">    anx let results     = ();</div>
@@ -307,6 +308,14 @@ Machine Facts</h1>
 <div class="line">        (arm.fmul,   &quot;rr&quot;,  math.f64, (&quot;FMULDrr&quot;, &quot;FMULv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
 <div class="line">        (arm.fdiv,   &quot;rr&quot;,  math.f32, (&quot;FDIVSrr&quot;, &quot;FDIVv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
 <div class="line">        (arm.fdiv,   &quot;rr&quot;,  math.f64, (&quot;FDIVDrr&quot;, &quot;FDIVv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.fmin,   &quot;rr&quot;,  math.f32, (&quot;FMINNMSrr&quot;, &quot;FMINNMv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.fmin,   &quot;rr&quot;,  math.f64, (&quot;FMINNMDrr&quot;, &quot;FMINNMv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.fmax,   &quot;rr&quot;,  math.f32, (&quot;FMAXNMSrr&quot;, &quot;FMAXNMv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.fmax,   &quot;rr&quot;,  math.f64, (&quot;FMAXNMDrr&quot;, &quot;FMAXNMv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.ieee754min, &quot;rr&quot;, math.f32, (&quot;FMINSrr&quot;, &quot;FMINv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.ieee754min, &quot;rr&quot;, math.f64, (&quot;FMINDrr&quot;, &quot;FMINv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.ieee754max, &quot;rr&quot;, math.f32, (&quot;FMAXSrr&quot;, &quot;FMAXv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
+<div class="line">        (arm.ieee754max, &quot;rr&quot;, math.f64, (&quot;FMAXDrr&quot;, &quot;FMAXv2f64&quot;, &quot;&quot;, &quot;&quot;)),</div>
 <div class="line">        (arm.fmadd,  &quot;rr&quot;,  math.f32, (&quot;FMADDSrrr&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;)),</div>
 <div class="line">        (arm.fmadd,  &quot;rr&quot;,  math.f64, (&quot;FMADDDrrr&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;)),</div>
 <div class="line">        (arm.fmla,   &quot;rr&quot;,  math.f32, (&quot;&quot;, &quot;FMLAv4f32&quot;, &quot;&quot;, &quot;&quot;)),</div>
@@ -557,12 +566,15 @@ Floating Point</h2>
 <p>Float instructions work on <span class="tt">math.F pe</span> values in the registers of <span class="tt">arm.fpr</span>. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule admits. AArch64 has no memory operand, so no rule folds a load.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md279"></a>
 Arithmetic</h3>
-<p><span class="tt">farith</span> and <span class="tt">vfarith</span> are those of <span class="tt">mach</span> at one lane and at 128 bits.</p>
+<p><span class="tt">farith</span> and <span class="tt">vfarith</span> are those of <span class="tt">mach</span> at one lane and at 128 bits, including <span class="tt">math.extrema</span> in every mode.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let farith  = mach.farith arm.vec;</div>
 <div class="line">let vfarith = mach.vfarith (arm.vec, mach.fills 128);</div>
 <div class="line">lam vfariths (n: Nat) = (</div>
 <div class="line">    vfarith n (math.arith.add, arm.fadd), vfarith n (math.arith.sub, arm.fsub),</div>
-<div class="line">    vfarith n (math.arith.mul, arm.fmul), vfarith n (math.arith.div, arm.fdiv));</div>
+<div class="line">    vfarith n (math.arith.mul, arm.fmul), vfarith n (math.arith.div, arm.fdiv),</div>
+<div class="line">    vfarith n (math.extrema.fmin, arm.fmin), vfarith n (math.extrema.fmax, arm.fmax),</div>
+<div class="line">    vfarith n (math.extrema.ieee754min, arm.ieee754min), vfarith n (math.extrema.ieee754max, arm.ieee754max),</div>
+<div class="line">    vfarith n (math.extrema.ieee754minnumber, arm.fmin), vfarith n (math.extrema.ieee754maxnumber, arm.fmax));</div>
 <div class="line">let vfunary = mach.vfunary (arm.vec, mach.fills 128);</div>
 <div class="line">let vffma   = mach.vffma (arm.vec, mach.fills 128);</div>
 <div class="line">let vffma_r = mach.vffma_r (arm.vec, mach.fills 128);</div>
@@ -570,6 +582,9 @@ Arithmetic</h3>
 <div class="line">anx let farithmetic = (</div>
 <div class="line">    farith (math.arith.add, arm.fadd), farith (math.arith.sub, arm.fsub),</div>
 <div class="line">    farith (math.arith.mul, arm.fmul), farith (math.arith.div, arm.fdiv),</div>
+<div class="line">    farith (math.extrema.fmin, arm.fmin), farith (math.extrema.fmax, arm.fmax),</div>
+<div class="line">    farith (math.extrema.ieee754min, arm.ieee754min), farith (math.extrema.ieee754max, arm.ieee754max),</div>
+<div class="line">    farith (math.extrema.ieee754minnumber, arm.fmin), farith (math.extrema.ieee754maxnumber, arm.fmax),</div>
 <div class="line">    vfariths 2, vfariths 4,</div>
 <div class="line">    mach.funary arm.vec (math.abs, arm.fabs), mach.funary arm.vec (math.rt.sq, arm.fsqrt),</div>
 <div class="line">    vfunaries 2, vfunaries 4,</div>

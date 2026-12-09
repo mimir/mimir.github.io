@@ -27,6 +27,7 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "fits_imm", "classmim_1_1plug_1_1mach_1_1Target.html#a789a2c26e896b5d22ee112ff47f92c49", null ],
     [ "fits_mask", "classmim_1_1plug_1_1mach_1_1Target.html#a4724eb8463b70691161922c089bfd87d", null ],
     [ "global_prefix", "classmim_1_1plug_1_1mach_1_1Target.html#a81449fe6c27ec6523d7d4fc99c2ea01d", null ],
+    [ "has_extrema", "classmim_1_1plug_1_1mach_1_1Target.html#a67cc6a8d60e69cba2756b5a782f8fc49", null ],
     [ "has_ivecs", "classmim_1_1plug_1_1mach_1_1Target.html#a13d2f2947fe6bbe57802bc30c21e2638", null ],
     [ "has_preds", "classmim_1_1plug_1_1mach_1_1Target.html#a1d82c654b128b4fdfec5da8749ff15f8", null ],
     [ "has_sat", "classmim_1_1plug_1_1mach_1_1Target.html#a0ac5dd5632ac9c6b1a71b5afe37394e9", null ],

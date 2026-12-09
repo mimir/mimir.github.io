@@ -232,25 +232,28 @@ Machine Facts</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">commutes</span>  </td><td class="markdownTableBodyNone"><span class="tt">insn</span>  </td><td class="markdownTableBodyNone">a two-address instruction computes the same with its operands swapped  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">noncommutes</span>  </td><td class="markdownTableBodyNone"><span class="tt">insn</span>  </td><td class="markdownTableBodyNone">it does not, although its opcode is marked <span class="tt">Commutes</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">keeps_flags</span>  </td><td class="markdownTableBodyNone"><span class="tt">insn</span>  </td><td class="markdownTableBodyNone">it leaves the flags alone; every other instruction clobbers them  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">operands</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, i, r)</span>  </td><td class="markdownTableBodyNone">operand <span class="tt">i</span> has to be in register <span class="tt">r</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">results</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, j, r)</span>  </td><td class="markdownTableBodyNone">result <span class="tt">j</span> lands in register <span class="tt">r</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">clobbers</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, r)</span>  </td><td class="markdownTableBodyNone">it writes <span class="tt">r</span> while the operands still occupy theirs  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">opcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, ops)</span>  </td><td class="markdownTableBodyNone"><span class="tt">x86.emit</span> prints <span class="tt">insn</span> in the form <span class="tt">f</span> as the LLVM opcodes <span class="tt">ops</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">vopcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, pe, ops)</span>  </td><td class="markdownTableBodyNone">the same for the lanes of format <span class="tt">pe</span> of an instruction generic in the lane count, or <span class="tt">(0, w)</span> for integer lanes of <span class="tt">w</span> bits  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">opcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, ops)</span>  </td><td class="markdownTableBodyNone"><span class="tt">x86.emit</span> prints <span class="tt">insn</span> in the form <span class="tt">f</span> as the LLVM opcodes <span class="tt">ops</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">vopcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, f, pe, ops)</span>  </td><td class="markdownTableBodyNone">the same for the lanes of format <span class="tt">pe</span> of an instruction generic in the lane count, or <span class="tt">(0, w)</span> for integer lanes of <span class="tt">w</span> bits  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">copies</span>  </td><td class="markdownTableBodyNone"><span class="tt">(gpr, vec, mask)</span>  </td><td class="markdownTableBodyNone"><span class="tt">x86.emit</span> copies a register of class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, or <span class="tt">Mask</span> as the LLVM opcode in <span class="tt">ops</span>  </td></tr>
 </table>
-<p><span class="tt">ops</span> names the opcode for a register width of 8, 16, 32, and 64 bits, <span class="tt">""</span> for none, and <span class="tt">+</span> joins a sequence. In <span class="tt">vopcodes</span> and <span class="tt">copies</span>, <span class="tt">ops</span> names it for one lane and for 128, 256, and 512 bits; a copy of class <span class="tt">Gpr</span> or <span class="tt">Mask</span> takes the first. <span class="tt">gen</span> checks each opcode against the catalog of LLVM's opcodes, <span class="tt"><a class="el" href="x86__isel_2catalog_8h.html">mim/plug/x86_isel/catalog.h</a></span>, and a single one also against the facts above. It derives <span class="tt">tied0</span>, <span class="tt">tied1</span>, <span class="tt">commutes</span>, and <span class="tt">keeps_flags</span> from the catalog for an instruction with <span class="tt">opcodes</span>, so these tables only list what a sequence or an instruction without opcodes needs. Which register holds which operand or result is no fact of an LLVM opcode, so <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span> stay explicit. The forms of a binary instruction are <span class="tt">rr</span>, <span class="tt">ri</span>, <span class="tt">rm</span>, <span class="tt">mr</span>, and <span class="tt">mi</span>, with <span class="tt">m</span> for a memory and <span class="tt">i</span> for an immediate operand; a unary one has <span class="tt">rr</span> and <span class="tt">rm</span>. A conversion indexes <span class="tt">ops</span> by its source and appends the width of its destination to the form; one to a register no wider is a copy. <span class="tt">ri64</span> is <span class="tt">mov</span> of an immediate that does not fit 32 bits, <span class="tt">rem</span> <span class="tt">trunc</span> to a size that is no power of two. x86 has no 8-bit <span class="tt">imul</span> and <span class="tt">cmov</span>; the other 8- and 16-bit instructions that ignore the upper bits write 32, see <span class="tt">wide</span> in <span class="tt">x86.emit</span>.</p>
+<p><span class="tt">ops</span> names the opcode for a register width of 8, 16, 32, and 64 bits, <span class="tt">""</span> for none, and <span class="tt">+</span> joins a sequence. In <span class="tt">vopcodes</span> and <span class="tt">copies</span>, <span class="tt">ops</span> names it for one lane and for 128, 256, and 512 bits; a copy of class <span class="tt">Gpr</span> or <span class="tt">Mask</span> takes the first. <span class="tt">gen</span> checks each opcode against the catalog of LLVM's opcodes, <span class="tt"><a class="el" href="x86__isel_2catalog_8h.html">mim/plug/x86_isel/catalog.h</a></span>, and a single one also against the facts above. It derives <span class="tt">tied0</span>, <span class="tt">tied1</span>, <span class="tt">commutes</span>, and <span class="tt">keeps_flags</span> from the catalog for an instruction with <span class="tt">opcodes</span>, so these tables only list what a sequence or an instruction without opcodes needs. <span class="tt">noncommutes</span> overrides a catalog <span class="tt">Commutes</span>: <span class="tt">minss</span>/<span class="tt">maxss</span> return their second operand if unordered or equal, so they do not. Which register holds which operand or result is no fact of an LLVM opcode, so <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span> stay explicit. The forms of a binary instruction are <span class="tt">rr</span>, <span class="tt">ri</span>, <span class="tt">rm</span>, <span class="tt">mr</span>, and <span class="tt">mi</span>, with <span class="tt">m</span> for a memory and <span class="tt">i</span> for an immediate operand; a unary one has <span class="tt">rr</span> and <span class="tt">rm</span>. A conversion indexes <span class="tt">ops</span> by its source and appends the width of its destination to the form; one to a register no wider is a copy. <span class="tt">ri64</span> is <span class="tt">mov</span> of an immediate that does not fit 32 bits, <span class="tt">rem</span> <span class="tt">trunc</span> to a size that is no power of two. x86 has no 8-bit <span class="tt">imul</span> and <span class="tt">cmov</span>; the other 8- and 16-bit instructions that ignore the upper bits write 32, see <span class="tt">wide</span> in <span class="tt">x86.emit</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod facts</div>
 <div class="line">    anx let tied0       = ();</div>
 <div class="line">    anx let tied1       = (x86.fsel, x86.rsub, x86.mask);</div>
 <div class="line">    anx let commutes    = ();</div>
+<div class="line">    anx let noncommutes = (x86.fmin, x86.fmax);</div>
 <div class="line">    anx let keeps_flags = (mach.spill, mach.reload, mach.slot);</div>
 <div class="line">    anx let operands = (</div>
 <div class="line">        (x86.div, 0, x86.reg.rax), (x86.idiv, 0, x86.reg.rax),</div>
@@ -370,6 +373,10 @@ Machine Facts</h1>
 <div class="line">        (x86.fdiv,     &quot;rr&quot;,    math.f64, (&quot;DIVSDrr&quot;,  &quot;DIVPDrr&quot;,     &quot;VDIVPDYrr&quot;,        &quot;VDIVPDZrr&quot;)),</div>
 <div class="line">        (x86.fdiv,     &quot;rm&quot;,    math.f32, (&quot;DIVSSrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
 <div class="line">        (x86.fdiv,     &quot;rm&quot;,    math.f64, (&quot;DIVSDrm&quot;,  &quot;&quot;,            &quot;&quot;,                 &quot;&quot;)),</div>
+<div class="line">        (x86.fmin,     &quot;rr&quot;,    math.f32, (&quot;MINSSrr&quot;,  &quot;MINPSrr&quot;,     &quot;VMINPSYrr&quot;,        &quot;VMINPSZrr&quot;)),</div>
+<div class="line">        (x86.fmin,     &quot;rr&quot;,    math.f64, (&quot;MINSDrr&quot;,  &quot;MINPDrr&quot;,     &quot;VMINPDYrr&quot;,        &quot;VMINPDZrr&quot;)),</div>
+<div class="line">        (x86.fmax,     &quot;rr&quot;,    math.f32, (&quot;MAXSSrr&quot;,  &quot;MAXPSrr&quot;,     &quot;VMAXPSYrr&quot;,        &quot;VMAXPSZrr&quot;)),</div>
+<div class="line">        (x86.fmax,     &quot;rr&quot;,    math.f64, (&quot;MAXSDrr&quot;,  &quot;MAXPDrr&quot;,     &quot;VMAXPDYrr&quot;,        &quot;VMAXPDZrr&quot;)),</div>
 <div class="line">        (x86.fload,    &quot;rm&quot;,    math.f32, (&quot;MOVSSrm&quot;,  &quot;MOVUPSrm&quot;,    &quot;VMOVUPSYrm&quot;,       &quot;VMOVUPSZrm&quot;)),</div>
 <div class="line">        (x86.fload,    &quot;rm&quot;,    math.f64, (&quot;MOVSDrm&quot;,  &quot;MOVUPSrm&quot;,    &quot;VMOVUPSYrm&quot;,       &quot;VMOVUPSZrm&quot;)),</div>
 <div class="line">        (x86.fstore,   &quot;mr&quot;,    math.f32, (&quot;MOVSSmr&quot;,  &quot;MOVUPSmr&quot;,    &quot;VMOVUPSYmr&quot;,       &quot;VMOVUPSZmr&quot;)),</div>
@@ -655,12 +662,16 @@ Floating Point</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let FCmp = {pe: «2; Nat»} → «2; math.F pe» → Idx (mach.fok pe 2);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h3 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
 Arithmetic</h3>
-<p><span class="tt">farith</span> and <span class="tt">vfarith</span> are those of <span class="tt">mach</span>, see <span class="tt">mach.vfarith</span>; <span class="tt">vfabs</span> covers 128 bits only, the width of its pool mask. Only a scalar folds a load: a packed legacy-SSE memory operand faults when unaligned.</p>
+<p><span class="tt">farith</span>, <span class="tt">vfarith</span>, <span class="tt">farith_nnan</span>, and <span class="tt">vfarith_nnan</span> are those of <span class="tt">mach</span>; <span class="tt">vfabs</span> covers 128 bits only, the width of its pool mask. Only a scalar folds a load: a packed legacy-SSE memory operand faults when unaligned.</p>
 <p><span class="tt">simd (n, pe)</span> holds if the <span class="tt">n</span> lanes of format <span class="tt">pe</span> fill an XMM, YMM, or ZMM register (<span class="tt">mach.fills</span>). <span class="tt">mach.legalize</span> leaves no vector wider than <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:vec=</span>, so the rules of 256 and 512 bits need no guard on the Target.</p>
+<p><span class="tt">fieee754</span> and <span class="tt">vfieee754</span> lower <span class="tt">ieee754min</span>/<span class="tt">ieee754max</span> and <span class="tt">ieee754minnumber</span>/<span class="tt">ieee754maxnumber</span> to a select around <span class="tt">min</span>/<span class="tt">max</span>, since those return their second operand on a NaN. <span class="tt">s = a + b</span> is a NaN if either operand is. <span class="tt">s == a</span> together with <span class="tt">s == b</span> holds at a zero tie, where <span class="tt">s * a * b</span> is the disjunction of the signs for <span class="tt">min</span> and <span class="tt">s</span> the conjunction for <span class="tt">max</span>. With <span class="tt">prop</span>, a NaN operand propagates through <span class="tt">s</span>; otherwise each operand selects the other one. <span class="tt">fextrema</span> and <span class="tt">vfextrema</span> are the exact <span class="tt">fmin</span>/<span class="tt">fmax</span>: <span class="tt">mn (b, a)</span> returns <span class="tt">a</span> on a NaN, so selecting <span class="tt">b</span> iff <span class="tt">a</span> compares unordered with itself returns the non-NaN operand. Only <span class="tt">x86</span> instructions may appear below, since isel rewrites bottom-up and does not revisit what a rule builds. A vector of 512 bits has neither <span class="tt">blendv</span> nor a bitwise <span class="tt">pand</span>, so it blends with a <span class="tt">k</span> mask instead. <span class="tt">x86.fmin</span> and <span class="tt">x86.fmax</span> are <span class="tt">facts.noncommutes</span>, since <span class="tt">MINSS</span> and <span class="tt">MAXSS</span> return their second operand on a NaN or a tie. <span class="tt">mach.view</span> retypes an instruction's result, which <span class="tt">normalize_view</span> folds away once gen makes <span class="tt">pe</span> literal.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let VInsn2 = mach.VInsn2 x86.vec;</div>
-<div class="line">lam simd (n: Nat, pe: «2; Nat»): Bool = core.bit2.or 0 (mach.fills 128 (n, pe), core.bit2.or 0 (mach.fills 256 (n, pe), mach.fills 512 (n, pe)));</div>
-<div class="line">let farith  = mach.farith x86.vec;</div>
-<div class="line">let vfarith = mach.vfarith (x86.vec, simd);</div>
+<div class="line">lam simd   (n: Nat, pe: «2; Nat»): Bool = core.bit2.or 0 (mach.fills 128 (n, pe), core.bit2.or 0 (mach.fills 256 (n, pe), mach.fills 512 (n, pe)));</div>
+<div class="line">lam not512 (n: Nat, pe: «2; Nat»): Bool = core.bit2.niff 0 (tt, mach.fills 512 (n, pe));</div>
+<div class="line">let farith       = mach.farith x86.vec;</div>
+<div class="line">let vfarith      = mach.vfarith (x86.vec, simd);</div>
+<div class="line">let farith_nnan  = mach.farith_nnan x86.vec;</div>
+<div class="line">let vfarith_nnan = mach.vfarith_nnan (x86.vec, simd);</div>
 <div class="line">let vfunary = mach.vfunary (x86.vec, simd);</div>
 <div class="line">let vfabs   = mach.vfunary (x86.vec, mach.fills 128);</div>
 <div class="line">let vffma   = mach.vffma (x86.vec, simd);</div>
@@ -671,10 +682,122 @@ Arithmetic</h3>
 <div class="line">lam vfariths (n: Nat) = (</div>
 <div class="line">    vfarith n (math.arith.add, x86.fadd), vfarith n (math.arith.sub, x86.fsub),</div>
 <div class="line">    vfarith n (math.arith.mul, x86.fmul), vfarith n (math.arith.div, x86.fdiv));</div>
+<div class="line">lam vfarith_nnans (n: Nat) = (</div>
+<div class="line">    vfarith_nnan n (math.extrema.fmin, x86.fmin), vfarith_nnan n (math.extrema.fmax, x86.fmax));</div>
+<div class="line">rule fieee754 (op: mach.FOp2, mn: VInsn2, mul prop: Bool) {pe: «2; Nat»} (k: Nat, a b: math.F pe):</div>
+<div class="line">    op k (a, b) =&gt;</div>
+<div class="line">    let T = math.F pe;</div>
+<div class="line">    let s = mach.view T (x86.fadd @1 @pe (a, b));</div>
+<div class="line">    let t = (s, mach.view T (x86.fmul @1 @pe (s, mach.view T (x86.fmul @1 @pe (a, b)))))#mul;</div>
+<div class="line">    let m = mach.view T (mn @1 @pe (a, b));</div>
+<div class="line">    let eqa = mach.view Bool (x86.fcmp.e @pe (s, a));</div>
+<div class="line">    let eqb = mach.view Bool (x86.fcmp.e @pe (s, b));</div>
+<div class="line">    let tie = x86.and (eqa, eqb);</div>
+<div class="line">    let r = mach.view T (x86.fsel @pe (tie, m, t));</div>
+<div class="line">    let un_a = mach.view Bool (x86.fcmp.u @pe (a, a));</div>
+<div class="line">    let un_b = mach.view Bool (x86.fcmp.u @pe (b, b));</div>
+<div class="line">    let un   = mach.view Bool (x86.fcmp.u @pe (a, b));</div>
+<div class="line">    let rp   = mach.view T (x86.fsel @pe (un, r, s));</div>
+<div class="line">    let rn   = mach.view T (x86.fsel @pe (un_b, r, a));</div>
+<div class="line">    let rn   = mach.view T (x86.fsel @pe (un_a, rn, b));</div>
+<div class="line">    (rn, rp)#prop;</div>
+<div class="line">rule fextrema (op: mach.FOp2, mn: VInsn2) {pe: «2; Nat»} (k: Nat, a b: math.F pe):</div>
+<div class="line">    op k (a, b) =&gt;</div>
+<div class="line">    let T = math.F pe;</div>
+<div class="line">    let un = mach.view Bool (x86.fcmp.u @pe (a, a));</div>
+<div class="line">    let m = mach.view T (mn @1 @pe (b, a));</div>
+<div class="line">    mach.view T (x86.fsel @pe (un, m, b));</div>
+<div class="line">rule vfieee754_512 (n: Nat) (op: mach.FOp2, mn: VInsn2, mul prop: Bool) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (mach.fills 512 (n, pe), mach.has_vec 512) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let K = mach.Pred 1 n;</div>
+<div class="line">    let s = mach.view T (x86.fadd @n @pe (a, b));</div>
+<div class="line">    let t = (s, mach.view T (x86.fmul @n @pe (s, mach.view T (x86.fmul @n @pe (a, b)))))#mul;</div>
+<div class="line">    let m = mach.view T (mn @n @pe (a, b));</div>
+<div class="line">    let tie = x86.kand (mach.view K (x86.kcmp (s, a, 0I8)), mach.view K (x86.kcmp (s, b, 0I8)));</div>
+<div class="line">    let r = mach.view T (x86.blendm (m, t, tie));</div>
+<div class="line">    let un_a = mach.view K (x86.kcmp (a, a, 3I8));</div>
+<div class="line">    let un_b = mach.view K (x86.kcmp (b, b, 3I8));</div>
+<div class="line">    let un   = mach.view K (x86.kcmp (a, b, 3I8));</div>
+<div class="line">    let rp   = mach.view T (x86.blendm (r, s, un));</div>
+<div class="line">    let rn   = mach.view T (x86.blendm (r, a, un_b));</div>
+<div class="line">    let rn   = mach.view T (x86.blendm (rn, b, un_a));</div>
+<div class="line">    (rn, rp)#prop;</div>
+<div class="line">rule vfieee754_avx (n: Nat) (op: mach.FOp2, mn: VInsn2, mul prop: Bool) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (not512 (n, pe), core.bit2.and 0 (simd (n, pe), mach.has_vec 256)) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let P = mach.Pred (mach.lbits pe) n;</div>
+<div class="line">    let s = mach.view T (x86.fadd @n @pe (a, b));</div>
+<div class="line">    let t = (s, mach.view T (x86.fmul @n @pe (s, mach.view T (x86.fmul @n @pe (a, b)))))#mul;</div>
+<div class="line">    let m = mach.view T (mn @n @pe (a, b));</div>
+<div class="line">    let tie = x86.pand (mach.view P (x86.fcmpp (s, a, 0I8)), mach.view P (x86.fcmpp (s, b, 0I8)));</div>
+<div class="line">    let r = mach.view T (x86.blendv (m, t, tie));</div>
+<div class="line">    let un_a = mach.view P (x86.fcmpp (a, a, 3I8));</div>
+<div class="line">    let un_b = mach.view P (x86.fcmpp (b, b, 3I8));</div>
+<div class="line">    let un   = mach.view P (x86.fcmpp (a, b, 3I8));</div>
+<div class="line">    let rp   = mach.view T (x86.blendv (r, s, un));</div>
+<div class="line">    let rn   = mach.view T (x86.blendv (r, a, un_b));</div>
+<div class="line">    let rn   = mach.view T (x86.blendv (rn, b, un_a));</div>
+<div class="line">    (rn, rp)#prop;</div>
+<div class="line">rule vfieee754_sse (n: Nat) (op: mach.FOp2, mn: VInsn2, mul prop: Bool) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (not512 (n, pe), simd (n, pe)) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let P = mach.Pred (mach.lbits pe) n;</div>
+<div class="line">    let s = mach.view T (x86.fadd @n @pe (a, b));</div>
+<div class="line">    let t = (s, mach.view T (x86.fmul @n @pe (s, mach.view T (x86.fmul @n @pe (a, b)))))#mul;</div>
+<div class="line">    let m = mach.view T (mn @n @pe (a, b));</div>
+<div class="line">    let tie = x86.pand (mach.view P (x86.fcmpp (s, a, 0I8)), mach.view P (x86.fcmpp (s, b, 0I8)));</div>
+<div class="line">    let r = mach.view T (x86.por (x86.pand (tie, mach.view P t), x86.pandn (tie, mach.view P m)));</div>
+<div class="line">    let un_a = mach.view P (x86.fcmpp (a, a, 3I8));</div>
+<div class="line">    let un_b = mach.view P (x86.fcmpp (b, b, 3I8));</div>
+<div class="line">    let un   = mach.view P (x86.fcmpp (a, b, 3I8));</div>
+<div class="line">    let rp   = mach.view T (x86.por (x86.pand (un, mach.view P s), x86.pandn (un, mach.view P r)));</div>
+<div class="line">    let rn   = mach.view T (x86.por (x86.pand (un_b, mach.view P a), x86.pandn (un_b, mach.view P r)));</div>
+<div class="line">    let rn   = mach.view T (x86.por (x86.pand (un_a, mach.view P b), x86.pandn (un_a, mach.view P rn)));</div>
+<div class="line">    (rn, rp)#prop;</div>
+<div class="line">rule vfextrema_512 (n: Nat) (op: mach.FOp2, mn: VInsn2) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (mach.fills 512 (n, pe), mach.has_vec 512) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let K = mach.Pred 1 n;</div>
+<div class="line">    let un = mach.view K (x86.kcmp (a, a, 3I8));</div>
+<div class="line">    let m = mach.view T (mn @n @pe (b, a));</div>
+<div class="line">    mach.view T (x86.blendm (m, b, un));</div>
+<div class="line">rule vfextrema_avx (n: Nat) (op: mach.FOp2, mn: VInsn2) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (not512 (n, pe), core.bit2.and 0 (simd (n, pe), mach.has_vec 256)) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let P = mach.Pred (mach.lbits pe) n;</div>
+<div class="line">    let un = mach.view P (x86.fcmpp (a, a, 3I8));</div>
+<div class="line">    let m = mach.view T (mn @n @pe (b, a));</div>
+<div class="line">    mach.view T (x86.blendv (m, b, un));</div>
+<div class="line">rule vfextrema_sse (n: Nat) (op: mach.FOp2, mn: VInsn2) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (not512 (n, pe), simd (n, pe)) =&gt;</div>
+<div class="line">    let T = «n; math.F pe»;</div>
+<div class="line">    let P = mach.Pred (mach.lbits pe) n;</div>
+<div class="line">    let un = mach.view P (x86.fcmpp (a, a, 3I8));</div>
+<div class="line">    let m = mach.view T (mn @n @pe (b, a));</div>
+<div class="line">    mach.view T (x86.por (x86.pand (un, mach.view P b), x86.pandn (un, mach.view P m)));</div>
+<div class="line">lam vfieee754s (n: Nat) = (</div>
+<div class="line">    vfieee754_512 n (math.extrema.ieee754min, x86.fmin, tt, tt), vfieee754_512 n (math.extrema.ieee754max, x86.fmax, ff, tt),</div>
+<div class="line">    vfieee754_512 n (math.extrema.ieee754minnumber, x86.fmin, tt, ff), vfieee754_512 n (math.extrema.ieee754maxnumber, x86.fmax, ff, ff),</div>
+<div class="line">    vfieee754_avx n (math.extrema.ieee754min, x86.fmin, tt, tt), vfieee754_avx n (math.extrema.ieee754max, x86.fmax, ff, tt),</div>
+<div class="line">    vfieee754_avx n (math.extrema.ieee754minnumber, x86.fmin, tt, ff), vfieee754_avx n (math.extrema.ieee754maxnumber, x86.fmax, ff, ff),</div>
+<div class="line">    vfieee754_sse n (math.extrema.ieee754min, x86.fmin, tt, tt), vfieee754_sse n (math.extrema.ieee754max, x86.fmax, ff, tt),</div>
+<div class="line">    vfieee754_sse n (math.extrema.ieee754minnumber, x86.fmin, tt, ff), vfieee754_sse n (math.extrema.ieee754maxnumber, x86.fmax, ff, ff));</div>
+<div class="line">lam vfextremas (n: Nat) = (</div>
+<div class="line">    vfextrema_512 n (math.extrema.fmin, x86.fmin), vfextrema_512 n (math.extrema.fmax, x86.fmax),</div>
+<div class="line">    vfextrema_avx n (math.extrema.fmin, x86.fmin), vfextrema_avx n (math.extrema.fmax, x86.fmax),</div>
+<div class="line">    vfextrema_sse n (math.extrema.fmin, x86.fmin), vfextrema_sse n (math.extrema.fmax, x86.fmax));</div>
 <div class="line">anx let farithmetic = (</div>
 <div class="line">    farith (math.arith.add, x86.fadd), farith (math.arith.sub, x86.fsub),</div>
 <div class="line">    farith (math.arith.mul, x86.fmul), farith (math.arith.div, x86.fdiv),</div>
+<div class="line">    farith_nnan (math.extrema.fmin, x86.fmin), farith_nnan (math.extrema.fmax, x86.fmax),</div>
+<div class="line">    fextrema (math.extrema.fmin, x86.fmin), fextrema (math.extrema.fmax, x86.fmax),</div>
+<div class="line">    fieee754 (math.extrema.ieee754min, x86.fmin, tt, tt), fieee754 (math.extrema.ieee754max, x86.fmax, ff, tt),</div>
+<div class="line">    fieee754 (math.extrema.ieee754minnumber, x86.fmin, tt, ff), fieee754 (math.extrema.ieee754maxnumber, x86.fmax, ff, ff),</div>
 <div class="line">    vfariths 2, vfariths 4, vfariths 8, vfariths 16,</div>
+<div class="line">    vfarith_nnans 2, vfarith_nnans 4, vfarith_nnans 8, vfarith_nnans 16,</div>
+<div class="line">    vfextremas 2, vfextremas 4, vfextremas 8, vfextremas 16,</div>
+<div class="line">    vfieee754s 2, vfieee754s 4, vfieee754s 8, vfieee754s 16,</div>
 <div class="line">    mach.funary x86.vec (math.abs, x86.fabs), mach.funary x86.vec (math.rt.sq, x86.fsqrt),</div>
 <div class="line">    vfunary 2 (math.rt.sq, x86.fsqrt), vfunary 4 (math.rt.sq, x86.fsqrt), vfunary 8 (math.rt.sq, x86.fsqrt), vfunary 16 (math.rt.sq, x86.fsqrt),</div>
 <div class="line">    vfabs 2 (math.abs, x86.fabs), vfabs 4 (math.abs, x86.fabs),</div>

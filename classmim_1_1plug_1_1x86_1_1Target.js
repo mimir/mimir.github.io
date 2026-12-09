@@ -6,6 +6,7 @@ var classmim_1_1plug_1_1x86_1_1Target =
     [ "caller_saved", "classmim_1_1plug_1_1x86_1_1Target.html#a116cc055a27fc2c0797d395daee58952", null ],
     [ "constraint", "classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e", null ],
     [ "fits_imm", "classmim_1_1plug_1_1x86_1_1Target.html#a4a632a4a25cd867241cdb0a1961711a6", null ],
+    [ "has_extrema", "classmim_1_1plug_1_1x86_1_1Target.html#a161bb6ebf3d1988beaffa9116e585830", null ],
     [ "has_ivecs", "classmim_1_1plug_1_1x86_1_1Target.html#a4df7bce3482126528f100bc329cb8986", null ],
     [ "has_preds", "classmim_1_1plug_1_1x86_1_1Target.html#acae532e08de8ce0babc083eb83827889", null ],
     [ "has_sat", "classmim_1_1plug_1_1x86_1_1Target.html#ac6d99c1af568cef5b7b256a4ecdfc5ae", null ],

@@ -84,7 +84,11 @@ var math_2autogen_8h =
       [ "mim::plug::math::extrema::Im", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2ad0fa7c3b5984b6f28d08dcba9cc682ec", null ],
       [ "mim::plug::math::extrema::ieee754min", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2aff773765da5f802b186ec7dc8abcff13", null ],
       [ "mim::plug::math::extrema::IM", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a7c78ebb4c223c96f8e6ccc29f73cc28e", null ],
-      [ "mim::plug::math::extrema::ieee754max", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a72d218e43966c28053831edff6a62f33", null ]
+      [ "mim::plug::math::extrema::ieee754max", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a72d218e43966c28053831edff6a62f33", null ],
+      [ "mim::plug::math::extrema::Nm", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2aa4033ef25d14c21b1b5b5c56438062b5", null ],
+      [ "mim::plug::math::extrema::ieee754minnumber", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2acb066eecd1854a80da71949cc06edd37", null ],
+      [ "mim::plug::math::extrema::NM", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2ae0f3dba3248a6ccb26950955635d93e2", null ],
+      [ "mim::plug::math::extrema::ieee754maxnumber", "namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a722f0b4964adefe0b4f30798c1cdd9a9", null ]
     ] ],
     [ "mim::plug::math::F", "namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3", null ],
     [ "mim::plug::math::F16", "namespacemim_1_1plug_1_1math.html#adb86e7bc2c13cedc4bf9d9f0606a6f9b", null ],

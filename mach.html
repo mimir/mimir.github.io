@@ -297,10 +297,15 @@ Lanes</h2>
 <div class="line">anx lam fills (b: Nat) (n: Nat, pe: «2; Nat»): Bool =</div>
 <div class="line">    let w = lbits pe;</div>
 <div class="line">    core.bit2.and 0 (core.ncmp.e (core.nat.mul (n, w), b), core.bit2.or 0 (core.ncmp.e (w, 32), core.ncmp.e (w, 64)));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">farith v</span> maps a scalar <span class="tt">math</span> operation <span class="tt">op</span> onto a backend's instruction <span class="tt">insn</span> at one lane, <span class="tt">vfarith (v, ok) n</span> a <span class="tt">vec.mzip</span> of it over <span class="tt">n</span> lanes where <span class="tt">ok (n, pe)</span> holds; <span class="tt">funary</span> and <span class="tt">vfunary</span> are the same for a unary one. A lane outside the mask is undefined, so the unmasked instruction serves any mask.</p>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">farith v</span> maps a scalar <span class="tt">math</span> operation <span class="tt">op</span> onto a backend's instruction <span class="tt">insn</span> at one lane, <span class="tt">vfarith (v, ok) n</span> a <span class="tt">vec.mzip</span> of it over <span class="tt">n</span> lanes where <span class="tt">ok (n, pe)</span> holds; <span class="tt">funary</span> and <span class="tt">vfunary</span> are the same for a unary one. A lane outside the mask is undefined, so the unmasked instruction serves any mask. <span class="tt">farith_nnan</span> and <span class="tt">vfarith_nnan</span> are the same for an extrema operation that the instruction matches exactly only under <span class="tt">math.mode.nnan</span> (the guard <span class="tt">nnan k</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule farith (v: [Nat, «2; Nat»] → Nat) (op: FOp2, insn: VInsn2 v) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; insn (a, b);</div>
 <div class="line">rule vfarith (v: [Nat, «2; Nat»] → Nat, ok: [Nat, «2; Nat»] → Bool) (n: Nat) (op: FOp2, insn: VInsn2 v) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
 <div class="line">    vec.mzip (op k @pe) mask (a, b) when ok (n, pe) =&gt; insn (a, b);</div>
+<div class="line">axm nnan: Nat → Bool, normalize_nnan;</div>
+<div class="line">rule farith_nnan (v: [Nat, «2; Nat»] → Nat) (op: FOp2, insn: VInsn2 v) {pe: «2; Nat»} (k: Nat, a b: math.F pe):</div>
+<div class="line">    op k (a, b) when nnan k =&gt; insn (a, b);</div>
+<div class="line">rule vfarith_nnan (v: [Nat, «2; Nat»] → Nat, ok: [Nat, «2; Nat»] → Bool) (n: Nat) (op: FOp2, insn: VInsn2 v) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», a b: «n; math.F pe»):</div>
+<div class="line">    vec.mzip (op k @pe) mask (a, b) when core.bit2.and 0 (ok (n, pe), nnan k) =&gt; insn (a, b);</div>
 <div class="line">rule funary (v: [Nat, «2; Nat»] → Nat) (op: FOp1, insn: VInsn1 v) {pe: «2; Nat»} (k: Nat, x: math.F pe): op k x =&gt; insn x;</div>
 <div class="line">rule vfunary (v: [Nat, «2; Nat»] → Nat, ok: [Nat, «2; Nat»] → Bool) (n: Nat) (op: FOp1, insn: VInsn1 v) {pe: «2; Nat»} (k: Nat, mask: «n; Bool», x: «n; math.F pe»):</div>
 <div class="line">    vec.mzip @(1, n) (op k @pe) mask x when ok (n, pe) =&gt; insn x;</div>
@@ -373,6 +378,7 @@ Stub Facts table</h1>
 <div class="line">    anx let tied0       = ();</div>
 <div class="line">    anx let tied1       = ();</div>
 <div class="line">    anx let commutes    = ();</div>
+<div class="line">    anx let noncommutes = ();</div>
 <div class="line">    anx let keeps_flags = ();</div>
 <div class="line">    anx let operands    = ();</div>
 <div class="line">    anx let results     = ();</div>
