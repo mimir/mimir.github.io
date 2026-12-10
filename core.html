@@ -495,9 +495,10 @@ Conversions</h1>
 conv</h2>
 <p>Conversion between index types - both signed and unsigned - of different sizes.</p>
 <ul>
-<li><span class="tt">conv.u</span> preserves the unsigned representative modulo the destination carrier.</li>
-<li><span class="tt">conv.s</span> preserves the signed representative modulo the destination carrier.</li>
+<li><span class="tt">conv.u</span> zero-extends or truncates the unsigned representative.</li>
+<li><span class="tt">conv.s</span> sign-extends or truncates the signed representative.</li>
 </ul>
+<p>A conversion that narrows is undefined behavior if the value does not fit into the destination.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm conv.(s, u): {ss: Nat} → [ds: Nat] → Idx ss → Idx ds, normalize_conv;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md408"></a>
 idx2nat</h2>
@@ -505,7 +506,7 @@ idx2nat</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm idx2nat: {s: Nat} → Idx s → Nat, normalize_idx2nat;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md409"></a>
 bitcast</h2>
-<p>Bitcast to reinterpret a value as another type. Can be used for pointer / integer conversions as well as integer / nat conversions. A value that does not fit into a target <span class="tt">Idx s</span> is truncated modulo <span class="tt">s</span>.</p>
+<p>Bitcast to reinterpret a value as another type. Can be used for pointer / integer conversions as well as integer / nat conversions. A value that does not fit into a target <span class="tt">Idx s</span> is undefined behavior; it truncates to the carrier of <span class="tt">s</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm bitcast: {S: *} → [D: *] → S → D, normalize_bitcast;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md410"></a>
 Other Operations</h1>
