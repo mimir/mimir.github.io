@@ -15,8 +15,9 @@ var searchData=
   ['dispatch_5fnormalize_12',['dispatch_normalize',['../namespacemim_1_1plug_1_1compile.html#a610012c2ff076cb9548f22df32c88310',1,'mim::plug::compile']]],
   ['div_13',['div',['../namespacemim_1_1plug_1_1core.html#af5e15c494725bac5555065a3fd8ed680',1,'mim::plug::core::div'],['../namespacemim_1_1plug_1_1x86.html#ae451ad08c8366475420091218ecce18e',1,'mim::plug::x86::div'],['../namespacemim_1_1plug_1_1x86__isel.html#a74e7b0d62fb0efb7f8fe6af958bad68f',1,'mim::plug::x86_isel::div']]],
   ['division_14',['division',['../namespacemim_1_1plug_1_1arm__isel.html#ae2781610f98e9538edf3aaac2eaf9270',1,'mim::plug::arm_isel::division'],['../namespacemim_1_1plug_1_1x86__isel.html#a2b57ce2fd7078bf4e9afd9c69019cd0f',1,'mim::plug::x86_isel::division']]],
-  ['dot_5fproduct_15',['dot_product',['../namespacemim_1_1plug_1_1tensor.html#a7cdb658db84251aa58a857d010b9c8fd',1,'mim::plug::tensor']]],
-  ['dot_5fproduct_5fimpl_16',['dot_product_impl',['../namespacemim_1_1plug_1_1tensor.html#ad06e420a44cec540a535ceb508e8cd56',1,'mim::plug::tensor']]],
-  ['drop_5fhints_17',['drop_hints',['../namespacemim_1_1plug_1_1ll.html#af912711419344cf256cb801fc5d5cc24',1,'mim::plug::ll']]],
-  ['dump_18',['Dump',['../classmim_1_1Def.html#aeae43231a2e0f690bdb5c6d4d2b05c71',1,'mim::Def']]]
+  ['divnz_15',['divnz',['../namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57a',1,'mim::plug::core']]],
+  ['dot_5fproduct_16',['dot_product',['../namespacemim_1_1plug_1_1tensor.html#a7cdb658db84251aa58a857d010b9c8fd',1,'mim::plug::tensor']]],
+  ['dot_5fproduct_5fimpl_17',['dot_product_impl',['../namespacemim_1_1plug_1_1tensor.html#ad06e420a44cec540a535ceb508e8cd56',1,'mim::plug::tensor']]],
+  ['drop_5fhints_18',['drop_hints',['../namespacemim_1_1plug_1_1ll.html#af912711419344cf256cb801fc5d5cc24',1,'mim::plug::ll']]],
+  ['dump_19',['Dump',['../classmim_1_1Def.html#aeae43231a2e0f690bdb5c6d4d2b05c71',1,'mim::Def']]]
 ];

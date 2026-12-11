@@ -23,5 +23,6 @@ var classmim_1_1plug_1_1arm_1_1Target =
     [ "ret_reg", "classmim_1_1plug_1_1arm_1_1Target.html#a695d03ae8fa11b68f5119e0684992cb7", null ],
     [ "saves_part", "classmim_1_1plug_1_1arm_1_1Target.html#addc8baac145880014fbfb5d5797080b0", null ],
     [ "sret_first_arg", "classmim_1_1plug_1_1arm_1_1Target.html#a49c63b1209beb43c5e953a7cc847dbf7", null ],
+    [ "traps_div", "classmim_1_1plug_1_1arm_1_1Target.html#a999eb283110db9a1764afb93dc6d2aed", null ],
     [ "vec_bits", "classmim_1_1plug_1_1arm_1_1Target.html#ac154160da6ec509846f0dc99e4b45009", null ]
 ];

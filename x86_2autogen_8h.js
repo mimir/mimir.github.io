@@ -2,6 +2,7 @@ var x86_2autogen_8h =
 [
     [ "MIM_x86_NORMALIZER_IMPL", "x86_2autogen_8h.html#a19a86b196b37696e5da02168e7dca607", null ],
     [ "mim::plug::x86::absolute", "namespacemim_1_1plug_1_1x86.html#af43e589a2e4f8188af46de240b4b3784", null ],
+    [ "mim::plug::x86::adc", "namespacemim_1_1plug_1_1x86.html#af13317d65f59211280541e7a9bc2c7e2", null ],
     [ "mim::plug::x86::add", "namespacemim_1_1plug_1_1x86.html#a4f59e2d625e81937d51f804aad337f46", null ],
     [ "mim::plug::x86::add3", "namespacemim_1_1plug_1_1x86.html#afe49783f70cd559ca0eba1eead2b8ab4", null ],
     [ "mim::plug::x86::and_", "namespacemim_1_1plug_1_1x86.html#a07646564a159f13b619615abb9cbae6a", null ],
@@ -139,6 +140,7 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::movsx", "namespacemim_1_1plug_1_1x86.html#a1fe290703188aa4f3120f093fcb8f597", null ],
     [ "mim::plug::x86::movzx", "namespacemim_1_1plug_1_1x86.html#a43e9ada95940039e242081769fc9877c", null ],
     [ "mim::plug::x86::mr", "namespacemim_1_1plug_1_1x86.html#a4dea447e9c3cf8d2bf37bc42315ae2e4", null ],
+    [ "mim::plug::x86::neg", "namespacemim_1_1plug_1_1x86.html#a4077d14cbc4e4a3b676dd5b34b3d263f", null ],
     [ "mim::plug::x86::or_", "namespacemim_1_1plug_1_1x86.html#a2b3ec8e726abf82827ff7af2d042b328", null ],
     [ "mim::plug::x86::packss", "namespacemim_1_1plug_1_1x86.html#a1d832ccdd2fdf723dd1c8be1dca700d0", null ],
     [ "mim::plug::x86::pand", "namespacemim_1_1plug_1_1x86.html#a1a4b705c855cb235132a8de0e37555db", null ],

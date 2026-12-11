@@ -170,6 +170,7 @@ var hierarchy =
         [ "mim::plug::clos::phase::ClosConvPrep", "classmim_1_1plug_1_1clos_1_1phase_1_1ClosConvPrep.html", null ],
         [ "mim::plug::clos::phase::LowerTypedClos", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClos.html", null ],
         [ "mim::plug::clos::phase::LowerTypedClosPrep", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClosPrep.html", null ],
+        [ "mim::plug::core::phase::GuardDiv", "classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html", null ],
         [ "mim::plug::core::phase::LegalizeIdx", "classmim_1_1plug_1_1core_1_1phase_1_1LegalizeIdx.html", null ],
         [ "mim::plug::core::phase::LowerDynExtract", "classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract.html", null ],
         [ "mim::plug::core::phase::LowerVariant", "classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant.html", null ],

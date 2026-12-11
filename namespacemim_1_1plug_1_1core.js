@@ -39,6 +39,12 @@ var namespacemim_1_1plug_1_1core =
       [ "srem", "namespacemim_1_1plug_1_1core.html#af5e15c494725bac5555065a3fd8ed680a6dcaf449415765e1fc8503e76318736b", null ],
       [ "urem", "namespacemim_1_1plug_1_1core.html#af5e15c494725bac5555065a3fd8ed680ae1851600007553e51484056678cdb3d1", null ]
     ] ],
+    [ "divnz", "namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57a", [
+      [ "sdiv", "namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57aa2ccfa40273acf334bf92c6132f66f779", null ],
+      [ "udiv", "namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57aac216d1e0c7cd594079079350dc17b506", null ],
+      [ "srem", "namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57aa6dcaf449415765e1fc8503e76318736b", null ],
+      [ "urem", "namespacemim_1_1plug_1_1core.html#aa64a2bc3921956a93bd2e7ad45d4f57aae1851600007553e51484056678cdb3d1", null ]
+    ] ],
     [ "extrema", "namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77", [
       [ "sm", "namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77aed79acb0cd3d7f8320c53c7798335ef0", null ],
       [ "umin", "namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77a017163727bc806385f1453c130b4fce3", null ],
@@ -150,7 +156,6 @@ var namespacemim_1_1plug_1_1core =
       [ "is_closed", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e", null ]
     ] ],
     [ "Ptr", "namespacemim_1_1plug_1_1core.html#adeb97865b4db262df7d8c145c31c39d8", null ],
-    [ "rem", "namespacemim_1_1plug_1_1core.html#adb1a8c5af1bc717811b92078638a1727", null ],
     [ "sat", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565", [
       [ "add", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a34ec78fcc91ffb1e54cd85e4a0924332", null ],
       [ "sub", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565a8a68dc3e925eacf92633be230722a140", null ],
@@ -178,9 +183,13 @@ var namespacemim_1_1plug_1_1core =
       [ "mul", "namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a353942263d1bedfbe06b7bfa78226253", null ],
       [ "shl", "namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95abc192716b0e1d5c96a67961dd0d3f9da", null ]
     ] ],
+    [ "conv_fits", "namespacemim_1_1plug_1_1core.html#a727b8240bd5d1e6b073644641266860b", null ],
+    [ "conv_mode", "namespacemim_1_1plug_1_1core.html#a6fd2a088e5a9c0e12d1749d54e3caad5", null ],
     [ "fuse_sat_add", "namespacemim_1_1plug_1_1core.html#a3b3aaefc2c02364fb279d51ee4c35aa4", null ],
     [ "fuse_sat_conv", "namespacemim_1_1plug_1_1core.html#a79de4272f48627bcab7ced6b79b61a16", null ],
     [ "fuse_sat_sub", "namespacemim_1_1plug_1_1core.html#a80b1ab3eb614a31b7a906699680b5c96", null ],
+    [ "guard_div", "namespacemim_1_1plug_1_1core.html#ace3b1454a63d35469f01df602b983273", null ],
+    [ "has_flag", "namespacemim_1_1plug_1_1core.html#a49dfbc4c9d2e1cb275678a1c209584da", null ],
     [ "has_mem_ty", "namespacemim_1_1plug_1_1core.html#a219271eb2c5863473b39356d1bddecd0", null ],
     [ "is", "namespacemim_1_1plug_1_1core.html#a910fce931ed6d1ec020ac79eb479cdc5", null ],
     [ "is_max_minus", "namespacemim_1_1plug_1_1core.html#acbd5614f102369fa1900e8775c866f78", null ],
@@ -198,12 +207,14 @@ var namespacemim_1_1plug_1_1core =
     [ "mut_con", "namespacemim_1_1plug_1_1core.html#a11ddc84dc6bb2a6999447f5937ec02df", null ],
     [ "mut_con", "namespacemim_1_1plug_1_1core.html#a2a441792865a435420488ee080102a59", null ],
     [ "narrow_operand", "namespacemim_1_1plug_1_1core.html#accc57a6e69fb90b7cea17711a50c1cac", null ],
-    [ "normalize_abs", "namespacemim_1_1plug_1_1core.html#a93d18c05e754c8b3cb2469ebf571698c", null ],
+    [ "nontrapping", "namespacemim_1_1plug_1_1core.html#ac1b4d98c67e540c8954bd11bf2dbe416", null ],
+    [ "normalize_abs", "namespacemim_1_1plug_1_1core.html#af3c66cc9dd41aff11d60d431bbc919b1", null ],
     [ "normalize_bit1", "namespacemim_1_1plug_1_1core.html#a50a122d64b700aa0aeb9554ac1239416", null ],
     [ "normalize_bit2", "namespacemim_1_1plug_1_1core.html#a5781804ba7f77e602e4f1239bf877a5b", null ],
     [ "normalize_bitcast", "namespacemim_1_1plug_1_1core.html#ac12b763d789e7ec8c789060f55a71d6d", null ],
-    [ "normalize_conv", "namespacemim_1_1plug_1_1core.html#a575026d448ef9d70a812313e27440ad2", null ],
+    [ "normalize_conv", "namespacemim_1_1plug_1_1core.html#ac4c51ff69aaf38fb73b37a28d8794dfa", null ],
     [ "normalize_div", "namespacemim_1_1plug_1_1core.html#a187b665397b625fd768c9228db7e9518", null ],
+    [ "normalize_divnz", "namespacemim_1_1plug_1_1core.html#a64544b60722e3f28dd71382fa9225028", null ],
     [ "normalize_extrema", "namespacemim_1_1plug_1_1core.html#a3965efe43a42e535a3dde409b3f582ef", null ],
     [ "normalize_icmp", "namespacemim_1_1plug_1_1core.html#a4881a78f9df82cf012cb47de44377105", null ],
     [ "normalize_idx", "namespacemim_1_1plug_1_1core.html#ab5864aab9439e6c149631d6f62ce9f7b", null ],
@@ -212,7 +223,6 @@ var namespacemim_1_1plug_1_1core =
     [ "normalize_nat", "namespacemim_1_1plug_1_1core.html#a02c742e75a36b8e924ddff10bcfa34e6", null ],
     [ "normalize_ncmp", "namespacemim_1_1plug_1_1core.html#ac5e6745c0724f9ad515f710379700abe", null ],
     [ "normalize_pe", "namespacemim_1_1plug_1_1core.html#a1c1bc54436049519a58d20e2c92d0945", null ],
-    [ "normalize_rem", "namespacemim_1_1plug_1_1core.html#a8d9a6cbfcf899500e217d7ca17eb0b6e", null ],
     [ "normalize_sat", "namespacemim_1_1plug_1_1core.html#a43f4996199d979659fe906043ae5a71c", null ],
     [ "normalize_shr", "namespacemim_1_1plug_1_1core.html#af9d9013ee2de9117cc3576555e8df6c5", null ],
     [ "normalize_trait", "namespacemim_1_1plug_1_1core.html#a75e69f99817e9657fd72561f0b40c3c3", null ],
@@ -225,6 +235,7 @@ var namespacemim_1_1plug_1_1core =
     [ "saturating", "namespacemim_1_1plug_1_1core.html#a9a5d5850e304d4508e8b7760bfbf68d6", null ],
     [ "slit", "namespacemim_1_1plug_1_1core.html#ad688c5cd867748c99e93ec7a9037b78a", null ],
     [ "strip_mem_ty", "namespacemim_1_1plug_1_1core.html#aa094c752c5f61284d2ec02f9818bb740", null ],
+    [ "trapping", "namespacemim_1_1plug_1_1core.html#a37e72ffc08074d268ce553b754c95f9a", null ],
     [ "trivial", "namespacemim_1_1plug_1_1core.html#ae54af942aee58124a73c104cc48419ea", null ],
     [ "widen_idx", "namespacemim_1_1plug_1_1core.html#a18f69c76a785c406fb57b6624e76e92d", null ],
     [ "wrapping", "namespacemim_1_1plug_1_1core.html#acfe50a92991efaa728fc58203bb1617c", null ],

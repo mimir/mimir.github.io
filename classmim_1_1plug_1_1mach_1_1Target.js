@@ -77,6 +77,7 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "spill_type", "classmim_1_1plug_1_1mach_1_1Target.html#a9647542b1a91bed474d203837277a779", null ],
     [ "sret_first_arg", "classmim_1_1plug_1_1mach_1_1Target.html#a6008553a415dd8a114a7a130b0159c2b", null ],
     [ "strip", "classmim_1_1plug_1_1mach_1_1Target.html#a13e1429204e4dc12569f63d61b83d9a7", null ],
+    [ "traps_div", "classmim_1_1plug_1_1mach_1_1Target.html#a57a2f275c5454389a347c6e08d10fa42", null ],
     [ "untie", "classmim_1_1plug_1_1mach_1_1Target.html#a88be0f7f2471984fabdb945889391353", null ],
     [ "untied", "classmim_1_1plug_1_1mach_1_1Target.html#a0398f75ed5acb99739f2b1df615afdc5", null ],
     [ "unview", "classmim_1_1plug_1_1mach_1_1Target.html#a3999977da5d712de2d9671c76ad955aa", null ],

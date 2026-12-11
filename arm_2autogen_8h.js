@@ -23,6 +23,24 @@ var arm_2autogen_8h =
       [ "mim::plug::arm::cc::nv", "namespacemim_1_1plug_1_1arm.html#ad227b6952120157ef7255fcceb2779d7af9eab7a52fbda6f4788f438ba1a8da94", null ]
     ] ],
     [ "mim::plug::arm::cmp", "namespacemim_1_1plug_1_1arm.html#ab9c000c9627b7515c069bbb7712995b7", null ],
+    [ "mim::plug::arm::cneg", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64", [
+      [ "mim::plug::arm::cneg::eq", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64adf22f17124884fc51f1ac69d610096ac", null ],
+      [ "mim::plug::arm::cneg::ne", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64ad4f917633649a3c47c7ab917fa990146", null ],
+      [ "mim::plug::arm::cneg::cs", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a95cc64dd2825f9df13ec4ad683ecf339", null ],
+      [ "mim::plug::arm::cneg::cc", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64ae0323a9039add2978bf5b49550572c7c", null ],
+      [ "mim::plug::arm::cneg::mi", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a29bfe372865737fe2bfcfd3618b1da7d", null ],
+      [ "mim::plug::arm::cneg::pl", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a288404204e3d452229308317344a285d", null ],
+      [ "mim::plug::arm::cneg::vs", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64af4842dcb685d490e2a43212b8072a6fe", null ],
+      [ "mim::plug::arm::cneg::vc", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64ac56e52594d4ebe7f6cb2b96c4637b486", null ],
+      [ "mim::plug::arm::cneg::hi", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a49f68a5c8493ec2c0bf489821c21fc3b", null ],
+      [ "mim::plug::arm::cneg::ls", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a44ba5ca65651b4f36f1927576dd35436", null ],
+      [ "mim::plug::arm::cneg::ge", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a0ba64a0dea00947916dfb6a66866e1ca", null ],
+      [ "mim::plug::arm::cneg::lt", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64ad91af6958918af87d6a057c1cdf5b225", null ],
+      [ "mim::plug::arm::cneg::gt", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a1bfad22f0925978f310a37440bfdff43", null ],
+      [ "mim::plug::arm::cneg::le", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64ad9180594744f870aeefb086982e980bb", null ],
+      [ "mim::plug::arm::cneg::al", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64a97282b278e5d51866f8e57204e4820e5", null ],
+      [ "mim::plug::arm::cneg::nv", "namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64af9eab7a52fbda6f4788f438ba1a8da94", null ]
+    ] ],
     [ "mim::plug::arm::csel", "namespacemim_1_1plug_1_1arm.html#a57a2db13fe666f266b571ff92c7727cb", [
       [ "mim::plug::arm::csel::eq", "namespacemim_1_1plug_1_1arm.html#a57a2db13fe666f266b571ff92c7727cbadf22f17124884fc51f1ac69d610096ac", null ],
       [ "mim::plug::arm::csel::ne", "namespacemim_1_1plug_1_1arm.html#a57a2db13fe666f266b571ff92c7727cbad4f917633649a3c47c7ab917fa990146", null ],

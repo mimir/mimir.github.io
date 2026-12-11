@@ -9,6 +9,7 @@ var namespacemim_1_1plug_1_1ll =
     [ "novec", "namespacemim_1_1plug_1_1ll.html#a340e48eb3a13cc944681dca3bedbd83c", null ],
     [ "vec", "namespacemim_1_1plug_1_1ll.html#a100745e14b25bfddc842d2be5f732b2d", null ],
     [ "arg_rt", "namespacemim_1_1plug_1_1ll.html#a06cc6ef9184c5919ab28fe959e2d807a", null ],
+    [ "div_insn", "namespacemim_1_1plug_1_1ll.html#aa90a2ab1aebdf4c70ccfb069528dfa7d", null ],
     [ "fcmp_pred", "namespacemim_1_1plug_1_1ll.html#a614742d52a5c49c02ae5e21b93bca716", null ],
     [ "fmath_flags", "namespacemim_1_1plug_1_1ll.html#ac1b299962452670eed200d4f6fdfbd99", null ],
     [ "icmp_pred", "namespacemim_1_1plug_1_1ll.html#a829d2ff7cdef719da61fb85553fb3223", null ],

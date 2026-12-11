@@ -185,6 +185,7 @@ var namespacemim_1_1plug_1_1mach =
     [ "normalize_has_vec", "namespacemim_1_1plug_1_1mach.html#ad2cbbadda497e698fa0cde07b30d0495", null ],
     [ "normalize_lit", "namespacemim_1_1plug_1_1mach.html#a18581b602e29d7ce24ef112a4983d1a9", null ],
     [ "normalize_nnan", "namespacemim_1_1plug_1_1mach.html#a9583877e12fcb31a00434a982c877873", null ],
+    [ "normalize_sched", "namespacemim_1_1plug_1_1mach.html#a72f2be8bb1d86150c82eef60d9c3d51f", null ],
     [ "normalize_view", "namespacemim_1_1plug_1_1mach.html#ab33a7b2aac9661481ff9e5f5c106fb9e", null ],
     [ "normalize_zext", "namespacemim_1_1plug_1_1mach.html#adc1d556279c0bc0934422dbea1c8cc60", null ],
     [ "num_lanes", "namespacemim_1_1plug_1_1mach.html#a5703294ec206d2b7a2218048443449a2", null ],

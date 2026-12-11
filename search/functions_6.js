@@ -17,5 +17,7 @@ var searchData=
   ['global_5fprefix_14',['global_prefix',['../classmim_1_1plug_1_1mach_1_1Target.html#a81449fe6c27ec6523d7d4fc99c2ea01d',1,'mim::plug::mach::Target']]],
   ['greater_15',['greater',['../classmim_1_1Def.html#ab53725bf0bb0b66ad322d671f25d7a4a',1,'mim::Def']]],
   ['grpptrn_16',['GrpPtrn',['../classmim_1_1ast_1_1GrpPtrn.html#a0890118244cf9fb95d69800c82766ec6',1,'mim::ast::GrpPtrn']]],
-  ['guard_17',['guard',['../classmim_1_1ast_1_1RuleExpr.html#ade29848561be33952742abd672616b51',1,'mim::ast::RuleExpr::guard()'],['../classmim_1_1Rule.html#a68e3db5ab019de8b1cd4c32a6178eed9',1,'mim::Rule::guard()']]]
+  ['guard_17',['guard',['../classmim_1_1ast_1_1RuleExpr.html#ade29848561be33952742abd672616b51',1,'mim::ast::RuleExpr::guard()'],['../classmim_1_1Rule.html#a68e3db5ab019de8b1cd4c32a6178eed9',1,'mim::Rule::guard()']]],
+  ['guard_5fdiv_18',['guard_div',['../namespacemim_1_1plug_1_1core.html#ace3b1454a63d35469f01df602b983273',1,'mim::plug::core']]],
+  ['guarddiv_19',['GuardDiv',['../classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html#aad92a9e04f31c2c5fb96ab0ed6719c62',1,'mim::plug::core::phase::GuardDiv']]]
 ];
