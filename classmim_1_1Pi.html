@@ -224,7 +224,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4cef9485136e5a1b0f0d638e8523a4c7" id="r_a4cef9485136e5a1b0f0d638e8523a4c7"><td class="memItemLeft"><a class="el" href="#a5a4738ffae3ee254f98847ac9421a8b9">Pi</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a4cef9485136e5a1b0f0d638e8523a4c7">set_codom</a> (const Def *codom)</td></tr>
 <tr class="memitem:a33ce4a2b9f089af0ca6a99385ebed77d" id="r_a33ce4a2b9f089af0ca6a99385ebed77d"><td class="memItemLeft"><a class="el" href="#a5a4738ffae3ee254f98847ac9421a8b9">Pi</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a33ce4a2b9f089af0ca6a99385ebed77d">unset</a> ()</td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Reduce</div></td></tr>
-<tr class="memitem:ac137621b16cc10873c09847eac1832f9" id="r_ac137621b16cc10873c09847eac1832f9"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="#ac137621b16cc10873c09847eac1832f9">reduce</a> (const Def *arg) const</td></tr>
+<tr class="memitem:a928d201e22333d89e96231318a719aaf" id="r_a928d201e22333d89e96231318a719aaf"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="#a928d201e22333d89e96231318a719aaf">reduce_codom</a> (const Def *arg) const</td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Def"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Def.html">mim::Def</a></td></tr>
 <tr class="memitem:af8ba7a2a8ff8abf24dec7ab8c10c4c5a pub_methods_classmim_1_1Def" id="r_af8ba7a2a8ff8abf24dec7ab8c10c4c5a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#af8ba7a2a8ff8abf24dec7ab8c10c4c5a">has_hole</a> () const noexcept</td></tr>
 <tr class="memdesc:af8ba7a2a8ff8abf24dec7ab8c10c4c5a pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is this a <a class="el" href="classmim_1_1Hole.html" title="This node is a hole in the IR that is inferred by its context later on.">Hole</a> or does it reach one through <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps()</a> up to (and excluding) the next <em>mutable</em>?  <br /></td></tr>
@@ -417,8 +417,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8daf14a811af7e64ffc033ea347862f0 pub_methods_classmim_1_1Def" id="r_a8daf14a811af7e64ffc033ea347862f0"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a8daf14a811af7e64ffc033ea347862f0">debug_suffix</a> (std::string) const</td></tr>
 <tr class="memitem:ade3390ec29c423c2d406b7d02239e377 pub_methods_classmim_1_1Def" id="r_ade3390ec29c423c2d406b7d02239e377"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#ade3390ec29c423c2d406b7d02239e377">immutabilize</a> ()</td></tr>
 <tr class="memitem:a6c53a687bf33a26663eb3c11c06f53fc pub_methods_classmim_1_1Def" id="r_a6c53a687bf33a26663eb3c11c06f53fc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a6c53a687bf33a26663eb3c11c06f53fc">is_immutabilizable</a> ()</td></tr>
-<tr class="memitem:ae6b9f93f0a138c3b7534a798e9a6e1ba pub_methods_classmim_1_1Def" id="r_ae6b9f93f0a138c3b7534a798e9a6e1ba"><td class="memTemplParams" colspan="2">template&lt;size_t N = std::dynamic_extent&gt; </td></tr>
-<tr class="memitem:ae6b9f93f0a138c3b7534a798e9a6e1ba pub_methods_classmim_1_1Def template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#ae6b9f93f0a138c3b7534a798e9a6e1ba">reduce</a> (const Def *arg) const</td></tr>
+<tr class="memitem:aec89e2900922d9700db12a6b1b14e13e pub_methods_classmim_1_1Def" id="r_aec89e2900922d9700db12a6b1b14e13e"><td class="memItemLeft"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a>&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#aec89e2900922d9700db12a6b1b14e13e">reduce</a> (const Def *arg) const</td></tr>
+<tr class="memdesc:aec89e2900922d9700db12a6b1b14e13e pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">[<a class="el" href="classmim_1_1Def.html#a6e757a3ae8e52ee5b9ebdaea32c6abd8">var</a> -&gt; arg]</span> applied to every op from <a class="el" href="classmim_1_1Def.html#a410c5c8610d954858bc0c1441ada32fb" title="First Def::op that needs to be dealt with during reduction; e.g.">Def::reduction_offset</a> on; the <a class="el" href="classmim_1_1World.html" title="The World represents the whole program and manages creation of MimIR nodes (Defs).">World</a> caches the result per <span class="tt">(<a class="el" href="classmim_1_1Def.html#a6e757a3ae8e52ee5b9ebdaea32c6abd8">var</a>, arg)</span>.  <br /></td></tr>
+<tr class="memitem:ad037b8b02d63ab34b3d71c81e6c72a66 pub_methods_classmim_1_1Def" id="r_ad037b8b02d63ab34b3d71c81e6c72a66"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#ad037b8b02d63ab34b3d71c81e6c72a66">reduce</a> (const Def *arg, size_t i) const</td></tr>
+<tr class="memdesc:ad037b8b02d63ab34b3d71c81e6c72a66 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">As above but reduces only the <code class="param">i</code> th of these ops.  <br /></td></tr>
 <tr class="memitem:a410c5c8610d954858bc0c1441ada32fb pub_methods_classmim_1_1Def" id="r_a410c5c8610d954858bc0c1441ada32fb"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a410c5c8610d954858bc0c1441ada32fb">reduction_offset</a> () const noexcept</td></tr>
 <tr class="memdesc:a410c5c8610d954858bc0c1441ada32fb pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">First <a class="el" href="classmim_1_1Def.html#a67a94030742a4217fe19bb739990f73e">Def::op</a> that needs to be dealt with during reduction; e.g.  <br /></td></tr>
 <tr class="memitem:af5de4f9dcbade5ac5a60f7a50e76e69f pub_methods_classmim_1_1Def" id="r_af5de4f9dcbade5ac5a60f7a50e76e69f"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#af5de4f9dcbade5ac5a60f7a50e76e69f">check</a> (size_t i, const Def *def)</td></tr>
@@ -431,6 +433,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a29019dd6f96db3881b604f0b16cba29a pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">If <a class="el" href="classmim_1_1Hole.html" title="This node is a hole in the IR that is inferred by its context later on.">Hole</a>s have been filled, reconstruct the program without them.  <br /></td></tr>
 <tr class="memitem:a0925012c7594fc1d034415a529a5a154 pub_methods_classmim_1_1Def" id="r_a0925012c7594fc1d034415a529a5a154"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a0925012c7594fc1d034415a529a5a154">zonk_mut</a> () const</td></tr>
 <tr class="memdesc:a0925012c7594fc1d034415a529a5a154 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">If <em>mutable</em>, <a class="el" href="classmim_1_1Def.html#a29019dd6f96db3881b604f0b16cba29a" title="If Holes have been filled, reconstruct the program without them.">zonk()</a>s all ops and tries to immutabilize it; otherwise just zonk.  <br /></td></tr>
+<tr class="memitem:a9dd8181a76de9e496218407d543b5774 pub_methods_classmim_1_1Def" id="r_a9dd8181a76de9e496218407d543b5774"><td class="memItemLeft">const Def *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a9dd8181a76de9e496218407d543b5774">repr</a> () const</td></tr>
+<tr class="memdesc:a9dd8181a76de9e496218407d543b5774 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">The representative of the class of <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a>s that <a class="el" href="classmim_1_1Check.html">Check</a> has proven α-equivalent to this one.  <br /></td></tr>
+<tr class="memitem:a52cac3138019943b9f7d86b3ae6bfc27 pub_methods_classmim_1_1Def" id="r_a52cac3138019943b9f7d86b3ae6bfc27"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a52cac3138019943b9f7d86b3ae6bfc27">unite</a> (const Def *other) const</td></tr>
+<tr class="memdesc:a52cac3138019943b9f7d86b3ae6bfc27 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">The older root becomes the representative.  <br /></td></tr>
 <tr class="memitem:a682616cb73faafe983a645636bf4790f pub_methods_classmim_1_1Def" id="r_a682616cb73faafe983a645636bf4790f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">dot</a> (std::ostream &amp;os, <a class="el" href="namespacemim.html#structmim_1_1DotConfig">DotConfig</a> cfg={}) const</td></tr>
 <tr class="memitem:ac43bf2fec973dbb56e0d80c82ef39152 pub_methods_classmim_1_1Def" id="r_ac43bf2fec973dbb56e0d80c82ef39152"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#ac43bf2fec973dbb56e0d80c82ef39152">dot</a> (const char *file=nullptr, <a class="el" href="namespacemim.html#structmim_1_1DotConfig">DotConfig</a> cfg={}) const</td></tr>
 <tr class="memdesc:ac43bf2fec973dbb56e0d80c82ef39152 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above but write to <code class="param">file</code> or <span class="tt">std::cout</span> if <code class="param">file</code> is <span class="tt">nullptr</span>.  <br /></td></tr>
@@ -588,7 +594,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00017">17</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00088">Node</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00088">Node</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="lam_8h_source.html#l00042">innermost()</a>, <a class="el" href="lam_8h_source.html#l00058">isa_basicblock()</a>, <a class="el" href="lam_8h_source.html#l00056">isa_cn()</a>, <a class="el" href="lam_8h_source.html#l00028">isa_implicit()</a>, <a class="el" href="lam_8h_source.html#l00057">isa_returning()</a>, <a class="el" href="lam_8cpp_source.html#l00013">ret_pi()</a>, <a class="el" href="lam_8h_source.html#l00071">set()</a>, <a class="el" href="lam_8h_source.html#l00074">set_codom()</a>, <a class="el" href="lam_8h_source.html#l00072">set_dom()</a>, <a class="el" href="lam_8cpp_source.html#l00021">set_dom()</a>, and <a class="el" href="lam_8h_source.html#l00075">unset()</a>.</p>
 
@@ -625,7 +631,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00020">20</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00088">Node</a>, and <a class="el" href="def_8h_source.html#l01122">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00088">Node</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 </div>
 </div>
@@ -657,7 +663,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="reference">References <a class="el" href="def_8h_source.html#l00371">mim::Def::op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="autodiff_8cpp_source.html#l00085">mim::plug::autodiff::autodiff_type_fun_pi()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::codom()</a>, <a class="el" href="lam_8h_source.html#l00041">codom()</a>, <a class="el" href="check_8cpp_source.html#l00502">infer()</a>, <a class="el" href="lam_8h_source.html#l00042">innermost()</a>, <a class="el" href="world_8cpp_source.html#l01033">mim::World::match()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">mim::plug::tensor::normalize_fastest_axis()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="legalize_8cpp_source.html#l00516">mim::plug::mach::Legalize::rewrite_imm_Pi()</a>, <a class="el" href="lam_8h_source.html#l00071">set()</a>, and <a class="el" href="lam_8h_source.html#l00074">set_codom()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="autodiff_8cpp_source.html#l00085">mim::plug::autodiff::autodiff_type_fun_pi()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::codom()</a>, <a class="el" href="lam_8h_source.html#l00041">codom()</a>, <a class="el" href="check_8cpp_source.html#l00565">infer()</a>, <a class="el" href="lam_8h_source.html#l00042">innermost()</a>, <a class="el" href="world_8cpp_source.html#l01079">mim::World::match()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">mim::plug::tensor::normalize_fastest_axis()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="legalize_8cpp_source.html#l00516">mim::plug::mach::Legalize::rewrite_imm_Pi()</a>, <a class="el" href="lam_8h_source.html#l00071">set()</a>, and <a class="el" href="lam_8h_source.html#l00074">set_codom()</a>.</p>
 
 </div>
 </div>
@@ -837,7 +843,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="reference">References <a class="el" href="def_8h_source.html#l00371">mim::Def::op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00416">mim::World::app()</a>, <a class="el" href="btensor_8h_source.html#l00074">mim::plug::btensor::app_cps()</a>, <a class="el" href="eval_8cpp_source.html#l00166">mim::plug::autodiff::phase::Eval::augment_lam()</a>, <a class="el" href="autodiff_8cpp_source.html#l00085">mim::plug::autodiff::autodiff_type_fun_pi()</a>, <a class="el" href="clos_8cpp_source.html#l00057">mim::plug::clos::clos_pack()</a>, <a class="el" href="clos_8cpp_source.html#l00103">mim::plug::clos::clos_type_to_pi()</a>, <a class="el" href="eval_8cpp_source.html#l00029">mim::plug::autodiff::phase::compose_cn()</a>, <a class="el" href="ll_8h_source.html#l00413">mim::plug::ll::Emitter::convert_ret_pi()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="lam_8h_source.html#l00119">mim::Lam::dom()</a>, <a class="el" href="lam_8h_source.html#l00040">dom()</a>, <a class="el" href="world_8cpp_source.html#l00401">mim::World::implicit_holes()</a>, <a class="el" href="check_8cpp_source.html#l00502">infer()</a>, <a class="el" href="world_8cpp_source.html#l01033">mim::World::match()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">mim::plug::tensor::normalize_fastest_axis()</a>, <a class="el" href="cps_8h_source.html#l00016">mim::plug::cps::op_cps2ds_dep()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="lam_8h_source.html#l00146">mim::Lam::ret_dom()</a>, <a class="el" href="lam_8h_source.html#l00064">ret_dom()</a>, <a class="el" href="lam_8cpp_source.html#l00013">ret_pi()</a>, <a class="el" href="hoist__slots_8cpp_source.html#l00040">mim::plug::mem::phase::HoistSlots::rewrite_filter_body()</a>, <a class="el" href="scalarize_8cpp_source.html#l00188">mim::plug::mem::phase::Scalarize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00516">mim::plug::mach::Legalize::rewrite_imm_Pi()</a>, <a class="el" href="legalize_8cpp_source.html#l00383">mim::plug::mach::Legalize::rewrite_mut_Lam()</a>, <a class="el" href="lam_8h_source.html#l00071">set()</a>, and <a class="el" href="lam_8h_source.html#l00072">set_dom()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00396">mim::World::app()</a>, <a class="el" href="btensor_8h_source.html#l00074">mim::plug::btensor::app_cps()</a>, <a class="el" href="eval_8cpp_source.html#l00166">mim::plug::autodiff::phase::Eval::augment_lam()</a>, <a class="el" href="autodiff_8cpp_source.html#l00085">mim::plug::autodiff::autodiff_type_fun_pi()</a>, <a class="el" href="clos_8cpp_source.html#l00057">mim::plug::clos::clos_pack()</a>, <a class="el" href="clos_8cpp_source.html#l00103">mim::plug::clos::clos_type_to_pi()</a>, <a class="el" href="eval_8cpp_source.html#l00029">mim::plug::autodiff::phase::compose_cn()</a>, <a class="el" href="ll_8h_source.html#l00413">mim::plug::ll::Emitter::convert_ret_pi()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="lam_8h_source.html#l00119">mim::Lam::dom()</a>, <a class="el" href="lam_8h_source.html#l00040">dom()</a>, <a class="el" href="world_8cpp_source.html#l00381">mim::World::implicit_holes()</a>, <a class="el" href="check_8cpp_source.html#l00565">infer()</a>, <a class="el" href="world_8cpp_source.html#l01079">mim::World::match()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">mim::plug::tensor::normalize_fastest_axis()</a>, <a class="el" href="cps_8h_source.html#l00016">mim::plug::cps::op_cps2ds_dep()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="lam_8h_source.html#l00146">mim::Lam::ret_dom()</a>, <a class="el" href="lam_8h_source.html#l00064">ret_dom()</a>, <a class="el" href="lam_8cpp_source.html#l00013">ret_pi()</a>, <a class="el" href="hoist__slots_8cpp_source.html#l00040">mim::plug::mem::phase::HoistSlots::rewrite_filter_body()</a>, <a class="el" href="scalarize_8cpp_source.html#l00188">mim::plug::mem::phase::Scalarize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00516">mim::plug::mach::Legalize::rewrite_imm_Pi()</a>, <a class="el" href="legalize_8cpp_source.html#l00383">mim::plug::mach::Legalize::rewrite_mut_Lam()</a>, <a class="el" href="lam_8h_source.html#l00071">set()</a>, and <a class="el" href="lam_8h_source.html#l00072">set_dom()</a>.</p>
 
 </div>
 </div>
@@ -1019,11 +1025,11 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="check_8cpp_source.html#l00502">502</a> of file <a class="el" href="check_8cpp_source.html">check.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="check_8cpp_source.html#l00565">565</a> of file <a class="el" href="check_8cpp_source.html">check.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, and <a class="el" href="def_8h_source.html#l01108">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00556">mim::Def::check()</a>, <a class="el" href="check_8cpp_source.html#l00507">mim::Rho::infer()</a>, and <a class="el" href="world_8h_source.html#l00389">mim::World::pi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00620">mim::Def::check()</a>, <a class="el" href="check_8cpp_source.html#l00570">mim::Rho::infer()</a>, and <a class="el" href="world_8h_source.html#l00389">mim::World::pi()</a>.</p>
 
 </div>
 </div>
@@ -1180,7 +1186,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00017">Pi()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00401">mim::World::implicit_holes()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00381">mim::World::implicit_holes()</a>.</p>
 
 </div>
 </div>
@@ -1325,8 +1331,8 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 </div>
 </div>
-<a id="ac137621b16cc10873c09847eac1832f9" name="ac137621b16cc10873c09847eac1832f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac137621b16cc10873c09847eac1832f9">&#9670;&#160;</a></span>reduce()</h2>
+<a id="a928d201e22333d89e96231318a719aaf" name="a928d201e22333d89e96231318a719aaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a928d201e22333d89e96231318a719aaf">&#9670;&#160;</a></span>reduce_codom()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1335,7 +1341,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const Def * mim::Pi::reduce </td>
+          <td class="memname">const Def * mim::Pi::reduce_codom </td>
           <td>(</td>
           <td class="paramtype">const Def *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span></td><td>)</td>
           <td> const</td>
@@ -1350,9 +1356,9 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00085">85</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00675">mim::Def::reduce()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00146">mim::Def::reduce()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00416">mim::World::app()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00396">mim::World::app()</a>.</p>
 
 </div>
 </div>
@@ -1443,9 +1449,9 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00071">71</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00188">mim::Def::set()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="eval_8cpp_source.html#l00314">mim::plug::autodiff::phase::Eval::augment_app()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l01069">mim::ast::LamDecl::emit_body()</a>, and <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="eval_8cpp_source.html#l00314">mim::plug::autodiff::phase::Eval::augment_app()</a>, <a class="el" href="ast_2emit_8cpp_source.html#l01113">mim::ast::LamDecl::emit_body()</a>, and <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -1474,7 +1480,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00074">74</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00188">mim::Def::set()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00039">codom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>.</p>
 
 </div>
 </div>
@@ -1503,7 +1509,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00072">72</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00188">mim::Def::set()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00038">dom()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>.</p>
 
 </div>
 </div>
@@ -1524,7 +1530,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8cpp_source.html#l00021">21</a> of file <a class="el" href="lam_8cpp_source.html">lam.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00040">doms()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="def_8cpp_source.html#l00188">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l01108">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00040">doms()</a>, <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
 </div>
 </div>
@@ -1715,7 +1721,7 @@ template&lt;size_t A = std::dynamic_extent&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lam_8h_source.html#l00075">75</a> of file <a class="el" href="lam_8h_source.html">lam.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00205">mim::Def::unset()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00017">Pi()</a>, and <a class="el" href="def_8cpp_source.html#l00213">mim::Def::unset()</a>.</p>
 
 </div>
 </div>

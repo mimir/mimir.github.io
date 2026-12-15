@@ -10,6 +10,7 @@ var ast_2emit_8cpp =
     [ "mim::ast::emit_ctor", "namespacemim_1_1ast.html#a811d9e1c00aa7a88cb0b5b7398856535", null ],
     [ "mim::ast::emit_var", "namespacemim_1_1ast.html#a54b0669593d64574a33b773fcac7ae37", null ],
     [ "mim::ast::encode_f", "namespacemim_1_1ast.html#a4d5e6bb359fe6aff819c36df26777e77", null ],
+    [ "mim::ast::externalize", "namespacemim_1_1ast.html#a0b489b572adcddde7a14ec954016d4f1", null ],
     [ "mim::ast::is_wildcard", "namespacemim_1_1ast.html#a1986780d7d1248fdf645de7080d7cf68", null ],
     [ "mim::ast::isa_math_f", "namespacemim_1_1ast.html#ad2a1c1594048c3494e84b1150fd23576", null ],
     [ "mim::ast::open_nom", "namespacemim_1_1ast.html#ab937736cbad1e3b098cf34345f6fb541", null ],

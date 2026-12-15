@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['isa_5fclos_5flit_0',['isa_clos_lit',['../classmim_1_1plug_1_1clos_1_1ClosLit.html#aef73f27b67cfcb475627cfcb782c1b05',1,'mim::plug::clos::ClosLit']]]
+  ['hole_0',['Hole',['../classmim_1_1Def.html#a59c97793866d5aa50a80f536a545b8a4',1,'mim::Def']]]
 ];

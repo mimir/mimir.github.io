@@ -25,7 +25,7 @@ var classmim_1_1Pi =
     [ "num_doms", "classmim_1_1Pi.html#a29f9ae4097ca5963ff0eb1634f061475", null ],
     [ "num_tcodoms", "classmim_1_1Pi.html#a14222bff6f06aec6a24e8a76d90b44e6", null ],
     [ "num_tdoms", "classmim_1_1Pi.html#a2b5b1a04ed497b8ef873a6ece3adde77", null ],
-    [ "reduce", "classmim_1_1Pi.html#ac137621b16cc10873c09847eac1832f9", null ],
+    [ "reduce_codom", "classmim_1_1Pi.html#a928d201e22333d89e96231318a719aaf", null ],
     [ "ret_dom", "classmim_1_1Pi.html#a156b615bd68336c9be52f06574783de2", null ],
     [ "ret_pi", "classmim_1_1Pi.html#ad2d868402614a7596ca067c9a6d21776", null ],
     [ "set", "classmim_1_1Pi.html#aa6fdc576a66f0c92efd588ecad94fef5", null ],

@@ -515,11 +515,12 @@ trait</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm trait.(size, align): * → Nat, normalize_trait;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md413"></a>
 pe</h2>
-<p>Steers the partial evaluator.</p>
+<p>Steers the partial evaluator. <span class="tt">is_rec f</span> tells whether the mutable <span class="tt">f</span>, or the binder of the Var <span class="tt">f</span>, lies on a cycle, and stays undecided until that is known. In a filter, the arguments of the call are substituted first, so a filter of <span class="tt">map (f: A → B)</span> may ask <span class="tt">is_rec f</span> about the function a call passes.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod pe</div>
 <div class="line">    axm hlt:       {T: *} → T → T, normalize_pe;</div>
 <div class="line">    axm run:       {T: *} → T → T, normalize_pe;</div>
 <div class="line">    axm is_closed: {T: *} → T → Bool, normalize_pe;</div>
+<div class="line">    axm is_rec:    {T: *} → T → Bool, normalize_pe;</div>
 <div class="line">end</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md414"></a>
 select</h2>

@@ -72,6 +72,7 @@ var classmim_1_1World =
     [ "fn", "classmim_1_1World.html#af7d5522b078684cf479d8c037903b921", null ],
     [ "for_each", "classmim_1_1World.html#a6a74ddd131bafb8beb62147034f73568", null ],
     [ "for_each", "classmim_1_1World.html#a47a788603545e0edac3c34291e4b03ac", null ],
+    [ "force", "classmim_1_1World.html#a9c5076124bbf363880575c113c3b46c0", null ],
     [ "freeze", "classmim_1_1World.html#ae0e0fca3c07a0aa075daea8895cecd6c", null ],
     [ "fun", "classmim_1_1World.html#a8c26f975e073f144c693904cc99432a9", null ],
     [ "fun", "classmim_1_1World.html#a6ad7073ebe6fe154f2c1700bbaceb929", null ],
@@ -95,6 +96,7 @@ var classmim_1_1World =
     [ "insert", "classmim_1_1World.html#af683a753df235a8165495e67ecfe007e", null ],
     [ "is_frozen", "classmim_1_1World.html#a9a622f90d947fca9e37ce9e8eff2ad89", null ],
     [ "is_lenient", "classmim_1_1World.html#a688becfbb97759b9f6cdac6bb3ca8826", null ],
+    [ "is_recursive", "classmim_1_1World.html#aa8e7f61a5fed48ef5026d4cbcfdc6e93", null ],
     [ "lam", "classmim_1_1World.html#a327d241cc5bf015bbdc18c2a38aa7e95", null ],
     [ "lam", "classmim_1_1World.html#a5dd07e6b40add9b07277a4611e2d97a6", null ],
     [ "lam", "classmim_1_1World.html#a7adbde375d5af9fa862782695029e9c6", null ],
@@ -185,8 +187,6 @@ var classmim_1_1World =
     [ "raw_app", "classmim_1_1World.html#ac49e089f686b5294788c9d71e59b5f98", null ],
     [ "raw_app", "classmim_1_1World.html#abcd10262c0fd72a56ca0257ad088b51d", null ],
     [ "raw_app", "classmim_1_1World.html#aa9647c5c7e5972427b919fb8c9079449", null ],
-    [ "reduce", "classmim_1_1World.html#adf5034511304a897ca995a3ef4daf14a", null ],
-    [ "reduce", "classmim_1_1World.html#a93fc1a9412f55d29add436609f289e16", null ],
     [ "rho", "classmim_1_1World.html#a803a96ffee98a0d80cb23ab21ce5dd6a", null ],
     [ "rho", "classmim_1_1World.html#ad032c80b09895192c565623e579d98b7", null ],
     [ "rho", "classmim_1_1World.html#ad7d84a213d9dbc5798ac195bac0f8ef3", null ],
@@ -246,6 +246,7 @@ var classmim_1_1World =
     [ "write", "classmim_1_1World.html#a6c0a289376552934ff442e317dc95acd", null ],
     [ "write", "classmim_1_1World.html#aada6df5fabc3554f7dab128f1f6b3deb", null ],
     [ "zonker", "classmim_1_1World.html#a2a88991106de4223e4ed8d5fb0c7bfa0", null ],
+    [ "Def", "classmim_1_1World.html#a7d0ccd272905569dadc33e2286727703", null ],
     [ "swap", "classmim_1_1World.html#a135815fb4bc60759449fe056c54a7eaa", null ],
     [ "Num_Lit_Nats", "classmim_1_1World.html#a46e612041b7c3a9f88aadb00ff34c747", null ]
 ];

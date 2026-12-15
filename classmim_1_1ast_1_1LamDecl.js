@@ -10,6 +10,7 @@ var classmim_1_1ast_1_1LamDecl =
     [ "doms", "classmim_1_1ast_1_1LamDecl.html#a1f097470e3d793ebe7f294d573e9158e", null ],
     [ "emit_body", "classmim_1_1ast_1_1LamDecl.html#a8961a4109e66444b97ea37840481075f", null ],
     [ "emit_decl", "classmim_1_1ast_1_1LamDecl.html#a704e0a20d94538e29421f8c126a49456", null ],
+    [ "emit_filter", "classmim_1_1ast_1_1LamDecl.html#a9a492eaa8e12d3f61bd0041c0ed4e637", null ],
     [ "num_doms", "classmim_1_1ast_1_1LamDecl.html#a881316eb2679ff3f4fca2cd5d7590ea4", null ],
     [ "rec_sugar", "classmim_1_1ast_1_1LamDecl.html#add6e82a1199989dd9ce0d17850df64de", null ],
     [ "stream_", "classmim_1_1ast_1_1LamDecl.html#ae69a1af244e76b86c6e82be9ee6c35b3", null ],

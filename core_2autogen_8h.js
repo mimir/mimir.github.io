@@ -145,7 +145,8 @@ var core_2autogen_8h =
     [ "mim::plug::core::pe", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76d", [
       [ "mim::plug::core::pe::hlt", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da4f4000d921968b9665f52e88333007da", null ],
       [ "mim::plug::core::pe::run", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76daa53108f7543b75adbb34afc035d4cdf6", null ],
-      [ "mim::plug::core::pe::is_closed", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e", null ]
+      [ "mim::plug::core::pe::is_closed", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e", null ],
+      [ "mim::plug::core::pe::is_rec", "namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987", null ]
     ] ],
     [ "mim::plug::core::Ptr", "namespacemim_1_1plug_1_1core.html#adeb97865b4db262df7d8c145c31c39d8", null ],
     [ "mim::plug::core::sat", "namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565", [

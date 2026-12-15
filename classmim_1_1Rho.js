@@ -19,7 +19,7 @@ var classmim_1_1Rho =
     [ "num_doms", "classmim_1_1Rho.html#ad114036b31e6069ff2e45e6159698f32", null ],
     [ "num_tcodoms", "classmim_1_1Rho.html#a44f877559a08c0f0a8d7528b9c762321", null ],
     [ "num_tdoms", "classmim_1_1Rho.html#ac8896ffdeaee263e77ea937f66759c20", null ],
-    [ "reduce", "classmim_1_1Rho.html#adcc7be419ece8326aaf9ce4b0b0a8099", null ],
+    [ "reduce_codom", "classmim_1_1Rho.html#affa6323586e2a93fb4dd8b138830a048", null ],
     [ "set", "classmim_1_1Rho.html#a6e528bc647afb3827a16dc5d0a13a99f", null ],
     [ "set_codom", "classmim_1_1Rho.html#a59197b83e1cdbfa27516b51138f29637", null ],
     [ "set_dom", "classmim_1_1Rho.html#a8397c607f1f3ec812dda13c3cb9bedf4", null ],

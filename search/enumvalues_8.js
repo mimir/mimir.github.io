@@ -14,5 +14,6 @@ var searchData=
   ['inj_11',['Inj',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da62d8e3eff7a84b91e1fac08d56e1455b',1,'mim']]],
   ['insert_12',['Insert',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daa458be0f08b7e4ff3c0f633c100176c0',1,'mim']]],
   ['intro_13',['Intro',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293a1cad35d4b3b9f624f82dbf237daaf188',1,'mim']]],
-  ['is_5fclosed_14',['is_closed',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e',1,'mim::plug::core']]]
+  ['is_5fclosed_14',['is_closed',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e',1,'mim::plug::core']]],
+  ['is_5frec_15',['is_rec',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987',1,'mim::plug::core']]]
 ];

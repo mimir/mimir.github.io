@@ -373,6 +373,7 @@ Declarations</h2>
 <div class="line">        |  vis? &quot;use&quot;  path    (&quot;as&quot; (I | &quot;*&quot;))? &quot;;&quot;</div>
 <div class="line">        |  vis? &quot;mod&quot; I d* &quot;end&quot;</div>
 <div class="line">        |  vis? &quot;anx&quot;? &quot;let&quot; p &quot;=&quot; e</div>
+<div class="line">        |  vis? &quot;extern&quot; &quot;let&quot; I &quot;=&quot; e</div>
 <div class="line">        |  vis? &quot;anx&quot; I &quot;=&quot; path</div>
 <div class="line">        |  vis? (&quot;extern&quot; | &quot;anx&quot;)? lam I dom+ (&quot;:&quot; e)? &quot;=&quot; e</div>
 <div class="line">        |  vis?  &quot;extern&quot;          lam I fwd+ (&quot;:&quot; e)? &quot;;&quot;</div>
@@ -413,11 +414,12 @@ Declarations</h2>
 Modifiers</h3>
 <ul>
 <li><span class="tt">anx</span> marks a declaration as an <a class="el" href="#annex" title="Annex">annex</a>. It doesn't apply to <span class="tt">mod</span>, since a module is pure AST grouping, not a single value. <span class="tt">axm</span> is implicitly <span class="tt">anx</span> and may not combine with <span class="tt">extern</span>.</li>
-<li><span class="tt">extern</span> is currently only meaningful on a <span class="tt">lam</span>/<span class="tt">con</span>/<span class="tt">fun</span> declaration and makes it<ul>
+<li><span class="tt">extern</span> is meaningful on a <span class="tt">lam</span>/<span class="tt">con</span>/<span class="tt">fun</span> declaration, where it makes it<ul>
 <li><b>with a body</b> a root of the <span class="tt">World</span> that stays reachable through <span class="tt">Cleanup</span>. Backends emit it under its source name with external linkage, so other translation units can call it, whereas a non-<span class="tt">extern</span> function gets a mangled name and internal linkage.</li>
 <li><b>without a body</b> (just <span class="tt">;</span>) a declaration for another translation unit. Contrary to its <span class="tt">extern</span> annotation, such a stub is not <a class="el" href="classmim_1_1Def.html#aa3519178f6136b088a41d1bfa0cab603" title="mim::Def::is_external">external</a> in the IR sense and, if unused, is removed like any other unreachable <span class="tt">Def</span>.</li>
 </ul>
 </li>
+<li><span class="tt">extern let I = e;</span> makes the closed function that <span class="tt">e</span> evaluates to external under the name <span class="tt">I</span>, e.g. an instance <span class="tt">f I32</span> of a polymorphic <span class="tt">f</span>; <span class="tt">e</span> must not be external already.</li>
 </ul>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Visibility</h4>
@@ -736,7 +738,7 @@ Declarations</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam f1 (T: *) ((x y: T), return: T → ⊥)@ff: ⊥ = return x;</div>
 <div class="line">con f2 (T: *) ((x y: T), return: Cn T)        = return x;</div>
 <div class="line">fun f3 (T: *)  (x y: T): T                    = return x;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p>A partial-evaluation filter defaults to <span class="tt">tt</span>, except on the last domain of a <span class="tt">con</span>, <span class="tt">cn</span>, <span class="tt">fun</span>, or <span class="tt">fn</span>, where it defaults to <span class="tt">ff</span>.</p>
+</div><!-- fragment --></div><div class="mim-code"></div><p>A partial-evaluation filter defaults to <span class="tt">tt</span>, except on the last domain of a <span class="tt">con</span>, <span class="tt">cn</span>, <span class="tt">fun</span>, or <span class="tt">fn</span>, where it defaults to <span class="tt">ff</span>. <span class="tt">core.pe.is_rec f</span> tells whether a function lies on a cycle, so a filter such as <span class="tt">@((tt, ff)#(core.pe.is_rec f))</span> of <span class="tt">map (f: A → B)</span> only unfolds for a non-recursive <span class="tt">f</span>. The outer domains of a recursive curried function wait until it is fully applied if a later domain's filter depends on the arguments; then that filter decides. The type constructor of <span class="tt">rec I dom+ = e</span> or <span class="tt">nom I dom+ = e</span> defaults to <span class="tt">tt</span> if <span class="tt">e</span> only refers to <span class="tt">I</span> applied to its own parameters, and to <span class="tt">ff</span> otherwise, as unfolding <span class="tt">I a</span> would unfold <span class="tt">I</span>'s other instances in turn.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Expressions</h2>
 <p>The following expressions are equivalent. Because they are bound by <span class="tt">let</span>, they behave like the declarations above - except that <span class="tt">f</span> is <em>not</em> in scope inside the body, so they cannot recurse:</p>
