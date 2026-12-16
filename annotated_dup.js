@@ -190,6 +190,7 @@ var annotated_dup =
           [ "Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", "classmim_1_1plug_1_1mach_1_1Schedule" ],
           [ "Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", "classmim_1_1plug_1_1mach_1_1Spilling" ],
           [ "Src", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Src_dup" ],
+          [ "Store", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Store_dup" ],
           [ "Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", "classmim_1_1plug_1_1mach_1_1Subst" ],
           [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ]
         ] ],

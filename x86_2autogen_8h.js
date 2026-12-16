@@ -174,6 +174,7 @@ var x86_2autogen_8h =
     ] ],
     [ "mim::plug::x86::rm", "namespacemim_1_1plug_1_1x86.html#a50eea88f61e5a38b33b557b8f9644c11", null ],
     [ "mim::plug::x86::rm1", "namespacemim_1_1plug_1_1x86.html#a99fe7bc885ae51f7392f36d5eba4a5e0", null ],
+    [ "mim::plug::x86::rrm", "namespacemim_1_1plug_1_1x86.html#a4a70947b2ac66e9126c8f8099758ea7d", null ],
     [ "mim::plug::x86::rsub", "namespacemim_1_1plug_1_1x86.html#a5f4c5879afbf0ac9c14686b749958c95", null ],
     [ "mim::plug::x86::sar", "namespacemim_1_1plug_1_1x86.html#a2dcb52230e9df128f96d40699caf5651", null ],
     [ "mim::plug::x86::shl", "namespacemim_1_1plug_1_1x86.html#aa67968f31fe7b882bcb325c8bffb0fed", null ],

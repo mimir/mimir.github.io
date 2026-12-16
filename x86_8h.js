@@ -5,6 +5,7 @@ var x86_8h =
     [ "mim::plug::x86::fits_imm", "namespacemim_1_1plug_1_1x86.html#af4ffd4defe86a492416e4267395d2599", null ],
     [ "mim::plug::x86::fits_imm", "namespacemim_1_1plug_1_1x86.html#a97e8456bcbc76298761c1e5d82767e10", null ],
     [ "mim::plug::x86::is_ivalu", "namespacemim_1_1plug_1_1x86.html#a51da95fc5dc379fef34760e328e97ef7", null ],
+    [ "mim::plug::x86::is_rm_form", "namespacemim_1_1plug_1_1x86.html#ab759fb2890a50f8afd28d41f9e68bead", null ],
     [ "mim::plug::x86::is_unary", "namespacemim_1_1plug_1_1x86.html#aeb86e3d53d8899af32dc709eb5eb9e1e", null ],
     [ "mim::plug::x86::op", "namespacemim_1_1plug_1_1x86.html#a9f6c7b191dea915f4838b307456ca717", null ],
     [ "mim::plug::x86::reg_width", "namespacemim_1_1plug_1_1x86.html#a5c4f768ca74f348b366032e9d92fe224", null ],

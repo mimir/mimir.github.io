@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['unary_0',['Unary',['../arm.html#autotoc_md251',1,'Floating-Point Unary'],['../x86.html#autotoc_md821',1,'Floating-Point Unary']]],
+  ['unary_0',['Unary',['../arm.html#autotoc_md251',1,'Floating-Point Unary'],['../x86.html#autotoc_md822',1,'Floating-Point Unary']]],
   ['unary_1',['unary',['../tensor.html#autotoc_md672',1,'']]],
   ['unary_5fimpl_2',['unary_impl',['../tensor.html#autotoc_md751',1,'']]],
   ['unbits_3',['bits / unbits',['../vec.html#autotoc_md771',1,'']]],

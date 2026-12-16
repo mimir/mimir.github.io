@@ -36,7 +36,7 @@ var searchData=
   ['ule_33',['ule',['../namespacemim_1_1plug_1_1core.html#a4daafbe4ba8a64428cb6a41876473766a76cf56920355319ad148e25a340b0f18',1,'mim::plug::core::ule'],['../namespacemim_1_1plug_1_1math.html#a2df202540742d90a2e4cb05dcbbc2bffa76cf56920355319ad148e25a340b0f18',1,'mim::plug::math::ule'],['../namespacemim_1_1plug_1_1x86.html#a196717b247e9bcbffb49ee48957bf7a2a76cf56920355319ad148e25a340b0f18',1,'mim::plug::x86::ule']]],
   ['umax_34',['umax',['../namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77a82c1089b8c973b65be6d620f765ed1f5',1,'mim::plug::core']]],
   ['umin_35',['umin',['../namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77a017163727bc806385f1453c130b4fce3',1,'mim::plug::core']]],
-  ['unary_36',['Unary',['../arm.html#autotoc_md251',1,'Floating-Point Unary'],['../x86.html#autotoc_md821',1,'Floating-Point Unary']]],
+  ['unary_36',['Unary',['../arm.html#autotoc_md251',1,'Floating-Point Unary'],['../x86.html#autotoc_md822',1,'Floating-Point Unary']]],
   ['unary_37',['unary',['../namespacemim_1_1plug_1_1tensor.html#a98b1482376e49ba2ea371b16b4e7d48a',1,'mim::plug::tensor::unary'],['../tensor.html#autotoc_md672',1,'unary']]],
   ['unary_5fimpl_38',['unary_impl',['../namespacemim_1_1plug_1_1tensor.html#a0ef3a0d8e4fe431e2b175a81d475010f',1,'mim::plug::tensor::unary_impl'],['../tensor.html#autotoc_md751',1,'unary_impl']]],
   ['unavailable_39',['unavailable',['../classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a43a73bcb70d53c7b3797e34b2961fa93',1,'mim::plug::mach::BlockRewriter']]],

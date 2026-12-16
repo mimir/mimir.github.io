@@ -104,7 +104,7 @@ var searchData=
   ['kpbits_101',['kpbits',['../namespacemim_1_1plug_1_1x86__isel.html#a15e0db984f3edb53779750be235d76fc',1,'mim::plug::x86_isel']]],
   ['kplogic_102',['kplogic',['../namespacemim_1_1plug_1_1x86__isel.html#a205dffcc68700b9adab085608eeb2dbe',1,'mim::plug::x86_isel']]],
   ['kpunbits_103',['kpunbits',['../namespacemim_1_1plug_1_1x86__isel.html#a93d8cc5c1041b3f2d4d2ff27c93c7ad6',1,'mim::plug::x86_isel']]],
-  ['kreg_104',['kreg',['../namespacemim_1_1plug_1_1x86.html#a39f5b33de3bef8b252fa16790f91d1b4',1,'mim::plug::x86::kreg'],['../x86.html#autotoc_md792',1,'kreg']]],
+  ['kreg_104',['kreg',['../namespacemim_1_1plug_1_1x86.html#a39f5b33de3bef8b252fa16790f91d1b4',1,'mim::plug::x86::kreg'],['../x86.html#autotoc_md793',1,'kreg']]],
   ['kselect_105',['kselect',['../namespacemim_1_1plug_1_1x86__isel.html#a1d120af130f441fc3f3b1a90988f7503',1,'mim::plug::x86_isel']]],
   ['kshr_106',['kshr',['../namespacemim_1_1plug_1_1x86.html#a4c8ac75d74b522c6809d36dd2923d060',1,'mim::plug::x86']]],
   ['kstore_107',['kstore',['../namespacemim_1_1plug_1_1x86__isel.html#adc87e3e1034de0bb36211da2eaba7852',1,'mim::plug::x86_isel']]],

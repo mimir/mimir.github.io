@@ -461,6 +461,7 @@ var hierarchy =
     [ "mim::plug::x86::Src", "namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src", null ],
     [ "mim::World::State", "structmim_1_1World_1_1State.html", null ],
     [ "pbqp::Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", null ],
+    [ "mim::plug::mach::Store", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store", null ],
     [ "mim::Switch", "classmim_1_1Switch.html", [
       [ "mim::Dispatch", "classmim_1_1Dispatch.html", null ],
       [ "mim::Select", "classmim_1_1Select.html", [

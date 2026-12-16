@@ -4,7 +4,7 @@ var searchData=
   ['gather_1',['gather',['../btensor.html#autotoc_md323',1,'gather'],['../tensor.html#autotoc_md683',1,'gather']]],
   ['gather_5fpointwise_5felem_5fimpl_2',['gather_pointwise_elem_impl',['../tensor.html#autotoc_md720',1,'']]],
   ['gdb_3',['Valgrind &amp;amp; GDB',['../coding.html#autotoc_md41',1,'']]],
-  ['gen_4',['gen',['../arm_isel.html#autotoc_md291',1,'gen'],['../x86_isel.html#autotoc_md867',1,'gen']]],
+  ['gen_4',['gen',['../arm_isel.html#autotoc_md291',1,'gen'],['../x86_isel.html#autotoc_md868',1,'gen']]],
   ['general_20downcast_5',['General Downcast',['../dev.html#autotoc_md55',1,'']]],
   ['generate_6',['generate',['../tensor.html#autotoc_md644',1,'']]],
   ['generated_20header_7',['Generated Header',['../plugins.html#plugin_h',1,'']]],
@@ -23,6 +23,6 @@ var searchData=
   ['grammar_20',['Grammar',['../langref.html#grammar',1,'']]],
   ['graphs_21',['Displaying DOT Graphs',['../coding.html#autotoc_md38',1,'']]],
   ['guard_20exists_20at_20all_22',['Why the guard exists at all',['../phases.html#autotoc_md120',1,'']]],
-  ['guards_23',['Guards',['../arm_isel.html#autotoc_md263',1,'Guards'],['../x86_isel.html#autotoc_md835',1,'Guards']]],
+  ['guards_23',['Guards',['../arm_isel.html#autotoc_md263',1,'Guards'],['../x86_isel.html#autotoc_md836',1,'Guards']]],
   ['guide_24',['Developer Guide',['../dev.html',1,'']]]
 ];

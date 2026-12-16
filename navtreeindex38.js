@@ -1,5 +1,11 @@
 var NAVTREEINDEX38 =
 {
+"namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eeda4bc92a7aeb9478e6bf3f989025232b22":[3,0,4,2,14,34,0],
+"namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eedad0d7fdb6977b26929fb68c6083c0b439":[3,0,4,2,14,34,1],
+"namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10":[3,0,4,2,14,8],
+"namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10a13156e347b1734f38db62eea70f7b0a5":[3,0,4,2,14,8,4],
+"namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10a35969b84486cf31b7cb10d0b72667c9e":[3,0,4,2,14,8,2],
+"namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10a6f1b24606bb7e8db4c05756f725f21a7":[3,0,4,2,14,8,3],
 "namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10a99db06b0f6fa55d229cf508034a70871":[3,0,4,2,14,8,1],
 "namespacemim_1_1plug_1_1math.html#a38f1fcf60b6cf32f62d89903406cab10ac097c68a2820a5bb17fa2d9b3a9fd7ed":[3,0,4,2,14,8,0],
 "namespacemim_1_1plug_1_1math.html#a4b9d488157ecd029969fad81e6fce58c":[3,0,4,2,14,36],
@@ -243,11 +249,5 @@ var NAVTREEINDEX38 =
 "namespacemim_1_1plug_1_1ord.html#acfdfd946d58d1ec4b8773d1e87204a17":[3,0,4,2,19,15],
 "namespacemim_1_1plug_1_1ord.html#ae4ca194d103a9087fff04e8b34499be1":[3,0,4,2,19,4],
 "namespacemim_1_1plug_1_1ord.html#af7715aa4d4d8b78f7274ede92ab0fbba":[3,0,4,2,19,14],
-"namespacemim_1_1plug_1_1refly.html":[3,0,4,2,20],
-"namespacemim_1_1plug_1_1refly.html#a0b47eae97de21cec7ec74eda953bb795":[3,0,4,2,20,22],
-"namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076":[3,0,4,2,20,4],
-"namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076aca659200663cf654dc4410ed494451ee":[3,0,4,2,20,4,1],
-"namespacemim_1_1plug_1_1refly.html#a30562ed7fb7b939148bed44045c86076afa816edb83e95bf0c8da580bdfd491ef":[3,0,4,2,20,4,0],
-"namespacemim_1_1plug_1_1refly.html#a350a79c30bf6c48389a654dfaae9dcca":[3,0,4,2,20,19],
-"namespacemim_1_1plug_1_1refly.html#a471deda3e3a4bd85dc1c9f48a31f58db":[3,0,4,2,20,13]
+"namespacemim_1_1plug_1_1refly.html":[3,0,4,2,20]
 };

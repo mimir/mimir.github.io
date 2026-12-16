@@ -6,7 +6,7 @@ var searchData=
   ['elsewhere_3',['Why this is hard elsewhere',['../phases.html#autotoc_md123',1,'']]],
   ['embedded_20python_20dsl_4',['Embedded Python DSL',['../python.html#autotoc_md146',1,'']]],
   ['emission_5',['Emission',['../backend.html#backend_emit',1,'']]],
-  ['emit_6',['emit',['../arm.html#autotoc_md261',1,'emit'],['../ll.html#autotoc_md469',1,'emit'],['../nvptx.html#autotoc_md576',1,'emit'],['../x86.html#autotoc_md833',1,'emit']]],
+  ['emit_6',['emit',['../arm.html#autotoc_md261',1,'emit'],['../ll.html#autotoc_md469',1,'emit'],['../nvptx.html#autotoc_md576',1,'emit'],['../x86.html#autotoc_md834',1,'emit']]],
   ['empirical_20argument_7',['The empirical argument',['../md_docs_2why-cpp.html#autotoc_md176',1,'']]],
   ['empty_8',['empty',['../regex.html#autotoc_md632',1,'']]],
   ['emscripten_9',['Emscripten',['../playground.html#autotoc_md126',1,'']]],

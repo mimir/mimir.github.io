@@ -67,7 +67,8 @@ var searchData=
   ['state_64',['State',['../structmim_1_1World_1_1State.html',1,'mim::World']]],
   ['staticargopt_65',['StaticArgOpt',['../classmim_1_1StaticArgOpt.html',1,'mim']]],
   ['statistics_66',['Statistics',['../namespacepbqp.html#structpbqp_1_1Statistics',1,'pbqp']]],
-  ['struc_67',['Struc',['../classmim_1_1Struc.html',1,'mim']]],
-  ['subst_68',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
-  ['switch_69',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
+  ['store_67',['Store',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store',1,'mim::plug::mach']]],
+  ['struc_68',['Struc',['../classmim_1_1Struc.html',1,'mim']]],
+  ['subst_69',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
+  ['switch_70',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
 ];
