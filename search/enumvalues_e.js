@@ -11,8 +11,9 @@ var searchData=
   ['proxy_8',['Proxy',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daf56ec2ab97d604832d90f6394e3f341f',1,'mim']]],
   ['proxy_5fbundle_9',['Proxy_Bundle',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624a31a82486cd45cba4828febf403521bdb',1,'mim::plug::mem::phase']]],
   ['proxy_5fdead_10',['Proxy_Dead',['../namespacemim.html#a7abd4f925bcdddac54659a52df76b407a49919968cb746dd7f76dde1a6f14110d',1,'mim']]],
-  ['proxy_5fphi_11',['Proxy_Phi',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624acbfb4b6baef7e1d6c8cc6ef57a5a9893',1,'mim::plug::mem::phase']]],
-  ['proxy_5fsccp_5ftop_12',['Proxy_SCCP_Top',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624ac273dd86b6c0ddd14f9fd3b863cab724',1,'mim::plug::mem::phase']]],
-  ['proxy_5fsloxy_13',['Proxy_Sloxy',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624a6104f0c8e1acb892b454f416fc5e889a',1,'mim::plug::mem::phase']]],
-  ['pub_14',['Pub',['../namespacemim_1_1ast.html#a62f2a98de823df1fd98e48becb381af3aa29bdd003ef6c0c34279807341f450f2',1,'mim::ast']]]
+  ['proxy_5fmulxy_11',['Proxy_Mulxy',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624a77b1845dbcb89e1b603d86b289eb3aec',1,'mim::plug::mem::phase']]],
+  ['proxy_5fphi_12',['Proxy_Phi',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624acbfb4b6baef7e1d6c8cc6ef57a5a9893',1,'mim::plug::mem::phase']]],
+  ['proxy_5fsccp_5ftop_13',['Proxy_SCCP_Top',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624ac273dd86b6c0ddd14f9fd3b863cab724',1,'mim::plug::mem::phase']]],
+  ['proxy_5fsloxy_14',['Proxy_Sloxy',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a454c3e336e54c2f696affda731c24624a6104f0c8e1acb892b454f416fc5e889a',1,'mim::plug::mem::phase']]],
+  ['pub_15',['Pub',['../namespacemim_1_1ast.html#a62f2a98de823df1fd98e48becb381af3aa29bdd003ef6c0c34279807341f450f2',1,'mim::ast']]]
 ];

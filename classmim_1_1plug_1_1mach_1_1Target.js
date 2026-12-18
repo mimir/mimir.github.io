@@ -69,6 +69,7 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "result", "classmim_1_1plug_1_1mach_1_1Target.html#af716517d033651e48fe524f12e799cff", null ],
     [ "ret_reg", "classmim_1_1plug_1_1mach_1_1Target.html#af0be8580c85b96f75707d85fd48eb4ef", null ],
     [ "saves_part", "classmim_1_1plug_1_1mach_1_1Target.html#aa13f22279471e60742ebec14fbd660dd", null ],
+    [ "scales", "classmim_1_1plug_1_1mach_1_1Target.html#a078ac32c7e0c47cbfcbef55a1a922447", null ],
     [ "sched_flags", "classmim_1_1plug_1_1mach_1_1Target.html#af0ee7e8d2deae713b95e9f0b5cf6ac2d", null ],
     [ "sched_insn", "classmim_1_1plug_1_1mach_1_1Target.html#a46ea6b028c2ae6824c492082329f6cd4", null ],
     [ "sched_res", "classmim_1_1plug_1_1mach_1_1Target.html#a8b8277aaba74efe21f1f95f4ae907654", null ],

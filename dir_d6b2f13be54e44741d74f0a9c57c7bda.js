@@ -15,7 +15,9 @@ var dir_d6b2f13be54e44741d74f0a9c57c7bda =
     [ "mach.cpp", "mach_8cpp.html", "mach_8cpp" ],
     [ "normalizers.cpp", "mach_2normalizers_8cpp.html", "mach_2normalizers_8cpp" ],
     [ "peephole.cpp", "peephole_8cpp.html", null ],
+    [ "rescale.cpp", "rescale_8cpp.html", "rescale_8cpp" ],
     [ "schedule.cpp", "plug_2mach_2schedule_8cpp.html", null ],
+    [ "short_circuit.cpp", "short__circuit_8cpp.html", null ],
     [ "spilling.cpp", "spilling_8cpp.html", "spilling_8cpp" ],
     [ "subst.cpp", "subst_8cpp.html", null ]
 ];

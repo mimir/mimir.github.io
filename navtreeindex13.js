@@ -1,5 +1,9 @@
 var NAVTREEINDEX13 =
 {
+"classmim_1_1ast_1_1AST.html#structmim_1_1ast_1_1AST_1_1ForeignAlias":[3,0,4,0,4,0],
+"classmim_1_1ast_1_1AST.html#structmim_1_1ast_1_1AST_1_1ForeignAlias":[5,0,1,0,4,0],
+"classmim_1_1ast_1_1AST.html#structmim_1_1ast_1_1AST_1_1ForeignAlias":[6,0,3,1,0,0,4],
+"classmim_1_1ast_1_1AliasDecl.html":[3,0,4,0,0],
 "classmim_1_1ast_1_1AliasDecl.html":[5,0,1,0,0],
 "classmim_1_1ast_1_1AliasDecl.html#a4380ccdcd89b88af2037d244caf3676f":[3,0,4,0,0,4],
 "classmim_1_1ast_1_1AliasDecl.html#a4380ccdcd89b88af2037d244caf3676f":[5,0,1,0,0,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX13 =
 "classmim_1_1ast_1_1File.html#a8761e93838784569a7b1672f4e8feb6b":[3,0,4,0,14,8],
 "classmim_1_1ast_1_1File.html#a8761e93838784569a7b1672f4e8feb6b":[5,0,1,0,14,8],
 "classmim_1_1ast_1_1File.html#a91e5495757aef90631cc5fe4c01d9e02":[3,0,4,0,14,3],
-"classmim_1_1ast_1_1File.html#a91e5495757aef90631cc5fe4c01d9e02":[5,0,1,0,14,3],
-"classmim_1_1ast_1_1File.html#abe8d586e2f18e37cf668a01138c5b96b":[3,0,4,0,14,6],
-"classmim_1_1ast_1_1File.html#abe8d586e2f18e37cf668a01138c5b96b":[5,0,1,0,14,6],
-"classmim_1_1ast_1_1File.html#abff64807277d4757468e1b01054eece1":[3,0,4,0,14,2],
-"classmim_1_1ast_1_1File.html#abff64807277d4757468e1b01054eece1":[5,0,1,0,14,2]
+"classmim_1_1ast_1_1File.html#a91e5495757aef90631cc5fe4c01d9e02":[5,0,1,0,14,3]
 };

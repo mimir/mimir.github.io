@@ -17,8 +17,10 @@ var dir_48ac836d35dfc7283652fe223055f975 =
     [ "peephole.h", "peephole_8h.html", "peephole_8h" ],
     [ "phase.h", "plug_2mach_2phase_8h.html", "plug_2mach_2phase_8h" ],
     [ "regalloc.h", "regalloc_8h.html", "regalloc_8h" ],
+    [ "rescale.h", "rescale_8h.html", "rescale_8h" ],
     [ "rule_table.h", "rule__table_8h.html", "rule__table_8h" ],
     [ "schedule.h", "plug_2mach_2schedule_8h.html", "plug_2mach_2schedule_8h" ],
+    [ "short_circuit.h", "short__circuit_8h.html", "short__circuit_8h" ],
     [ "subst.h", "subst_8h.html", "subst_8h" ],
     [ "target.h", "plug_2mach_2target_8h.html", "plug_2mach_2target_8h" ]
 ];

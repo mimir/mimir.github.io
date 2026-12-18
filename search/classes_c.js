@@ -9,5 +9,6 @@ var searchData=
   ['memchecks_6',['MemChecks',['../classmim_1_1plug_1_1gpu_1_1phase_1_1MemChecks.html',1,'mim::plug::gpu::phase']]],
   ['moddecl_7',['ModDecl',['../classmim_1_1ast_1_1ModDecl.html',1,'mim::ast']]],
   ['mods_8',['Mods',['../structmim_1_1ast_1_1Mods.html',1,'mim::ast']]],
-  ['mutualdecl_9',['MutualDecl',['../classmim_1_1ast_1_1MutualDecl.html',1,'mim::ast']]]
+  ['mul_9',['Mul',['../structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Mul.html',1,'mim::plug::mem::phase::SEO']]],
+  ['mutualdecl_10',['MutualDecl',['../classmim_1_1ast_1_1MutualDecl.html',1,'mim::ast']]]
 ];

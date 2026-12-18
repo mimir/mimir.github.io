@@ -22,6 +22,7 @@ var classmim_1_1plug_1_1arm_1_1Target =
     [ "reserved", "classmim_1_1plug_1_1arm_1_1Target.html#a8ee8ea046367e2e9fb229ec4428ec5de", null ],
     [ "ret_reg", "classmim_1_1plug_1_1arm_1_1Target.html#a695d03ae8fa11b68f5119e0684992cb7", null ],
     [ "saves_part", "classmim_1_1plug_1_1arm_1_1Target.html#addc8baac145880014fbfb5d5797080b0", null ],
+    [ "scales", "classmim_1_1plug_1_1arm_1_1Target.html#a9f23f4f9b25968f8eda33c8911ec5cc2", null ],
     [ "sret_first_arg", "classmim_1_1plug_1_1arm_1_1Target.html#a49c63b1209beb43c5e953a7cc847dbf7", null ],
     [ "traps_div", "classmim_1_1plug_1_1arm_1_1Target.html#a999eb283110db9a1764afb93dc6d2aed", null ],
     [ "vec_bits", "classmim_1_1plug_1_1arm_1_1Target.html#ac154160da6ec509846f0dc99e4b45009", null ]

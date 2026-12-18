@@ -35,6 +35,7 @@ var classmim_1_1Lam =
     [ "isa_ret_arg", "classmim_1_1Lam.html#adc6fcde1073943f69eb7eabe421a3adc", null ],
     [ "isa_returning", "classmim_1_1Lam.html#a527fd77ec7597902c4cbe37e6c0ccf79", null ],
     [ "isa_rewritable", "classmim_1_1Lam.html#ad2d55564ba0b3e0b9df6ad1f9905466d", null ],
+    [ "isa_tvar", "classmim_1_1Lam.html#ad3ec770fdd8c281be12e76f659d54399", null ],
     [ "num_codoms", "classmim_1_1Lam.html#a7a42eaf471814df8ca8a01a5be62c490", null ],
     [ "num_doms", "classmim_1_1Lam.html#ad96ce03c5ee3a9c74288920249f3ed23", null ],
     [ "num_tcodoms", "classmim_1_1Lam.html#aeeddc16cf8833fdd7755d6ef5cf3037a", null ],

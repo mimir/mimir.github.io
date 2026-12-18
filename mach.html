@@ -402,30 +402,38 @@ abi</h2>
 <p>Lowers the structs and arrays that a C function, an external or bodyless <span class="tt">Cn</span>, takes or returns by value to the registers of the backend's C ABI (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Abi.html" title="Lowers the structs and arrays that a C function takes or returns by value to the pieces of Target::pi...">mim::plug::mach::Abi</a>). It runs right after <span class="tt">legalize</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm abi: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md515"></a>
+short_circuit</h2>
+<p>Turns a branch on <span class="tt">core.bit2.or</span> or <span class="tt">core.bit2.and</span> into one branch per operand, so isel branches on the flags of each comparison (see <a class="el" href="classmim_1_1plug_1_1mach_1_1ShortCircuit.html" title="Short-circuits a branch on a ∨ b or a ∧ b into branches on a and b, so isel branches on their flags.">mim::plug::mach::ShortCircuit</a>). Every duplicated edge gets its own wrapper, and every filter becomes <span class="tt">ff</span>, so no later rewrite inlines a block into such a wrapper. It runs right before isel.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm short_circuit: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md516"></a>
+rescale</h2>
+<p>Replaces a loop parameter <span class="tt">j</span> that always equals <span class="tt">i * c + d</span>, for another parameter <span class="tt">i</span>, a scale <span class="tt">c</span> of the Target, and a literal <span class="tt">d</span>, by that sum (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Rescale.html" title="Replaces a parameter j of a loop that always equals i * c + d, for another parameter i and a scale c ...">mim::plug::mach::Rescale</a>). It undoes <span class="tt">mem.seo</span>'s strength reduction where <span class="tt">c</span> scales an index for free and every use of <span class="tt">j</span> is an address or a sum, so the loop carries one register less.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm rescale: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md517"></a>
 schedule</h2>
 <p>Makes each continuation's <span class="tt">mem.M 0</span> chain total over the instructions of the backend, in a topological order (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Schedule.html" title="Makes each continuation&#39;s mem.M 0 chain total over the instructions of the Target,...">mim::plug::mach::Schedule</a>). Memory instructions are rethreaded onto the chain; all others are wrapped in <span class="tt">sched</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm schedule: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md516"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md518"></a>
 close</h2>
 <p>Closes every join of a scheduled function over its values (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Close.html" title="Closes every join of a scheduled function over its values, i.e., every block that a jump passes contr...">mim::plug::mach::Close</a>): the values it uses but does not define become parameters, which every jump passes. A branch target or a return continuation has a single predecessor and stays nested in it. The parameters of a join are sorted by register class, the <span class="tt">mem.M 0</span> first.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm close: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md517"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md519"></a>
 spilling</h2>
 <p>Spills and reloads until at most <span class="tt">k</span> values of each register class are live at every point (Braun &amp; Hack, CC 2009). It assumes the ABI at every call; <span class="tt">regalloc</span> spills with the conventions of known callees instead. <span class="tt">k</span> is the number of allocatable registers of the class by default, and <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span> overrides it for the general-purpose one.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm spilling: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md518"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
 constrain</h2>
 <p>Moves the operands that an instruction needs in a fixed register, and a two-address operand that stays live, into a fresh continuation right before it. The jump is the copy, so the copies' live ranges end at the instruction and the interference graph stays chordal. The fixed operands are wrapped in <span class="tt">in</span>. Likewise, a fixed result that stays live is passed on to a fresh continuation right after its instruction.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm constrain: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md519"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
 regalloc</h2>
 <p>Allocates registers function by function, callees first: it spills like <span class="tt">spilling</span>, splits like <span class="tt">constrain</span>, and colors. Coloring assigns a register to every value by one PBQP per function and register class (Buchwald, Zwinkau, Bersch, CC 2011) and wraps each use of a value in <span class="tt">in</span>. Jumps, calls, and returns are parallel copies: their arguments only prefer the registers of the parameters they bind. It removes chain instructions whose results are all dead. A function that is only called or jumped to gets a convention of its own, so its callers spill and color against its actual clobbers. <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=&lt;file&gt;</span> writes the PBQP graph of each function in Graphviz DOT format, with the chosen options highlighted.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm regalloc: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md522"></a>
 peephole</h2>
 <p>Rewrites short instruction sequences after <span class="tt">regalloc</span>, where the backend's Target allows it. A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and that instruction becomes <span class="tt">flagged</span>: <span class="tt">subq</span> + <span class="tt">cmpq</span> of the same operands, or <span class="tt">andq</span> + <span class="tt">testq</span> of its result.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm peephole: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md523"></a>
 live</h2>
 <p>Prints the liveness of every scheduled function to stdout, or to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:live=&lt;file&gt;</span>: per block its parameters, the live-in and live-out values, and the maximum number of live values per register class. It is not part of the default pipeline.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm live: compile.Phase;</div>

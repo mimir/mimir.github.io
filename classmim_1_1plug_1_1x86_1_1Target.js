@@ -23,6 +23,7 @@ var classmim_1_1plug_1_1x86_1_1Target =
     [ "pieces", "classmim_1_1plug_1_1x86_1_1Target.html#a110a6019d3f8a4647b25558c8bdbfd3f", null ],
     [ "reserved", "classmim_1_1plug_1_1x86_1_1Target.html#afded267015cfdab75270ae86d9b96aa6", null ],
     [ "ret_reg", "classmim_1_1plug_1_1x86_1_1Target.html#a9cb5e8f5ee467fa5d6e071fe88ff706b", null ],
+    [ "scales", "classmim_1_1plug_1_1x86_1_1Target.html#ab5ae6f7083d89a6c464c99d014735443", null ],
     [ "shares_flags", "classmim_1_1plug_1_1x86_1_1Target.html#a4d425ba3a417c2be2d155c31c550848f", null ],
     [ "sret_first_arg", "classmim_1_1plug_1_1x86_1_1Target.html#aeeacf0cf9337c7cd005b0b57251f8da2", null ],
     [ "untie", "classmim_1_1plug_1_1x86_1_1Target.html#ac5071dc6c9eab7d9ad2fada8d39bd728", null ],

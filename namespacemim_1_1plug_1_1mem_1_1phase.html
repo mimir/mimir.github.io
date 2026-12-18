@@ -200,6 +200,8 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a454c3e336e54c2f696affda731c24624a6104f0c8e1acb892b454f416fc5e889a">Proxy_Sloxy</a>
 , <br />
 &#160;&#160;<a class="el" href="#a454c3e336e54c2f696affda731c24624acbfb4b6baef7e1d6c8cc6ef57a5a9893">Proxy_Phi</a>
+, <br />
+&#160;&#160;<a class="el" href="#a454c3e336e54c2f696affda731c24624a77b1845dbcb89e1b603d86b289eb3aec">Proxy_Mulxy</a>
 <br />
  }</td></tr>
 </table><table class="memberdecls">
@@ -215,7 +217,30 @@ Functions</h2></td></tr>
 <tr class="memitem:aecbadff86485ea143269d104f4710717" id="r_aecbadff86485ea143269d104f4710717"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Var.html">Var</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aecbadff86485ea143269d104f4710717">slot_var</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *ptr)</td></tr>
 <tr class="memitem:a1ebd1af790f2d3638017ff803dc7a675" id="r_a1ebd1af790f2d3638017ff803dc7a675"><td class="memItemLeft">static std::pair&lt; const <a class="el" href="classmim_1_1Proxy.html">Proxy</a> *, <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1ebd1af790f2d3638017ff803dc7a675">sloxy_path</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *abstr_ptr)</td></tr>
 <tr class="memdesc:a1ebd1af790f2d3638017ff803dc7a675"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sloxy <code class="param">abstr_ptr</code> points into, and the literal <a class="el" href="namespacemim_1_1plug_1_1mem.html#aa96919a0ce9d763127cc6dceeeb4ab20">mem.lea</a> indices on the way, outermost first.  <br /></td></tr>
+<tr class="memitem:aec384c40f298de17d33b12c290cdbb5e" id="r_aec384c40f298de17d33b12c290cdbb5e"><td class="memItemLeft">static std::tuple&lt; <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a9ce19f775b90bb1f9fe27c3edcf12617">SEO::Op</a>, const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aec384c40f298de17d33b12c290cdbb5e">isa_op</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:aec384c40f298de17d33b12c290cdbb5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matches <span class="tt">x op y</span> for <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292">core.nat</a> and <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95">core.wrap</a>; yields null operands if <code class="param">def</code> is neither.  <br /></td></tr>
+<tr class="memitem:ab0ce8188b1d671c5de477c8353cf8d04" id="r_ab0ce8188b1d671c5de477c8353cf8d04"><td class="memItemLeft">static std::tuple&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *, <a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a>, bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab0ce8188b1d671c5de477c8353cf8d04">isa_conv</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:ab0ce8188b1d671c5de477c8353cf8d04"><td class="mdescLeft">&#160;</td><td class="mdescRight">The operand of a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core.conv</a></span> between literal sizes, its kind, and whether it commutes with its arithmetic.  <br /></td></tr>
+<tr class="memitem:adbdf4d373f18578dfea66075a947687a" id="r_adbdf4d373f18578dfea66075a947687a"><td class="memItemLeft">static <a class="el" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457">core::Mode</a>&#160;</td><td class="memItemRight"><a class="el" href="#adbdf4d373f18578dfea66075a947687a">no_wrap</a> (<a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a> id)</td></tr>
+<tr class="memdesc:adbdf4d373f18578dfea66075a947687a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The steps a widening <code class="param">id</code> needs, as only these don't wrap in the source size.  <br /></td></tr>
+<tr class="memitem:ad03a3fc62d9a49836054ad91324823ed" id="r_ad03a3fc62d9a49836054ad91324823ed"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad03a3fc62d9a49836054ad91324823ed">mk_conv</a> (<a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a> id, const <a class="el" href="classmim_1_1Def.html">Def</a> *type, const <a class="el" href="classmim_1_1Def.html">Def</a> *t)</td></tr>
+<tr class="memitem:a3f431d383e6b0d7f9f6946ecefa0dc55" id="r_a3f431d383e6b0d7f9f6946ecefa0dc55"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3f431d383e6b0d7f9f6946ecefa0dc55">mk_op</a> (<a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a9ce19f775b90bb1f9fe27c3edcf12617">SEO::Op</a> o, const <a class="el" href="classmim_1_1Def.html">Def</a> *a, const <a class="el" href="classmim_1_1Def.html">Def</a> *b)</td></tr>
+<tr class="memitem:aa0f4945b4bcfa4d6e28bf7f46c43719d" id="r_aa0f4945b4bcfa4d6e28bf7f46c43719d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aa0f4945b4bcfa4d6e28bf7f46c43719d">depends</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memitem:a2fc98e418b2a3db3ef8d7f8433beb462" id="r_a2fc98e418b2a3db3ef8d7f8433beb462"><td class="memItemLeft">static <a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2fc98e418b2a3db3ef8d7f8433beb462">innermost</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *x)</td></tr>
+<tr class="memdesc:a2fc98e418b2a3db3ef8d7f8433beb462"><td class="mdescLeft">&#160;</td><td class="mdescRight">The innermost rewritable <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a> whose var <code class="param">x</code> mentions.  <br /></td></tr>
+<tr class="memitem:a9b67ee9ef4880f0c540ee6a498e06ad9" id="r_a9b67ee9ef4880f0c540ee6a498e06ad9"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a9b67ee9ef4880f0c540ee6a498e06ad9">is_affine</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *x, auto ok)</td></tr>
+<tr class="memdesc:a9b67ee9ef4880f0c540ee6a498e06ad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">x</code> affine in <code class="param">lam's</code> tvars, each of which satisfies <span class="tt">ok(i, mode)</span>?  <br /></td></tr>
+<tr class="memitem:a96b73db283e6e68f599f014ccbfbc8b9" id="r_a96b73db283e6e68f599f014ccbfbc8b9"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a96b73db283e6e68f599f014ccbfbc8b9">has_proxy</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memitem:a8a33a92db8c0e7f8e03ce1bb734c3094" id="r_a8a33a92db8c0e7f8e03ce1bb734c3094"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a8a33a92db8c0e7f8e03ce1bb734c3094">is_invariant</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *t)</td></tr>
+<tr class="memdesc:a8a33a92db8c0e7f8e03ce1bb734c3094"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can every site in <code class="param">lam's</code> scope use <code class="param">t</code>, and does it stay the same while <code class="param">lam</code> loops?  <br /></td></tr>
+<tr class="memitem:a38412ec7b2ee4ca0763ee6b7553c9370" id="r_a38412ec7b2ee4ca0763ee6b7553c9370"><td class="memItemLeft">static std::optional&lt; <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step">SEO::Step</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a38412ec7b2ee4ca0763ee6b7553c9370">isa_step</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *var, const <a class="el" href="classmim_1_1Def.html">Def</a> *abstr)</td></tr>
+<tr class="memitem:a3a112d0036ad3fd5aee79537f51c7436" id="r_a3a112d0036ad3fd5aee79537f51c7436"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3a112d0036ad3fd5aee79537f51c7436">elem</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *agg, <a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a> path)</td></tr>
 <tr class="memitem:a9d9568a79751fc87a4d230ee37c8a202" id="r_a9d9568a79751fc87a4d230ee37c8a202"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a9d9568a79751fc87a4d230ee37c8a202">keep</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *old_var, const <a class="el" href="classmim_1_1Def.html">Def</a> *abstr)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3eb4e5f2ca0edb5449a9826f2393b71a" id="r_a3eb4e5f2ca0edb5449a9826f2393b71a"><td class="memItemLeft">static constexpr std::array&#160;</td><td class="memItemRight"><a class="el" href="#a3eb4e5f2ca0edb5449a9826f2393b71a">nat_ops</a> {<a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a34ec78fcc91ffb1e54cd85e4a0924332">core::nat::add</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a8a68dc3e925eacf92633be230722a140">core::nat::sub</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a353942263d1bedfbe06b7bfa78226253">core::nat::mul</a>}</td></tr>
+<tr class="memitem:a3e2a832e33665b6715cab9c74be82a5d" id="r_a3e2a832e33665b6715cab9c74be82a5d"><td class="memItemLeft">static constexpr std::array&#160;</td><td class="memItemRight"><a class="el" href="#a3e2a832e33665b6715cab9c74be82a5d">wrap_ops</a> {<a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a34ec78fcc91ffb1e54cd85e4a0924332">core::wrap::add</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a8a68dc3e925eacf92633be230722a140">core::wrap::sub</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a353942263d1bedfbe06b7bfa78226253">core::wrap::mul</a>}</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a454c3e336e54c2f696affda731c24624" name="a454c3e336e54c2f696affda731c24624"></a>
@@ -234,13 +259,115 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a454c3e336e54c2f696affda731c24624a31a82486cd45cba4828febf403521bdb" name="a454c3e336e54c2f696affda731c24624a31a82486cd45cba4828febf403521bdb"></a>Proxy_Bundle&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a454c3e336e54c2f696affda731c24624a6104f0c8e1acb892b454f416fc5e889a" name="a454c3e336e54c2f696affda731c24624a6104f0c8e1acb892b454f416fc5e889a"></a>Proxy_Sloxy&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a454c3e336e54c2f696affda731c24624acbfb4b6baef7e1d6c8cc6ef57a5a9893" name="a454c3e336e54c2f696affda731c24624acbfb4b6baef7e1d6c8cc6ef57a5a9893"></a>Proxy_Phi&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a454c3e336e54c2f696affda731c24624a77b1845dbcb89e1b603d86b289eb3aec" name="a454c3e336e54c2f696affda731c24624a77b1845dbcb89e1b603d86b289eb3aec"></a>Proxy_Mulxy&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00014">14</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00016">16</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aa0f4945b4bcfa4d6e28bf7f46c43719d" name="aa0f4945b4bcfa4d6e28bf7f46c43719d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f4945b4bcfa4d6e28bf7f46c43719d">&#9670;&#160;</a></span>depends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::mem::phase::depends </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00374">374</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00374">depends()</a>, <a class="el" href="def_8cpp_source.html#l00286">mim::Def::has_free_var()</a>, <a class="el" href="def_8h_source.html#l00490">mim::Def::has_var()</a>, and <a class="el" href="def_8cpp_source.html#l00391">mim::Def::nests()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00374">depends()</a>, <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>, and <a class="el" href="seo_8cpp_source.html#l00412">is_invariant()</a>.</p>
+
+</div>
+</div>
+<a id="a3a112d0036ad3fd5aee79537f51c7436" name="a3a112d0036ad3fd5aee79537f51c7436"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a112d0036ad3fd5aee79537f51c7436">&#9670;&#160;</a></span>elem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mem::phase::elem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>agg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a></td>          <td class="paramname"><span class="paramname"><em>path</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00434">434</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00434">elem()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00434">elem()</a>.</p>
+
+</div>
+</div>
+<a id="a96b73db283e6e68f599f014ccbfbc8b9" name="a96b73db283e6e68f599f014ccbfbc8b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b73db283e6e68f599f014ccbfbc8b9">&#9670;&#160;</a></span>has_proxy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::mem::phase::has_proxy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00407">407</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00407">has_proxy()</a>, and <a class="el" href="phase_8h_source.html#l00406">mim::RWPhase::mentions()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00407">has_proxy()</a>, and <a class="el" href="seo_8cpp_source.html#l00412">is_invariant()</a>.</p>
+
+</div>
+</div>
 <a id="aeea0dcbb2cf333344a31d37243ad3f83" name="aeea0dcbb2cf333344a31d37243ad3f83"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeea0dcbb2cf333344a31d37243ad3f83">&#9670;&#160;</a></span>idx_of()</h2>
 
@@ -268,11 +395,124 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00022">22</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00025">25</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00022">idx_of()</a>, and <a class="el" href="def_8cpp_source.html#l00231">mim::Var::isa_tproj()</a>.</p>
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00025">idx_of()</a>, and <a class="el" href="def_8cpp_source.html#l00231">mim::Var::isa_tproj()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00022">idx_of()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00025">idx_of()</a>.</p>
+
+</div>
+</div>
+<a id="a2fc98e418b2a3db3ef8d7f8433beb462" name="a2fc98e418b2a3db3ef8d7f8433beb462"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fc98e418b2a3db3ef8d7f8433beb462">&#9670;&#160;</a></span>innermost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmim_1_1Lam.html">Lam</a> * mim::plug::mem::phase::innermost </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The innermost rewritable <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a> whose var <code class="param">x</code> mentions. </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00380">380</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00263">mim::Def::free_vars()</a>, <a class="el" href="seo_8cpp_source.html#l00380">innermost()</a>, <a class="el" href="lam_8h_source.html#l00208">mim::Lam::isa_rewritable()</a>, and <a class="el" href="def_8cpp_source.html#l00391">mim::Def::nests()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00380">innermost()</a>.</p>
+
+</div>
+</div>
+<a id="a9b67ee9ef4880f0c540ee6a498e06ad9" name="a9b67ee9ef4880f0c540ee6a498e06ad9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b67ee9ef4880f0c540ee6a498e06ad9">&#9670;&#160;</a></span>is_affine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::mem::phase::is_affine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto</td>          <td class="paramname"><span class="paramname"><em>ok</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Is <code class="param">x</code> affine in <code class="param">lam's</code> tvars, each of which satisfies <span class="tt">ok(i, mode)</span>? </p>
+<p><span class="tt">mode</span> asks for steps that don't wrap, as a widening conversion of the tvar doesn't wrap along. </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00390">390</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00374">depends()</a>, <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>, <a class="el" href="seo_8cpp_source.html#l00355">isa_conv()</a>, <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, <a class="el" href="lam_8h_source.html#l00126">mim::Lam::isa_tvar()</a>, <a class="el" href="seo_8h_source.html#l00051">mim::plug::mem::phase::SEO::mul</a>, <a class="el" href="seo_8cpp_source.html#l00363">no_wrap()</a>, <a class="el" href="core_8h_source.html#l00021">mim::plug::core::none</a>, <a class="el" href="seo_8h_source.html#l00051">mim::plug::mem::phase::SEO::sub</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>.</p>
+
+</div>
+</div>
+<a id="a8a33a92db8c0e7f8e03ce1bb734c3094" name="a8a33a92db8c0e7f8e03ce1bb734c3094"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a33a92db8c0e7f8e03ce1bb734c3094">&#9670;&#160;</a></span>is_invariant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::mem::phase::is_invariant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Can every site in <code class="param">lam's</code> scope use <code class="param">t</code>, and does it stay the same while <code class="param">lam</code> loops? </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00412">412</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00374">depends()</a>, <a class="el" href="seo_8cpp_source.html#l00407">has_proxy()</a>, and <a class="el" href="seo_8cpp_source.html#l00412">is_invariant()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00412">is_invariant()</a>, and <a class="el" href="seo_8cpp_source.html#l00414">isa_step()</a>.</p>
 
 </div>
 </div>
@@ -336,11 +576,45 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00106">106</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00124">124</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, and <a class="el" href="seo_8cpp_source.html#l00106">isa_bundle()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, and <a class="el" href="seo_8cpp_source.html#l00124">isa_bundle()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00106">isa_bundle()</a>, and <a class="el" href="seo_8cpp_source.html#l00459">keep()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00124">isa_bundle()</a>, and <a class="el" href="seo_8cpp_source.html#l00676">keep()</a>.</p>
+
+</div>
+</div>
+<a id="ab0ce8188b1d671c5de477c8353cf8d04" name="ab0ce8188b1d671c5de477c8353cf8d04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0ce8188b1d671c5de477c8353cf8d04">&#9670;&#160;</a></span>isa_conv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::tuple&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *, <a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a>, bool &gt; mim::plug::mem::phase::isa_conv </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The operand of a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core.conv</a></span> between literal sizes, its kind, and whether it commutes with its arithmetic. </p>
+<p>It does iff the destination size divides the source size, as a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core.conv</a></span> reduces modulo the destination size. </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00355">355</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="seo_8cpp_source.html#l00355">isa_conv()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00312">mim::plug::core::u</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>, and <a class="el" href="seo_8cpp_source.html#l00355">isa_conv()</a>.</p>
 
 </div>
 </div>
@@ -377,6 +651,79 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aec384c40f298de17d33b12c290cdbb5e" name="aec384c40f298de17d33b12c290cdbb5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec384c40f298de17d33b12c290cdbb5e">&#9670;&#160;</a></span>isa_op()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::tuple&lt; <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a9ce19f775b90bb1f9fe27c3edcf12617">SEO::Op</a>, const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; mim::plug::mem::phase::isa_op </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Matches <span class="tt">x op y</span> for <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292">core.nat</a> and <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95">core.wrap</a>; yields null operands if <code class="param">def</code> is neither. </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00340">340</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8h_source.html#l00051">mim::plug::mem::phase::SEO::add</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, <a class="el" href="seo_8cpp_source.html#l00336">nat_ops</a>, and <a class="el" href="seo_8cpp_source.html#l00337">wrap_ops</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>, <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, <a class="el" href="seo_8cpp_source.html#l00414">isa_step()</a>, and <a class="el" href="seo_8cpp_source.html#l00784">mim::plug::mem::phase::SEO::rewrite_imm_App()</a>.</p>
+
+</div>
+</div>
+<a id="a38412ec7b2ee4ca0763ee6b7553c9370" name="a38412ec7b2ee4ca0763ee6b7553c9370"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38412ec7b2ee4ca0763ee6b7553c9370">&#9670;&#160;</a></span>isa_step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step">SEO::Step</a> &gt; mim::plug::mem::phase::isa_step </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>var</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>abstr</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00414">414</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8h_source.html#l00051">mim::plug::mem::phase::SEO::add</a>, <a class="el" href="seo_8cpp_source.html#l00412">is_invariant()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, <a class="el" href="seo_8cpp_source.html#l00414">isa_step()</a>, <a class="el" href="seo_8h_source.html#l00051">mim::plug::mem::phase::SEO::mul</a>, <a class="el" href="core_8h_source.html#l00021">mim::plug::core::none</a>, <a class="el" href="core_8h_source.html#l00024">mim::plug::core::nsuw</a>, and <a class="el" href="core_8h_source.html#l00064">mim::plug::core::wrap_mode()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00414">isa_step()</a>.</p>
+
+</div>
+</div>
 <a id="a9d9568a79751fc87a4d230ee37c8a202" name="a9d9568a79751fc87a4d230ee37c8a202"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9d9568a79751fc87a4d230ee37c8a202">&#9670;&#160;</a></span>keep()</h2>
 
@@ -409,11 +756,91 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00459">459</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00676">676</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, <a class="el" href="seo_8cpp_source.html#l00106">isa_bundle()</a>, and <a class="el" href="seo_8cpp_source.html#l00459">keep()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, <a class="el" href="seo_8cpp_source.html#l00124">isa_bundle()</a>, and <a class="el" href="seo_8cpp_source.html#l00676">keep()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00459">keep()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00676">keep()</a>.</p>
+
+</div>
+</div>
+<a id="ad03a3fc62d9a49836054ad91324823ed" name="ad03a3fc62d9a49836054ad91324823ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad03a3fc62d9a49836054ad91324823ed">&#9670;&#160;</a></span>mk_conv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mem::phase::mk_conv </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00365">365</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8h_source.html#l01039">mim::Idx::as()</a>, <a class="el" href="seo_8cpp_source.html#l00365">mk_conv()</a>, and <a class="el" href="core_8h_source.html#l00021">mim::plug::core::none</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00365">mk_conv()</a>.</p>
+
+</div>
+</div>
+<a id="a3f431d383e6b0d7f9f6946ecefa0dc55" name="a3f431d383e6b0d7f9f6946ecefa0dc55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f431d383e6b0d7f9f6946ecefa0dc55">&#9670;&#160;</a></span>mk_op()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mem::phase::mk_op </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a9ce19f775b90bb1f9fe27c3edcf12617">SEO::Op</a></td>          <td class="paramname"><span class="paramname"><em>o</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00369">369</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00369">mk_op()</a>, <a class="el" href="seo_8cpp_source.html#l00336">nat_ops</a>, <a class="el" href="core_8h_source.html#l00133">mim::plug::core::op()</a>, and <a class="el" href="seo_8cpp_source.html#l00337">wrap_ops</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00369">mk_op()</a>.</p>
 
 </div>
 </div>
@@ -449,11 +876,44 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00180">180</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00198">198</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00625">mim::Def::dbg_key()</a>, <a class="el" href="seo_8cpp_source.html#l00180">mk_phi()</a>, <a class="el" href="core_8h_source.html#l00247">mim::plug::mem::pointee()</a>, <a class="el" href="seo_8cpp_source.html#l00018">Proxy_Phi</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00625">mim::Def::dbg_key()</a>, <a class="el" href="seo_8cpp_source.html#l00198">mk_phi()</a>, <a class="el" href="core_8h_source.html#l00257">mim::plug::mem::pointee()</a>, <a class="el" href="seo_8cpp_source.html#l00020">Proxy_Phi</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00180">mk_phi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00198">mk_phi()</a>.</p>
+
+</div>
+</div>
+<a id="adbdf4d373f18578dfea66075a947687a" name="adbdf4d373f18578dfea66075a947687a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbdf4d373f18578dfea66075a947687a">&#9670;&#160;</a></span>no_wrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457">core::Mode</a> mim::plug::mem::phase::no_wrap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254">core::conv</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The steps a widening <code class="param">id</code> needs, as only these don't wrap in the source size. </p>
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00363">363</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00363">no_wrap()</a>, <a class="el" href="core_8h_source.html#l00022">mim::plug::core::nsw</a>, <a class="el" href="core_8h_source.html#l00023">mim::plug::core::nuw</a>, and <a class="el" href="core_2autogen_8h_source.html#l00312">mim::plug::core::u</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00390">is_affine()</a>, and <a class="el" href="seo_8cpp_source.html#l00363">no_wrap()</a>.</p>
 
 </div>
 </div>
@@ -480,11 +940,11 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00201">201</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00219">219</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00201">slot_var()</a>.</p>
+<p class="reference">References <a class="el" href="seo_8cpp_source.html#l00219">slot_var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00201">slot_var()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00219">slot_var()</a>.</p>
 
 </div>
 </div>
@@ -513,11 +973,64 @@ Functions</h2></td></tr>
 
 <p>The sloxy <code class="param">abstr_ptr</code> points into, and the literal <a class="el" href="namespacemim_1_1plug_1_1mem.html#aa96919a0ce9d763127cc6dceeeb4ab20">mem.lea</a> indices on the way, outermost first. </p>
 
-<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00204">204</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00222">222</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, <a class="el" href="def_8cpp_source.html#l00662">mim::Def::num_tprojs()</a>, <a class="el" href="core_8h_source.html#l00247">mim::plug::mem::pointee()</a>, and <a class="el" href="seo_8cpp_source.html#l00204">sloxy_path()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8h_source.html#l01099">mim::Proxy::isa()</a>, <a class="el" href="def_8cpp_source.html#l00662">mim::Def::num_tprojs()</a>, <a class="el" href="core_8h_source.html#l00257">mim::plug::mem::pointee()</a>, and <a class="el" href="seo_8cpp_source.html#l00222">sloxy_path()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00204">sloxy_path()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00222">sloxy_path()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a3eb4e5f2ca0edb5449a9826f2393b71a" name="a3eb4e5f2ca0edb5449a9826f2393b71a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eb4e5f2ca0edb5449a9826f2393b71a">&#9670;&#160;</a></span>nat_ops</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array mim::plug::mem::phase::nat_ops {<a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a34ec78fcc91ffb1e54cd85e4a0924332">core::nat::add</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a8a68dc3e925eacf92633be230722a140">core::nat::sub</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a353942263d1bedfbe06b7bfa78226253">core::nat::mul</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00336">336</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, and <a class="el" href="seo_8cpp_source.html#l00369">mk_op()</a>.</p>
+
+</div>
+</div>
+<a id="a3e2a832e33665b6715cab9c74be82a5d" name="a3e2a832e33665b6715cab9c74be82a5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e2a832e33665b6715cab9c74be82a5d">&#9670;&#160;</a></span>wrap_ops</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array mim::plug::mem::phase::wrap_ops {<a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a34ec78fcc91ffb1e54cd85e4a0924332">core::wrap::add</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a8a68dc3e925eacf92633be230722a140">core::wrap::sub</a>, <a class="el" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a353942263d1bedfbe06b7bfa78226253">core::wrap::mul</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="seo_8cpp_source.html#l00337">337</a> of file <a class="el" href="seo_8cpp_source.html">seo.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00340">isa_op()</a>, and <a class="el" href="seo_8cpp_source.html#l00369">mk_op()</a>.</p>
 
 </div>
 </div>

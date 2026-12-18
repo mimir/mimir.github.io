@@ -8,7 +8,7 @@ var searchData=
   ['known_5',['known',['../structmim_1_1plug_1_1mach_1_1Cost.html#af953a98904fabd00cecec1932c44905c',1,'mim::plug::mach::Cost::known()'],['../classmim_1_1plug_1_1mach_1_1Funs.html#ad12663e1fa691131efafecb59d7ac389',1,'mim::plug::mach::Funs::known()'],['../classmim_1_1plug_1_1mach_1_1FunBase.html#ac12dd6a0104cf804221f7b69f2b5af4b',1,'mim::plug::mach::FunBase::known()']]],
   ['known_5fargs_6',['known_args',['../classmim_1_1Driver.html#a5f7e5ef39e1ffaf2f857528fdee91e1e',1,'mim::Driver']]],
   ['known_5fcall_7',['known_call',['../classmim_1_1Analysis.html#a8d5d1701ae0fa4ff75f086f292b8653b',1,'mim::Analysis']]],
-  ['known_5fedge_8',['known_edge',['../classmim_1_1Analysis.html#a78380f3b688e233dfa6f5b56d9430734',1,'mim::Analysis']]],
+  ['known_5fedge_8',['known_edge',['../classmim_1_1Analysis.html#adb87114aa57db1ce9d44baf4c8d78b58',1,'mim::Analysis']]],
   ['known_5fenvs_9',['known_envs',['../classmim_1_1Driver.html#a00f6fb77429b6f7b353e95d42b2a1bd2',1,'mim::Driver']]],
   ['known_5frank_10',['known_rank',['../namespacemim.html#ad262379562ed8a48bfa97470e6e7c4f5',1,'mim']]]
 ];
