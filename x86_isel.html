@@ -633,10 +633,10 @@ Division</h2>
 <div class="line">let Div  = {s: Nat} → «2; Idx s» → Idx s;</div>
 <div class="line">let Insn = {s: Nat} → «2; Idx s» → «2; Idx (x86.gpr16 s)»;</div>
 <div class="line">rule mdiv   (op: MDiv, insn: Insn, i: Idx 2) {s: Nat} (m: mem.M 0, a b: Idx s): op (m, (a, b)) =&gt; ((mach.sched insn m (a, b))#0_2, ((mach.sched insn m (a, b))#1_2)#i);</div>
-<div class="line">rule mudiv8 (op: MDiv,             i: Idx 2)          (m: mem.M 0, a b: I8   ): op (m, (a, b)) =&gt; ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#0_2, mach.view (Idx i8) ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#1_2)#i);</div>
+<div class="line">rule mudiv8 (op: MDiv,             i: Idx 2)          (m: mem.M 0, a b: I8   ): op (m, (a, b)) =&gt; ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#0_2, zx (mach.view (Idx i8) ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#1_2)#i));</div>
 <div class="line">rule msdiv8 (op: MDiv,             i: Idx 2)          (m: mem.M 0, a b: I8   ): op (m, (a, b)) =&gt; ((mach.sched x86.idiv m (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#0_2, mach.view (Idx i8) ((mach.sched x86.idiv m (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#1_2)#i);</div>
 <div class="line">rule div    (op: Div,  insn: Insn, i: Idx 2) {s: Nat} (a b: Idx s): op (a, b) =&gt; (insn (a, b))#i;</div>
-<div class="line">rule udiv8  (op: Div,              i: Idx 2)          (a b: I8   ): op (a, b) =&gt; mach.view (Idx i8) (x86.div (mach.zext i32 (zx a), mach.zext i32 (zx b)))#i;</div>
+<div class="line">rule udiv8  (op: Div,              i: Idx 2)          (a b: I8   ): op (a, b) =&gt; zx (mach.view (Idx i8) (x86.div (mach.zext i32 (zx a), mach.zext i32 (zx b)))#i);</div>
 <div class="line">rule sdiv8  (op: Div,              i: Idx 2)          (a b: I8   ): op (a, b) =&gt; mach.view (Idx i8) (x86.idiv (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#i;</div>
 <div class="line">rule nonzero {s: Nat} (b: Idx s): core.extrema.umax (b, core.idx 0 s 1) =&gt; x86.adc (x86.cmp (b, core.idx 0 s 1), b, core.idx 0 s 0);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
@@ -667,8 +667,8 @@ Selects</h2>
 <p>The select that <span class="tt">mach.legalize</span> makes of core.abs keeps <span class="tt">x</span> where <span class="tt">neg</span> yields a negative value.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule iabs    {s: Nat} (m: Nat, x: Idx s): (x, core.wrap.sub m (core.idx 0 s 0, x))#(core.icmp.sl (x, core.idx 0 s 0)) =&gt; x86.cmovcc.s (x86.test (x86.neg x, x86.neg x), mach.view (Idx s) (x86.neg x), x);</div>
 <div class="line">rule select  {s: Nat} (x y: Idx s, c: Bool): (x, y)#c =&gt; x86.cmovcc.ne (x86.test (c, c), x, y);</div>
-<div class="line">rule select8 (x y: I8,   c: Bool): (x, y)#c =&gt; mach.view (Idx i8) (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y)));</div>
-<div class="line">rule select1 (x y: Bool, c: Bool): (x, y)#c =&gt; x86.trunc i1 (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y)));</div>
+<div class="line">rule select8 (x y: I8,   c: Bool): (x, y)#c =&gt; zx (mach.view (Idx i8) (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y))));</div>
+<div class="line">rule select1 (x y: Bool, c: Bool): (x, y)#c =&gt; zx (mach.view Bool (x86.cmovcc.ne (x86.test (c, c), mach.zext i32 (zx x), mach.zext i32 (zx y))));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md855"></a>
 Floating Point</h2>
 <p>Float instructions work on <span class="tt">math.F pe</span> values in XMM registers. A family takes the format as <span class="tt">{pe: «2; Nat»}</span>, which gen instantiates at each of <span class="tt">formats</span> that the <span class="tt">mach.fpe</span> or <span class="tt">mach.fok</span> in its rule's type admits. <span class="tt">f2f</span> takes both formats explicitly, since one of the same format would convert a float to itself. A family <span class="tt">op</span> with an <span class="tt">insn</span> maps a <span class="tt">math</span> operation onto an <span class="tt">x86</span> instruction, <span class="tt">frm</span> folds a sole load into its source, and <span class="tt">fswap</span> takes the converse predicate.</p>
