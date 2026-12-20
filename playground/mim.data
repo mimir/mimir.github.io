@@ -252,6 +252,12 @@ axm store: [s: Nat] → {i: Bool} → [mem.M 0, mach.Addr i, Idx s] → mem.M 0;
 ///
 axm disp: [T: *, off: I64] → Bool, normalize_disp;
 ///
+/// ### fits32
+///
+/// The isel guards `fits32.u x` and `fits32.s x`: `x` is the zero or sign extension of an `I32`.
+///
+axm fits32.(u, s): I64 → Bool, normalize_fits32;
+///
 /// ### mov
 ///
 /// `movz` or `movn`, and a `movk` for each further 16-bit chunk of `x`.
@@ -288,6 +294,14 @@ axm (shl, shr, sar): {s: Nat} → «2; Idx s» → Idx s;
 /// `udiv`/`sdiv` yield the quotient only; a remainder is a `mul` and a `sub` around them.
 ///
 axm (udiv, sdiv): {s: Nat} → «2; Idx s» → Idx s;
+///
+/// `umulh`/`smulh` yield the high half of the unsigned or signed 128-bit product.
+///
+axm (umulh, smulh): {s: Nat} → «2; Idx s» → Idx s;
+///
+/// `umull`/`smull` yield the 64-bit product of two `w` registers, zero- or sign-extended.
+///
+axm (umull, smull): «2; I32» → I64;
 ///
 /// ### Conversions
 ///
@@ -453,6 +467,11 @@ axm u2f: [s: Nat] → [pe: «2; Nat»] → Idx s → math.F (mach.fpe pe);
 axm f2i: [pe: «2; Nat»] → [s: Nat] → math.F pe → Idx (mach.fok pe s);
 axm f2u: [pe: «2; Nat»] → [s: Nat] → math.F pe → Idx (mach.fok pe s);
 axm f2f: [spe: «2; Nat»] → [dpe: «2; Nat»] → math.F spe → math.F (mach.fpe dpe);
+///
+/// `fbits` moves the bits of a float to a general-purpose register of its size and `bitsf` back (`fmov w, s`, `fmov x, d`).
+///
+axm fbits: [pe: «2; Nat»] → [s: Nat] → math.F pe → Idx s;
+axm bitsf: [s: Nat] → [pe: «2; Nat»] → Idx s → math.F pe;
 ///
 /// ## Integer Vector Instructions
 ///
@@ -625,6 +644,10 @@ pub mod facts
         (arm.madd, "rr", ("MADDWrrr", "MADDWrrr", "MADDWrrr", "MADDXrrr")),
         (arm.udiv, "rr", ("UDIVWr",   "UDIVWr",   "UDIVWr",   "UDIVXr")),
         (arm.sdiv, "rr", ("SDIVWr",   "SDIVWr",   "SDIVWr",   "SDIVXr")),
+        (arm.umulh, "rr", ("",        "",         "",         "UMULHrr")),
+        (arm.smulh, "rr", ("",        "",         "",         "SMULHrr")),
+        (arm.umull, "rr", ("",        "",         "UMADDLrrr", "UMADDLrrr")),
+        (arm.smull, "rr", ("",        "",         "SMADDLrrr", "SMADDLrrr")),
         (arm.shl,  "rr", ("LSLVWr",   "LSLVWr",   "LSLVWr",   "LSLVXr")),
         (arm.shl,  "ri", ("UBFMWri",  "UBFMWri",  "UBFMWri",  "UBFMXri")),
         (arm.shr,  "rr", ("LSRVWr",   "LSRVWr",   "LSRVWr",   "LSRVXr")),
@@ -660,6 +683,8 @@ pub mod facts
         (arm.f2u, "rr32", ("", "", "FCVTZUUWSr", "FCVTZUUWDr")),
         (arm.f2u, "rr64", ("", "", "FCVTZUUXSr", "FCVTZUUXDr")),
         (arm.f2f, "rr32", ("", "", "",        "FCVTSDr")),
+        (arm.fbits, "rr", ("", "", "FMOVSWr", "FMOVDXr")),
+        (arm.bitsf, "rr", ("", "", "FMOVWSr", "FMOVXDr")),
         (arm.f2f, "rr64", ("", "", "FCVTDSr", "")));
     anx let vopcodes = (
         (arm.fload,  "rm",  math.f32, ("LDRSui",  "LDRQui",  "", "")),
@@ -894,16 +919,29 @@ rule madd {s: Nat} (m n: Nat, a b c: Idx s): core.wrap.add m (core.wrap.mul n (a
 /// `udiv`/`sdiv` yield the quotient only; a remainder is a `mul` and a `sub` around them.
 /// Neither traps, so `mach.legalize` turns core.div into core.divnz and guards no divisor.
 /// A quotient by `0` is `0` and a remainder `a`, which is what `mach.legalize` selects for `Nat`.
+/// `mach.mulh` is `umulh` or `smulh`.
+/// They divide whole `w` registers, so `mach.legalize` widens an `i8` or `i16` to `i32`; only an unsigned quotient by a power of two stays, as which core.shr.l normalizes, and `uquot_zx` is its atomic rule besides `udiv_zx_pow2`.
 ///
 let Insn = {s: Nat} → «2; Idx s» → Idx s;
-rule quot       (op: Insn, insn: Insn) {s: Nat} (a b: Idx s): op (a, b) => insn (a, b);
-rule remainder  (op: Insn, insn: Insn) {s: Nat} (a b: Idx s): op (a, b) => arm.sub (a, arm.mul (insn (a, b), b));
-rule uquot0     {s: Nat} (a b: Idx s): (core.divnz.udiv (a, b), core.idx 0 s 0)#(core.icmp.e (b, core.idx 0 s 0)) => arm.udiv (a, b);
-rule urem0      {s: Nat} (a b: Idx s): (core.divnz.urem (a, b), a)#(core.icmp.e (b, core.idx 0 s 0))               => arm.sub (a, arm.mul (arm.udiv (a, b), b));
+rule quot       (op: Insn, insn: Insn) {s: Nat} (a b: Idx s): op (a, b) when wide s => insn (a, b);
+rule mulh       (op: Insn, insn: Insn)          (a b: I64):   op (a, b)              => insn (a, b);
+rule remainder  (op: Insn, insn: Insn) {s: Nat} (a b: Idx s): op (a, b) when wide s => arm.sub (a, arm.mul (insn (a, b), b));
+rule uquot0     {s: Nat} (a b: Idx s): (core.divnz.udiv (a, b), core.idx 0 s 0)#(core.icmp.e (b, core.idx 0 s 0)) when wide s => arm.udiv (a, b);
+rule urem0      {s: Nat} (a b: Idx s): (core.divnz.urem (a, b), a)#(core.icmp.e (b, core.idx 0 s 0))               when wide s => arm.sub (a, arm.mul (arm.udiv (a, b), b));
+rule uquot_zx   {s: Nat} (a b: Idx s): core.divnz.udiv (a, b) when narrow s => arm.trunc s (arm.udiv (mach.zext i32 (zx a), mach.zext i32 (zx b)));
+///
+/// A product of two 32-bit values widened alike is `umull`/`smull`, which read their `w` registers whatever lies above.
+///
+rule umull     (n: Nat, a b: I32): core.wrap.mul n (core.conv.u 0 i64 a, core.conv.u 0 i64 b)                  => arm.umull (a, b);
+rule smull     (n: Nat, a b: I32): core.wrap.mul n (core.conv.s 0 i64 a, core.conv.s 0 i64 b)                  => arm.smull (a, b);
+rule umull_imm (n: Nat, a: I32, b: I64): core.wrap.mul n (core.conv.u 0 i64 a, b) when arm.fits32.u b => arm.umull (a, arm.trunc i32 b);
+rule smull_imm (n: Nat, a: I32, b: I64): core.wrap.mul n (core.conv.s 0 i64 a, b) when arm.fits32.s b => arm.smull (a, arm.trunc i32 b);
+anx let widening = (umull, smull, umull_imm, smull_imm);
 anx let division = (
     quot (core.divnz.udiv, arm.udiv), quot (core.divnz.sdiv, arm.sdiv),
     remainder (core.divnz.urem, arm.udiv), remainder (core.divnz.srem, arm.sdiv),
-    uquot0, urem0);
+    mulh (mach.mulh.u, arm.umulh), mulh (mach.mulh.s, arm.smulh),
+    uquot0, urem0, uquot_zx);
 ///
 /// ### Conversions
 ///
@@ -1185,18 +1223,15 @@ rule f2s (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2s s x   =
 rule f2u (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2u s x   => arm.f2u pe s x;
 rule f2f (spe: «2; Nat», dpe: «2; Nat») (x: math.F spe): math.conv.f2f dpe x => arm.f2f spe dpe x;
 ///
-/// A narrower integer converts through a `w` register.
+/// `core.bitcast` between a float and an integer of its size moves the bits.
 ///
-rule s2f_ext   (s: Nat) {pe: «2; Nat»} (x: Idx s):      math.conv.s2f pe x => arm.i2f i32 pe (arm.sext i32 x);
-rule u2f_ext   (s: Nat) {pe: «2; Nat»} (x: Idx s):      math.conv.u2f pe x => arm.u2f i32 pe (mach.zext i32 (zx x));
-rule f2s_trunc (s: Nat) {pe: «2; Nat»} (x: math.F pe): math.conv.f2s s x  => arm.trunc s (arm.f2i pe i32 x);
-rule f2u_trunc (s: Nat) {pe: «2; Nat»} (x: math.F pe): math.conv.f2u s x  => arm.trunc s (arm.f2u pe i32 x);
+rule fbits (pe: «2; Nat», s: Nat) (x: math.F pe): core.bitcast (Idx s) x    => arm.fbits pe s x;
+rule bitsf (pe: «2; Nat», s: Nat) (x: Idx s):     core.bitcast (math.F pe) x => arm.bitsf s pe x;
 anx let fconversions = (
     s2f i32, s2f i64, u2f i32, u2f i64,
     f2s i32, f2s i64, f2u i32, f2u i64,
-    s2f_ext i8, s2f_ext i16, u2f_ext i8, u2f_ext i16,
-    f2s_trunc i8, f2s_trunc i16, f2u_trunc i8, f2u_trunc i16,
-    f2f (math.f32, math.f64), f2f (math.f64, math.f32));
+    f2f (math.f32, math.f64), f2f (math.f64, math.f32),
+    fbits (math.f32, i32), fbits (math.f64, i64), bitsf (math.f32, i32), bitsf (math.f64, i64));
 ///
 /// A float literal or a vector of literals becomes a register with `fmov`.
 ///
@@ -3241,6 +3276,13 @@ axm pselect: {w n: Nat} → {T: *} → [Pred w n, «n; T», «n; T»] → «n; T
 /// `mach.legalize` introduces them for a `vec.mzip` of a shift of integers by `‹n; c›`.
 ///
 axm (vshl, vshr, vsar): {n s: Nat} → [«n; Idx s», Idx s] → «n; Idx s»;
+///
+/// ### mulh
+///
+/// `mulh.u (a, b)` is the upper half of the unsigned product of `a` and `b` at twice their width, `mulh.s` of the signed one.
+/// `mach.legalize` introduces them for a 64-bit division by a literal.
+///
+axm mulh.(u, s): {s: Nat} → «2; Idx s» → Idx s;
 ///
 /// ## Instructions
 ///
@@ -6705,6 +6747,12 @@ axm adc: {s: Nat} → [mach.Flags, Idx s, Idx s] → Idx (gpr s);
 ///
 axm (div, idiv): {s: Nat} → «2; Idx s» → «2; Idx (gpr16 s)»;
 ///
+/// ### Widening multiplication
+///
+/// `wmul`/`iwmul` are the one-operand `mul`/`imul`: they yield the low (`rax`) and the high half (`rdx`) of the unsigned or signed product.
+///
+axm (wmul, iwmul): {s: Nat} → «2; Idx s» → «2; Idx (gpr16 s)»;
+///
 /// ### Shifts
 ///
 /// Shifts by `cl` or an immediate.
@@ -7119,11 +7167,13 @@ pub mod facts
     anx let noncommutes = (x86.fmin, x86.fmax);
     anx let keeps_flags = (mach.spill, mach.reload, mach.slot);
     anx let operands = (
-        (x86.div, 0, x86.reg.rax), (x86.idiv, 0, x86.reg.rax),
+        (x86.div, 0, x86.reg.rax), (x86.idiv, 0, x86.reg.rax), (x86.wmul, 0, x86.reg.rax), (x86.iwmul, 0, x86.reg.rax),
         (x86.shl, 1, x86.reg.rcx), (x86.shr, 1, x86.reg.rcx), (x86.sar, 1, x86.reg.rcx));
     anx let results = (
         (x86.div,  0, x86.reg.rax), (x86.div,  1, x86.reg.rdx),
-        (x86.idiv, 0, x86.reg.rax), (x86.idiv, 1, x86.reg.rdx));
+        (x86.idiv, 0, x86.reg.rax), (x86.idiv, 1, x86.reg.rdx),
+        (x86.wmul, 0, x86.reg.rax), (x86.wmul, 1, x86.reg.rdx),
+        (x86.iwmul, 0, x86.reg.rax), (x86.iwmul, 1, x86.reg.rdx));
     anx let clobbers = ((x86.div, x86.reg.rdx), (x86.idiv, x86.reg.rdx));
     anx let opcodes = (
         (x86.add,  "rr", ("ADD32rr",  "ADD32rr",  "ADD32rr",  "ADD64rr")),
@@ -7165,6 +7215,9 @@ pub mod facts
         (x86.rsub, "ri", ("NEG32r+ADD32ri", "NEG32r+ADD32ri", "NEG32r+ADD32ri", "NEG64r+ADD64ri32")),
         (x86.div,  "rr", ("", "XOR32rr+DIV16r",  "XOR32rr+DIV32r",  "XOR32rr+DIV64r")),
         (x86.idiv, "rr", ("", "CWD+IDIV16r",     "CDQ+IDIV32r",     "CQO+IDIV64r")),
+        (x86.div,  "rr32", ("", "", "", "MOV64rr+OR64rr+SHR64ri+JCC_1+DIV32r+JMP_1")),
+        (x86.wmul,  "rr", ("", "MUL16r",  "MUL32r",  "MUL64r")),
+        (x86.iwmul, "rr", ("", "IMUL16r", "IMUL32r", "IMUL64r")),
         (x86.shl,  "rr", ("SHL32rCL", "SHL32rCL", "SHL32rCL", "SHL64rCL")),
         (x86.shl,  "ri", ("SHL32ri",  "SHL32ri",  "SHL32ri",  "SHL64ri")),
         (x86.shr,  "rr", ("SHR8rCL",  "SHR16rCL", "SHR32rCL", "SHR64rCL")),
@@ -7499,18 +7552,18 @@ rule mul8  (m: Nat, a b: I8): core.wrap.mul m (a, b) => mach.view (Idx i8) (x86.
 ///
 /// ### Division
 ///
-/// `div` and `idiv` yield both the quotient and the remainder at `i`; they have no 8-bit form, so `i8` widens to `i32`.
+/// `div` and `idiv` yield both the quotient and the remainder at `i`; `mach.legalize` widens an `i8` or `i16` to `i32`.
+/// Only an unsigned quotient by a power of two stays, as which core.shr.l normalizes; `div` has no 8-bit form, so `udiv8` is its atomic rule.
+/// `mach.mulh` is the high half of `wmul` or `iwmul`.
 /// They trap like core.div, whose rules hence place them with `mach.sched` on its `M`; `mach.legalize` guards the divisor of a core.divnz, an unsigned one as `umax (b, 1)`, which `cmp b, 1` sets the carry for and `adc b, 0` adds.
 ///
 let MDiv = {s a: Nat} → [mem.M a, «2; Idx s»] → [mem.M a, Idx s];
 let Div  = {s: Nat} → «2; Idx s» → Idx s;
 let Insn = {s: Nat} → «2; Idx s» → «2; Idx (x86.gpr16 s)»;
 rule mdiv   (op: MDiv, insn: Insn, i: Idx 2) {s: Nat} (m: mem.M 0, a b: Idx s): op (m, (a, b)) => ((mach.sched insn m (a, b))#0_2, ((mach.sched insn m (a, b))#1_2)#i);
-rule mudiv8 (op: MDiv,             i: Idx 2)          (m: mem.M 0, a b: I8   ): op (m, (a, b)) => ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#0_2, zx (mach.view (Idx i8) ((mach.sched x86.div m (mach.zext i32 (zx a), mach.zext i32 (zx b)))#1_2)#i));
-rule msdiv8 (op: MDiv,             i: Idx 2)          (m: mem.M 0, a b: I8   ): op (m, (a, b)) => ((mach.sched x86.idiv m (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#0_2, mach.view (Idx i8) ((mach.sched x86.idiv m (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#1_2)#i);
 rule div    (op: Div,  insn: Insn, i: Idx 2) {s: Nat} (a b: Idx s): op (a, b) => (insn (a, b))#i;
-rule udiv8  (op: Div,              i: Idx 2)          (a b: I8   ): op (a, b) => zx (mach.view (Idx i8) (x86.div (mach.zext i32 (zx a), mach.zext i32 (zx b)))#i);
-rule sdiv8  (op: Div,              i: Idx 2)          (a b: I8   ): op (a, b) => mach.view (Idx i8) (x86.idiv (x86.movsx i8 i32 a, x86.movsx i8 i32 b))#i;
+rule udiv8  (a b: I8): core.divnz.udiv (a, b) => zx (mach.view (Idx i8) (x86.div (mach.zext i32 (zx a), mach.zext i32 (zx b)))#0_2);
+rule mulh   (op: Div,  insn: Insn)       (a b: I64): op (a, b) => (insn (a, b))#1_2;
 rule nonzero {s: Nat} (b: Idx s): core.extrema.umax (b, core.idx 0 s 1) => x86.adc (x86.cmp (b, core.idx 0 s 1), b, core.idx 0 s 0);
 ///
 /// ### Conversions
@@ -8105,20 +8158,37 @@ anx let imasks = (kicmps 4, kicmps 8, kicmps 16, kicmps 32, kicmps 64, kplogics 
 /// The integer size is a family parameter, since neither side determines it.
 /// A float of the same format converts to itself, so `f2f` only has the two mixed pairs.
 /// `u2f` and `f2u` have only the `i32` form: not every `u64` is an exact `f64`; `u2f` reads its operand twice, so it folds no load.
+/// A float's bits move to and from a general-purpose register as lane 0 of a vector; 64-bit lanes form one from 256 bits on.
+/// `u2f64` converts a `u64` with its top bit set at half its value, with the lowest bit kept sticky so that it rounds once, and doubles the result; `f2u64` converts a value from 2^63 on less 2^63 and sets the top bit, as LLVM does without AVX-512.
 ///
 rule s2f (s: Nat) {pe: «2; Nat»} (x: Idx s):             math.conv.s2f pe x  => x86.i2f s pe x;
 rule u2f (s: Nat) {pe: «2; Nat»} (x: Idx s):             math.conv.u2f pe x  => x86.u2f s pe x;
 rule f2s (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2s s x   => x86.f2i pe s x;
 rule f2u (s: Nat) {pe: «2; Nat»} (x: math.F pe):         math.conv.f2u s x   => x86.f2u pe s x;
 rule f2f (spe: «2; Nat», dpe: «2; Nat») (x: math.F spe): math.conv.f2f dpe x => x86.f2f spe dpe x;
+rule fbits (pe: «2; Nat», s: Nat) (x: math.F pe): core.bitcast (Idx s) x    => mach.view (Idx s) (x86.vlane0 (mach.view «4; Idx s» x));
+rule bitsf (pe: «2; Nat», s: Nat) (x: Idx s):     core.bitcast (math.F pe) x => mach.view (math.F pe) (x86.vmovd 4 x);
+rule u2f64 {pe: «2; Nat»} (x: I64): math.conv.u2f pe x =>
+    let T    = math.F pe;
+    let neg  = x86.test (x, x);
+    let half = x86.or (x86.shr (x, 1I64), x86.and (x, 1I64));
+    let f    = mach.view T (x86.i2f i64 pe (x86.cmovcc.s (neg, x, half)));
+    mach.view T (x86.fsel @pe (x86.cc.s neg, f, mach.view T (x86.fadd @1 @pe (f, f))));
+rule f2u64 (pe: «2; Nat», two63: math.F pe) (x: math.F pe): math.conv.f2u i64 x =>
+    let c  = x86.fmov two63;
+    let lo = mach.view I64 (x86.f2i pe i64 x);
+    let hi = x86.xor (mach.view I64 (x86.f2i pe i64 (mach.view (math.F pe) (x86.fsub @1 @pe (x, c)))), x86.mov 9223372036854775808I64);
+    let big = x86.fcmp.ge (x, c);
+    x86.cmovcc.ne (x86.test (big, big), lo, hi);
 rule s2f_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (Idx s) (m, p);      (mm, math.conv.s2f pe  v) => x86.rm1 (x86.i2f s    pe) (m, addr p);
 rule f2s_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2s s   v) => x86.rm1 (x86.f2i pe    s) (m, addr p);
 rule f2u_rm (s: Nat) {pe: «2; Nat»} (m: mem.M 0, p: I64):         let (mm, v) = mach.load (math.F pe) (m, p);  (mm, math.conv.f2u s   v) => x86.rm1 (x86.f2u pe    s) (m, addr p);
 rule f2f_rm (spe: «2; Nat», dpe: «2; Nat») (m: mem.M 0, p: I64):  let (mm, v) = mach.load (math.F spe) (m, p); (mm, math.conv.f2f dpe v) => x86.rm1 (x86.f2f spe dpe) (m, addr p);
 anx let fconversions = (
-    s2f i32, s2f i64, u2f i32,
-    f2s i32, f2s i64, f2u i32,
+    s2f i32, s2f i64, u2f i32, u2f64,
+    f2s i32, f2s i64, f2u i32, f2u64 (math.f32, 9223372036854775808.0:math.F32), f2u64 (math.f64, 9223372036854775808.0:math.F64),
     f2f (math.f32, math.f64), f2f (math.f64, math.f32),
+    fbits (math.f32, i32), fbits (math.f64, i64), bitsf (math.f32, i32), bitsf (math.f64, i64),
     s2f_rm i32, s2f_rm i64,
     f2s_rm i32, f2s_rm i64, f2u_rm i32,
     f2f_rm (math.f32, math.f64), f2f_rm (math.f64, math.f32));
@@ -8206,14 +8276,11 @@ rule disp       (m: Nat, p c: I64):     core.wrap.add m (p, c)                  
 rule index      (m: Nat, p i: I64):     core.wrap.add m (p, i)                                 => mach.index (mach.addr (0I64, p)) (scaled i);
 anx let compares = icmps;
 anx let division = (
-    mudiv8 (core.div.udiv, 0_2), mdiv (core.div.udiv, x86.div, 0_2),
-    mudiv8 (core.div.urem, 1_2), mdiv (core.div.urem, x86.div, 1_2),
-    msdiv8 (core.div.sdiv, 0_2), mdiv (core.div.sdiv, x86.idiv, 0_2),
-    msdiv8 (core.div.srem, 1_2), mdiv (core.div.srem, x86.idiv, 1_2),
-    udiv8 (core.divnz.udiv, 0_2), div (core.divnz.udiv, x86.div, 0_2),
-    udiv8 (core.divnz.urem, 1_2), div (core.divnz.urem, x86.div, 1_2),
-    sdiv8 (core.divnz.sdiv, 0_2), div (core.divnz.sdiv, x86.idiv, 0_2),
-    sdiv8 (core.divnz.srem, 1_2), div (core.divnz.srem, x86.idiv, 1_2),
+    mdiv (core.div.udiv, x86.div, 0_2), mdiv (core.div.urem, x86.div, 1_2),
+    mdiv (core.div.sdiv, x86.idiv, 0_2), mdiv (core.div.srem, x86.idiv, 1_2),
+    udiv8, div (core.divnz.udiv, x86.div, 0_2), div (core.divnz.urem, x86.div, 1_2),
+    div (core.divnz.sdiv, x86.idiv, 0_2), div (core.divnz.srem, x86.idiv, 1_2),
+    mulh (mach.mulh.u, x86.wmul), mulh (mach.mulh.s, x86.iwmul),
     nonzero);
 anx let nonterminals = (base, abs, mov, fmov math.f32, fmov math.f64, lea ff, lea tt, scale1, unscale, movz, zero i8, unzx i8);
 anx let addresses = (
