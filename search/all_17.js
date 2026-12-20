@@ -17,7 +17,7 @@ var searchData=
   ['sat_14',['sat',['../namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565',1,'mim::plug::core::sat'],['../core.html#autotoc_md401',1,'sat']]],
   ['saturating_15',['saturating',['../namespacemim_1_1plug_1_1core.html#a9a5d5850e304d4508e8b7760bfbf68d6',1,'mim::plug::core']]],
   ['save_5fslot_16',['save_slot',['../classmim_1_1plug_1_1mach_1_1Emitter.html#aa97ddfc48a29ec23476fd3f591e3aa98',1,'mim::plug::mach::Emitter']]],
-  ['saved_17',['saved',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a7b914cafe4f672280b322080e1201b4b',1,'mim::plug::mach::Emitter']]],
+  ['saved_17',['saved',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a6a15b55b1e2f084f18dcdff905884368',1,'mim::plug::mach::Emitter']]],
   ['saves_18',['saves',['../classmim_1_1plug_1_1mach_1_1Emitter.html#aafefee910e7c421b3b642b2a17c046f0',1,'mim::plug::mach::Emitter::saves(const App *) const'],['../classmim_1_1plug_1_1mach_1_1Emitter.html#a0b1b0dac235956aac19352c0f73e8087',1,'mim::plug::mach::Emitter::saves() const']]],
   ['saves_5fpart_19',['saves_part',['../classmim_1_1plug_1_1arm_1_1Target.html#addc8baac145880014fbfb5d5797080b0',1,'mim::plug::arm::Target::saves_part()'],['../classmim_1_1plug_1_1mach_1_1Target.html#aa13f22279471e60742ebec14fbd660dd',1,'mim::plug::mach::Target::saves_part()']]],
   ['scalar_20',['scalar',['../namespacemim_1_1plug_1_1tensor.html#a71c087eb25a04c778345224c620d64e9',1,'mim::plug::tensor']]],

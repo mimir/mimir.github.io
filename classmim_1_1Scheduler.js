@@ -11,7 +11,7 @@ var classmim_1_1Scheduler =
     [ "operator=", "classmim_1_1Scheduler.html#a4fa44b7dcf700b989646eb209d939213", null ],
     [ "root", "classmim_1_1Scheduler.html#a0f91a1a8a83f0dd1da306d524eaaaf3b", null ],
     [ "smart", "classmim_1_1Scheduler.html#a12a699ef67babd6c87b732194b1036e1", null ],
-    [ "uses", "classmim_1_1Scheduler.html#a81893f9b1c9c94ba0404306ec20648ee", null ],
+    [ "uses", "classmim_1_1Scheduler.html#a7b7907028885ad1247102e8639bdb60f", null ],
     [ "world", "classmim_1_1Scheduler.html#a9c45f6b2c74984228bcb07e8dce9861f", null ],
     [ "swap", "classmim_1_1Scheduler.html#ad82697178868397badf2340637fc42ba", null ]
 ];

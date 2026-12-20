@@ -31,7 +31,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "prologue", "classmim_1_1plug_1_1mach_1_1Emitter.html#a0706477513ae97326ff896d29438c750", null ],
     [ "reload", "classmim_1_1plug_1_1mach_1_1Emitter.html#a35bccd26e9eb70bb6ada2055a76662d3", null ],
     [ "save_slot", "classmim_1_1plug_1_1mach_1_1Emitter.html#aa97ddfc48a29ec23476fd3f591e3aa98", null ],
-    [ "saved", "classmim_1_1plug_1_1mach_1_1Emitter.html#a7b914cafe4f672280b322080e1201b4b", null ],
+    [ "saved", "classmim_1_1plug_1_1mach_1_1Emitter.html#a6a15b55b1e2f084f18dcdff905884368", null ],
     [ "saves", "classmim_1_1plug_1_1mach_1_1Emitter.html#a0b1b0dac235956aac19352c0f73e8087", null ],
     [ "saves", "classmim_1_1plug_1_1mach_1_1Emitter.html#aafefee910e7c421b3b642b2a17c046f0", null ],
     [ "scratch", "classmim_1_1plug_1_1mach_1_1Emitter.html#ab37d92bbc8bb5d37d8db7c544eff74a8", null ],

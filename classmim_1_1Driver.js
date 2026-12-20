@@ -16,7 +16,7 @@ var classmim_1_1Driver =
     [ "add_prefix_path", "classmim_1_1Driver.html#a17868d8293a80170ba076ab7f40d02b8", null ],
     [ "add_static_plugin", "classmim_1_1Driver.html#aa9fc0bfeca894b1562759eb80c7ae510", null ],
     [ "arg_nat", "classmim_1_1Driver.html#af5581e87373d490073bc74622c07f2f7", null ],
-    [ "args", "classmim_1_1Driver.html#abc9aacc4bd302c9c9f7ce52285312f79", null ],
+    [ "args", "classmim_1_1Driver.html#a3ec5d07e06087e09e560a4c32f0dc7e2", null ],
     [ "flags", "classmim_1_1Driver.html#ab9bfcad7e7aa1cbbd7a8678dd5864e3c", null ],
     [ "flags", "classmim_1_1Driver.html#a78b10fb4e8109c0ebe30d86b7cac7d28", null ],
     [ "get_fun_ptr", "classmim_1_1Driver.html#a25f86fd34e99f1bb3d6c16e3e245c24d", null ],

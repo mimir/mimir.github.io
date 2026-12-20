@@ -4,7 +4,7 @@ var searchData=
   ['pad_5fcoords_1',['pad_coords',['../namespacemim_1_1plug_1_1btensor.html#ad534f6a0eaa1f47b02b523f46f4b0e4e',1,'mim::plug::btensor']]],
   ['pair_2',['pair',['../classmim_1_1Select.html#a59031e25a631153cee4285eb00e5e01c',1,'mim::Select']]],
   ['param_5fregs_3',['param_regs',['../namespacemim_1_1plug_1_1mach.html#af9b393773eeeefc03aec607d2a0127ab',1,'mim::plug::mach']]],
-  ['params_4',['params',['../classmim_1_1plug_1_1mach_1_1AsmEmit.html#a99ecdb22235feabbf324829b56aac568',1,'mim::plug::mach::AsmEmit::params()'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a379c506964bcfe05e26266530ee972c6',1,'mim::plug::mach::Liveness::params()']]],
+  ['params_4',['params',['../classmim_1_1plug_1_1mach_1_1AsmEmit.html#a99ecdb22235feabbf324829b56aac568',1,'mim::plug::mach::AsmEmit::params()'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a07c3d8c61aa7966154c8e2a1ec6a20ed',1,'mim::plug::mach::Liveness::params()']]],
   ['parse_5',['parse',['../classmim_1_1manifest_1_1Parser.html#ad32d477cb41cb5caa6f1111703ba0477',1,'mim::manifest::Parser']]],
   ['parse_5fargs_6',['parse_args',['../namespacedeploy.html#ac2837808e674ff0116e95ebbb1524244',1,'deploy']]],
   ['parser_7',['Parser',['../classmim_1_1ast_1_1Parser.html#a3a6fc31bddc3da721fe722fb315b14f0',1,'mim::ast::Parser::Parser()'],['../classmim_1_1manifest_1_1Parser.html#a2e97fe013c9575da32ea872f2ebadb6d',1,'mim::manifest::Parser::Parser()']]],

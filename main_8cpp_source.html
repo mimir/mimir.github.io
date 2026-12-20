@@ -186,13 +186,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp_sour
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/// Everything the command line configures that neither Flags nor fe::CodeDiag already holds.</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">struct </span>Opts {</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    std::string input;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::vector&lt;std::string&gt; plugins, search_paths, import_paths, prefix_paths, plugin_args;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    fe::Vector&lt;std::string&gt; plugins, search_paths, import_paths, prefix_paths, plugin_args;</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::array&lt;Out, Num_Emits&gt; outs;</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    DotConfig dot;</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">bool</span> no_opt = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">int</span> emit_help(fe::Cli&amp; cli, <a class="code hl_class" href="classmim_1_1Driver.html">Driver</a>&amp; driver, <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; plugins, <span class="keywordtype">bool</span> md) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">int</span> emit_help(fe::Cli&amp; cli, <a class="code hl_class" href="classmim_1_1Driver.html">Driver</a>&amp; driver, fe::View&lt;std::string&gt; plugins, <span class="keywordtype">bool</span> md) {</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp;&amp; plugin : plugins) <span class="comment">// a plugin declares its `-X` arguments in its shared library</span></div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        driver.<a class="code hl_function" href="classmim_1_1Driver.html#a461b4aadac7ad1f1faff58a93c4997e7">load</a>(plugin);</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp_sour
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keyword">auto</span>&amp; diag       = driver.diag();</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keyword">auto</span> inc_verbose = [&amp;](bool) { ++verbose; };</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="preprocessor">#ifdef MIM_ENABLE_CHECKS</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        std::vector&lt;uint32_t&gt; breakpoints, watchpoints;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        fe::Vector&lt;uint32_t&gt; breakpoints, watchpoints;</div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="keyword">auto</span> loc_style = [&amp;](std::string_view t) -&gt; std::string {</div>
@@ -481,7 +481,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp_sour
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        }</div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <span class="keywordflow">if</span> (list_search_paths) {</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>            <span class="keyword">auto</span> list = [](std::string_view kind, <span class="keyword">const</span> fe::Vector&lt;fs::path&gt;&amp; paths) {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>            <span class="keyword">auto</span> list = [](std::string_view kind, fe::View&lt;fs::path&gt; paths) {</div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>                std::cout &lt;&lt; kind &lt;&lt; <span class="charliteral">&#39;:&#39;</span> &lt;&lt; std::endl;</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>                <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp;&amp; path : paths)</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>                    <span class="keywordflow">if</span> (!path.empty()) std::cout &lt;&lt; <span class="stringliteral">&quot;    &quot;</span> &lt;&lt; path &lt;&lt; std::endl;</div>

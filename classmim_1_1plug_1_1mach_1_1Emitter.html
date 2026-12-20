@@ -243,7 +243,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a2372d9221c5da6c49cd4702d29ba65ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Branches to <code class="param">label</code> if the <span class="tt">Bool</span> in register <code class="param">r</code> is set, or with <code class="param">unless</code>, if it is clear.  <br /></td></tr>
 <tr class="memitem:aa76e2443e3a528f0ee943b89541fad1d" id="r_aa76e2443e3a528f0ee943b89541fad1d"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aa76e2443e3a528f0ee943b89541fad1d">call_insn</a> (std::string_view sym)=0</td></tr>
 <tr class="memitem:a0706477513ae97326ff896d29438c750" id="r_a0706477513ae97326ff896d29438c750"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a0706477513ae97326ff896d29438c750">prologue</a> (std::ostream &amp;os)=0</td></tr>
-<tr class="memdesc:a0706477513ae97326ff896d29438c750"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code between the function's label and its body; slots() and <a class="el" href="#a7b914cafe4f672280b322080e1201b4b" title="The callee-saved registers of class cls that hold values.">saved()</a> are final by then.  <br /></td></tr>
+<tr class="memdesc:a0706477513ae97326ff896d29438c750"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code between the function's label and its body; slots() and <a class="el" href="#a6a15b55b1e2f084f18dcdff905884368" title="The callee-saved registers of class cls that hold values.">saved()</a> are final by then.  <br /></td></tr>
 <tr class="memitem:a78403c21bdac8b259c49da51677dfc88" id="r_a78403c21bdac8b259c49da51677dfc88"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a78403c21bdac8b259c49da51677dfc88">leave</a> ()=0</td></tr>
 <tr class="memdesc:a78403c21bdac8b259c49da51677dfc88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tears down the frame that <a class="el" href="#a0706477513ae97326ff896d29438c750" title="The code between the function&#39;s label and its body; slots() and saved() are final by then.">prologue()</a> built.  <br /></td></tr>
 <tr class="memitem:a213655f6237cb64e44fefffb2cd2331f" id="r_a213655f6237cb64e44fefffb2cd2331f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a213655f6237cb64e44fefffb2cd2331f">to_abi</a> (<a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>)</td></tr>
@@ -266,8 +266,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:abfb773bceb6ab1add43c8ece966a9093"><td class="mdescLeft">&#160;</td><td class="mdescRight">The registers, types, and stack positions of the parameters that the caller passes on the stack.  <br /></td></tr>
 <tr class="memitem:ad51a2dc9cd214a9b81d7a002ad51ec12" id="r_ad51a2dc9cd214a9b81d7a002ad51ec12"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad51a2dc9cd214a9b81d7a002ad51ec12">calls</a> () const</td></tr>
 <tr class="memdesc:ad51a2dc9cd214a9b81d7a002ad51ec12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the function call another, which needs <span class="tt">sp</span> aligned to 16 bytes there?  <br /></td></tr>
-<tr class="memitem:a7b914cafe4f672280b322080e1201b4b" id="r_a7b914cafe4f672280b322080e1201b4b"><td class="memItemLeft">const fe::Vector&lt; size_t &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7b914cafe4f672280b322080e1201b4b">saved</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Target::Class</a> cls) const</td></tr>
-<tr class="memdesc:a7b914cafe4f672280b322080e1201b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The callee-saved registers of class <code class="param">cls</code> that hold values.  <br /></td></tr>
+<tr class="memitem:a6a15b55b1e2f084f18dcdff905884368" id="r_a6a15b55b1e2f084f18dcdff905884368"><td class="memItemLeft">fe::View&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6a15b55b1e2f084f18dcdff905884368">saved</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Target::Class</a> cls) const</td></tr>
+<tr class="memdesc:a6a15b55b1e2f084f18dcdff905884368"><td class="mdescLeft">&#160;</td><td class="mdescRight">The callee-saved registers of class <code class="param">cls</code> that hold values.  <br /></td></tr>
 <tr class="memitem:ae85751623b50f3159c8bc6b2ece0e16b" id="r_ae85751623b50f3159c8bc6b2ece0e16b"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae85751623b50f3159c8bc6b2ece0e16b">num_saved</a> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
@@ -1208,7 +1208,7 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The code between the function's label and its body; slots() and <a class="el" href="#a7b914cafe4f672280b322080e1201b4b" title="The callee-saved registers of class cls that hold values.">saved()</a> are final by then. </p>
+<p>The code between the function's label and its body; slots() and <a class="el" href="#a6a15b55b1e2f084f18dcdff905884368" title="The callee-saved registers of class cls that hold values.">saved()</a> are final by then. </p>
 
 </div>
 </div>
@@ -1277,8 +1277,8 @@ template&lt;size_t N&gt; </div>
 
 </div>
 </div>
-<a id="a7b914cafe4f672280b322080e1201b4b" name="a7b914cafe4f672280b322080e1201b4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b914cafe4f672280b322080e1201b4b">&#9670;&#160;</a></span>saved()</h2>
+<a id="a6a15b55b1e2f084f18dcdff905884368" name="a6a15b55b1e2f084f18dcdff905884368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a15b55b1e2f084f18dcdff905884368">&#9670;&#160;</a></span>saved()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1287,7 +1287,7 @@ template&lt;size_t N&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const fe::Vector&lt; size_t &gt; &amp; mim::plug::mach::Emitter::saved </td>
+          <td class="memname">fe::View&lt; size_t &gt; mim::plug::mach::Emitter::saved </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Target::Class</a></td>          <td class="paramname"><span class="paramname"><em>cls</em></span></td><td>)</td>
           <td> const</td>
