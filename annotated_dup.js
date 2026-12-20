@@ -159,7 +159,7 @@ var annotated_dup =
           [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
-          [ "Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
+          [ "Conv", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Conv_dup" ],
           [ "Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", "structmim_1_1plug_1_1mach_1_1Cost" ],
           [ "Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cover_dup" ],
           [ "Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", "structmim_1_1plug_1_1mach_1_1Demand" ],

@@ -35,10 +35,12 @@ var searchData=
   ['anno_32',['anno',['../namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541',1,'mim::plug::clos']]],
   ['any_33',['any',['../namespacemim_1_1plug_1_1regex.html#af5fe66e406ede73dfdf1f7743996c0ac',1,'mim::plug::regex']]],
   ['append_34',['append',['../namespacemim_1_1plug_1_1tuple.html#ab1da6c49ec1ec302e2bf2b64d122b3dd',1,'mim::plug::tuple']]],
-  ['arith_35',['arith',['../namespacemim_1_1plug_1_1math.html#a1d89d0b5c90bbc5db1bf1abd4b7c0310',1,'mim::plug::math']]],
-  ['arithmetic_36',['arithmetic',['../namespacemim_1_1plug_1_1arm__isel.html#a5321834dea2b9897013a663e5ef2dad4',1,'mim::plug::arm_isel::arithmetic'],['../namespacemim_1_1plug_1_1x86__isel.html#a49e421dd3f7f891ac64dff9bfcb6958e',1,'mim::plug::x86_isel::arithmetic']]],
-  ['assoc_37',['Assoc',['../namespacemim_1_1ast.html#a40afde9d55a8a99e31dd10f4845b7bf4',1,'mim::ast::Assoc'],['../namespacemim.html#a40afde9d55a8a99e31dd10f4845b7bf4',1,'mim::Assoc']]],
-  ['assume_38',['assume',['../namespacemim_1_1plug_1_1mem.html#a04b5cb4d829702c39a707cd09520e8ff',1,'mim::plug::mem']]],
-  ['auto_5fdeinit_39',['auto_deinit',['../namespacemim_1_1plug_1_1gpu.html#a35680000008d5a1cd24141c19c3cf3e3',1,'mim::plug::gpu']]],
-  ['auto_5finit_40',['auto_init',['../namespacemim_1_1plug_1_1gpu.html#a3a90dd51e88046f95feceeae1d5c9a5c',1,'mim::plug::gpu']]]
+  ['arg_35',['arg',['../namespacemim_1_1plug_1_1mach.html#a829bc06ab754e80c16291f191b874e7c',1,'mim::plug::mach']]],
+  ['argp_36',['argp',['../namespacemim_1_1plug_1_1mach.html#a9b755bf43dd5505492670f41cdaa85ed',1,'mim::plug::mach']]],
+  ['arith_37',['arith',['../namespacemim_1_1plug_1_1math.html#a1d89d0b5c90bbc5db1bf1abd4b7c0310',1,'mim::plug::math']]],
+  ['arithmetic_38',['arithmetic',['../namespacemim_1_1plug_1_1arm__isel.html#a5321834dea2b9897013a663e5ef2dad4',1,'mim::plug::arm_isel::arithmetic'],['../namespacemim_1_1plug_1_1x86__isel.html#a49e421dd3f7f891ac64dff9bfcb6958e',1,'mim::plug::x86_isel::arithmetic']]],
+  ['assoc_39',['Assoc',['../namespacemim_1_1ast.html#a40afde9d55a8a99e31dd10f4845b7bf4',1,'mim::ast::Assoc'],['../namespacemim.html#a40afde9d55a8a99e31dd10f4845b7bf4',1,'mim::Assoc']]],
+  ['assume_40',['assume',['../namespacemim_1_1plug_1_1mem.html#a04b5cb4d829702c39a707cd09520e8ff',1,'mim::plug::mem']]],
+  ['auto_5fdeinit_41',['auto_deinit',['../namespacemim_1_1plug_1_1gpu.html#a35680000008d5a1cd24141c19c3cf3e3',1,'mim::plug::gpu']]],
+  ['auto_5finit_42',['auto_init',['../namespacemim_1_1plug_1_1gpu.html#a3a90dd51e88046f95feceeae1d5c9a5c',1,'mim::plug::gpu']]]
 ];

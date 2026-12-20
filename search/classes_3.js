@@ -12,7 +12,7 @@ var searchData=
   ['closedmutphase_3c_20def_20_3e_9',['ClosedMutPhase&lt; Def &gt;',['../classmim_1_1ClosedMutPhase.html',1,'mim']]],
   ['constrain_10',['Constrain',['../classmim_1_1plug_1_1mach_1_1Constrain.html',1,'mim::plug::mach']]],
   ['constraint_11',['Constraint',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint',1,'mim::plug::mach']]],
-  ['conv_12',['Conv',['../classmim_1_1plug_1_1cps_1_1Conv.html',1,'mim::plug::cps::Conv'],['../structmim_1_1plug_1_1mach_1_1Conv.html',1,'mim::plug::mach::Conv']]],
+  ['conv_12',['Conv',['../classmim_1_1plug_1_1cps_1_1Conv.html',1,'mim::plug::cps::Conv'],['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv',1,'mim::plug::mach::Conv']]],
   ['conversion_13',['Conversion',['../namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion',1,'mim::plug::mach::rules']]],
   ['cost_14',['Cost',['../structmim_1_1plug_1_1mach_1_1Cost.html',1,'mim::plug::mach::Cost'],['../classpbqp_1_1Cost.html',1,'pbqp::Cost']]],
   ['cover_15',['Cover',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover',1,'mim::plug::mach']]],

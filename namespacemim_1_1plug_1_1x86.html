@@ -654,6 +654,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a7cc60214615016a1629d751119f54708" id="r_a7cc60214615016a1629d751119f54708"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#a7cc60214615016a1629d751119f54708">Num_Mask</a> = <a class="el" href="structmim_1_1Annex.html#a9b3df34d947a5fa2c9e9491de34f666f">Annex::num</a>&lt;<a class="el" href="#a39f5b33de3bef8b252fa16790f91d1b4">kreg</a>&gt;()</td></tr>
 <tr class="memitem:a8743fb5ce05a2b1bb4f8b94fcad7a1b2" id="r_a8743fb5ce05a2b1bb4f8b94fcad7a1b2"><td class="memItemLeft">constexpr std::array&lt; size_t, 6 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8743fb5ce05a2b1bb4f8b94fcad7a1b2">Arg_Regs</a></td></tr>
 <tr class="memdesc:a8743fb5ce05a2b1bb4f8b94fcad7a1b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">System V AMD64 ABI.  <br /></td></tr>
+<tr class="memitem:a11120e8947f0ce6feac616ccc397ef23" id="r_a11120e8947f0ce6feac616ccc397ef23"><td class="memItemLeft">constexpr std::array&lt; size_t, 9 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a11120e8947f0ce6feac616ccc397ef23">Ret_Regs</a></td></tr>
+<tr class="memdesc:a11120e8947f0ce6feac616ccc397ef23"><td class="mdescLeft">&#160;</td><td class="mdescRight">SysV's <span class="tt">rax</span> and <span class="tt">rdx</span>, then the other caller-saved registers, which only a function without the C ABI returns in.  <br /></td></tr>
 <tr class="memitem:a0377693fe38215f86a4cc2d992d5aa48" id="r_a0377693fe38215f86a4cc2d992d5aa48"><td class="memItemLeft">constexpr std::array&lt; bool, <a class="el" href="#aa7723aaef2613a7095cb7244ac8c2f53">Num_Regs</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0377693fe38215f86a4cc2d992d5aa48">Caller_Saved</a> = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0}</td></tr>
 <tr class="memitem:a87af2817ec10726d5f2b6f0cf917e23a" id="r_a87af2817ec10726d5f2b6f0cf917e23a"><td class="memItemLeft">static constexpr <a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a87af2817ec10726d5f2b6f0cf917e23a">Plugin_Id</a> = 0x67ef0000000000000000000000000000_u128</td></tr>
 </table><table class="memberdecls">
@@ -737,7 +739,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>The source of a copy: a register or a literal; <span class="tt">reg.cls</span> is the class of either. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00041">41</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00042">42</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -4373,7 +4375,7 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p class="definition">Definition at line <a class="el" href="mach_8h_source.html#l00017">17</a> of file <a class="el" href="mach_8h_source.html">mach.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00030">reserved()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00060">mim::plug::x86::Target::ret_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00035">reserved()</a>.</p>
 
 </div>
 </div>
@@ -4400,11 +4402,11 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00032">32</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00037">37</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00032">fits_i32()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00037">fits_i32()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00032">fits_i32()</a>, <a class="el" href="x86_8h_source.html#l00035">fits_imm()</a>, and <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">normalize_absolute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00037">fits_i32()</a>, <a class="el" href="x86_8h_source.html#l00040">fits_imm()</a>, and <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">normalize_absolute()</a>.</p>
 
 </div>
 </div>
@@ -4433,9 +4435,9 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p>Does the literal <code class="param">lit</code> fit a sign-extended 32-bit immediate? </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00068">68</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00073">73</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00035">fits_imm()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00040">fits_imm()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>.</p>
 
 </div>
 </div>
@@ -4468,11 +4470,11 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p>Does the literal <code class="param">val</code> fit a sign-extended 32-bit immediate, if it is an <span class="tt"><a class="el" href="classmim_1_1Idx.html" title="A built-in constant of type Nat -&gt; *.">Idx</a> size</span>? </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00035">35</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00040">40</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00032">fits_i32()</a>, <a class="el" href="x86_8h_source.html#l00035">fits_imm()</a>, and <a class="el" href="mach_8h_source.html#l00024">reg_width()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00037">fits_i32()</a>, <a class="el" href="x86_8h_source.html#l00040">fits_imm()</a>, and <a class="el" href="mach_8h_source.html#l00024">reg_width()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00068">fits_imm()</a>, <a class="el" href="x86_8h_source.html#l00035">fits_imm()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00084">mim::plug::x86::Target::fits_imm()</a>, and <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">mim::plug::x86_isel::normalize_imm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00073">fits_imm()</a>, <a class="el" href="x86_8h_source.html#l00040">fits_imm()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00083">mim::plug::x86::Target::fits_imm()</a>, and <a class="el" href="x86__isel_2normalizers_8cpp_source.html#l00009">mim::plug::x86_isel::normalize_imm()</a>.</p>
 
 </div>
 </div>
@@ -4501,11 +4503,11 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p>Is <code class="param">id</code> a two-address instruction on vectors of integers, which VEX unties? </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00046">46</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00051">51</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, and <a class="el" href="x86_8h_source.html#l00046">is_ivalu()</a>.</p>
+<p class="reference">References <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, and <a class="el" href="x86_8h_source.html#l00051">is_ivalu()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, and <a class="el" href="x86_8h_source.html#l00046">is_ivalu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, and <a class="el" href="x86_8h_source.html#l00051">is_ivalu()</a>.</p>
 
 </div>
 </div>
@@ -4534,11 +4536,11 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p>Is <code class="param">app</code> the memory form <span class="tt"><a class="el" href="#a50eea88f61e5a38b33b557b8f9644c11">x86.rm</a> f</span> or <span class="tt"><a class="el" href="#a4a70947b2ac66e9126c8f8099758ea7d">x86.rrm</a> f</span>? </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00062">62</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00067">67</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00062">is_rm_form()</a>, and <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00067">is_rm_form()</a>, and <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_2target_8cpp_source.html#l00084">mim::plug::x86::Target::constraint()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00077">mim::plug::x86::Target::is_mem_insn()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00191">mim::plug::x86::Target::is_removable()</a>, <a class="el" href="x86_8h_source.html#l00062">is_rm_form()</a>, <a class="el" href="x86_2facts_8h_source.html#l00040">mim::plug::x86::insn::keeps_flags()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00163">mim::plug::x86_isel::Gen::tie()</a>, <a class="el" href="x86_2facts_8h_source.html#l00021">mim::plug::x86::insn::tied()</a>, and <a class="el" href="x86__isel_2gen_8cpp_source.html#l00156">mim::plug::x86_isel::Gen::tied()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_2target_8cpp_source.html#l00084">mim::plug::x86::Target::constraint()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00077">mim::plug::x86::Target::is_mem_insn()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00191">mim::plug::x86::Target::is_removable()</a>, <a class="el" href="x86_8h_source.html#l00067">is_rm_form()</a>, <a class="el" href="x86_2facts_8h_source.html#l00040">mim::plug::x86::insn::keeps_flags()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00163">mim::plug::x86_isel::Gen::tie()</a>, <a class="el" href="x86_2facts_8h_source.html#l00021">mim::plug::x86::insn::tied()</a>, and <a class="el" href="x86__isel_2gen_8cpp_source.html#l00156">mim::plug::x86_isel::Gen::tied()</a>.</p>
 
 </div>
 </div>
@@ -4567,11 +4569,11 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p>Does <code class="param">id</code> take a single operand, which may be a vector, whose lanes are no operands of their own? </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00057">57</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00062">62</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, and <a class="el" href="x86_8h_source.html#l00057">is_unary()</a>.</p>
+<p class="reference">References <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, and <a class="el" href="x86_8h_source.html#l00062">is_unary()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00057">is_unary()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00041">mim::plug::x86::Target::is_unary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00062">is_unary()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00041">mim::plug::x86::Target::is_unary()</a>.</p>
 
 </div>
 </div>
@@ -4601,7 +4603,7 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p class="definition">Definition at line <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">13</a> of file <a class="el" href="x86_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_8h_source.html#l00032">fits_i32()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">normalize_absolute()</a>.</p>
+<p class="reference">References <a class="el" href="x86_8h_source.html#l00037">fits_i32()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">normalize_absolute()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="x86_2normalizers_8cpp_source.html#l00013">normalize_absolute()</a>.</p>
 
@@ -4635,7 +4637,7 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 
 <p class="definition">Definition at line <a class="el" href="x86_2normalizers_8cpp_source.html#l00034">34</a> of file <a class="el" href="x86_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="x86_2autogen_8h_source.html#l00356">b</a>, <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="x86_2autogen_8h_source.html#l00382">ne</a>, <a class="el" href="x86_2normalizers_8cpp_source.html#l00034">normalize_cmovcc()</a>, and <a class="el" href="def_8h_source.html#l00451">mim::Def::projs()</a>.</p>
+<p class="reference">References <a class="el" href="x86_2autogen_8h_source.html#l00356">b</a>, <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="x86_2autogen_8h_source.html#l00382">ne</a>, and <a class="el" href="x86_2normalizers_8cpp_source.html#l00034">normalize_cmovcc()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="x86_2normalizers_8cpp_source.html#l00034">normalize_cmovcc()</a>.</p>
 
@@ -4794,11 +4796,11 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 
 <p>The operation <span class="tt">f</span> of the memory form <span class="tt"><a class="el" href="#a50eea88f61e5a38b33b557b8f9644c11">x86.rm</a> f</span>, <span class="tt"><a class="el" href="#a4a70947b2ac66e9126c8f8099758ea7d">x86.rrm</a> f</span>, <span class="tt"><a class="el" href="#a99fe7bc885ae51f7392f36d5eba4a5e0">x86.rm1</a> f</span>, or <span class="tt"><a class="el" href="#a4dea447e9c3cf8d2bf37bc42315ae2e4">x86.mr</a> f</span> <code class="param">app</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00065">65</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00070">70</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="axm_8cpp_source.html#l00043">mim::Axm::get()</a>, and <a class="el" href="x86_8h_source.html#l00065">op()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="axm_8cpp_source.html#l00043">mim::Axm::get()</a>, and <a class="el" href="x86_8h_source.html#l00070">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_2target_8cpp_source.html#l00084">mim::plug::x86::Target::constraint()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="x86_2facts_8h_source.html#l00040">mim::plug::x86::insn::keeps_flags()</a>, <a class="el" href="x86_8h_source.html#l00065">op()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00163">mim::plug::x86_isel::Gen::tie()</a>, <a class="el" href="x86_2facts_8h_source.html#l00021">mim::plug::x86::insn::tied()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00156">mim::plug::x86_isel::Gen::tied()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00028">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00040">vex_twin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_2target_8cpp_source.html#l00084">mim::plug::x86::Target::constraint()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">mim::plug::x86_isel::Gen::cost()</a>, <a class="el" href="x86_2facts_8h_source.html#l00040">mim::plug::x86::insn::keeps_flags()</a>, <a class="el" href="x86_8h_source.html#l00070">op()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00163">mim::plug::x86_isel::Gen::tie()</a>, <a class="el" href="x86_2facts_8h_source.html#l00021">mim::plug::x86::insn::tied()</a>, <a class="el" href="x86__isel_2gen_8cpp_source.html#l00156">mim::plug::x86_isel::Gen::tied()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00028">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00045">vex_twin()</a>.</p>
 
 </div>
 </div>
@@ -4829,7 +4831,7 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 
 <p class="definition">Definition at line <a class="el" href="mach_8h_source.html#l00024">24</a> of file <a class="el" href="mach_8h_source.html">mach.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00035">fits_imm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00040">fits_imm()</a>.</p>
 
 </div>
 </div>
@@ -4877,11 +4879,11 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00030">30</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00035">35</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="mach_8h_source.html#l00017">encoding()</a>, <a class="el" href="x86_8h_source.html#l00030">reserved()</a>, and <a class="el" href="x86_2autogen_8h_source.html#l00075">rsp</a>.</p>
+<p class="reference">References <a class="el" href="mach_8h_source.html#l00017">encoding()</a>, <a class="el" href="x86_8h_source.html#l00035">reserved()</a>, and <a class="el" href="x86_2autogen_8h_source.html#l00075">rsp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00030">reserved()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00050">mim::plug::x86::Target::reserved()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86_8h_source.html#l00035">reserved()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00050">mim::plug::x86::Target::reserved()</a>.</p>
 
 </div>
 </div>
@@ -4914,11 +4916,11 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 
 <p>The VEX twin <span class="tt">V&lt;name&gt;</span> of the legacy SSE opcode <code class="param">op</code> in <code class="param">catalog</code>, if any. </p>
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00040">40</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00045">45</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
-<p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00078">mim::plug::mach::lookup()</a>, <a class="el" href="x86_8h_source.html#l00065">op()</a>, and <a class="el" href="x86_8h_source.html#l00040">vex_twin()</a>.</p>
+<p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00078">mim::plug::mach::lookup()</a>, <a class="el" href="x86_8h_source.html#l00070">op()</a>, and <a class="el" href="x86_8h_source.html#l00045">vex_twin()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00179">mim::plug::x86_isel::Gen::twin()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00028">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00040">vex_twin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="x86__isel_2gen_8cpp_source.html#l00179">mim::plug::x86_isel::Gen::twin()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00028">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00045">vex_twin()</a>.</p>
 
 </div>
 </div>
@@ -4982,7 +4984,7 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00029">29</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00034">34</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="plug_2x86_2target_8h_source.html#l00054">mim::plug::x86::Target::caller_saved()</a>.</p>
 
@@ -5087,6 +5089,42 @@ template&lt;<a class="el" href="#ab019bcc593d7fdb23f7cd8c8f4341faa">cmovcc</a> i
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="x86_2autogen_8h_source.html#l00010">10</a> of file <a class="el" href="x86_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a11120e8947f0ce6feac616ccc397ef23" name="a11120e8947f0ce6feac616ccc397ef23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11120e8947f0ce6feac616ccc397ef23">&#9670;&#160;</a></span>Ret_Regs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;size_t, 9&gt; mim::plug::x86::Ret_Regs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">                              = {</div>
+<div class="line">    <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a0b1c108d8b9c46d402a502c5b6b9261c">reg::rax</a>), <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a3cfac727c3b7a5feb2f9d11ee4fe4a70">reg::rdx</a>), <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78afba662cc36fc65e57623b25288b1e689">reg::rdi</a>), <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa893136449f724af7726ba78208a1c86">reg::rsi</a>), <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a690ac99ca47423f97ec67e7cbfe15a1b">reg::rcx</a>),</div>
+<div class="line">    <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a90a071d6a73f529da5efeb75b4cec839">reg::r8</a>),  <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a1e95ec65c03e06c5057a1659d1788dbd">reg::r9</a>),  <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa2a1f63d98e3755f63fb60485a56c853">reg::r10</a>), <a class="code hl_function" href="#a3c9596d422bd4ef69675446ed10c93b2">encoding</a>(<a class="code hl_enumvalue" href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a4678f5a997d3c42551331e04596491d3">reg::r11</a>),</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1x86_html_a3c9596d422bd4ef69675446ed10c93b2"><div class="ttname"><a href="#a3c9596d422bd4ef69675446ed10c93b2">mim::plug::x86::encoding</a></div><div class="ttdeci">constexpr size_t encoding(Reg r)</div><div class="ttdoc">The hardware encoding of the register r of a backend&#39;s module reg, whose subtags are in encoding orde...</div><div class="ttdef"><b>Definition</b> <a href="mach_8h_source.html#l00017">mach.h:17</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1x86_html_a9ed1fe6cc68c8bb63e7a2a139eb2ba78a0b1c108d8b9c46d402a502c5b6b9261c"><div class="ttname"><a href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a0b1c108d8b9c46d402a502c5b6b9261c">mim::plug::x86::reg::rax</a></div><div class="ttdeci">@ rax</div><div class="ttdef"><b>Definition</b> <a href="x86_2autogen_8h_source.html#l00071">autogen.h:71</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1x86_html_a9ed1fe6cc68c8bb63e7a2a139eb2ba78a4678f5a997d3c42551331e04596491d3"><div class="ttname"><a href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a4678f5a997d3c42551331e04596491d3">mim::plug::x86::reg::r11</a></div><div class="ttdeci">@ r11</div><div class="ttdef"><b>Definition</b> <a href="x86_2autogen_8h_source.html#l00082">autogen.h:82</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1x86_html_a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa2a1f63d98e3755f63fb60485a56c853"><div class="ttname"><a href="#a9ed1fe6cc68c8bb63e7a2a139eb2ba78aa2a1f63d98e3755f63fb60485a56c853">mim::plug::x86::reg::r10</a></div><div class="ttdeci">@ r10</div><div class="ttdef"><b>Definition</b> <a href="x86_2autogen_8h_source.html#l00081">autogen.h:81</a></div></div>
+</div><!-- fragment -->
+<p>SysV's <span class="tt">rax</span> and <span class="tt">rdx</span>, then the other caller-saved registers, which only a function without the C ABI returns in. </p>
+
+<p class="definition">Definition at line <a class="el" href="x86_8h_source.html#l00029">29</a> of file <a class="el" href="x86_8h_source.html">x86.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="plug_2x86_2target_8h_source.html#l00058">mim::plug::x86::Target::num_ret_regs()</a>, and <a class="el" href="plug_2x86_2target_8h_source.html#l00061">mim::plug::x86::Target::ret_reg()</a>.</p>
 
 </div>
 </div>

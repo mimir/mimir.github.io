@@ -16,7 +16,5 @@ var arm_8h =
     [ "mim::plug::arm::Fpr_Arg_Regs", "namespacemim_1_1plug_1_1arm.html#a21fcc1b782d6d8d52491d29cb1d42d4c", null ],
     [ "mim::plug::arm::Fpr_Scratch", "namespacemim_1_1plug_1_1arm.html#ab75d591562680134d6bbad20edc4560b", null ],
     [ "mim::plug::arm::Num_Fpr", "namespacemim_1_1plug_1_1arm.html#aeb52f45b465b8eeca405a6fc9e35abc0", null ],
-    [ "mim::plug::arm::Num_Regs", "namespacemim_1_1plug_1_1arm.html#a7ff39fa1ae87ca71e3cea3cedb293bb4", null ],
-    [ "mim::plug::arm::Ret_Fpr", "namespacemim_1_1plug_1_1arm.html#a9268d55ec5e2cd0016a0be8645c8d317", null ],
-    [ "mim::plug::arm::Ret_Reg", "namespacemim_1_1plug_1_1arm.html#a558103ff84695777dfd533b02d4da69c", null ]
+    [ "mim::plug::arm::Num_Regs", "namespacemim_1_1plug_1_1arm.html#a7ff39fa1ae87ca71e3cea3cedb293bb4", null ]
 ];

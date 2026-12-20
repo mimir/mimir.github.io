@@ -40,10 +40,12 @@ var searchData=
   ['ptr_37',['Ptr',['../namespacemim_1_1plug_1_1core.html#adeb97865b4db262df7d8c145c31c39d8',1,'mim::plug::core']]],
   ['ptr0_38',['Ptr0',['../namespacemim_1_1plug_1_1mem.html#aa912f6e7a30f229034251497400a36dc',1,'mim::plug::mem']]],
   ['punbits_39',['punbits',['../namespacemim_1_1plug_1_1mach.html#a13d7021343d458e9e5fc3a4ddaf1f9fb',1,'mim::plug::mach']]],
-  ['puzp1_40',['puzp1',['../namespacemim_1_1plug_1_1arm.html#a2a783a0d70265fd24f4c17135c6a3c5f',1,'mim::plug::arm']]],
-  ['pwiden_41',['pwiden',['../namespacemim_1_1plug_1_1mach.html#a0dc7af92865531bf7ce3e892e95ebdde',1,'mim::plug::mach']]],
-  ['pxor_42',['pxor',['../namespacemim_1_1plug_1_1arm.html#ad4d9c8cf763698401dbbbe235f7c902d',1,'mim::plug::arm::pxor'],['../namespacemim_1_1plug_1_1x86.html#acf48dbce69841e14e350e66e400c57a1',1,'mim::plug::x86::pxor']]],
-  ['pxr24_43',['PXR24',['../namespacemim_1_1plug_1_1math.html#add3b438fc61d81fac6bb49ed6b1ff27a',1,'mim::plug::math']]],
-  ['pxr24_44',['pxr24',['../namespacemim_1_1plug_1_1math.html#a1ac571c1d02e5904fb88c52524c9e57d',1,'mim::plug::math']]],
-  ['pzip_45',['pzip',['../namespacemim_1_1plug_1_1mach.html#a9d630ad9d614f63d85a755a2a51ea47d',1,'mim::plug::mach']]]
+  ['put_40',['put',['../namespacemim_1_1plug_1_1mach.html#a607fde5b88e92495aa77da221f8f44fd',1,'mim::plug::mach']]],
+  ['put_5fres_41',['put_res',['../namespacemim_1_1plug_1_1mach.html#afd12bcdc81681a28f9555e57128267e5',1,'mim::plug::mach']]],
+  ['puzp1_42',['puzp1',['../namespacemim_1_1plug_1_1arm.html#a2a783a0d70265fd24f4c17135c6a3c5f',1,'mim::plug::arm']]],
+  ['pwiden_43',['pwiden',['../namespacemim_1_1plug_1_1mach.html#a0dc7af92865531bf7ce3e892e95ebdde',1,'mim::plug::mach']]],
+  ['pxor_44',['pxor',['../namespacemim_1_1plug_1_1arm.html#ad4d9c8cf763698401dbbbe235f7c902d',1,'mim::plug::arm::pxor'],['../namespacemim_1_1plug_1_1x86.html#acf48dbce69841e14e350e66e400c57a1',1,'mim::plug::x86::pxor']]],
+  ['pxr24_45',['PXR24',['../namespacemim_1_1plug_1_1math.html#add3b438fc61d81fac6bb49ed6b1ff27a',1,'mim::plug::math']]],
+  ['pxr24_46',['pxr24',['../namespacemim_1_1plug_1_1math.html#a1ac571c1d02e5904fb88c52524c9e57d',1,'mim::plug::math']]],
+  ['pzip_47',['pzip',['../namespacemim_1_1plug_1_1mach.html#a9d630ad9d614f63d85a755a2a51ea47d',1,'mim::plug::mach']]]
 ];

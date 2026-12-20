@@ -16,6 +16,7 @@ var classmim_1_1plug_1_1arm_1_1Target =
     [ "is_removable", "classmim_1_1plug_1_1arm_1_1Target.html#a345a3cd6a9093f2e50370675bfd12a82", null ],
     [ "negate_cc", "classmim_1_1plug_1_1arm_1_1Target.html#ae4d765ad037fa1b864b9611c5e695247", null ],
     [ "num_arg_regs", "classmim_1_1plug_1_1arm_1_1Target.html#aa57d787e562b38f98033cc5145fa63f2", null ],
+    [ "num_c_ret_regs", "classmim_1_1plug_1_1arm_1_1Target.html#a08df1805d0a28d91167e08cfb4d5cea9", null ],
     [ "num_regs", "classmim_1_1plug_1_1arm_1_1Target.html#ac0e32fba28e45efc9d3427ce6863b62a", null ],
     [ "num_ret_regs", "classmim_1_1plug_1_1arm_1_1Target.html#abfcd482d3095adec5622571ea7c62dc1", null ],
     [ "pieces", "classmim_1_1plug_1_1arm_1_1Target.html#a357392624e75cc1701487094d3d897fc", null ],

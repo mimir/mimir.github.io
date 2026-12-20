@@ -15,5 +15,6 @@ var x86_8h =
     [ "mim::plug::x86::Caller_Saved", "namespacemim_1_1plug_1_1x86.html#a0377693fe38215f86a4cc2d992d5aa48", null ],
     [ "mim::plug::x86::Num_Mask", "namespacemim_1_1plug_1_1x86.html#a7cc60214615016a1629d751119f54708", null ],
     [ "mim::plug::x86::Num_Regs", "namespacemim_1_1plug_1_1x86.html#aa7723aaef2613a7095cb7244ac8c2f53", null ],
-    [ "mim::plug::x86::Num_Xmm", "namespacemim_1_1plug_1_1x86.html#ad4cb23a63949871da22a14912b2c694b", null ]
+    [ "mim::plug::x86::Num_Xmm", "namespacemim_1_1plug_1_1x86.html#ad4cb23a63949871da22a14912b2c694b", null ],
+    [ "mim::plug::x86::Ret_Regs", "namespacemim_1_1plug_1_1x86.html#a11120e8947f0ce6feac616ccc397ef23", null ]
 ];

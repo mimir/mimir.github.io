@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['params_0',['params',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a597324d7c63edff6bb46076f56095b28',1,'mim::plug::mach::Liveness::Block::params'],['../structmim_1_1plug_1_1mach_1_1Conv.html#ac9ecb9c835afc9f408d30e5a198f2d0a',1,'mim::plug::mach::Conv::params']]],
+  ['params_0',['params',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a597324d7c63edff6bb46076f56095b28',1,'mim::plug::mach::Liveness::Block::params'],['../namespacemim_1_1plug_1_1mach.html#ad379e4cd0ff3b6dcbe62296b4242f8c5',1,'mim::plug::mach::Conv::params']]],
   ['parent_1',['parent',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a666f0450b5bf3d8a009d4d65fef29b6f',1,'mim::plug::mach::Liveness::Block']]],
   ['parts_2',['parts',['../structmim_1_1plug_1_1ll_1_1BB.html#a6c56dd1a2e67307ee56544a626f2de71',1,'mim::plug::ll::BB']]],
   ['path_3',['path',['../classmim_1_1Driver_1_1Imports.html#ad991196f5703893cde292feaba80a8b0',1,'mim::Driver::Imports::Entry']]],

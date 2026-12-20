@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['paramregs_0',['ParamRegs',['../namespacemim_1_1plug_1_1mach.html#a2239f1cff3a92e8e6e88ea7f0808e9c6',1,'mim::plug::mach']]],
+  ['paramlocs_0',['ParamLocs',['../namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b',1,'mim::plug::mach']]],
   ['phases_1',['Phases',['../namespacemim.html#ace9968a67fd836075490bf9fe9b62457',1,'mim']]],
   ['plugin_5ft_2',['plugin_t',['../namespacemim.html#a845655ef27efdc92d4c196110448cd20',1,'mim']]],
   ['pressure_3',['Pressure',['../classmim_1_1plug_1_1mach_1_1Liveness.html#ad720c27237bf94a656234f0afd6a8266',1,'mim::plug::mach::Liveness']]],

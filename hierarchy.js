@@ -38,7 +38,7 @@ var hierarchy =
       [ "mim::Diag", "classmim_1_1Diag.html", null ]
     ] ],
     [ "mim::plug::mach::Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", null ],
-    [ "mim::plug::mach::Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", null ],
+    [ "mim::plug::mach::Conv", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv", null ],
     [ "mim::plug::mach::rules::Conversion", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Conversion", null ],
     [ "mim::plug::mach::Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", null ],
     [ "pbqp::Cost", "classpbqp_1_1Cost.html", null ],

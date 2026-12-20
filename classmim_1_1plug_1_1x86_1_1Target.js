@@ -18,6 +18,7 @@ var classmim_1_1plug_1_1x86_1_1Target =
     [ "mask_preds", "classmim_1_1plug_1_1x86_1_1Target.html#ae2bf48f72fedc6881844bf321f44a284", null ],
     [ "negate_cc", "classmim_1_1plug_1_1x86_1_1Target.html#ae561d449628046f17542cab22bfc3f24", null ],
     [ "num_arg_regs", "classmim_1_1plug_1_1x86_1_1Target.html#af972322558be21e652f621beeafbab55", null ],
+    [ "num_c_ret_regs", "classmim_1_1plug_1_1x86_1_1Target.html#a36971b9ac7376bc45732a1a1b1bf11b2", null ],
     [ "num_regs", "classmim_1_1plug_1_1x86_1_1Target.html#a84d2032f9e1b76bd4bd667e1267091a2", null ],
     [ "num_ret_regs", "classmim_1_1plug_1_1x86_1_1Target.html#a00160fcee99cc32e2b8aacfd79aa7472", null ],
     [ "pieces", "classmim_1_1plug_1_1x86_1_1Target.html#a110a6019d3f8a4647b25558c8bdbfd3f", null ],

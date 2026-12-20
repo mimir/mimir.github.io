@@ -12,13 +12,18 @@ var plug_2mach_2target_8h =
       [ "results", "namespacemim_1_1plug_1_1mach.html#a18398c538a8bcbc0f3fbb3025ad52ca0", null ],
       [ "tied", "namespacemim_1_1plug_1_1mach.html#a8f3db36f09ea1478c54d4a61977f3f9b", null ]
     ] ],
+    [ "mim::plug::mach::ArgLoc", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc", [
+      [ "reg", "namespacemim_1_1plug_1_1mach.html#a568bc69b65cf8d7f803909d3480a93aa", null ],
+      [ "stack", "namespacemim_1_1plug_1_1mach.html#aec52035df1de7cb98855f4a507ea487f", null ],
+      [ "words", "namespacemim_1_1plug_1_1mach.html#afc7002c543bea7c9fb97feebb552b4a7", null ]
+    ] ],
     [ "mim::plug::mach::Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
     [ "mim::plug::mach::Target::Piece", "classmim_1_1plug_1_1mach_1_1Target.html#structmim_1_1plug_1_1mach_1_1Target_1_1Piece", [
       [ "cls", "classmim_1_1plug_1_1mach_1_1Target.html#aa85bd7aa2e47123b4f1f60c96d6c46b3", null ],
       [ "offset", "classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585", null ],
       [ "type", "classmim_1_1plug_1_1mach_1_1Target.html#a3b7fc4be8ec78aa25f6594387cf271be", null ]
     ] ],
-    [ "mim::plug::mach::ParamRegs", "namespacemim_1_1plug_1_1mach.html#a2239f1cff3a92e8e6e88ea7f0808e9c6", null ],
+    [ "mim::plug::mach::ParamLocs", "namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b", null ],
     [ "mim::plug::mach::copies", "namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946", null ],
     [ "mim::plug::mach::has_vec_width", "namespacemim_1_1plug_1_1mach.html#a3b635ab22273bf76e92b0bce2c828a08", null ],
     [ "mim::plug::mach::is_flanes", "namespacemim_1_1plug_1_1mach.html#a49166be26f859e1aa8ddc026faeddb98", null ],

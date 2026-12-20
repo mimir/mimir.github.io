@@ -6,7 +6,7 @@ var namespacemim_1_1plug_1_1arm =
       [ "catalog", "namespacemim_1_1plug_1_1arm_1_1insn.html#a4665abea46b6e0c7d28d97802b07feaa", null ],
       [ "copies", "namespacemim_1_1plug_1_1arm_1_1insn.html#a3f2f925167b6febc932ad867f7f68639", null ],
       [ "costs", "namespacemim_1_1plug_1_1arm_1_1insn.html#acadfa30226f5b413dbf3575d4f0e7215", null ],
-      [ "facts", "namespacemim_1_1plug_1_1arm_1_1insn.html#a046f8ff67616db1033967d8d5e4ad483", null ],
+      [ "facts", "namespacemim_1_1plug_1_1arm_1_1insn.html#a382a468eb53ecd29d135abc98c62ec5e", null ],
       [ "fixed", "namespacemim_1_1plug_1_1arm_1_1insn.html#a7c7e6ffa1f5f4a1f5b2996ac6750ecc0", null ],
       [ "opcodes", "namespacemim_1_1plug_1_1arm_1_1insn.html#add2bdf56e297ee5cc79958047f3a7ddf", null ]
     ] ],
@@ -1348,7 +1348,5 @@ var namespacemim_1_1plug_1_1arm =
     [ "Fpr_Scratch", "namespacemim_1_1plug_1_1arm.html#ab75d591562680134d6bbad20edc4560b", null ],
     [ "Num_Fpr", "namespacemim_1_1plug_1_1arm.html#aeb52f45b465b8eeca405a6fc9e35abc0", null ],
     [ "Num_Regs", "namespacemim_1_1plug_1_1arm.html#a7ff39fa1ae87ca71e3cea3cedb293bb4", null ],
-    [ "Plugin_Id", "namespacemim_1_1plug_1_1arm.html#a96fa08b7da86896fff9917aa7abbe5b1", null ],
-    [ "Ret_Fpr", "namespacemim_1_1plug_1_1arm.html#a9268d55ec5e2cd0016a0be8645c8d317", null ],
-    [ "Ret_Reg", "namespacemim_1_1plug_1_1arm.html#a558103ff84695777dfd533b02d4da69c", null ]
+    [ "Plugin_Id", "namespacemim_1_1plug_1_1arm.html#a96fa08b7da86896fff9917aa7abbe5b1", null ]
 ];
