@@ -88,6 +88,10 @@ var namespacemim_1_1plug_1_1mach =
     [ "lit", "namespacemim_1_1plug_1_1mach.html#a0d97ff3dd0a7221eccf3d9a81d69a073", null ],
     [ "live", "namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8", null ],
     [ "load", "namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340", null ],
+    [ "mulh", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53b", [
+      [ "u", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba7b774effe4a349c6dd82ad4f4f21d34c", null ],
+      [ "s", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba03c7c0ace395d80182db07ae2c30f034", null ]
+    ] ],
     [ "nnan", "namespacemim_1_1plug_1_1mach.html#a30cce13d472c394f4f28a4bc49039edb", null ],
     [ "OpcodeFlags", "namespacemim_1_1plug_1_1mach.html#a8c29cf5256464de3915246991843f787", [
       [ "None", "namespacemim_1_1plug_1_1mach.html#a8c29cf5256464de3915246991843f787a6adf97f83acf6453d4a6a4b1070f3754", null ],
@@ -181,6 +185,7 @@ var namespacemim_1_1plug_1_1mach =
     [ "lane_format", "namespacemim_1_1plug_1_1mach.html#ab1adaaee01d153fdfd1ab966e975ee29", null ],
     [ "layout", "namespacemim_1_1plug_1_1mach.html#ae8e262aba53399dfa1202a3f82b4335b", null ],
     [ "leaves", "namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb", null ],
+    [ "leaves", "namespacemim_1_1plug_1_1mach.html#a360f4ffd21d6a55777734b030abec2fa", null ],
     [ "lit_words", "namespacemim_1_1plug_1_1mach.html#a951f49f0a254dfe630eb4939462b189e", null ],
     [ "load_leaves", "namespacemim_1_1plug_1_1mach.html#adc954168fff5b456152f463770eb973a", null ],
     [ "lookup", "namespacemim_1_1plug_1_1mach.html#ae2a83c8cd53c4ea8e6c7914f777a206f", null ],

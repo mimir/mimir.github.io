@@ -1,10 +1,10 @@
 var x86_2insn__table_8h =
 [
     [ "mim::plug::x86::insn::archs", "namespacemim_1_1plug_1_1x86_1_1insn.html#a7239018dfdf6fb38f2c00f7a4fbeada0", null ],
-    [ "mim::plug::x86::insn::catalog", "namespacemim_1_1plug_1_1x86_1_1insn.html#a6baeaae99313e296c988041e1943d868", null ],
+    [ "mim::plug::x86::insn::catalog", "namespacemim_1_1plug_1_1x86_1_1insn.html#af85e281bb28ad5dd805ee844f8fc4b59", null ],
     [ "mim::plug::x86::insn::copies", "namespacemim_1_1plug_1_1x86_1_1insn.html#a2bb3131434a19bc4632a16b4ac47730b", null ],
-    [ "mim::plug::x86::insn::costs", "namespacemim_1_1plug_1_1x86_1_1insn.html#a3f85e800f7212267b3a3c8a962ac7c95", null ],
+    [ "mim::plug::x86::insn::costs", "namespacemim_1_1plug_1_1x86_1_1insn.html#a28019be49e9c5dd4f8380171f7f2ae42", null ],
     [ "mim::plug::x86::insn::facts", "namespacemim_1_1plug_1_1x86_1_1insn.html#ae35790cd21c8752ddaa51fc8dddc18b1", null ],
-    [ "mim::plug::x86::insn::fixed", "namespacemim_1_1plug_1_1x86_1_1insn.html#a721eb00a02deb86785af0cdda9eeec14", null ],
-    [ "mim::plug::x86::insn::opcodes", "namespacemim_1_1plug_1_1x86_1_1insn.html#a612d4ffb77168a2f86a2d9922eb86339", null ]
+    [ "mim::plug::x86::insn::fixed", "namespacemim_1_1plug_1_1x86_1_1insn.html#a81b44dbfe468274467e5a5f90f9d09bd", null ],
+    [ "mim::plug::x86::insn::opcodes", "namespacemim_1_1plug_1_1x86_1_1insn.html#a59feaf0c9e828be270836d3b791ac262", null ]
 ];

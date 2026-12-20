@@ -1,5 +1,7 @@
 var NAVTREEINDEX27 =
 {
+"libcall_8cpp.html":[6,0,4,1,3,13,9],
+"libcall_8cpp_source.html":[6,0,4,1,3,13,9],
 "libcall_8h.html":[6,0,3,1,2,13,11],
 "libcall_8h_source.html":[6,0,3,1,2,13,11],
 "live_8cpp.html":[6,0,4,1,3,13,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX27 =
 "namespacemim.html#a0f1ec4662d46ddc5fe2de1c041729422":[6,0,3,1,14,0,0],
 "namespacemim.html#a110168b2aced7064a3dc5606772e17d3":[3,0,4,108],
 "namespacemim.html#a1189caa65b6a3177f4f13793dcd0fa26":[3,0,4,174],
-"namespacemim.html#a18b9a0651a4ea8b0c2658215fd8426e3":[3,0,4,153],
-"namespacemim.html#a18e94be76c201b486fe5a3c2cb41a80f":[3,0,4,217],
-"namespacemim.html#a18ea687fca3cafcb3ae2e8afacdb6a43":[3,0,4,164]
+"namespacemim.html#a18b9a0651a4ea8b0c2658215fd8426e3":[3,0,4,153]
 };

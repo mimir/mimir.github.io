@@ -40,6 +40,10 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::lit", "namespacemim_1_1plug_1_1mach.html#a0d97ff3dd0a7221eccf3d9a81d69a073", null ],
     [ "mim::plug::mach::live", "namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8", null ],
     [ "mim::plug::mach::load", "namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340", null ],
+    [ "mim::plug::mach::mulh", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53b", [
+      [ "mim::plug::mach::mulh::u", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba7b774effe4a349c6dd82ad4f4f21d34c", null ],
+      [ "mim::plug::mach::mulh::s", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba03c7c0ace395d80182db07ae2c30f034", null ]
+    ] ],
     [ "mim::plug::mach::nnan", "namespacemim_1_1plug_1_1mach.html#a30cce13d472c394f4f28a4bc49039edb", null ],
     [ "mim::plug::mach::pbits", "namespacemim_1_1plug_1_1mach.html#a6a9f9f9a03785792ffcc91de4fdf3161", null ],
     [ "mim::plug::mach::pbsize", "namespacemim_1_1plug_1_1mach.html#acaa3cde71596506d597a1e3ce3b709c1", null ],

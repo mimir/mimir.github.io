@@ -65,6 +65,7 @@ var classmim_1_1plug_1_1mach_1_1Target =
     [ "ptr_size", "classmim_1_1plug_1_1mach_1_1Target.html#ac48142b24c786840db73d0e11ae6b2a3", null ],
     [ "rebuild", "classmim_1_1plug_1_1mach_1_1Target.html#a3b729ffea2a1f637cf365fed84a01fca", null ],
     [ "reload", "classmim_1_1plug_1_1mach_1_1Target.html#acae348f309b0c985c78aedaec22b3252", null ],
+    [ "remat_reuse", "classmim_1_1plug_1_1mach_1_1Target.html#aa08642d8fb0741f498621ba6a7f97eeb", null ],
     [ "reserved", "classmim_1_1plug_1_1mach_1_1Target.html#a2dc51946507e1d6011fba4ddf12314c9", null ],
     [ "result", "classmim_1_1plug_1_1mach_1_1Target.html#af716517d033651e48fe524f12e799cff", null ],
     [ "ret_reg", "classmim_1_1plug_1_1mach_1_1Target.html#af0be8580c85b96f75707d85fd48eb4ef", null ],

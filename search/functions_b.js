@@ -16,7 +16,7 @@ var searchData=
   ['layout_13',['layout',['../namespacemim_1_1plug_1_1core.html#a68e84e6c89abb3495bf2378e7b01043f',1,'mim::plug::core::layout()'],['../namespacemim_1_1plug_1_1mach.html#ae8e262aba53399dfa1202a3f82b4335b',1,'mim::plug::mach::layout()']]],
   ['lca_14',['lca',['../classmim_1_1Nest.html#aa971059ff841ddd3a4de9c30a8a10401',1,'mim::Nest']]],
   ['leave_15',['leave',['../classmim_1_1Analysis.html#a63c1512b9b4a37033e465bf6736234ab',1,'mim::Analysis::leave()'],['../classmim_1_1plug_1_1mach_1_1Emitter.html#a78403c21bdac8b259c49da51677dfc88',1,'mim::plug::mach::Emitter::leave()'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#aa4379e24b2739df1a73bbba54042d46b',1,'mim::plug::mem::EscapeAnalysis::leave()']]],
-  ['leaves_16',['leaves',['../namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb',1,'mim::plug::mach']]],
+  ['leaves_16',['leaves',['../namespacemim_1_1plug_1_1mach.html#a360f4ffd21d6a55777734b030abec2fa',1,'mim::plug::mach::leaves(const Target *target, const Def *val, u64 off, fe::Vector&lt; std::pair&lt; u64, const Def * &gt; &gt; &amp;res)'],['../namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb',1,'mim::plug::mach::leaves(const Def *type, u64 offset, fe::Vector&lt; Leaf &gt; &amp;res)']]],
   ['legalize_17',['Legalize',['../classmim_1_1plug_1_1mach_1_1Legalize.html#aaa96f79c33365427ef7f8f0504cf9eea',1,'mim::plug::mach::Legalize']]],
   ['legalizeidx_18',['LegalizeIdx',['../classmim_1_1plug_1_1core_1_1phase_1_1LegalizeIdx.html#ab2821c8d26ebf3530dfbc01ee1f12a58',1,'mim::plug::core::phase::LegalizeIdx']]],
   ['lenient_19',['lenient',['../classmim_1_1World.html#adde78ffe473b462e3f54962bac4ac063',1,'mim::World']]],

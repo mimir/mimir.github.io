@@ -65,5 +65,6 @@ var searchData=
   ['ituple8_5f64_62',['ituple8_64',['../namespacemim_1_1plug_1_1x86__isel.html#a5df8f3e6ba763283b53c4ae83ebf0b7f',1,'mim::plug::x86_isel']]],
   ['ivec_63',['ivec',['../namespacemim_1_1plug_1_1arm.html#a356436dc10553671d8ec561f1580f507',1,'mim::plug::arm::ivec'],['../namespacemim_1_1plug_1_1x86.html#a1fa720307b4c54ce4752ce09f04005ee',1,'mim::plug::x86::ivec']]],
   ['ivectors_64',['ivectors',['../namespacemim_1_1plug_1_1arm__isel.html#a1718292df444cef0d4a472cda73423a9',1,'mim::plug::arm_isel::ivectors'],['../namespacemim_1_1plug_1_1x86__isel.html#a19dc51e142c5ebe0697462187660e119',1,'mim::plug::x86_isel::ivectors']]],
-  ['ivok_65',['ivok',['../namespacemim_1_1plug_1_1arm.html#a8f91a30f4fe0b5f6907dd62858bb33cd',1,'mim::plug::arm::ivok'],['../namespacemim_1_1plug_1_1x86.html#ad968357e136f8cc55c8121e87bc377f9',1,'mim::plug::x86::ivok']]]
+  ['ivok_65',['ivok',['../namespacemim_1_1plug_1_1arm.html#a8f91a30f4fe0b5f6907dd62858bb33cd',1,'mim::plug::arm::ivok'],['../namespacemim_1_1plug_1_1x86.html#ad968357e136f8cc55c8121e87bc377f9',1,'mim::plug::x86::ivok']]],
+  ['iwmul_66',['iwmul',['../namespacemim_1_1plug_1_1x86.html#ac4c1d2e1cae3c6072eb4ddff5e2cadc9',1,'mim::plug::x86']]]
 ];

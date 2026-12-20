@@ -1,5 +1,7 @@
 var NAVTREEINDEX25 =
 {
+"clos_2autogen_8h.html":[6,0,0,1,0,0,6,0],
+"clos_2autogen_8h.html#a11c51dfad6a0499cc05680ebf19a190f":[6,0,0,1,0,0,6,0,0],
 "clos_2autogen_8h_source.html":[6,0,0,1,0,0,6,0],
 "clos_2normalizers_8cpp.html":[6,0,4,1,3,6,2],
 "clos_2normalizers_8cpp_source.html":[6,0,4,1,3,6,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX25 =
 "dir_cb1fe3d6493747165906617030c554a4.html":[6,0,3,1,2,7],
 "dir_cb29f0ea63268024683aa0675b8349ca.html":[6,0,4,1,3,20],
 "dir_cf90623ac2d1d0fbd6952fe99e99a9eb.html":[6,0,3,1,2,26],
-"dir_d23f1d671352a73d1ddd3aaaa5e94021.html":[6,0,4,1,3,9],
-"dir_d32faeb880bdfc1dd6732776a39ce27a.html":[6,0,3,1,2,14],
-"dir_d34d55580b90d42b64eaea7eda64dfe6.html":[6,0,4,1,3,7]
+"dir_d23f1d671352a73d1ddd3aaaa5e94021.html":[6,0,4,1,3,9]
 };
