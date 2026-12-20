@@ -9,9 +9,9 @@ var indexSectionsWithContent =
   6: "abcdefghiklmnoprstuvw",
   7: "abcdefghijklmnopqrstuvwxz",
   8: "abcdefghiklmnoprstuvwx",
-  9: "acdfghilmnopsw",
+  9: "acdfghlmnopsw",
   10: "cgimpx",
-  11: "056abcdefghiklmnopqrstuvwxyz—⊥⚖✨🌊🐉💡💬📖📦🔥🚀🧩🪾",
+  11: "056abcdefghijklmnopqrstuvwxyz—⊥⚖✨🌊🐉💡💬📖📦🔥🚀🧩🪾",
   12: "aep"
 };
 

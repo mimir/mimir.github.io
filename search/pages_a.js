@@ -14,8 +14,10 @@ var searchData=
   ['here_11',['The idiomatic dividend does not apply here',['../md_docs_2why-cpp.html#autotoc_md177',1,'']]],
   ['highlighting_12',['Syntax Highlighting',['../coding.html#autotoc_md35',1,'']]],
   ['hoist_5fslots_13',['hoist_slots',['../mem.html#autotoc_md573',1,'']]],
-  ['honest_20caveats_14',['Two honest caveats',['../md_docs_2why-cpp.html#autotoc_md179',1,'']]],
-  ['hooks_20at_20a_20glance_15',['Hooks at a Glance',['../phases.html#phases_hooks',1,'']]],
-  ['host_5fmalloc2gpualloc_5frepl_16',['host_malloc2gpualloc_repl',['../gpu.html#autotoc_md462',1,'']]],
-  ['how_20defs_20are_20placed_20in_20them_17',['Arenas, and how &lt;span class=&quot;tt&quot;&gt;Def&lt;/span&gt;s are placed in them',['../md_docs_2why-cpp.html#autotoc_md169',1,'']]]
+  ['hoist_5fup_14',['hoist_up',['../clos.html#autotoc_md354',1,'']]],
+  ['hoisting_15',['Phase I: Hoisting',['../clos.html#clos_hoist_up',1,'']]],
+  ['honest_20caveats_16',['Two honest caveats',['../md_docs_2why-cpp.html#autotoc_md179',1,'']]],
+  ['hooks_20at_20a_20glance_17',['Hooks at a Glance',['../phases.html#phases_hooks',1,'']]],
+  ['host_5fmalloc2gpualloc_5frepl_18',['host_malloc2gpualloc_repl',['../gpu.html#autotoc_md462',1,'']]],
+  ['how_20defs_20are_20placed_20in_20them_19',['Arenas, and how &lt;span class=&quot;tt&quot;&gt;Def&lt;/span&gt;s are placed in them',['../md_docs_2why-cpp.html#autotoc_md169',1,'']]]
 ];

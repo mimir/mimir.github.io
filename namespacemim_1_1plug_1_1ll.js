@@ -8,6 +8,7 @@ var namespacemim_1_1plug_1_1ll =
     [ "emit", "namespacemim_1_1plug_1_1ll.html#a5b5a6ccc443002a3f340d1581d8eeee4", null ],
     [ "novec", "namespacemim_1_1plug_1_1ll.html#a340e48eb3a13cc944681dca3bedbd83c", null ],
     [ "vec", "namespacemim_1_1plug_1_1ll.html#a100745e14b25bfddc842d2be5f732b2d", null ],
+    [ "arg_os", "namespacemim_1_1plug_1_1ll.html#a9bed62973a366133ab9e7d30b23e00a7", null ],
     [ "arg_rt", "namespacemim_1_1plug_1_1ll.html#a06cc6ef9184c5919ab28fe959e2d807a", null ],
     [ "div_insn", "namespacemim_1_1plug_1_1ll.html#aa90a2ab1aebdf4c70ccfb069528dfa7d", null ],
     [ "fcmp_pred", "namespacemim_1_1plug_1_1ll.html#a614742d52a5c49c02ae5e21b93bca716", null ],

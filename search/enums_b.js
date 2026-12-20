@@ -35,7 +35,6 @@ var searchData=
   ['lower_5fregex_32',['lower_regex',['../namespacemim_1_1plug_1_1regex.html#a707d5ed0de8b4bb217c39dd8d0ff8a56',1,'mim::plug::regex']]],
   ['lower_5ftensor_33',['lower_tensor',['../namespacemim_1_1plug_1_1tensor.html#a45577541d0454b978a8c252060a8db2f',1,'mim::plug::tensor']]],
   ['lower_5fto_5fmem_34',['lower_to_mem',['../namespacemim_1_1plug_1_1tensor.html#a66d4697f1e057dc4819666594e255209',1,'mim::plug::tensor']]],
-  ['lower_5ftyped_5fclos_35',['lower_typed_clos',['../namespacemim_1_1plug_1_1clos.html#afe438426bd2c0d6eb06497fc14256580',1,'mim::plug::clos']]],
-  ['lower_5ftyped_5fclos_5fprep_36',['lower_typed_clos_prep',['../namespacemim_1_1plug_1_1clos.html#af1b7891d36e7c33381d26c8276457771',1,'mim::plug::clos']]],
-  ['lower_5fvariant_37',['lower_variant',['../namespacemim_1_1plug_1_1core.html#af414cc045142aad57b28974f24b7d3ce',1,'mim::plug::core']]]
+  ['lower_5fvariant_35',['lower_variant',['../namespacemim_1_1plug_1_1core.html#af414cc045142aad57b28974f24b7d3ce',1,'mim::plug::core']]],
+  ['lowering_36',['lowering',['../namespacemim_1_1plug_1_1clos.html#af4af085c159ef198c6c9b4a1757e793a',1,'mim::plug::clos']]]
 ];

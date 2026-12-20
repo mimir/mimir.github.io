@@ -22,13 +22,12 @@ var searchData=
   ['lowerdynextract_19',['LowerDynExtract',['../classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract.html',1,'mim::plug::core::phase']]],
   ['lowerfor_20',['LowerFor',['../classmim_1_1plug_1_1affine_1_1phase_1_1LowerFor.html',1,'mim::plug::affine::phase']]],
   ['lowerindex_21',['LowerIndex',['../classmim_1_1plug_1_1affine_1_1phase_1_1LowerIndex.html',1,'mim::plug::affine::phase']]],
-  ['lowermapreduce_22',['LowerMapReduce',['../classmim_1_1plug_1_1btensor_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::btensor::phase::LowerMapReduce'],['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::gpu::phase::LowerMapReduce'],['../classmim_1_1plug_1_1tensor_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::tensor::phase::LowerMapReduce']]],
-  ['lowerptr_23',['LowerPtr',['../classmim_1_1plug_1_1buffer_1_1LowerPtr.html',1,'mim::plug::buffer']]],
-  ['lowerregex_24',['LowerRegex',['../classmim_1_1plug_1_1regex_1_1LowerRegex.html',1,'mim::plug::regex']]],
-  ['lowertomem_25',['LowerToMem',['../classmim_1_1plug_1_1tensor_1_1phase_1_1LowerToMem.html',1,'mim::plug::tensor::phase']]],
-  ['lowertypedclos_26',['LowerTypedClos',['../classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClos.html',1,'mim::plug::clos::phase']]],
-  ['lowertypedclosprep_27',['LowerTypedClosPrep',['../classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClosPrep.html',1,'mim::plug::clos::phase']]],
-  ['lowervariant_28',['LowerVariant',['../classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant.html',1,'mim::plug::core::phase']]],
-  ['lsucc_29',['LSucc',['../classmim_1_1LSucc.html',1,'mim']]],
-  ['lt_30',['Lt',['../structautomaton_1_1DFANode_1_1Lt.html',1,'automaton::DFANode::Lt'],['../structautomaton_1_1NFANode_1_1Lt.html',1,'automaton::NFANode::Lt']]]
+  ['lowering_22',['Lowering',['../classmim_1_1plug_1_1clos_1_1Lowering.html',1,'mim::plug::clos']]],
+  ['lowermapreduce_23',['LowerMapReduce',['../classmim_1_1plug_1_1btensor_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::btensor::phase::LowerMapReduce'],['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::gpu::phase::LowerMapReduce'],['../classmim_1_1plug_1_1tensor_1_1phase_1_1LowerMapReduce.html',1,'mim::plug::tensor::phase::LowerMapReduce']]],
+  ['lowerptr_24',['LowerPtr',['../classmim_1_1plug_1_1buffer_1_1LowerPtr.html',1,'mim::plug::buffer']]],
+  ['lowerregex_25',['LowerRegex',['../classmim_1_1plug_1_1regex_1_1LowerRegex.html',1,'mim::plug::regex']]],
+  ['lowertomem_26',['LowerToMem',['../classmim_1_1plug_1_1tensor_1_1phase_1_1LowerToMem.html',1,'mim::plug::tensor::phase']]],
+  ['lowervariant_27',['LowerVariant',['../classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant.html',1,'mim::plug::core::phase']]],
+  ['lsucc_28',['LSucc',['../classmim_1_1LSucc.html',1,'mim']]],
+  ['lt_29',['Lt',['../structautomaton_1_1DFANode_1_1Lt.html',1,'automaton::DFANode::Lt'],['../structautomaton_1_1NFANode_1_1Lt.html',1,'automaton::NFANode::Lt']]]
 ];

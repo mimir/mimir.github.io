@@ -23,10 +23,11 @@ var searchData=
   ['hash_20',['hash',['../classmim_1_1Def.html#a7a2188433df55928789a717ab00afc53',1,'mim::Def']]],
   ['head_21',['head',['../structmim_1_1plug_1_1ll_1_1BB.html#a7f7888e5e1558a0b530fad7a1f0865a6',1,'mim::plug::ll::BB']]],
   ['heap2stack_22',['Heap2Stack',['../classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html#a901b069771b03ae51a194aad13d03f14',1,'mim::plug::mem::phase::Heap2Stack']]],
-  ['holds_23',['holds',['../namespacemim_1_1plug_1_1vec.html#aea4a6e65180f98ef4ba1da5fa50655fe',1,'mim::plug::vec']]],
-  ['holeexpr_24',['HoleExpr',['../classmim_1_1ast_1_1HoleExpr.html#af222f6ce623acf0004bf17ca86d59048',1,'mim::ast::HoleExpr']]],
-  ['hook_25',['hook',['../classmim_1_1Phase.html#a19df66aeb259f2d7208c70f4484ab7c3',1,'mim::Phase::hook()'],['../namespacemim_1_1plug_1_1mach.html#ae11c44d2b79dd859ec603b22045de96b',1,'mim::plug::mach::hook(Flags2Phases &amp;phases)']]],
-  ['hook_5fisel_26',['hook_isel',['../namespacemim_1_1plug_1_1mach.html#a15386307c876725dc07a01237f120f95',1,'mim::plug::mach']]],
-  ['host_5farch_27',['host_arch',['../classmim_1_1plug_1_1arm_1_1Target.html#a1e54977c6f261882c57759eed29a78e7',1,'mim::plug::arm::Target::host_arch()'],['../classmim_1_1plug_1_1mach_1_1Target.html#a04d0e60579decff3c2f10818ea8e7d5a',1,'mim::plug::mach::Target::host_arch()'],['../classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d',1,'mim::plug::x86::Target::host_arch()']]],
-  ['hostemitter_28',['HostEmitter',['../classmim_1_1plug_1_1nvptx_1_1HostEmitter.html#a6f733fc7f77c9a943b3e466e8e346622',1,'mim::plug::nvptx::HostEmitter']]]
+  ['hoistup_23',['HoistUp',['../classmim_1_1plug_1_1clos_1_1HoistUp.html#a7dc21323cd7abf144220238d0c1ee84b',1,'mim::plug::clos::HoistUp']]],
+  ['holds_24',['holds',['../namespacemim_1_1plug_1_1vec.html#aea4a6e65180f98ef4ba1da5fa50655fe',1,'mim::plug::vec']]],
+  ['holeexpr_25',['HoleExpr',['../classmim_1_1ast_1_1HoleExpr.html#af222f6ce623acf0004bf17ca86d59048',1,'mim::ast::HoleExpr']]],
+  ['hook_26',['hook',['../classmim_1_1Phase.html#a19df66aeb259f2d7208c70f4484ab7c3',1,'mim::Phase::hook()'],['../namespacemim_1_1plug_1_1mach.html#ae11c44d2b79dd859ec603b22045de96b',1,'mim::plug::mach::hook(Flags2Phases &amp;phases)']]],
+  ['hook_5fisel_27',['hook_isel',['../namespacemim_1_1plug_1_1mach.html#a15386307c876725dc07a01237f120f95',1,'mim::plug::mach']]],
+  ['host_5farch_28',['host_arch',['../classmim_1_1plug_1_1arm_1_1Target.html#a1e54977c6f261882c57759eed29a78e7',1,'mim::plug::arm::Target::host_arch()'],['../classmim_1_1plug_1_1mach_1_1Target.html#a04d0e60579decff3c2f10818ea8e7d5a',1,'mim::plug::mach::Target::host_arch()'],['../classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d',1,'mim::plug::x86::Target::host_arch()']]],
+  ['hostemitter_29',['HostEmitter',['../classmim_1_1plug_1_1nvptx_1_1HostEmitter.html#a6f733fc7f77c9a943b3e466e8e346622',1,'mim::plug::nvptx::HostEmitter']]]
 ];

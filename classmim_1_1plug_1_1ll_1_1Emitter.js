@@ -1,6 +1,10 @@
 var classmim_1_1plug_1_1ll_1_1Emitter =
 [
     [ "Super", "classmim_1_1plug_1_1ll_1_1Emitter.html#a515fddc3158357e0544aa7b2b740b397", null ],
+    [ "Os", "classmim_1_1plug_1_1ll_1_1Emitter.html#aabdba7ea13d508b71b33f7c00238b985", [
+      [ "posix", "classmim_1_1plug_1_1ll_1_1Emitter.html#aabdba7ea13d508b71b33f7c00238b985a950616e5405e4ef51a87d384180e7aa1", null ],
+      [ "windows", "classmim_1_1plug_1_1ll_1_1Emitter.html#aabdba7ea13d508b71b33f7c00238b985a0f4137ed1502b5045d6083aa258b5c42", null ]
+    ] ],
     [ "Rt", "classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64", [
       [ "embed", "classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64a269605d45c104f12cbcdc8fb71434acc", null ],
       [ "ext", "classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64aabf77184f55403d75b9d51d79162a7ca", null ]
@@ -23,6 +27,9 @@ var classmim_1_1plug_1_1ll_1_1Emitter =
     [ "id", "classmim_1_1plug_1_1ll_1_1Emitter.html#aa7b0c48aeb683107867c68a55d7c1240", null ],
     [ "isa_targetspecific_intrinsic", "classmim_1_1plug_1_1ll_1_1Emitter.html#a1b6340836cebcce5c39aa39f74bdb597", null ],
     [ "load_rt_module", "classmim_1_1plug_1_1ll_1_1Emitter.html#a9bef375c0acf34184b55999e1269e878", null ],
+    [ "native_os", "classmim_1_1plug_1_1ll_1_1Emitter.html#ae45e548e628d130413410e908c770b5a", null ],
+    [ "os", "classmim_1_1plug_1_1ll_1_1Emitter.html#a9f69ad0e1c166446ccb4009ea0bfdde9", null ],
+    [ "os", "classmim_1_1plug_1_1ll_1_1Emitter.html#a09435cc8f602b0ce90befd888e8a3c94", null ],
     [ "ostream", "classmim_1_1plug_1_1ll_1_1Emitter.html#a57263f319591f8fd9f18a812bfe0fdc5", null ],
     [ "prepare", "classmim_1_1plug_1_1ll_1_1Emitter.html#a0553a4b3a37018e2ae31211674d55dd6", null ],
     [ "rt_mode", "classmim_1_1plug_1_1ll_1_1Emitter.html#a716f42495d52bea72d6f34ce9f708aef", null ],
@@ -42,9 +49,11 @@ var classmim_1_1plug_1_1ll_1_1Emitter =
     [ "locals_", "classmim_1_1plug_1_1ll_1_1Emitter.html#acf6f744b3fc336a81c1d4e804014245d", null ],
     [ "loop_md_", "classmim_1_1plug_1_1ll_1_1Emitter.html#ad1be8b169a4565176c5fb4f8ef8ba93f", null ],
     [ "LoopMdBase", "classmim_1_1plug_1_1ll_1_1Emitter.html#a590e2a9569867565716950ffae29cdd3", null ],
+    [ "os_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a0ea8f4337a0c500a30950172f4cfea23", null ],
     [ "ostream_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a7aa7f71a0c051fed33e64f3e986c797e", null ],
     [ "pre_order_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a95b7dc5eafae8127f7e26b6daaf0b781", null ],
     [ "rt_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a7e23ce15d7a02dcda74c2fc997757754", null ],
+    [ "rt_file_", "classmim_1_1plug_1_1ll_1_1Emitter.html#ae1a1a5414915fb4b0afa76cd19de2bc2", null ],
     [ "rt_module_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a894d2de6157af5afdddb7f644bae9227", null ],
     [ "rt_used_", "classmim_1_1plug_1_1ll_1_1Emitter.html#afb2702775e8afcf83b2cc4f95aef9c91", null ],
     [ "scheduler_", "classmim_1_1plug_1_1ll_1_1Emitter.html#a280dd0099468fe96876bd5c03bffc04a", null ],

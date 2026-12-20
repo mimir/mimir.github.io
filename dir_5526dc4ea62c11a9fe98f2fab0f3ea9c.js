@@ -1,9 +1,7 @@
 var dir_5526dc4ea62c11a9fe98f2fab0f3ea9c =
 [
-    [ "branch_clos_elim.h", "branch__clos__elim_8h.html", "branch__clos__elim_8h" ],
-    [ "clos2sjlj.h", "clos2sjlj_8h.html", "clos2sjlj_8h" ],
-    [ "clos_conv.h", "clos__conv_8h.html", "clos__conv_8h" ],
-    [ "clos_conv_prep.h", "clos__conv__prep_8h.html", "clos__conv__prep_8h" ],
-    [ "lower_typed_clos.h", "lower__typed__clos_8h.html", "lower__typed__clos_8h" ],
-    [ "lower_typed_clos_prep.h", "lower__typed__clos__prep_8h.html", "lower__typed__clos__prep_8h" ]
+    [ "absclos_elim.h", "absclos__elim_8h.html", "absclos__elim_8h" ],
+    [ "absclos_to_sjlj.h", "absclos__to__sjlj_8h.html", "absclos__to__sjlj_8h" ],
+    [ "hoist_up.h", "hoist__up_8h.html", "hoist__up_8h" ],
+    [ "lowering.h", "lowering_8h.html", "lowering_8h" ]
 ];

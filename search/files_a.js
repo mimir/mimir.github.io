@@ -37,10 +37,8 @@ var searchData=
   ['lower_5fregex_2eh_34',['lower_regex.h',['../lower__regex_8h.html',1,'']]],
   ['lower_5fto_5fmem_2ecpp_35',['lower_to_mem.cpp',['../lower__to__mem_8cpp.html',1,'']]],
   ['lower_5fto_5fmem_2eh_36',['lower_to_mem.h',['../lower__to__mem_8h.html',1,'']]],
-  ['lower_5ftyped_5fclos_2ecpp_37',['lower_typed_clos.cpp',['../lower__typed__clos_8cpp.html',1,'']]],
-  ['lower_5ftyped_5fclos_2eh_38',['lower_typed_clos.h',['../lower__typed__clos_8h.html',1,'']]],
-  ['lower_5ftyped_5fclos_5fprep_2ecpp_39',['lower_typed_clos_prep.cpp',['../lower__typed__clos__prep_8cpp.html',1,'']]],
-  ['lower_5ftyped_5fclos_5fprep_2eh_40',['lower_typed_clos_prep.h',['../lower__typed__clos__prep_8h.html',1,'']]],
-  ['lower_5fvariant_2ecpp_41',['lower_variant.cpp',['../lower__variant_8cpp.html',1,'']]],
-  ['lower_5fvariant_2eh_42',['lower_variant.h',['../lower__variant_8h.html',1,'']]]
+  ['lower_5fvariant_2ecpp_37',['lower_variant.cpp',['../lower__variant_8cpp.html',1,'']]],
+  ['lower_5fvariant_2eh_38',['lower_variant.h',['../lower__variant_8h.html',1,'']]],
+  ['lowering_2ecpp_39',['lowering.cpp',['../lowering_8cpp.html',1,'']]],
+  ['lowering_2eh_40',['lowering.h',['../lowering_8h.html',1,'']]]
 ];

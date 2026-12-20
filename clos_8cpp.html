@@ -173,14 +173,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('clos_8cpp.html
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="clos_8h_source.html">mim/plug/clos/clos.h</a>&quot;</code><br />
-<code>#include &lt;<a class="el" href="config_8h_source.html">mim/config.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="phase_8h_source.html">mim/phase.h</a>&gt;</code><br />
-<code>#include &quot;<a class="el" href="branch__clos__elim_8h_source.html">mim/plug/clos/phase/branch_clos_elim.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="clos2sjlj_8h_source.html">mim/plug/clos/phase/clos2sjlj.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="clos__conv_8h_source.html">mim/plug/clos/phase/clos_conv.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="clos__conv__prep_8h_source.html">mim/plug/clos/phase/clos_conv_prep.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="lower__typed__clos_8h_source.html">mim/plug/clos/phase/lower_typed_clos.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="lower__typed__clos__prep_8h_source.html">mim/plug/clos/phase/lower_typed_clos_prep.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="plugin_8h_source.html">mim/plugin.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="absclos__elim_8h_source.html">mim/plug/clos/phase/absclos_elim.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="absclos__to__sjlj_8h_source.html">mim/plug/clos/phase/absclos_to_sjlj.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hoist__up_8h_source.html">mim/plug/clos/phase/hoist_up.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="lowering_8h_source.html">mim/plug/clos/phase/lowering.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for clos.cpp:</div>
 <div class="dyncontent">
@@ -189,37 +187,10 @@ Include dependency graph for clos.cpp:</div>
 </div>
 <p><a href="clos_8cpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
-Namespaces</h2></td></tr>
-<tr class="memitem:mim" id="r_mim"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html">mim</a></td></tr>
-<tr class="memitem:mim_3A_3Aplug" id="r_mim_3A_3Aplug"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a></td></tr>
-<tr class="memitem:mim_3A_3Aplug_3A_3Aclos" id="r_mim_3A_3Aplug_3A_3Aclos"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html">mim::plug::clos</a></td></tr>
-<tr class="memdesc:namespacemim_1_1plug_1_1clos"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="clos.html" title="The clos Plugin">The clos Plugin</a> <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a8abebad40345a2355ec701aaea26d9a4" id="r_a8abebad40345a2355ec701aaea26d9a4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8abebad40345a2355ec701aaea26d9a4">reg_phases</a> (<a class="el" href="namespacemim.html#af732126e419c1fc8a783e1ad804a5e9b">Flags2Phases</a> &amp;phases)</td></tr>
 <tr class="memitem:a14e66814d96ad293d14973fa4a1cd34e" id="r_a14e66814d96ad293d14973fa4a1cd34e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a14e66814d96ad293d14973fa4a1cd34e">MIM_PLUGIN_ENTRY</a> (<a class="el" href="namespacemim_1_1plug_1_1clos.html">clos</a>)</td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Closures</div></td></tr>
-<tr class="memitem:a08e2dd10f68834ee59b63662b9a63c06" id="r_a08e2dd10f68834ee59b63662b9a63c06"><td class="memItemLeft"><a class="el" href="classmim_1_1plug_1_1clos_1_1ClosLit.html">ClosLit</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a08e2dd10f68834ee59b63662b9a63c06">mim::plug::clos::isa_clos_lit</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, bool fn_isa_lam=true)</td></tr>
-<tr class="memdesc:a08e2dd10f68834ee59b63662b9a63c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to match a closure literal.  <br /></td></tr>
-<tr class="memitem:ac1ebc28bb550c21607c7980b5a65ce1e" id="r_ac1ebc28bb550c21607c7980b5a65ce1e"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#ac1ebc28bb550c21607c7980b5a65ce1e">mim::plug::clos::clos_pack</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *env, const <a class="el" href="classmim_1_1Def.html">Def</a> *fn, const <a class="el" href="classmim_1_1Def.html">Def</a> *ct=nullptr)</td></tr>
-<tr class="memdesc:ac1ebc28bb550c21607c7980b5a65ce1e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1Pack.html" title="A (possibly paramterized) Tuple.">Pack</a> a typed closure.  <br /></td></tr>
-<tr class="memitem:a9e0c77c2d7c17c5092792342a7fe9497" id="r_a9e0c77c2d7c17c5092792342a7fe9497"><td class="memItemLeft">std::tuple&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a9e0c77c2d7c17c5092792342a7fe9497">mim::plug::clos::clos_unpack</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *c)</td></tr>
-<tr class="memdesc:a9e0c77c2d7c17c5092792342a7fe9497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deconstruct a closure into <span class="tt">(env_type, function, env)</span>.  <br /></td></tr>
-<tr class="memitem:ac8edb2eb6faca8f7fef791659bf332ac" id="r_ac8edb2eb6faca8f7fef791659bf332ac"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#ac8edb2eb6faca8f7fef791659bf332ac">mim::plug::clos::clos_apply</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *closure, const <a class="el" href="classmim_1_1Def.html">Def</a> *args)</td></tr>
-<tr class="memdesc:ac8edb2eb6faca8f7fef791659bf332ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a closure to arguments.  <br /></td></tr>
-<tr id="func-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Closure Types</div></td></tr>
-<tr class="memitem:ae10a86ed5dc2d90d8365cec5ca883d19" id="r_ae10a86ed5dc2d90d8365cec5ca883d19"><td class="memItemLeft">const <a class="el" href="classmim_1_1Sigma.html">Sigma</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#ae10a86ed5dc2d90d8365cec5ca883d19">mim::plug::clos::isa_clos_type</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
-<tr class="memitem:a445010ea2e9ae83528351bbdd60b3daa" id="r_a445010ea2e9ae83528351bbdd60b3daa"><td class="memItemLeft"><a class="el" href="classmim_1_1Sigma.html">Sigma</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a445010ea2e9ae83528351bbdd60b3daa">mim::plug::clos::clos_type</a> (const <a class="el" href="classmim_1_1Pi.html">Pi</a> *pi)</td></tr>
-<tr class="memdesc:a445010ea2e9ae83528351bbdd60b3daa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a typed closure type from <code class="param">pi</code>.  <br /></td></tr>
-<tr class="memitem:a908c7bfdc816d89e4a7ebb16c1d7ee03" id="r_a908c7bfdc816d89e4a7ebb16c1d7ee03"><td class="memItemLeft">const <a class="el" href="classmim_1_1Pi.html">Pi</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a908c7bfdc816d89e4a7ebb16c1d7ee03">mim::plug::clos::clos_type_to_pi</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *ct, const <a class="el" href="classmim_1_1Def.html">Def</a> *new_env_type=nullptr)</td></tr>
-<tr class="memdesc:a908c7bfdc816d89e4a7ebb16c1d7ee03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a closure type to a <a class="el" href="classmim_1_1Pi.html" title="A dependent function type.">Pi</a>, where the environment type has been removed or replaced by <code class="param">new_env_type</code> (if <code class="param">new_env_type</code> != <code>nullptr</code>).  <br /></td></tr>
-<tr id="func-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Closure Environment</div></td></tr>
-<tr class="memitem:a83e143af89ac230140aca29f6674ba5d" id="r_a83e143af89ac230140aca29f6674ba5d"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a83e143af89ac230140aca29f6674ba5d">mim::plug::clos::clos_insert_env</a> (size_t ep, size_t i, const <a class="el" href="classmim_1_1Def.html">Def</a> *env, std::function&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *(size_t)&gt; f)</td></tr>
-<tr class="memitem:a3f40a4012ea8c2b93e631b3c2d7c8542" id="r_a3f40a4012ea8c2b93e631b3c2d7c8542"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a3f40a4012ea8c2b93e631b3c2d7c8542">mim::plug::clos::clos_remove_env</a> (size_t ep, size_t i, std::function&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *(size_t)&gt; f)</td></tr>
-<tr class="memitem:a7820bb02f38dcb275393c75227c85114" id="r_a7820bb02f38dcb275393c75227c85114"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a7820bb02f38dcb275393c75227c85114">mim::plug::clos::ctype</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;w, <a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a> doms, const <a class="el" href="classmim_1_1Def.html">Def</a> *env_type=nullptr)</td></tr>
-<tr class="memdesc:a7820bb02f38dcb275393c75227c85114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a closure type from the domains <code class="param">doms</code> of a <span class="tt">Cn</span>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a14e66814d96ad293d14973fa4a1cd34e" name="a14e66814d96ad293d14973fa4a1cd34e"></a>
@@ -237,9 +208,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="clos_8cpp_source.html#l00027">27</a> of file <a class="el" href="clos_8cpp_source.html">clos.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="clos_8cpp_source.html#l00021">21</a> of file <a class="el" href="clos_8cpp_source.html">clos.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00201">MIM_PLUGIN_ENTRY</a>, <a class="el" href="clos_8cpp_source.html#l00016">reg_phases()</a>, and <a class="el" href="namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0">mim::plug::clos::register_normalizers()</a>.</p>
+<p class="reference">References <a class="el" href="plugin_8h_source.html#l00201">MIM_PLUGIN_ENTRY</a>, <a class="el" href="clos_8cpp_source.html#l00014">reg_phases()</a>, and <a class="el" href="namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0">mim::plug::clos::register_normalizers()</a>.</p>
 
 </div>
 </div>
@@ -266,11 +237,11 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="clos_8cpp_source.html#l00016">16</a> of file <a class="el" href="clos_8cpp_source.html">clos.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="clos_8cpp_source.html#l00014">14</a> of file <a class="el" href="clos_8cpp_source.html">clos.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8h_source.html#l00053">mim::Phase::hook()</a>, and <a class="el" href="clos_8cpp_source.html#l00016">reg_phases()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00053">mim::Phase::hook()</a>, and <a class="el" href="clos_8cpp_source.html#l00014">reg_phases()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="clos_8cpp_source.html#l00027">MIM_PLUGIN_ENTRY()</a>, and <a class="el" href="clos_8cpp_source.html#l00016">reg_phases()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="clos_8cpp_source.html#l00021">MIM_PLUGIN_ENTRY()</a>, and <a class="el" href="clos_8cpp_source.html#l00014">reg_phases()</a>.</p>
 
 </div>
 </div>

@@ -104,16 +104,12 @@ var annotated_dup =
           [ "LowerPtr", "classmim_1_1plug_1_1buffer_1_1LowerPtr.html", "classmim_1_1plug_1_1buffer_1_1LowerPtr" ]
         ] ],
         [ "clos", "namespacemim_1_1plug_1_1clos.html", [
-          [ "phase", "namespacemim_1_1plug_1_1clos_1_1phase.html", [
-            [ "BranchClosElim", "classmim_1_1plug_1_1clos_1_1phase_1_1BranchClosElim.html", "classmim_1_1plug_1_1clos_1_1phase_1_1BranchClosElim" ],
-            [ "Clos2SJLJ", "classmim_1_1plug_1_1clos_1_1phase_1_1Clos2SJLJ.html", "classmim_1_1plug_1_1clos_1_1phase_1_1Clos2SJLJ" ],
-            [ "ClosConv", "classmim_1_1plug_1_1clos_1_1phase_1_1ClosConv.html", "classmim_1_1plug_1_1clos_1_1phase_1_1ClosConv" ],
-            [ "ClosConvPrep", "classmim_1_1plug_1_1clos_1_1phase_1_1ClosConvPrep.html", "classmim_1_1plug_1_1clos_1_1phase_1_1ClosConvPrep" ],
-            [ "FreeDefAna", "classmim_1_1plug_1_1clos_1_1phase_1_1FreeDefAna.html", "classmim_1_1plug_1_1clos_1_1phase_1_1FreeDefAna" ],
-            [ "LowerTypedClos", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClos.html", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClos" ],
-            [ "LowerTypedClosPrep", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClosPrep.html", "classmim_1_1plug_1_1clos_1_1phase_1_1LowerTypedClosPrep" ]
-          ] ],
-          [ "ClosLit", "classmim_1_1plug_1_1clos_1_1ClosLit.html", "classmim_1_1plug_1_1clos_1_1ClosLit" ]
+          [ "AbsClosElim", "classmim_1_1plug_1_1clos_1_1AbsClosElim.html", "classmim_1_1plug_1_1clos_1_1AbsClosElim" ],
+          [ "AbsClosSjLj", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj" ],
+          [ "EXAnalysis", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html", "classmim_1_1plug_1_1clos_1_1EXAnalysis" ],
+          [ "FVAnalysis", "classmim_1_1plug_1_1clos_1_1FVAnalysis.html", "classmim_1_1plug_1_1clos_1_1FVAnalysis" ],
+          [ "HoistUp", "classmim_1_1plug_1_1clos_1_1HoistUp.html", "classmim_1_1plug_1_1clos_1_1HoistUp" ],
+          [ "Lowering", "classmim_1_1plug_1_1clos_1_1Lowering.html", "classmim_1_1plug_1_1clos_1_1Lowering" ]
         ] ],
         [ "core", "namespacemim_1_1plug_1_1core.html", [
           [ "phase", "namespacemim_1_1plug_1_1core_1_1phase.html", [

@@ -9,8 +9,9 @@ var searchData=
   ['escapeanalysis_6',['EscapeAnalysis',['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html',1,'mim::plug::mem']]],
   ['etaconv_7',['EtaConv',['../classmim_1_1EtaConv.html',1,'mim']]],
   ['eval_8',['Eval',['../classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html',1,'mim::plug::autodiff::phase']]],
-  ['expr_9',['Expr',['../classmim_1_1ast_1_1Expr.html',1,'mim::ast']]],
-  ['ext_10',['Ext',['../classmim_1_1Ext.html',1,'mim']]],
-  ['externals_11',['Externals',['../classmim_1_1World_1_1Externals.html',1,'mim::World']]],
-  ['extract_12',['Extract',['../classmim_1_1Extract.html',1,'mim']]]
+  ['exanalysis_9',['EXAnalysis',['../classmim_1_1plug_1_1clos_1_1EXAnalysis.html',1,'mim::plug::clos']]],
+  ['expr_10',['Expr',['../classmim_1_1ast_1_1Expr.html',1,'mim::ast']]],
+  ['ext_11',['Ext',['../classmim_1_1Ext.html',1,'mim']]],
+  ['externals_12',['Externals',['../classmim_1_1World_1_1Externals.html',1,'mim::World']]],
+  ['extract_13',['Extract',['../classmim_1_1Extract.html',1,'mim']]]
 ];

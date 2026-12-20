@@ -24,13 +24,14 @@ var searchData=
   ['reshape_5fimpl_21',['reshape_impl',['../namespacemim_1_1plug_1_1tensor.html#aa8276642faa3f1f0a5a1ddcf386f4428',1,'mim::plug::tensor']]],
   ['reshape_5fmap_22',['reshape_map',['../namespacemim_1_1plug_1_1tensor.html#ad106d184d39fe6097e6f1c6b4de5fddf',1,'mim::plug::tensor']]],
   ['ret_5fwrap_23',['ret_wrap',['../namespacemim_1_1plug_1_1compile.html#a242a9d7cc4ccc1f56a869fc391f6e9cc',1,'mim::plug::compile']]],
-  ['ring_24',['Ring',['../namespacemim_1_1plug_1_1btensor.html#a529936fef2d287b95f163bf92a7de601',1,'mim::plug::btensor']]],
-  ['rm_25',['rm',['../namespacemim_1_1plug_1_1x86.html#a50eea88f61e5a38b33b557b8f9644c11',1,'mim::plug::x86::rm'],['../namespacemim_1_1plug_1_1x86__isel.html#a6cfac9c639f3a78ec469cb64f6f492c2',1,'mim::plug::x86_isel::rm']]],
-  ['rm1_26',['rm1',['../namespacemim_1_1plug_1_1x86.html#a99fe7bc885ae51f7392f36d5eba4a5e0',1,'mim::plug::x86']]],
-  ['round_27',['round',['../namespacemim_1_1plug_1_1math.html#a60cad15bb1ceece8798036015e8a2fdf',1,'mim::plug::math']]],
-  ['rrm_28',['rrm',['../namespacemim_1_1plug_1_1x86.html#a4a70947b2ac66e9126c8f8099758ea7d',1,'mim::plug::x86']]],
-  ['rrt_29',['rrt',['../namespacemim_1_1plug_1_1math.html#acb73b4843ec56d75307b1b78b7f79a5c',1,'mim::plug::math']]],
-  ['rsub_30',['rsub',['../namespacemim_1_1plug_1_1x86.html#a5f4c5879afbf0ac9c14686b749958c95',1,'mim::plug::x86']]],
-  ['rt_31',['Rt',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64',1,'mim::plug::ll::Emitter']]],
-  ['rt_32',['rt',['../namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eed',1,'mim::plug::math']]]
+  ['retcont_24',['RetCont',['../namespacemim_1_1plug_1_1clos.html#a09b3937e34fdf769bd13c5ada8f912ce',1,'mim::plug::clos']]],
+  ['ring_25',['Ring',['../namespacemim_1_1plug_1_1btensor.html#a529936fef2d287b95f163bf92a7de601',1,'mim::plug::btensor']]],
+  ['rm_26',['rm',['../namespacemim_1_1plug_1_1x86.html#a50eea88f61e5a38b33b557b8f9644c11',1,'mim::plug::x86::rm'],['../namespacemim_1_1plug_1_1x86__isel.html#a6cfac9c639f3a78ec469cb64f6f492c2',1,'mim::plug::x86_isel::rm']]],
+  ['rm1_27',['rm1',['../namespacemim_1_1plug_1_1x86.html#a99fe7bc885ae51f7392f36d5eba4a5e0',1,'mim::plug::x86']]],
+  ['round_28',['round',['../namespacemim_1_1plug_1_1math.html#a60cad15bb1ceece8798036015e8a2fdf',1,'mim::plug::math']]],
+  ['rrm_29',['rrm',['../namespacemim_1_1plug_1_1x86.html#a4a70947b2ac66e9126c8f8099758ea7d',1,'mim::plug::x86']]],
+  ['rrt_30',['rrt',['../namespacemim_1_1plug_1_1math.html#acb73b4843ec56d75307b1b78b7f79a5c',1,'mim::plug::math']]],
+  ['rsub_31',['rsub',['../namespacemim_1_1plug_1_1x86.html#a5f4c5879afbf0ac9c14686b749958c95',1,'mim::plug::x86']]],
+  ['rt_32',['Rt',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab365ba41671e10ee6a0f56f59a831b64',1,'mim::plug::ll::Emitter']]],
+  ['rt_33',['rt',['../namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eed',1,'mim::plug::math']]]
 ];

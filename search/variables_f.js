@@ -9,8 +9,9 @@ var searchData=
   ['opcodes_6',['opcodes',['../classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e',1,'mim::plug::mach::Gen::Catalog::opcodes'],['../namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ac0c4a5691cb859f2a45bc52a4466f4b2',1,'mim::plug::arm_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1x86__isel_1_1catalog.html#aa69e54a97a6553e3c3c8d9e33ad82f22',1,'mim::plug::x86_isel::catalog::opcodes'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#add2bdf56e297ee5cc79958047f3a7ddf',1,'mim::plug::arm::insn::opcodes'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a59feaf0c9e828be270836d3b791ac262',1,'mim::plug::x86::insn::opcodes']]],
   ['ops_7',['ops',['../namespacemim_1_1plug_1_1mach.html#a8c5a3b07721ca6c65ada0d82edf8e1dd',1,'mim::plug::mach::Alias::ops'],['../namespacemim_1_1plug_1_1mach.html#a4cf69ba43134cecd0aaba9292bdf9ddc',1,'mim::plug::mach::Constraint::ops'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a920ff38aa02d92620a883ace248586f2',1,'mim::plug::mem::EscapeAnalysis::Chain::ops']]],
   ['order_8',['order',['../structmim_1_1plug_1_1mach_1_1Layout.html#a4fa32b1ffc7a4e72d0581a97ea82f749',1,'mim::plug::mach::Layout']]],
-  ['ostream_5f_9',['ostream_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a7aa7f71a0c051fed33e64f3e986c797e',1,'mim::plug::ll::Emitter']]],
-  ['out_5fdims_10',['out_dims',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a00df3ca3d36cb4d083e986168850a297',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
-  ['outs_11',['outs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aa67043dae4596711281582ec22acea6f',1,'mim::plug::mach::Opcode']]],
-  ['owner_12',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
+  ['os_5f_9',['os_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a0ea8f4337a0c500a30950172f4cfea23',1,'mim::plug::ll::Emitter']]],
+  ['ostream_5f_10',['ostream_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a7aa7f71a0c051fed33e64f3e986c797e',1,'mim::plug::ll::Emitter']]],
+  ['out_5fdims_11',['out_dims',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a00df3ca3d36cb4d083e986168850a297',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['outs_12',['outs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aa67043dae4596711281582ec22acea6f',1,'mim::plug::mach::Opcode']]],
+  ['owner_13',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
 ];
