@@ -59,5 +59,6 @@ var searchData=
   ['ostream_56',['ostream',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a57263f319591f8fd9f18a812bfe0fdc5',1,'mim::plug::ll::Emitter']]],
   ['out_57',['Out',['../classmim_1_1Out.html#a4751adbd2da31dad1081dbb2d10ac25f',1,'mim::Out::Out()=default'],['../classmim_1_1Out.html#a91b5d8f55b26fd324d0c0c032d3b6141',1,'mim::Out::Out(std::string name)']]],
   ['out_58',['out',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a4b61c93edde39c9f495d107c0fb4147e',1,'mim::plug::mach::Emitter']]],
-  ['outermost_5fbinder_59',['outermost_binder',['../classmim_1_1Def.html#a9d019e48598f086164307808997b1553',1,'mim::Def']]]
+  ['outermost_5fbinder_59',['outermost_binder',['../classmim_1_1Def.html#a9d019e48598f086164307808997b1553',1,'mim::Def']]],
+  ['own_5fresults_60',['own_results',['../classmim_1_1plug_1_1mach_1_1Funs.html#a9d20b04e70633808adcbdec7fc448977',1,'mim::plug::mach::Funs::own_results()'],['../classmim_1_1plug_1_1mach_1_1FunBase.html#ae4d8e1118fe78e8d614ae7085e182136',1,'mim::plug::mach::FunBase::own_results()']]]
 ];

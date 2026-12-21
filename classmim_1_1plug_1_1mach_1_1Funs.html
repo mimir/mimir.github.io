@@ -184,6 +184,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab4ea7d71125b5085e782276f5b4834b9" id="r_ab4ea7d71125b5085e782276f5b4834b9"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab4ea7d71125b5085e782276f5b4834b9">funs</a> () const</td></tr>
 <tr class="memitem:ad12663e1fa691131efafecb59d7ac389" id="r_ad12663e1fa691131efafecb59d7ac389"><td class="memItemLeft">const <a class="el" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad12663e1fa691131efafecb59d7ac389">known</a> () const</td></tr>
 <tr class="memdesc:ad12663e1fa691131efafecb59d7ac389"><td class="mdescLeft">&#160;</td><td class="mdescRight">The functions with a convention of their own: neither external nor recursive, and only ever called or jumped to.  <br /></td></tr>
+<tr class="memitem:a9d20b04e70633808adcbdec7fc448977" id="r_a9d20b04e70633808adcbdec7fc448977"><td class="memItemLeft">const <a class="el" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9d20b04e70633808adcbdec7fc448977">own_results</a> () const</td></tr>
+<tr class="memdesc:a9d20b04e70633808adcbdec7fc448977"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="#ad12663e1fa691131efafecb59d7ac389" title="The functions with a convention of their own: neither external nor recursive, and only ever called or...">known()</a> functions that return in registers of their own: no call passes a return continuation on to them, and they pass on none of their own, whose caller would expect its results elsewhere.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The closed <span class="tt">Cn</span>s with a body of a scheduled <a class="el" href="classmim_1_1World.html" title="The World represents the whole program and manages creation of MimIR nodes (Defs).">World</a>, each before the ones that call or jump to it. </p>
@@ -215,7 +217,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00028">28</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Early</a>, <a class="el" href="lam_8h_source.html#l00145">mim::Lam::isa_mut_cn()</a>, <a class="el" href="nest_8cpp_source.html#l00009">mim::Nest::Nest()</a>, and <a class="el" href="classmim_1_1UseMap.html#a9fbcb8f5da89c92a871b21790b033413">mim::UseMap::UseMap()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Early</a>, <a class="el" href="lam_8h_source.html#l00147">mim::Lam::isa_mut_basicblock()</a>, <a class="el" href="lam_8h_source.html#l00145">mim::Lam::isa_mut_cn()</a>, <a class="el" href="lam_8h_source.html#l00146">mim::Lam::isa_mut_returning()</a>, <a class="el" href="nest_8cpp_source.html#l00009">mim::Nest::Nest()</a>, <a class="el" href="lam_8h_source.html#l00295">mim::App::num_args()</a>, and <a class="el" href="classmim_1_1UseMap.html#a9fbcb8f5da89c92a871b21790b033413">mim::UseMap::UseMap()</a>.</p>
 
 </div>
 </div>
@@ -243,7 +245,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00043">43</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00061">61</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
 </div>
 </div>
@@ -272,7 +274,36 @@ Public Member Functions</h2></td></tr>
 
 <p>The functions with a convention of their own: neither external nor recursive, and only ever called or jumped to. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00045">45</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00063">63</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
+
+</div>
+</div>
+<a id="a9d20b04e70633808adcbdec7fc448977" name="a9d20b04e70633808adcbdec7fc448977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d20b04e70633808adcbdec7fc448977">&#9670;&#160;</a></span>own_results()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a> &amp; mim::plug::mach::Funs::own_results </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="#ad12663e1fa691131efafecb59d7ac389" title="The functions with a convention of their own: neither external nor recursive, and only ever called or...">known()</a> functions that return in registers of their own: no call passes a return continuation on to them, and they pass on none of their own, whose caller would expect its results elsewhere. </p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2phase_8h_source.html#l00066">66</a> of file <a class="el" href="plug_2mach_2phase_8h_source.html">phase.h</a>.</p>
 
 </div>
 </div>

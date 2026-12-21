@@ -23,7 +23,8 @@ var liveness_8h =
     [ "mim::plug::mach::Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
     [ "mim::plug::mach::Conv", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv", [
       [ "clobbers", "namespacemim_1_1plug_1_1mach.html#a46e8afe60bcac1bd7a5926eef2f0f925", null ],
-      [ "params", "namespacemim_1_1plug_1_1mach.html#ad379e4cd0ff3b6dcbe62296b4242f8c5", null ]
+      [ "params", "namespacemim_1_1plug_1_1mach.html#ad379e4cd0ff3b6dcbe62296b4242f8c5", null ],
+      [ "results", "namespacemim_1_1plug_1_1mach.html#a99c67bdb0ceec7dfebad845bae08d937", null ]
     ] ],
     [ "mim::plug::mach::arg_locs", "namespacemim_1_1plug_1_1mach.html#acae7fe6951560bfd76772d33d565f11a", null ],
     [ "mim::plug::mach::call_cont", "namespacemim_1_1plug_1_1mach.html#a478bc177dff3eb55b3005d822f462fa5", null ],
@@ -39,6 +40,7 @@ var liveness_8h =
     [ "mim::plug::mach::param_locs", "namespacemim_1_1plug_1_1mach.html#ad2b91c4df83a6ce731dcc96111798a47", null ],
     [ "mim::plug::mach::res_locs", "namespacemim_1_1plug_1_1mach.html#a2de5e35a4450dbb1b8a3b9f945d81a41", null ],
     [ "mim::plug::mach::res_slots", "namespacemim_1_1plug_1_1mach.html#af0d689ded446eea4213c0603ac3ff723", null ],
-    [ "mim::plug::mach::ret_locs", "namespacemim_1_1plug_1_1mach.html#a326fd9629ae0f897d425741037a6562e", null ],
+    [ "mim::plug::mach::result_locs", "namespacemim_1_1plug_1_1mach.html#a6d6393e1d64bc6227d28b5ddd20cfa11", null ],
+    [ "mim::plug::mach::ret_locs", "namespacemim_1_1plug_1_1mach.html#a0b87a21a6f6146368c2953410656bb31", null ],
     [ "mim::plug::mach::tail_callee", "namespacemim_1_1plug_1_1mach.html#a4150e7be1309ac4c6ed983dde10f56c0", null ]
 ];

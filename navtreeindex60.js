@@ -1,5 +1,13 @@
 var NAVTREEINDEX60 =
 {
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#a83db89a1bfba1827ca79a8deb61febcd":[5,0,1,2,17,1,0],
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#aa4e9716b6dbe9d475ff17b411e035130":[3,0,4,2,22,1,1],
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#aa4e9716b6dbe9d475ff17b411e035130":[5,0,1,2,17,1,1],
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#af904bbdb307a171ffaa1d51fc10c53fc":[3,0,4,2,22,1,4],
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#af904bbdb307a171ffaa1d51fc10c53fc":[5,0,1,2,17,1,4],
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html":[3,0,4,2,22,0,6],
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html":[5,0,1,2,17,0,6],
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a0cb90be518233faa394c58da312f05a4":[3,0,4,2,22,0,6,5],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a0cb90be518233faa394c58da312f05a4":[5,0,1,2,17,0,6,5],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a1813b9263233722195c2ef903c7fee54":[3,0,4,2,22,0,6,0],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a1813b9263233722195c2ef903c7fee54":[5,0,1,2,17,0,6,0],

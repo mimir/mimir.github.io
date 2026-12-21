@@ -206,7 +206,7 @@ var searchData=
   ['coerce_203',['coerce',['../classmim_1_1Check.html#a809d28570d8ca171b297651c92a19b1c',1,'mim::Check::coerce()'],['../classmim_1_1RWPhase.html#a605c0edc281889385c21fdebc2b0a6a9',1,'mim::RWPhase::coerce(const Def *new_type, const Def *new_val)']]],
   ['coerce_5fleaf_204',['coerce_leaf',['../classmim_1_1RWPhase.html#a3461c94e81478ab207e8626d695fb0bd',1,'mim::RWPhase::coerce_leaf()'],['../classmim_1_1plug_1_1core_1_1phase_1_1LegalizeIdx.html#a6c37257cfd9e3e678df2b7fddb43e15d',1,'mim::plug::core::phase::LegalizeIdx::coerce_leaf()'],['../classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract.html#af7c3c4465550ef747d84583df65666f6',1,'mim::plug::core::phase::LowerDynExtract::coerce_leaf()'],['../classmim_1_1plug_1_1mach_1_1Legalize.html#ae5ba2abd85c571b1335d2e52fa724e99',1,'mim::plug::mach::Legalize::coerce_leaf()']]],
   ['collect_5flocals_205',['collect_locals',['../classmim_1_1Def.html#acb5dc73c0fedbed31c9d61e36950a3d4',1,'mim::Def']]],
-  ['color_5ffun_206',['color_fun',['../namespacemim_1_1plug_1_1mach.html#a281a57dcb4fc1ffe49c59fb411242d15',1,'mim::plug::mach']]],
+  ['color_5ffun_206',['color_fun',['../namespacemim_1_1plug_1_1mach.html#a24e71a244462a0f1427817a15f8d96bf',1,'mim::plug::mach']]],
   ['cols_207',['cols',['../classpbqp_1_1BasicMatrix.html#ae5a3e217bac2c93aa50bd3569ea53a7c',1,'pbqp::BasicMatrix']]],
   ['column_208',['column',['../namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae',1,'mim::plug::mach']]],
   ['commit_5fand_5fpush_209',['commit_and_push',['../namespacedeploy.html#ad85620aca5e6550c7e9da47e623b63e4',1,'deploy']]],

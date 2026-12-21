@@ -310,7 +310,7 @@ var searchData=
   ['coercion_307',['Coercion',['../phases.html#phases_coercion',1,'']]],
   ['collect_5flocals_308',['collect_locals',['../classmim_1_1Def.html#acb5dc73c0fedbed31c9d61e36950a3d4',1,'mim::Def']]],
   ['color_2ecpp_309',['color.cpp',['../color_8cpp.html',1,'']]],
-  ['color_5ffun_310',['color_fun',['../namespacemim_1_1plug_1_1mach.html#a281a57dcb4fc1ffe49c59fb411242d15',1,'mim::plug::mach']]],
+  ['color_5ffun_310',['color_fun',['../namespacemim_1_1plug_1_1mach.html#a24e71a244462a0f1427817a15f8d96bf',1,'mim::plug::mach']]],
   ['coloring_311',['Coloring',['../backend.html#autotoc_md8',1,'']]],
   ['cols_312',['cols',['../classpbqp_1_1BasicMatrix.html#ae5a3e217bac2c93aa50bd3569ea53a7c',1,'pbqp::BasicMatrix']]],
   ['column_313',['column',['../namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae',1,'mim::plug::mach']]],

@@ -131,5 +131,6 @@ var searchData=
   ['outs_128',['outs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aa67043dae4596711281582ec22acea6f',1,'mim::plug::mach::Opcode']]],
   ['over_20the_20program_129',['Iterating over the Program',['../dev.html#autotoc_md69',1,'']]],
   ['overview_130',['Overview',['../phases.html#phases_overview',1,'']]],
-  ['owner_131',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
+  ['own_5fresults_131',['own_results',['../classmim_1_1plug_1_1mach_1_1Funs.html#a9d20b04e70633808adcbdec7fc448977',1,'mim::plug::mach::Funs::own_results()'],['../classmim_1_1plug_1_1mach_1_1FunBase.html#ae4d8e1118fe78e8d614ae7085e182136',1,'mim::plug::mach::FunBase::own_results()']]],
+  ['owner_132',['owner',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a300e9bae308b0219d326631af607025b',1,'mim::plug::mach::rules::Use::owner'],['../classmim_1_1ast_1_1Emitter.html#ab7d5523c677161eeb102e477eec2c249',1,'mim::ast::Emitter::NomInfo::owner']]]
 ];
