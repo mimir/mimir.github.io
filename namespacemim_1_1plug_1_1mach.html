@@ -5269,7 +5269,7 @@ template&lt;class Keep, class F&gt; </div>
 </div><div class="memdoc">
 
 <p>Schedules the blocks of <code class="param">live</code>. </p>
-<p>A block in <code class="param">skip</code> is only a jump without moves; it is not placed unless it is part of a cycle of such blocks. Each block is followed by the one it falls through to, where possible: at a select, an unplaced target that does not end its chain and lies in the deeper loop, else the select's ff target; a block that ends its chain without a successor is scheduled last. A loop whose header tests for its exit and is no <a class="el" href="structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e" title="A block that only tests and branches; a jump to it that cannot fall through emits it in place.">Layout::dup</a> is rotated: it is entered by a jump to its header, which follows the latch and falls through to the exit. </p>
+<p>A block in <code class="param">skip</code> is only a jump without moves; it is not placed unless it is part of a cycle of such blocks. Each block is followed by the one it falls through to, where possible: at a select, an unplaced target that does not end its chain and lies in the deeper loop, else the select's ff target; a block that ends its chain without a successor is scheduled last. A loop whose header tests for its exit is rotated: its header follows the latch and falls through to the exit. A header that is only a test is a <a class="el" href="structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e" title="A block that only tests and branches; a jump to it that cannot fall through emits it in place.">Layout::dup</a> as well, so a jump that enters the loop takes a copy of the test. </p>
 
 <p class="definition">Definition at line <a class="el" href="layout_8cpp_source.html#l00054">54</a> of file <a class="el" href="layout_8cpp_source.html">layout.cpp</a>.</p>
 
@@ -5625,7 +5625,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p><a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html#a4dcdb835ae88b64abeef4e5014721153">Emitter::emit</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html" title="Writes the GNU assembler code of one function on the registers that Color assigned.">Emitter</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00613">613</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00618">618</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
 
 </div>
 </div>
@@ -5715,7 +5715,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p><a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html#aa894f790fd98548b5ab1c3ad80a08098" title="Prints the instruction f x with the result res by the opcode of its form, its operands in order,...">Emitter::print_insn</a>, likewise. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00615">615</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00620">620</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
 
 </div>
 </div>
