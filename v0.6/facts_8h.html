@@ -1,0 +1,722 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: include/mim/plug/mach/facts.h File Reference</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="include/mim/plug/mach/facts.h File Reference"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('facts_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">facts.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;fe/span.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="types_8h_source.html">mim/util/types.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="mach_2catalog_8h_source.html">mim/plug/mach/catalog.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for facts.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="facts_8h__incl.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="facts_8h__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="facts_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AFacts_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Facts" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AFacts_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Facts"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">mim::plug::mach::Facts</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Facts"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a backend's <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> states about one of its instructions, keyed by the base of its axiom.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AFixed" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AFixed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1Fixed.html">mim::plug::mach::Fixed</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An operand or result of an instruction in a given register, or a register that it clobbers.  <a href="structmim_1_1plug_1_1mach_1_1Fixed.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ARegList_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1RegList" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ARegList_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1RegList"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList">mim::plug::mach::RegList</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1RegList"><td class="mdescLeft">&#160;</td><td class="mdescRight">The registers of a class in the order of a calling convention.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ARegFile_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1RegFile" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ARegFile_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1RegFile"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegFile">mim::plug::mach::RegFile</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1RegFile"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register file and C ABI of a backend, per register class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, <span class="tt">Mask</span>, <span class="tt"><a class="el" href="structmim_1_1Flags.html" title="Compiler switches that must be saved and looked up in later phases of compilation.">Flags</a></span>, and <span class="tt">Stack</span>, whose entry stays empty; see the tables of the same names in <span class="tt">x86_isel.mim</span>.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegFile">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ACaps_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Caps" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ACaps_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Caps"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps">mim::plug::mach::Caps</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Caps"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a backend does in one instruction; see the tables of the same names in <span class="tt">x86_isel.mim</span>.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AUntie_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Untie" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AUntie_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Untie"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie">mim::plug::mach::Untie</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Untie"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row of the table <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">untie</a></span>: <code class="param">base</code> becomes <code class="param">twin</code> as the subtag <code class="param">how</code> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">mach.untie</a></span> says.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AShare_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Share" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AShare_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Share"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share">mim::plug::mach::Share</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Share"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row of the table <span class="tt">shares_flags</span>, whose readers are <span class="tt">share_readers[<a class="el" href="namespacemim_1_1plug_1_1mach.html#a3de7a8244232153fa7eb11878fb26b6a">first</a>, <a class="el" href="namespacemim_1_1plug_1_1mach.html#a019e6178b4f23b43709677727ce28cbe">last</a>)</span>, or any if empty.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AOpcodes" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AOpcodes"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">mim::plug::mach::Opcodes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LLVM opcodes that a backend's emit prints for an instruction in one form, per <a class="el" href="namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae" title="The column of a register width of w bits in a row of format f: 8, 16, 32, and 64 bits for opcodes,...">column()</a>; empty for none, and <span class="tt">+</span> joins a sequence.  <a href="structmim_1_1plug_1_1mach_1_1Opcodes.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ATables_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Tables" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ATables_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Tables"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Tables">mim::plug::mach::Tables</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Tables"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tables of a backend's <span class="tt">insn_table.h</span>.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Tables">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:mim" id="r_mim"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html">mim</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug" id="r_mim_3A_3Aplug"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach" id="r_mim_3A_3Aplug_3A_3Amach"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></td></tr>
+<tr class="memdesc:namespacemim_1_1plug_1_1mach"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="mach.html" title="The mach Plugin">The mach Plugin</a> <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ad8204fb8dbccca403157b418851aff3a" id="r_ad8204fb8dbccca403157b418851aff3a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a">mim::plug::mach::Format</a> = std::array&lt;<a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 2&gt;</td></tr>
+<tr class="memdesc:ad8204fb8dbccca403157b418851aff3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The float format <span class="tt">(p, e)</span> of the lanes of a row of the table <span class="tt">vopcodes</span>; <span class="tt">{0, 0}</span> for a row of <span class="tt">opcodes</span>.  <br /></td></tr>
+<tr class="memitem:a20cf66e8fad5c86b15f0bde831ee2fc3" id="r_a20cf66e8fad5c86b15f0bde831ee2fc3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a20cf66e8fad5c86b15f0bde831ee2fc3">mim::plug::mach::Copies</a> = std::array&lt;std::array&lt;std::string_view, 4&gt;, 3&gt;</td></tr>
+<tr class="memdesc:a20cf66e8fad5c86b15f0bde831ee2fc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register copies that a backend's emit prints for the classes <span class="tt">Gpr</span>, <span class="tt">Vec</span>, and <span class="tt">Mask</span>, as the <span class="tt">vopcodes</span> of one lane and 128, 256, and 512 bits; <span class="tt">Gpr</span> and <span class="tt">Mask</span> take the first.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ae2a83c8cd53c4ea8e6c7914f777a206f" id="r_ae2a83c8cd53c4ea8e6c7914f777a206f"><td class="memItemLeft">const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2a83c8cd53c4ea8e6c7914f777a206f">mim::plug::mach::lookup</a> (fe::View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> &gt; facts<a class="el" href="namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868d">facts</a>, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base)</td></tr>
+<tr class="memdesc:ae2a83c8cd53c4ea8e6c7914f777a206f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts" title="What a backend&#39;s .mim states about one of its instructions, keyed by the base of its axiom.">Facts</a> of <code class="param">base</code> in <code class="param">facts</code>, which are sorted by base.  <br /></td></tr>
+<tr class="memitem:aedb0a02725e9ce72cadfe1bb43eb07ae" id="r_aedb0a02725e9ce72cadfe1bb43eb07ae"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae">mim::plug::mach::column</a> (<a class="el" href="namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a">Format</a> f, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> w)</td></tr>
+<tr class="memdesc:aedb0a02725e9ce72cadfe1bb43eb07ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">The column of a register width of <code class="param">w</code> bits in a row of format <code class="param">f:</code> 8, 16, 32, and 64 bits for <span class="tt">opcodes</span>, and one lane, 128, 256, and 512 bits for <span class="tt">vopcodes</span>.  <br /></td></tr>
+<tr class="memitem:add92e581fc01a6ddd5430eab9646d015" id="r_add92e581fc01a6ddd5430eab9646d015"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#add92e581fc01a6ddd5430eab9646d015">mim::plug::mach::copy_column</a> (<a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> bits)</td></tr>
+<tr class="memdesc:add92e581fc01a6ddd5430eab9646d015"><td class="mdescLeft">&#160;</td><td class="mdescRight">The column of <a class="el" href="namespacemim_1_1plug_1_1mach.html#a20cf66e8fad5c86b15f0bde831ee2fc3" title="The register copies that a backend&#39;s emit prints for the classes Gpr, Vec, and Mask,...">Copies</a> of a value of <code class="param">bits</code> bits, <span class="tt">0</span> unless it is a vector (<span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ac1c915c658e7a86c82bf8b3b57766757" title="The width of the value def if it lives in a register of class Vec, else 0.">Target::value_bits</a></span>).  <br /></td></tr>
+<tr class="memitem:ac0c7a8021d3a284289f88b3a2f4ebb6e" id="r_ac0c7a8021d3a284289f88b3a2f4ebb6e"><td class="memTemplParams" colspan="2">template&lt;class Rows, class Proj, class Mem&gt; </td></tr>
+<tr class="memitem:ac0c7a8021d3a284289f88b3a2f4ebb6e template"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ac0c7a8021d3a284289f88b3a2f4ebb6e">mim::plug::mach::pick_form</a> (Rows &amp;&amp;rows, Proj form, bool lit<a class="el" href="namespacemim_1_1plug_1_1mach.html#a0d97ff3dd0a7221eccf3d9a81d69a073">lit</a>, Mem &amp;&amp;mem, std::string_view conv)</td></tr>
+<tr class="memdesc:ac0c7a8021d3a284289f88b3a2f4ebb6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The form in which <span class="tt">print_insn</span> prints an instruction whose rows of opcodes, each with the form <code class="param">form</code>, are <code class="param">rows:</code> <span class="tt">ri</span> for a literal last operand (<code class="param">lit</code>), for one the memory form <span class="tt">rm</span>, else <span class="tt">rmx</span>, if <code class="param">mem</code> admits it, <span class="tt">rr</span>, the conversion <code class="param">conv</code>, or else its only form; empty if none.  <br /></td></tr>
+<tr class="memitem:a6ef63c0ffea811b0e2fe3f34e0b1d7c3" id="r_a6ef63c0ffea811b0e2fe3f34e0b1d7c3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a6ef63c0ffea811b0e2fe3f34e0b1d7c3">mim::plug::mach::is_vinsn</a> (fe::View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> &gt; opcodes, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base)</td></tr>
+<tr class="memdesc:a6ef63c0ffea811b0e2fe3f34e0b1d7c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">base</code> generic in the lane count, i.e., has a row of <code class="param">opcodes</code>, which are sorted by base, a format?  <br /></td></tr>
+<tr class="memitem:afb057dbd1e0091d46b9582a5014de540" id="r_afb057dbd1e0091d46b9582a5014de540"><td class="memItemLeft">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afb057dbd1e0091d46b9582a5014de540">mim::plug::mach::lookup</a> (fe::View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> &gt; opcodes, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> base, std::string_view form, <a class="el" href="namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a">Format</a> f={})</td></tr>
+<tr class="memdesc:afb057dbd1e0091d46b9582a5014de540"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html" title="The LLVM opcodes that a backend&#39;s emit prints for an instruction in one form, per column(); empty for...">Opcodes</a> of <code class="param">base</code> in the form <code class="param">form</code> for lanes of format <code class="param">f</code> in <code class="param">opcodes</code>, which are sorted by base.  <br /></td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="structmim_1_1plug_1_1mach_1_1Facts" id="structmim_1_1plug_1_1mach_1_1Facts"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Facts">&#9670;&#160;</a></span>mim::plug::mach::Facts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Facts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>What a backend's <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> states about one of its instructions, keyed by the base of its axiom. </p>
+<p><span class="tt">&lt;isel&gt;.gen</span> writes them to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;isel&gt;:<a class="el" href="namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868d">facts</a>=&lt;file&gt;</span>; an instruction without an entry has none of these facts. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00019">19</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="aa4947b7ac8c83f876a62babf3522d3f6" name="aa4947b7ac8c83f876a62babf3522d3f6"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+base</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a00d2c4916ee6fe3813d3c93d561dfb5e" name="a00d2c4916ee6fe3813d3c93d561dfb5e"></a>bool</td>
+<td class="fieldname">
+commutes = false</td>
+<td class="fielddoc">
+Does a two-address instruction compute the same with its operands swapped? </td></tr>
+<tr><td class="fieldtype">
+<a id="a702d306af0eeb322d48fb1fdf50609f6" name="a702d306af0eeb322d48fb1fdf50609f6"></a>bool</td>
+<td class="fieldname">
+keeps_flags = false</td>
+<td class="fielddoc">
+Does it leave the flags alone? </td></tr>
+<tr><td class="fieldtype">
+<a id="a3bc49113e8d26a3b7a5651d7d57e8c83" name="a3bc49113e8d26a3b7a5651d7d57e8c83"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+num_ops = 0</td>
+<td class="fielddoc">
+Its operands, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a1b2fa4aa27f7d728a419b9b7d4c1e970">mach.Flags</a></span> included. </td></tr>
+<tr><td class="fieldtype">
+<a id="a16c7f1b0dc963cfe89fe404cc9e40dcb" name="a16c7f1b0dc963cfe89fe404cc9e40dcb"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+num_res = 0</td>
+<td class="fielddoc">
+Its results, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a1b2fa4aa27f7d728a419b9b7d4c1e970">mach.Flags</a></span> included. </td></tr>
+<tr><td class="fieldtype">
+<a id="aad48dead148fd812318692e9f2e7f5d2" name="aad48dead148fd812318692e9f2e7f5d2"></a>bool</td>
+<td class="fieldname">
+sized_by_op = false</td>
+<td class="fielddoc">
+Does its opcode take the width and format of operand 0 rather than of its result? </td></tr>
+<tr><td class="fieldtype">
+<a id="aa533e4f0505e0ec53f9056a361ec961e" name="aa533e4f0505e0ec53f9056a361ec961e"></a><a class="el" href="namespacemim.html#ac4e6752bd834d28cb851c128dfa5b8c7">s8</a></td>
+<td class="fieldname">
+tied = -1</td>
+<td class="fielddoc">
+The operand whose register the result of a two-address instruction takes, or -1. </td></tr>
+<tr><td class="fieldtype">
+<a id="a81b436de60404b8a7dc75f076f30eb5b" name="a81b436de60404b8a7dc75f076f30eb5b"></a>bool</td>
+<td class="fieldname">
+unary = false</td>
+<td class="fielddoc">
+Does it take its argument, which may be a vector, as one operand? </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1RegList" id="structmim_1_1plug_1_1mach_1_1RegList"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1RegList">&#9670;&#160;</a></span>mim::plug::mach::RegList</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::RegList</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The registers of a class in the order of a calling convention. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00041">41</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a7c8182b840e3f6fd7a63321c26cc36b1" name="a7c8182b840e3f6fd7a63321c26cc36b1"></a>array&lt; <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 16 &gt;</td>
+<td class="fieldname">
+regs = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3e4184fa1c0929c79e3139cca39068c3" name="a3e4184fa1c0929c79e3139cca39068c3"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+size = 0</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1RegFile" id="structmim_1_1plug_1_1mach_1_1RegFile"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1RegFile">&#9670;&#160;</a></span>mim::plug::mach::RegFile</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::RegFile</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The register file and C ABI of a backend, per register class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, <span class="tt">Mask</span>, <span class="tt"><a class="el" href="structmim_1_1Flags.html" title="Compiler switches that must be saved and looked up in later phases of compilation.">Flags</a></span>, and <span class="tt">Stack</span>, whose entry stays empty; see the tables of the same names in <span class="tt">x86_isel.mim</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00048">48</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="aaaef52eb60a4bfb59c79703d131c54ce" name="aaaef52eb60a4bfb59c79703d131c54ce"></a>array&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList">RegList</a>, 5 &gt;</td>
+<td class="fieldname">
+arg_regs = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a26b418871e5194ea557b484f7af8cd4c" name="a26b418871e5194ea557b484f7af8cd4c"></a>array&lt; <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 5 &gt;</td>
+<td class="fieldname">
+c_ret_regs = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a90acd8a636312fc275c9f57056f26fee" name="a90acd8a636312fc275c9f57056f26fee"></a>array&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>, 5 &gt;</td>
+<td class="fieldname">
+callee_saved = {}</td>
+<td class="fielddoc">
+A bit per register. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa3a191eb9f5b2942f83d650462e31b90" name="aa3a191eb9f5b2942f83d650462e31b90"></a>array&lt; <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 5 &gt;</td>
+<td class="fieldname">
+num_regs = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a802d0f25b9f10f3487dde4eea4bd9922" name="a802d0f25b9f10f3487dde4eea4bd9922"></a>array&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>, 5 &gt;</td>
+<td class="fieldname">
+reserved = {}</td>
+<td class="fielddoc">
+A bit per register. </td></tr>
+<tr><td class="fieldtype">
+<a id="a0f985db35a9d1bf9c0da5459987726ca" name="a0f985db35a9d1bf9c0da5459987726ca"></a>array&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList">RegList</a>, 5 &gt;</td>
+<td class="fieldname">
+ret_regs = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a40f12250338e210cc2184ba3c8a904f4" name="a40f12250338e210cc2184ba3c8a904f4"></a>array&lt; <a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a>, 5 &gt;</td>
+<td class="fieldname">
+saved_bits = {}</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac7627a6bceaa164f5178568b39cb6907" name="ac7627a6bceaa164f5178568b39cb6907"></a>array&lt; <a class="el" href="namespacemim.html#ac4e6752bd834d28cb851c128dfa5b8c7">s8</a>, 5 &gt;</td>
+<td class="fieldname">
+scratch = {-1, -1, -1, -1, -1}</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Caps" id="structmim_1_1plug_1_1mach_1_1Caps"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Caps">&#9670;&#160;</a></span>mim::plug::mach::Caps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Caps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>What a backend does in one instruction; see the tables of the same names in <span class="tt">x86_isel.mim</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00060">60</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="afad980209167418768f420e315491545" name="afad980209167418768f420e315491545"></a>bool</td>
+<td class="fieldname">
+big_by_reference = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a448c5f2831e7d994d9648230cc245954" name="a448c5f2831e7d994d9648230cc245954"></a>bool</td>
+<td class="fieldname">
+has_extrema = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a63ff7dd8bcc2ffb6f31eb38fae3be034" name="a63ff7dd8bcc2ffb6f31eb38fae3be034"></a>bool</td>
+<td class="fieldname">
+has_ivecs = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a37dabd17d77b48ba309a78a26cf9bdc9" name="a37dabd17d77b48ba309a78a26cf9bdc9"></a>bool</td>
+<td class="fieldname">
+has_preds = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a2afce3e24ace4dfe6afe2241b7c0f738" name="a2afce3e24ace4dfe6afe2241b7c0f738"></a>array&lt; <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 4 &gt;</td>
+<td class="fieldname">
+sat = {}</td>
+<td class="fielddoc">
+Per subtag of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565">core.sat</a></span>, bit <span class="tt">k</span> for lanes of <span class="tt">8 &lt;&lt; k</span> bits. </td></tr>
+<tr><td class="fieldtype">
+<a id="af16ea538e9170faffb2e502d5f018e69" name="af16ea538e9170faffb2e502d5f018e69"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
+<td class="fieldname">
+scales = 0</td>
+<td class="fielddoc">
+Bit <span class="tt">c</span> for the scale <span class="tt">c</span>. </td></tr>
+<tr><td class="fieldtype">
+<a id="a38999bf89a1373c0cc26d459d9284a97" name="a38999bf89a1373c0cc26d459d9284a97"></a>bool</td>
+<td class="fieldname">
+sret_first_arg = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="adfde4db7a9914de7fec6b5731e84ec99" name="adfde4db7a9914de7fec6b5731e84ec99"></a>bool</td>
+<td class="fieldname">
+traps_div = true</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Untie" id="structmim_1_1plug_1_1mach_1_1Untie"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Untie">&#9670;&#160;</a></span>mim::plug::mach::Untie</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Untie</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>A row of the table <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">untie</a></span>: <code class="param">base</code> becomes <code class="param">twin</code> as the subtag <code class="param">how</code> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">mach.untie</a></span> says. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00072">72</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="ae57b4f0436a790d83e034a78bb61dc13" name="ae57b4f0436a790d83e034a78bb61dc13"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+base</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a5f5351d0de65d238d12d53d91bab19d9" name="a5f5351d0de65d238d12d53d91bab19d9"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+how</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="af13716f7a51fd6d19d46210ecb187b3b" name="af13716f7a51fd6d19d46210ecb187b3b"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+twin</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Share" id="structmim_1_1plug_1_1mach_1_1Share"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Share">&#9670;&#160;</a></span>mim::plug::mach::Share</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Share</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>A row of the table <span class="tt">shares_flags</span>, whose readers are <span class="tt">share_readers[<a class="el" href="namespacemim_1_1plug_1_1mach.html#a3de7a8244232153fa7eb11878fb26b6a">first</a>, <a class="el" href="namespacemim_1_1plug_1_1mach.html#a019e6178b4f23b43709677727ce28cbe">last</a>)</span>, or any if empty. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00079">79</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a24a056c9f75e0d321477ce1858dcba0d" name="a24a056c9f75e0d321477ce1858dcba0d"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+bits</td>
+<td class="fielddoc">
+Bit <span class="tt">k</span> for a result of <span class="tt">8 &lt;&lt; k</span> bits, at which the <span class="tt">rr</span> opcode of <code class="param">producer</code> writes all of it. </td></tr>
+<tr><td class="fieldtype">
+<a id="a3de7a8244232153fa7eb11878fb26b6a" name="a3de7a8244232153fa7eb11878fb26b6a"></a><a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a></td>
+<td class="fieldname">
+first</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac3e52928d7300e00fb7130884207b05e" name="ac3e52928d7300e00fb7130884207b05e"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+how</td>
+<td class="fielddoc">
+The subtag of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3fa">mach.share</a></span>. </td></tr>
+<tr><td class="fieldtype">
+<a id="a019e6178b4f23b43709677727ce28cbe" name="a019e6178b4f23b43709677727ce28cbe"></a><a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a></td>
+<td class="fieldname">
+last</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a33d83b447ae175d6d9c4221024252f92" name="a33d83b447ae175d6d9c4221024252f92"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+producer</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="accea5f2fcbb4b9ca864487481e6469bd" name="accea5f2fcbb4b9ca864487481e6469bd"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+setter</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Tables" id="structmim_1_1plug_1_1mach_1_1Tables"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Tables">&#9670;&#160;</a></span>mim::plug::mach::Tables</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Tables</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The tables of a backend's <span class="tt">insn_table.h</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00155">155</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a772b821a023fa2cecac4412166434fab" name="a772b821a023fa2cecac4412166434fab"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias">Alias</a> &gt;</td>
+<td class="fieldname">
+aliases</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="acc690c796c6b96f9bb326ed021842290" name="acc690c796c6b96f9bb326ed021842290"></a>View&lt; string_view &gt;</td>
+<td class="fieldname">
+archs</td>
+<td class="fielddoc">
+The µarchs of the cost tables. </td></tr>
+<tr><td class="fieldtype">
+<a id="a87cfc1e2b5f8f9bc80ec537ae2fd1a34" name="a87cfc1e2b5f8f9bc80ec537ae2fd1a34"></a><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps">Caps</a></td>
+<td class="fieldname">
+caps</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a835264c432d4cf1607d8026442eb1008" name="a835264c432d4cf1607d8026442eb1008"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcode.html">Opcode</a> &gt;</td>
+<td class="fieldname">
+catalog</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="afb469a65c43ad51062624747153e89c7" name="afb469a65c43ad51062624747153e89c7"></a><a class="el" href="namespacemim_1_1plug_1_1mach.html#a20cf66e8fad5c86b15f0bde831ee2fc3">Copies</a></td>
+<td class="fieldname">
+copies</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a9da1ecbc747f79a70babb75351c2ef9d" name="a9da1ecbc747f79a70babb75351c2ef9d"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Cost.html">Cost</a> &gt;</td>
+<td class="fieldname">
+costs</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a93ca19743f5d7d1e53ee7243bddf77fe" name="a93ca19743f5d7d1e53ee7243bddf77fe"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> &gt;</td>
+<td class="fieldname">
+facts</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a0e562e4df0263e6b2b0f692cd2a35c80" name="a0e562e4df0263e6b2b0f692cd2a35c80"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Fixed.html">Fixed</a> &gt;</td>
+<td class="fieldname">
+fixed</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a89d5346b8e68ff9e5288b9909747e3fe" name="a89d5346b8e68ff9e5288b9909747e3fe"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Kind.html">Kind</a> &gt;</td>
+<td class="fieldname">
+kinds</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a5f6fe0af653b3d45d80a0a527fc4a0c9" name="a5f6fe0af653b3d45d80a0a527fc4a0c9"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcodes.html">Opcodes</a> &gt;</td>
+<td class="fieldname">
+opcodes</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ae1c0c101add1ee8434ffec5e21e05da7" name="ae1c0c101add1ee8434ffec5e21e05da7"></a><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegFile">RegFile</a></td>
+<td class="fieldname">
+reg_file</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a1b9354e9dca891208d07c0d5837da70d" name="a1b9354e9dca891208d07c0d5837da70d"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#a05a3e4aae4f1677dca6e476cffb39601">RegNames</a> &gt;</td>
+<td class="fieldname">
+reg_names</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a22d0c9746228a297ccda833cd5919134" name="a22d0c9746228a297ccda833cd5919134"></a>View&lt; <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> &gt;</td>
+<td class="fieldname">
+share_readers</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a9f17510b4cc0ccfa4c31ccd72b4c22d6" name="a9f17510b4cc0ccfa4c31ccd72b4c22d6"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share">Share</a> &gt;</td>
+<td class="fieldname">
+shares</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3b20d8d6bc88b7b8a0731fb53b56ca49" name="a3b20d8d6bc88b7b8a0731fb53b56ca49"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie">Untie</a> &gt;</td>
+<td class="fieldname">
+untie</td>
+<td class="fielddoc">
+Sorted by base. </td></tr>
+<tr><td class="fieldtype">
+<a id="a788a9171c6683767411274e0b81b4d48" name="a788a9171c6683767411274e0b81b4d48"></a>View&lt; <a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a> &gt;</td>
+<td class="fieldname">
+vec_bits</td>
+<td class="fielddoc">
+Per µarch of archs. </td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html">plug</a></li><li class="navelem"><a href="dir_48ac836d35dfc7283652fe223055f975.html">mach</a></li><li class="navelem"><a href="facts_8h.html">facts.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

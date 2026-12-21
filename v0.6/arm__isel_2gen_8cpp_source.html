@@ -1,0 +1,294 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: src/mim/plug/arm_isel/gen.cpp Source File</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="src/mim/plug/arm_isel/gen.cpp Source File"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('arm__isel_2gen_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">gen.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="arm__isel_2gen_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="arm__isel_2gen_8h.html">mim/plug/arm_isel/gen.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;<a class="code" href="arm_8h.html">mim/plug/arm/arm.h</a>&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;<a class="code" href="arm_2autogen_8h.html">mim/plug/arm/autogen.h</a>&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="mach_8h.html">mim/plug/mach/mach.h</a>&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="arm__isel_8h.html">mim/plug/arm_isel/arm_isel.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="arm__isel_2catalog_8h.html">mim/plug/arm_isel/catalog.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1arm__isel.html">mim::plug::arm_isel</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="}">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e">   12</a></span><a class="code hl_function" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e">Gen::Gen</a>(<a class="code hl_class" href="classmim_1_1World.html">World</a>&amp; <a class="code hl_function" href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">world</a>, <a class="code hl_typedef" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> <a class="code hl_function" href="classmim_1_1Phase.html#a2f84cd002f509749f1fcfc6a9be0bfd1">annex</a>)</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    : <a class="code hl_namespace" href="namespacemim_1_1plug_1_1mach.html">mach</a>::<a class="code hl_function" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e">Gen</a>(<a class="code hl_function" href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">world</a>,</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                <a class="code hl_function" href="classmim_1_1Phase.html#a2f84cd002f509749f1fcfc6a9be0bfd1">annex</a>,</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>                <span class="stringliteral">&quot;arm&quot;</span>,</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>                <a class="code hl_namespace" href="namespacemim_1_1plug_1_1arm.html">arm</a>::Plugin_Id,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>                <span class="stringliteral">&quot;arm_isel&quot;</span>,</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                Plugin_Id,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>                {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>                    .reg_imm  = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;reg_imm&gt;</a>(),</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>                    .reg_sh   = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;reg_sh&gt;</a>(),</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>                    .log2     = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;log2&gt;</a>(),</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                    .reg_mask = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;reg_mask&gt;</a>(),</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>                    .zx       = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;zx&gt;</a>(),</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                    .imm      = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;imm&gt;</a>(),</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>                    .lit      = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;mach::lit&gt;</a>(),</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                    .commutes = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;commutes&gt;</a>(),</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>                    .formats  = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;formats&gt;</a>(),</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                    .sizes    = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;sizes&gt;</a>(),</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>                    .facts    = <a class="code hl_function" href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">Annex::base&lt;arm_isel::facts&gt;</a>(),</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>                }) {}</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"></span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">/// The cost of the instructions whose form depends on more than their operands and result.</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a946362c5d933b0a521a32a69dfa38f48">   34</a></span>std::optional&lt;u32&gt; <a class="code hl_function" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a946362c5d933b0a521a32a69dfa38f48">Gen::cost</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1App.html">App</a>* insn, <span class="keywordtype">size_t</span> arch, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a>&amp;)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">auto</span> base = insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#a29ef71935ad4ef6bdf94419a406aaa3b">axm</a>()-&gt;<a class="code hl_function" href="classmim_1_1Axm.html#a7f72e924025ab0db142542e4fcc92bf1">base</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">// The opcodes of an instruction generic in the lane count depend on the format of the lanes of @p type.</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">auto</span> on = [&amp;](std::string_view form, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* type) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#aa8a6b41bf9188882eb378af611e2b669">opcode_cost</a>(<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a316060920e7b2ecdbee694f9ff127731">opcodes_or_bail</a>(insn, base, form, <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357">width</a>(type), <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a94cdcb73b54b80aaeab626a6a3ac53f1">format</a>(base, type)), arch);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    };</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">auto</span> of    = [&amp;](std::string_view form, <a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> w) { <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#aa8a6b41bf9188882eb378af611e2b669">opcode_cost</a>(<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a316060920e7b2ecdbee694f9ff127731">opcodes_or_bail</a>(insn, base, form, w), arch); };</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">auto</span> res_t = <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a9789096130c93de13625eca93589617f">value</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>());</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">auto</span> res_w = <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357">width</a>(res_t);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::trunc&gt;</a>) <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::sext&gt;</a>) <span class="keywordflow">return</span> of(std::format(<span class="stringliteral">&quot;bf{}&quot;</span>, res_w), <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357">width</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>()-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>()));</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// An offset that `ldr`/`str` do not encode is one that `ldur`/`stur` do, which cost the same.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">auto</span> x = [](<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* addr) { <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa&lt;mach::index&gt;</a>(addr) ? <span class="stringliteral">&quot;x&quot;</span> : <span class="stringliteral">&quot;&quot;</span>; };</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::load&gt;</a>) <span class="keywordflow">return</span> of(std::format(<span class="stringliteral">&quot;rm{}&quot;</span>, x(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(2, 1))), res_w);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::store&gt;</a>)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">return</span> of(std::format(<span class="stringliteral">&quot;mr{}&quot;</span>, x(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(3, 1))), <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357">width</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(3, 2)-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>()));</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::fload&gt;</a> || base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::vload&gt;</a>)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">return</span> on(std::format(<span class="stringliteral">&quot;rm{}&quot;</span>, x(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(2, 1))), res_t);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::fstore&gt;</a> || base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::vstore&gt;</a>)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">return</span> on(std::format(<span class="stringliteral">&quot;mr{}&quot;</span>, x(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(3, 1))), insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(3, 2)-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>());</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::vfcmp&gt;</a>) <span class="keywordflow">return</span> on(<a class="code hl_function" href="namespacemim_1_1plug_1_1arm.html#ae6afbec50204c97f468c4baf54702092">arm::vfcmp_form</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#a29ef71935ad4ef6bdf94419a406aaa3b">axm</a>()-&gt;<a class="code hl_function" href="classmim_1_1Axm.html#a88cf29bedcbf5bd9a32346390b66bcd6">sub</a>()), insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(2, 0)-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>());</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::vicmp&gt;</a>) <span class="keywordflow">return</span> on(<a class="code hl_function" href="namespacemim_1_1plug_1_1arm.html#a4c3c4592cea52de5b6a06bc579ee18fb">arm::vicmp_form</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#a29ef71935ad4ef6bdf94419a406aaa3b">axm</a>()-&gt;<a class="code hl_function" href="classmim_1_1Axm.html#a88cf29bedcbf5bd9a32346390b66bcd6">sub</a>()), insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>(2, 0)-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">type</a>());</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">if</span> (base == <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;arm::psxtl&gt;</a>) <span class="keywordflow">return</span> on(<a class="code hl_function" href="classmim_1_1Lit.html#a95a167621043b56d131ebe4481b5d523">Lit::as</a>(insn-&gt;<a class="code hl_function" href="classmim_1_1App.html#a7683660e8ed01ddc495f8859393b720e">decurry</a>()-&gt;<a class="code hl_function" href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">arg</a>()) ? <span class="stringliteral">&quot;rh&quot;</span> : <span class="stringliteral">&quot;rl&quot;</span>, res_t);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a2aca73857986db94e00060df0b11b498">   61</a></span><a class="code hl_struct" href="classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Catalog">mach::Gen::Catalog</a> <a class="code hl_function" href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a2aca73857986db94e00060df0b11b498">Gen::catalog</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">return</span> {<a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#aafe4331b81b65e13a4b93f8fc36dca0a">catalog::archs</a>, <a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ac0c4a5691cb859f2a45bc52a4466f4b2">catalog::opcodes</a>, <a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ab3badba1d3cad6d96c1d9b7f65740397">catalog::costs</a>, <a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#a42bd709986fd29a9e366f30a5f9fe6da">catalog::aliases</a>, <a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#a96fa9e0fbe7864a8a80d4bfc3ac22e94">catalog::reg_names</a>, <a class="code hl_variable" href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ae7e2822852ea6a6a2c24f1fc4b7fbca5">catalog::kinds</a>};</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}</div>
+</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>} <span class="comment">// namespace mim::plug::arm_isel</span></div>
+<div class="ttc" id="aarm_2autogen_8h_html"><div class="ttname"><a href="arm_2autogen_8h.html">autogen.h</a></div></div>
+<div class="ttc" id="aarm_8h_html"><div class="ttname"><a href="arm_8h.html">arm.h</a></div></div>
+<div class="ttc" id="aarm__isel_2catalog_8h_html"><div class="ttname"><a href="arm__isel_2catalog_8h.html">catalog.h</a></div></div>
+<div class="ttc" id="aarm__isel_2gen_8h_html"><div class="ttname"><a href="arm__isel_2gen_8h.html">gen.h</a></div></div>
+<div class="ttc" id="aarm__isel_8h_html"><div class="ttname"><a href="arm__isel_8h.html">arm_isel.h</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html"><div class="ttname"><a href="classmim_1_1App.html">mim::App</a></div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00258">lam.h:258</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html_a29ef71935ad4ef6bdf94419a406aaa3b"><div class="ttname"><a href="classmim_1_1App.html#a29ef71935ad4ef6bdf94419a406aaa3b">mim::App::axm</a></div><div class="ttdeci">const Axm * axm() const</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00300">lam.h:300</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html_a7683660e8ed01ddc495f8859393b720e"><div class="ttname"><a href="classmim_1_1App.html#a7683660e8ed01ddc495f8859393b720e">mim::App::decurry</a></div><div class="ttdeci">const App * decurry() const</div><div class="ttdoc">Returns App::callee again as App.</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00281">lam.h:281</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html_adf118f16568ef138e33bdb1f330112d1"><div class="ttname"><a href="classmim_1_1App.html#adf118f16568ef138e33bdb1f330112d1">mim::App::arg</a></div><div class="ttdeci">const Def * arg() const</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00294">lam.h:294</a></div></div>
+<div class="ttc" id="aclassmim_1_1Axm_html_a606d1a978089ad57ff1369cb233f6338"><div class="ttname"><a href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">mim::Axm::isa</a></div><div class="ttdeci">static auto isa(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00118">axm.h:118</a></div></div>
+<div class="ttc" id="aclassmim_1_1Axm_html_a7f72e924025ab0db142542e4fcc92bf1"><div class="ttname"><a href="classmim_1_1Axm.html#a7f72e924025ab0db142542e4fcc92bf1">mim::Axm::base</a></div><div class="ttdeci">flags_t base() const</div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00068">axm.h:68</a></div></div>
+<div class="ttc" id="aclassmim_1_1Axm_html_a88cf29bedcbf5bd9a32346390b66bcd6"><div class="ttname"><a href="classmim_1_1Axm.html#a88cf29bedcbf5bd9a32346390b66bcd6">mim::Axm::sub</a></div><div class="ttdeci">sub_t sub() const</div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00067">axm.h:67</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html"><div class="ttname"><a href="classmim_1_1Def.html">mim::Def</a></div><div class="ttdoc">Base class for all Defs.</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00283">def.h:283</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html_a9ab6cb5c35d630f631fd365cf7fa8f0c"><div class="ttname"><a href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c">mim::Def::type</a></div><div class="ttdeci">const Def * type() const noexcept</div><div class="ttdoc">Yields the &quot;raw&quot; type of this Def (maybe nullptr).</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l01129">def.h:1129</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lit_html_a95a167621043b56d131ebe4481b5d523"><div class="ttname"><a href="classmim_1_1Lit.html#a95a167621043b56d131ebe4481b5d523">mim::Lit::as</a></div><div class="ttdeci">static T as(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00993">def.h:993</a></div></div>
+<div class="ttc" id="aclassmim_1_1Phase_html_a2f84cd002f509749f1fcfc6a9be0bfd1"><div class="ttname"><a href="classmim_1_1Phase.html#a2f84cd002f509749f1fcfc6a9be0bfd1">mim::Phase::annex</a></div><div class="ttdeci">flags_t annex() const</div><div class="ttdef"><b>Definition</b> <a href="phase_8h_source.html#l00064">phase.h:64</a></div></div>
+<div class="ttc" id="aclassmim_1_1Phase_html_afeae25f4ecab3e3812e9607f630a506f"><div class="ttname"><a href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">mim::Phase::world</a></div><div class="ttdeci">World &amp; world()</div><div class="ttdef"><b>Definition</b> <a href="phase_8h_source.html#l00060">phase.h:60</a></div></div>
+<div class="ttc" id="aclassmim_1_1World_html"><div class="ttname"><a href="classmim_1_1World.html">mim::World</a></div><div class="ttdoc">The World represents the whole program and manages creation of MimIR nodes (Defs).</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00043">world.h:43</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1arm__isel_1_1Gen_html_a2aca73857986db94e00060df0b11b498"><div class="ttname"><a href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a2aca73857986db94e00060df0b11b498">mim::plug::arm_isel::Gen::catalog</a></div><div class="ttdeci">Catalog catalog() const final</div><div class="ttdef"><b>Definition</b> <a href="#l00061">gen.cpp:61</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1arm__isel_1_1Gen_html_a51cfd0c0bf6b9f8699b1e55a56408c9e"><div class="ttname"><a href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e">mim::plug::arm_isel::Gen::Gen</a></div><div class="ttdeci">Gen(World &amp;world, flags_t annex)</div><div class="ttdef"><b>Definition</b> <a href="#l00012">gen.cpp:12</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1arm__isel_1_1Gen_html_a946362c5d933b0a521a32a69dfa38f48"><div class="ttname"><a href="classmim_1_1plug_1_1arm__isel_1_1Gen.html#a946362c5d933b0a521a32a69dfa38f48">mim::plug::arm_isel::Gen::cost</a></div><div class="ttdeci">std::optional&lt; u32 &gt; cost(const App *insn, size_t arch, const DefSet &amp;imms) const final</div><div class="ttdoc">The cost of the instructions whose form depends on more than their operands and result.</div><div class="ttdef"><b>Definition</b> <a href="#l00034">gen.cpp:34</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_a078163b94447d23167588f1951a41357"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357">mim::plug::mach::Gen::width</a></div><div class="ttdeci">static u64 width(const Def *type)</div><div class="ttdoc">The width of the register that holds a value of type, as the backend&#39;s emit picks the opcode.</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00136">gen.h:136</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_a316060920e7b2ecdbee694f9ff127731"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#a316060920e7b2ecdbee694f9ff127731">mim::plug::mach::Gen::opcodes_or_bail</a></div><div class="ttdeci">std::string_view opcodes_or_bail(const App *insn, flags_t base, std::string_view form, u64 w, Format f={}) const</div><div class="ttdoc">The +-joined opcodes of base in form at width w, bailing if the table has none.</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00146">gen.h:146</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_a94cdcb73b54b80aaeab626a6a3ac53f1"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#a94cdcb73b54b80aaeab626a6a3ac53f1">mim::plug::mach::Gen::format</a></div><div class="ttdeci">Format format(flags_t base, const Def *type) const</div><div class="ttdoc">The format of the lanes of type if base takes its opcodes from vopcodes.</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00134">gen.h:134</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_a9789096130c93de13625eca93589617f"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#a9789096130c93de13625eca93589617f">mim::plug::mach::Gen::value</a></div><div class="ttdeci">static const Def * value(const Def *type)</div><div class="ttdoc">The value of type, which is [mem.M 0, T] for a load.</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00142">gen.h:142</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_aa8a6b41bf9188882eb378af611e2b669"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#aa8a6b41bf9188882eb378af611e2b669">mim::plug::mach::Gen::opcode_cost</a></div><div class="ttdeci">u32 opcode_cost(std::string_view names, size_t arch) const</div><div class="ttdoc">The mach::opcode_cost of names on the µarch arch.</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00154">gen.h:154</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Gen_html_structmim_1_1plug_1_1mach_1_1Gen_1_1Catalog"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Catalog">mim::plug::mach::Gen::Catalog</a></div><div class="ttdoc">The catalog of LLVM&#39;s opcodes that scripts/td2cpp.py writes for the backend, which the table opcodes ...</div><div class="ttdef"><b>Definition</b> <a href="mach_2gen_8h_source.html#l00106">gen.h:106</a></div></div>
+<div class="ttc" id="amach_8h_html"><div class="ttname"><a href="mach_8h.html">mach.h</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_a42bd709986fd29a9e366f30a5f9fe6da"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#a42bd709986fd29a9e366f30a5f9fe6da">mim::plug::arm_isel::catalog::aliases</a></div><div class="ttdeci">constexpr std::array&lt; mach::Alias, 244 &gt; aliases</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l05332">catalog.h:5332</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_a96fa9e0fbe7864a8a80d4bfc3ac22e94"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#a96fa9e0fbe7864a8a80d4bfc3ac22e94">mim::plug::arm_isel::catalog::reg_names</a></div><div class="ttdeci">constexpr std::array&lt; mach::RegNames, 13 &gt; reg_names</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l05579">catalog.h:5579</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_aafe4331b81b65e13a4b93f8fc36dca0a"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#aafe4331b81b65e13a4b93f8fc36dca0a">mim::plug::arm_isel::catalog::archs</a></div><div class="ttdeci">constexpr std::array&lt; std::string_view, 6 &gt; archs</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l00014">catalog.h:14</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_ab3badba1d3cad6d96c1d9b7f65740397"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ab3badba1d3cad6d96c1d9b7f65740397">mim::plug::arm_isel::catalog::costs</a></div><div class="ttdeci">constexpr std::array&lt; mach::Cost, 6 *2655 &gt; costs</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l02674">catalog.h:2674</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_ac0c4a5691cb859f2a45bc52a4466f4b2"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ac0c4a5691cb859f2a45bc52a4466f4b2">mim::plug::arm_isel::catalog::opcodes</a></div><div class="ttdeci">constexpr std::array&lt; mach::Opcode, 2655 &gt; opcodes</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l00016">catalog.h:16</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_1_1catalog_html_ae7e2822852ea6a6a2c24f1fc4b7fbca5"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel_1_1catalog.html#ae7e2822852ea6a6a2c24f1fc4b7fbca5">mim::plug::arm_isel::catalog::kinds</a></div><div class="ttdeci">constexpr std::array&lt; mach::Kind, 190 &gt; kinds</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l05595">catalog.h:5595</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm__isel_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm__isel.html">mim::plug::arm_isel</a></div><div class="ttdoc">The arm_isel Plugin</div><div class="ttdef"><b>Definition</b> <a href="arm__isel_2catalog_8h_source.html#l00010">catalog.h:10</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html">mim::plug::arm</a></div><div class="ttdoc">The ARM Plugin</div><div class="ttdef"><b>Definition</b> <a href="arm_8h_source.html#l00014">arm.h:14</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm_html_a4c3c4592cea52de5b6a06bc579ee18fb"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html#a4c3c4592cea52de5b6a06bc579ee18fb">mim::plug::arm::vicmp_form</a></div><div class="ttdeci">constexpr std::string_view vicmp_form(size_t sub)</div><div class="ttdoc">The form of the vopcodes row of the arm.vicmp subtag sub.</div><div class="ttdef"><b>Definition</b> <a href="arm_8h_source.html#l00029">arm.h:29</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm_html_ae6afbec50204c97f468c4baf54702092"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html#ae6afbec50204c97f468c4baf54702092">mim::plug::arm::vfcmp_form</a></div><div class="ttdeci">constexpr std::string_view vfcmp_form(size_t sub)</div><div class="ttdoc">The form of the vopcodes row of the arm.vfcmp subtag sub.</div><div class="ttdef"><b>Definition</b> <a href="arm_8h_source.html#l00025">arm.h:25</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></div><div class="ttdoc">The mach Plugin</div><div class="ttdef"><b>Definition</b> <a href="abi_8h_source.html#l00010">abi.h:10</a></div></div>
+<div class="ttc" id="anamespacemim_html_aa55cde5ad8246840d0a046cc728f987d"><div class="ttname"><a href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">mim::DefSet</a></div><div class="ttdeci">GIDSet&lt; const Def * &gt; DefSet</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00092">def.h:92</a></div></div>
+<div class="ttc" id="anamespacemim_html_ad8bae182cdb06699fc07a348105f193c"><div class="ttname"><a href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">mim::u64</a></div><div class="ttdeci">uint64_t u64</div><div class="ttdef"><b>Definition</b> <a href="types_8h_source.html#l00029">types.h:29</a></div></div>
+<div class="ttc" id="anamespacemim_html_afa62b50401e1f2fc043e9bc6f4049576"><div class="ttname"><a href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">mim::flags_t</a></div><div class="ttdeci">u128 flags_t</div><div class="ttdef"><b>Definition</b> <a href="types_8h_source.html#l00042">types.h:42</a></div></div>
+<div class="ttc" id="astructmim_1_1Annex_html_abb47b7da8a1e6cc0e8c2754b978b2658"><div class="ttname"><a href="structmim_1_1Annex.html#abb47b7da8a1e6cc0e8c2754b978b2658">mim::Annex::base</a></div><div class="ttdeci">static consteval flags_t base()</div><div class="ttdef"><b>Definition</b> <a href="plugin_8h_source.html#l00305">plugin.h:305</a></div></div>
+<div class="ttc" id="astructmim_1_1Annex_html_ac6aa4113e5e94cd7420ced85036ae698"><div class="ttname"><a href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">mim::Annex::Base</a></div><div class="ttdeci">static constexpr flags_t Base</div><div class="ttdef"><b>Definition</b> <a href="plugin_8h_source.html#l00303">plugin.h:303</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_3f6d0e947440f9d0b42426d30577ffdc.html">mim</a></li><li class="navelem"><a href="dir_07110a8747d2517ee97007224f1d2994.html">plug</a></li><li class="navelem"><a href="dir_a18a04a1e70a79782776c79bc360c6a9.html">arm_isel</a></li><li class="navelem"><a href="arm__isel_2gen_8cpp.html">gen.cpp</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

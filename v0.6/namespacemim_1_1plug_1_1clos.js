@@ -1,0 +1,37 @@
+var namespacemim_1_1plug_1_1clos =
+[
+    [ "AbsClosElim", "classmim_1_1plug_1_1clos_1_1AbsClosElim.html", "classmim_1_1plug_1_1clos_1_1AbsClosElim" ],
+    [ "AbsClosSjLj", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj" ],
+    [ "EXAnalysis", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html", "classmim_1_1plug_1_1clos_1_1EXAnalysis" ],
+    [ "FVAnalysis", "classmim_1_1plug_1_1clos_1_1FVAnalysis.html", "classmim_1_1plug_1_1clos_1_1FVAnalysis" ],
+    [ "HoistUp", "classmim_1_1plug_1_1clos_1_1HoistUp.html", "classmim_1_1plug_1_1clos_1_1HoistUp" ],
+    [ "Lowering", "classmim_1_1plug_1_1clos_1_1Lowering.html", "classmim_1_1plug_1_1clos_1_1Lowering" ],
+    [ "IsAtom", "namespacemim_1_1plug_1_1clos.html#a2a7802f47323a09bb9fbe870d1b389e0", null ],
+    [ "absclos_elim", "namespacemim_1_1plug_1_1clos.html#abb55e1f792f0d4fcc6257f69a946138e", null ],
+    [ "absclos_to_sjlj", "namespacemim_1_1plug_1_1clos.html#ab12a491788bddae206a8d4ac6ba96800", null ],
+    [ "alloc_jmpbuf", "namespacemim_1_1plug_1_1clos.html#a82962d37e6ccf15c6077c6d74755b1ef", null ],
+    [ "anno", "namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541", [
+      [ "absclos", "namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541a1a7c408699324965b137d4d29ad6ede4", null ],
+      [ "captured_ret", "namespacemim_1_1plug_1_1clos.html#a289986a2a0cd3a202a4e9bc60cb9c541a393a589f8b9952512c24decce55b3ea0", null ]
+    ] ],
+    [ "Env", "namespacemim_1_1plug_1_1clos.html#ac16e57bfa2fc0bdf01c5d90107bcb5eb", null ],
+    [ "expose", "namespacemim_1_1plug_1_1clos.html#aacdcd258d970fced5a2a1c46089a4537", null ],
+    [ "hoist_up", "namespacemim_1_1plug_1_1clos.html#af2456181f0eaf1cf56f7f1bc05cf1f67", null ],
+    [ "JmpBuf", "namespacemim_1_1plug_1_1clos.html#a04c2988cac064dec5cae97a56b2a6ead", null ],
+    [ "JmpBufPtr", "namespacemim_1_1plug_1_1clos.html#acb63f5b9348434e63f6a5004261c5f7f", null ],
+    [ "longjmp", "namespacemim_1_1plug_1_1clos.html#a5db2b4940c9cdc435eaed10c1e5b7415", null ],
+    [ "lowering", "namespacemim_1_1plug_1_1clos.html#af4af085c159ef198c6c9b4a1757e793a", null ],
+    [ "RetCont", "namespacemim_1_1plug_1_1clos.html#a09b3937e34fdf769bd13c5ada8f912ce", null ],
+    [ "setjmp", "namespacemim_1_1plug_1_1clos.html#ace687e21a2821b6ec715b90736e0e44d", null ],
+    [ "unsafe_cast", "namespacemim_1_1plug_1_1clos.html#a2b71a619de2875962e4a2ab06d19a7ae", null ],
+    [ "closure_apply", "namespacemim_1_1plug_1_1clos.html#a83002cce5221ede2dffb4232475ae3ab", null ],
+    [ "closure_pack", "namespacemim_1_1plug_1_1clos.html#ab538f0e8a9c0dae59cbd2f7b958fefbe", null ],
+    [ "closure_type", "namespacemim_1_1plug_1_1clos.html#a547de7261c73cd8c432b04f3c215d3c2", null ],
+    [ "is_memop_res", "namespacemim_1_1plug_1_1clos.html#a500fa671b9571698761e23e24e35d166", null ],
+    [ "isa_closure_type", "namespacemim_1_1plug_1_1clos.html#aa5fb3873ae08191e201b531c906f6e56", null ],
+    [ "normalize_anno", "namespacemim_1_1plug_1_1clos.html#aa9f21cd60fa4b55c4a6cd6e45290d20d", null ],
+    [ "procedure_arg_type", "namespacemim_1_1plug_1_1clos.html#a75061576664fb8a08b36b843dc7eef40", null ],
+    [ "register_normalizers", "namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0", null ],
+    [ "anno_subs", "namespacemim_1_1plug_1_1clos.html#a4325eb38efb1a94f814a6b0b847aaf22", null ],
+    [ "Plugin_Id", "namespacemim_1_1plug_1_1clos.html#afb3bbdd3d8dedb19c3709d59468deb93", null ]
+];

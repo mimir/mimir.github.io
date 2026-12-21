@@ -1,0 +1,675 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: Native Backends</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="Native Backends"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('backend.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Native Backends </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_docs_2backend"></a></p>
+<p>MimIR has two native backends besides the LLVM-emitting <a class="el" href="ll.html" title="The ll Plugin"><span class="tt">ll</span></a>: <a class="el" href="x86.html" title="The x86 Plugin"><span class="tt">x86</span></a> for x86-64 and <a class="el" href="arm.html" title="The ARM Plugin"><span class="tt">arm</span></a> for AArch64. Both translate a MimIR program directly into GNU assembler text, which <span class="tt">clang</span> or <span class="tt">as</span> assembles. This page explains how they work; the living design notes and status of each backend are <span class="tt">src/mim/plug/x86/AGENTS.md</span> and <span class="tt">src/mim/plug/arm/AGENTS.md</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_design"></a>
+Design in a Nutshell</h1>
+<ul>
+<li><b>Everything stays in MimIR.</b> There is no separate machine IR: instruction selection, scheduling, spilling, register assignment, and SSA destruction are all <a class="el" href="phases.html" title="Phases">phases</a> on the <a class="el" href="classmim_1_1World.html" title="mim::World"><span class="tt">World</span></a>, in the style of <a href="https://libfirm.github.io/">libFirm</a>. Machine instructions are ordinary axioms, so dumping, <span class="tt">-o</span> round-trips, lit tests, and the type checker work at every backend stage.</li>
+<li><b>SSA until the very end.</b> Register allocation runs on SSA form (Hack and Braun style); SSA destruction happens only in the emitter, which turns each jump into a parallel copy.</li>
+<li><b>PBQP twice.</b> Both instruction selection and register assignment are posed as partitioned boolean quadratic problems and solved by the in-tree solver <span class="tt">libpbqp</span> (<span class="tt">src/pbqp/</span>).</li>
+<li><b>Rules are data.</b> The instruction-selection rules are written in <a class="el" href="namespaceMim.html">Mim</a>, as <span class="tt">rule</span>s in the plugins <span class="tt">x86_isel</span> and <span class="tt">arm_isel</span>, and compiled into C++ tables at build time.</li>
+<li><b>No CFG in the IR.</b> The schedule is an explicit edge in the graph: the <span class="tt">mem.M</span> chain. After <span class="tt">mach.close</span>, every join is closed over its values, so liveness is a local sweep; loops and nesting come from the <a class="el" href="classmim_1_1Nest.html" title="mim::Nest"><span class="tt">Nest</span></a>. Whatever a phase derives (liveness, next-use distances, conventions) is a side table within that phase; what a later phase needs is in the IR.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_usage"></a>
+Usage</h1>
+<p>Load the backend plugin and name the output file:</p>
+<div class="fragment"><div class="line">mim -p opt foo.mim -p x86 -X x86:o=foo.s &amp;&amp; clang foo.s -o foo</div>
+<div class="line">mim -p opt foo.mim -p arm -X arm:o=foo.s &amp;&amp; clang foo.s -o foo</div>
+</div><!-- fragment --><p>Loading the plugin appends the backend's phases to the default pipeline (see <span class="tt">opt.mim</span>); without <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:o=</span>, the output goes to <span class="tt">&lt;world&gt;.s</span>. Since both backends register the same target-independent machinery, loading <span class="tt">x86</span> together with <span class="tt">arm</span> is an error.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Argument  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:o=&lt;file&gt;</span>, <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm:o=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">Assembly output; <span class="tt">-</span> is stdout.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:k=&lt;n&gt;</span>, <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm:k=&lt;n&gt;</span>  </td><td class="markdownTableBodyNone">Number of general-purpose registers the spiller may use (default 14 on x86, 26 on AArch64); a small <span class="tt">k</span> stress-tests spilling.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:arch=&lt;µarch&gt;</span>  </td><td class="markdownTableBodyNone">The µarch whose <span class="tt">llvm-mca</span> costs isel minimizes: <span class="tt">x86-64-v3</span> (default), <span class="tt">skylake</span>, <span class="tt">alderlake</span>, <span class="tt">sapphirerapids</span>, <span class="tt">znver4</span>, <span class="tt">znver5</span>, or <span class="tt">native</span>, which picks the closest of these to the host by <span class="tt">cpuid</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm:arch=&lt;µarch&gt;</span>  </td><td class="markdownTableBodyNone">Likewise on AArch64: <span class="tt">generic</span> (default), <span class="tt">cortex-a72</span>, <span class="tt">neoverse-n1</span>, <span class="tt">neoverse-n2</span>, <span class="tt">neoverse-v2</span>, <span class="tt">apple-m1</span>, or <span class="tt">native</span>, which picks Apple's cores or the closest by the part number in <span class="tt">/proc/cpuinfo</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:live=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">Where <span class="tt">mach.live</span> prints its liveness tables.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The register-assignment PBQP of each function as Graphviz DOT, with the chosen options highlighted.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:isel-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The instruction-selection PBQP as Graphviz DOT.  </td></tr>
+</table>
+<p>The full lists are generated from the plugins: <a class="el" href="cli.html#xarg_x86" title="@ref x86 &quot;x86&quot;"><span class="tt">-X x86:&lt;arg&gt;</span></a> and <a class="el" href="cli.html#xarg_arm" title="@ref arm &quot;arm&quot;"><span class="tt">-X arm:&lt;arg&gt;</span></a>.</p>
+<p>The backends exist whenever the build has a <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> that can generate the rule tables (<span class="tt">MIM_NATIVE_BACKENDS</span>): its own, or a native one given by <span class="tt">MIM_NATIVE_MIM</span>. A native static build runs a dedicated <span class="tt">mim_aux</span> executable that links the build-only isel plugins without the backends they generate rules for; a cross build uses <span class="tt">MIM_NATIVE_MIM</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Example</h2>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
+<div class="line">plugin mem;</div>
+<div class="line"> </div>
+<div class="line">use core.ops.u.w;</div>
+<div class="line"> </div>
+<div class="line">extern fun f(a b: I64): I64 = return ((a + b) * 3I64);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">-p x86</span> yields</p>
+<div class="fragment"><div class="line">f:</div>
+<div class="line">    movq %rdi, %rax</div>
+<div class="line">    addq %rsi, %rax</div>
+<div class="line">    imulq $3, %rax, %rax</div>
+<div class="line">    ret</div>
+</div><!-- fragment --><p>and <span class="tt">-p arm</span></p>
+<div class="fragment"><div class="line">f:</div>
+<div class="line">    stp x29, x30, [sp, #-16]!</div>
+<div class="line">    mov x29, sp</div>
+<div class="line">    add x0, x0, x1</div>
+<div class="line">    ldr x17, =3</div>
+<div class="line">    mul x0, x17, x0</div>
+<div class="line">    mov sp, x29</div>
+<div class="line">    ldp x29, x30, [sp], #16</div>
+<div class="line">    ret</div>
+</div><!-- fragment --><p>Right before emission, the x86 World reads (with <span class="tt">-o -</span>, slightly edited):</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern con f (m: mem.M 0, a b: I64, ret: Cn [mem.M 0, I64]) =</div>
+<div class="line">    let (m, x) = mach.sched (x86.add  @ 0) m (mach.in x86.rax a, mach.in x86.rsi b);</div>
+<div class="line">    let (m, y) = mach.sched (x86.imul @ 0) m (mach.in x86.rax x, 3I64);</div>
+<div class="line">    ret (m, mach.in x86.rax y);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>Every instruction sits on the <span class="tt">mem.M</span> chain via <span class="tt">mach.sched</span>, and every use of a value states its register with <span class="tt">mach.in</span>. The entry parameter <span class="tt">a</span> arrives in <span class="tt">rdi</span> but lives in <span class="tt">rax</span>, so the emitter copies it there; the return is the copy <span class="tt">rax → rax</span>, which vanishes.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_code"></a>
+Code Organization</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Where  </th><th class="markdownTableHeadNone">What  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">include/mim/target.h</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">mim::Target</a></span>: the name and pointer size of the loaded backend, which is all that libmim (<span class="tt">Driver::target</span>, <span class="tt">core.trait</span>) needs.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/mach/</span>, <span class="tt">include/mim/plug/mach/</span>  </td><td class="markdownTableBodyNone">Everything target-independent: the axioms (<span class="tt">mach.Flags</span>, <span class="tt">mach.Spill</span>, <span class="tt">mach.in</span>, <span class="tt">mach.sched</span>, <span class="tt">mach.slot</span>, <span class="tt">mach.load</span>/<span class="tt">store</span>, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, <span class="tt">mach.flagged</span>, the float format checks <span class="tt">fpe</span>/<span class="tt">fok</span>); the phases <span class="tt">mach::Legalize</span>, <span class="tt">mach::Schedule</span>, <span class="tt">mach::ISel</span>, <span class="tt">mach::Close</span>, <span class="tt">mach::RegAlloc</span> (with <span class="tt">mach::Spilling</span> and <span class="tt">mach::Constrain</span> as single steps), <span class="tt">mach::Peephole</span>, and <span class="tt">mach::Live</span>; <span class="tt">mach::Liveness</span>; the bases <span class="tt">mach::Emitter</span> and <span class="tt">mach::AsmEmit</span>; the rule generator <span class="tt">mach::Gen</span>; and <span class="tt">mach::Target</span>, the register classes, the register file and ABI per class, and fixed-register constraints.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/x86/</span>, <span class="tt">src/mim/plug/arm/</span>  </td><td class="markdownTableBodyNone">Registers, instructions, and condition codes as axioms; the target description (<span class="tt">target.h</span>: memory instructions, register file, ABI, constraints); the phases <span class="tt">&lt;backend&gt;.isel</span> and <span class="tt">&lt;backend&gt;.emit</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/x86_isel/</span>, <span class="tt">src/mim/plug/arm_isel/</span>  </td><td class="markdownTableBodyNone">The instruction-selection rules and the <a class="el" href="#backend_facts" title="Machine Facts">machine facts</a> in <a class="el" href="namespaceMim.html">Mim</a>, and the phase <span class="tt">&lt;backend&gt;_isel.gen</span>, which writes them as C++ tables into <span class="tt">build/include/mim/plug/&lt;backend&gt;/isel_rules.h</span> and <span class="tt">insn_table.h</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">include/mim/plug/x86_isel/catalog.h</span>, <span class="tt">include/mim/plug/arm_isel/catalog.h</span>, <span class="tt">scripts/td2cpp.py</span>  </td><td class="markdownTableBodyNone">The <a class="el" href="#backend_catalog" title="The LLVM Catalog">LLVM catalogs</a> of x86 and AArch64 opcodes with their costs per µarch, and the script that generates them.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">src/pbqp/</span>  </td><td class="markdownTableBodyNone">The PBQP solver with the RN heuristic and a <span class="tt">rn_priority</span> hook.  </td></tr>
+</table>
+<p>A backend plugin is thin: it registers its <span class="tt">Target</span> via <span class="tt">Plugin::target</span> and supplies its instructions, its rules, and the textual form of its instructions; the rest is shared. Plugins never link each other, so what a backend derives from or instantiates is header-only, as with <span class="tt">ll::Emitter</span>: <span class="tt">mach::Emitter</span> reaches its control flow and <span class="tt">mach::hook_isel</span> the selector in <span class="tt">libmim_mach</span> via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_pipeline"></a>
+Pipeline</h1>
+<p>The backend phases run at the end of the default pipeline, after the usual optimizations and closure conversion:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Phase  </th><th class="markdownTableHeadNone">Kind  </th><th class="markdownTableHeadNone">Purpose  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ll.drop_hints</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Removes the loop hints <span class="tt">ll.vec</span>/<span class="tt">ll.novec</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">mem.add_mem</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Gives every continuation a <span class="tt">mem.M</span>, so every block can carry the schedule.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">core.legalize_dyn_idx</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Turns each <span class="tt">Idx n</span> with a dynamic <span class="tt">n</span> into <span class="tt">I64</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">mach.legalize</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Turns every <span class="tt">Nat</span> value and every pointer into <span class="tt">I64</span>, every <span class="tt">mem.lea</span> into a <span class="tt">core.wrap.add</span> of its byte offset, <span class="tt">mem.load</span>/<span class="tt">store</span> into <span class="tt">mach.load</span>/<span class="tt">store</span>, and every literal-sized <span class="tt">mem.mslot</span> into <span class="tt">mach.slot</span>, so isel only sees register types.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">&lt;backend&gt;.isel</span>  </td><td class="markdownTableBodyNone"><span class="tt">RWPhase</span>  </td><td class="markdownTableBodyNone">Covers <span class="tt">core</span>/<span class="tt">mach</span>/<span class="tt">math</span> operations with machine instructions by PBQP.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">mach.schedule</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Places every instruction and threads it onto its block's <span class="tt">mem.M</span> chain.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mach.close</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Closes every join over the values it uses, so liveness is local to a tree of nested blocks.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">mach.regalloc</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Per function, callees first: spills, splits live ranges, and assigns registers by PBQP.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mach.peephole</span>  </td><td class="markdownTableBodyNone">rewrite  </td><td class="markdownTableBodyNone">Rewrites short instruction sequences where the target allows it, e.g. drops a <span class="tt">cmp</span> whose flags an earlier instruction already left (x86 only so far).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">&lt;backend&gt;.emit</span>  </td><td class="markdownTableBodyNone">output  </td><td class="markdownTableBodyNone">Writes the assembly.  </td></tr>
+</table>
+<p>Only <span class="tt">core.legalize_dyn_idx</span>, <span class="tt">mach.legalize</span>, and isel change types; the later phases build a new version of each function (see <a class="el" href="#backend_funs" title="Closed Blocks and Functions">Closed Blocks and Functions</a>) and then rebuild the whole World with it, without changing types.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_insns"></a>
+Instructions as Axioms</h1>
+<p>A machine instruction is an axiom typed over plain integers and floats, e.g.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (add, sub): {s: Nat} → «2; Idx s» → Idx (gpr s); // in x86.mim</div>
+</div><!-- fragment --></div><div class="mim-code"></div><ul>
+<li>Registers and the schedule are no concern of an instruction's type.</li>
+<li>The operand sizes an instruction supports are a <span class="tt">refly.check</span> in its codomain (<span class="tt">gpr</span>, <span class="tt">gpr16</span>, <span class="tt">logic</span>, <span class="tt">mach.fpe</span>), so a literal size folds the check away and an unsupported one is a type error.</li>
+<li>Condition codes are families in hardware encoding order (<span class="tt">x86.cc.l</span>, <span class="tt">arm.csel.ne</span>), so a condition is a subtag, not an operand. <span class="tt">x86.cc.l: mach.Flags → Bool</span> is <span class="tt">jl</span> as the condition of a branch, where it stays unscheduled and is no instruction, and <span class="tt">setl</span> everywhere else.</li>
+<li>A literal operand stays a literal. On x86 it is an immediate if it fits and otherwise goes through <span class="tt">x86.mov</span>, a choice isel makes per use; on AArch64 it goes through <span class="tt">arm.mov</span>, a <span class="tt">movz</span> or <span class="tt">movn</span> and <span class="tt">movk</span>s, where no immediate takes it.</li>
+<li>Addresses are operands of type <span class="tt">mach.Addr i</span>, built by <span class="tt">mach.addr (disp, base)</span> and <span class="tt">mach.index a (index, scale)</span>, as in LLVM's <span class="tt">AddrMode</span>; which forms a backend encodes is up to its rules. Whether an address has an index is part of its type (<span class="tt">Base = Addr ff</span>, <span class="tt">Index = Addr tt</span>), so "at most one index register" is a typing fact. On x86 an address is a non-terminal that isel covers independently of its consumer; AArch64 matches the address within each load or store rule, since what it encodes depends on the access size. An address is no value: it is not scheduled and occupies no register of its own; <span class="tt">x86.lea</span> turns it into one.</li>
+<li>An instruction with several results is tuple-valued: <span class="tt">x86.div</span> yields quotient and remainder as a pair, so a division and a remainder of the same operands share one instruction.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_tables"></a>
+Instruction Tables</h1>
+<p>Three sources describe the instructions, and the build joins them into C++ tables that the backend compiles in:</p>
+<div class="dotgraph">
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_97e98ca9500eb60b9a952d746929e4fe.svg" width="1300" height="216"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<ul>
+<li><span class="tt">x86.mim</span> declares the instructions as typed axioms (see <a class="el" href="#backend_insns" title="Instructions as Axioms">Instructions as Axioms</a>).</li>
+<li><span class="tt">x86_isel.mim</span> says how to select them (rules) and what the backend must know about them (facts), including the LLVM opcode that each one prints as.</li>
+<li><span class="tt">catalog.h</span> says what LLVM knows about each opcode: operands, ties, implicit registers, asm template, encoding size, and costs.</li>
+<li><span class="tt">x86_isel.gen</span> reads both, checks them against each other, and writes <span class="tt">isel_rules.h</span> for <span class="tt">x86.isel</span> and <span class="tt">insn_table.h</span> for the register allocator and <span class="tt">x86.emit</span>.</li>
+</ul>
+<p><span class="tt">arm</span>/<span class="tt">arm_isel</span>/<span class="tt">AArch64.td</span> work the same way.</p>
+<h2 class="doxsection"><a class="anchor" id="backend_isel_plugin"></a>
+The Isel Plugin</h2>
+<p><span class="tt">x86_isel.mim</span> and <span class="tt">arm_isel.mim</span> are plugins of their own that only the build loads; the compiler never does, so they can import <span class="tt">x86</span> without loading its library, which is built from their output. They are declared <span class="tt">BOOTSTRAP</span>, so they are documented but neither installed nor linked into a static <span class="tt"><a class="el" href="namespacemim.html">mim</a></span>. Each is organized in the same sections:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Section  </th><th class="markdownTableHeadNone">Contents  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Dependencies  </td><td class="markdownTableBodyNone"><span class="tt">plugin core; plugin math; plugin mach; import x86;</span> — everything a rule's pattern or replacement mentions.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Guards  </td><td class="markdownTableBodyNone">Atoms that a rule's <span class="tt">when</span> may use besides <span class="tt">mach.lit</span>: <span class="tt">imm</span> (a literal that fits an immediate); a backend atom such as <span class="tt">arm.disp</span> is checked at isel time on the matched literals.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Operands  </td><td class="markdownTableBodyNone">Markers that turn a hole into a non-register want: <span class="tt">addr</span> (an address operand), <span class="tt">reg_imm</span>/<span class="tt">reg_sh</span>/<span class="tt">reg_mask</span> (a register, or an immediate if the literal fits), <span class="tt">log2</span> (a power of two as its shift count), <span class="tt">scaled</span> (an index with its scale), <span class="tt">zx</span> (a register that holds the value zero-extended).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Commutativity  </td><td class="markdownTableBodyNone"><span class="tt">commutes</span>: the operations whose patterns also match with their two operands swapped, so no rule needs a swapped twin.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Machine Facts  </td><td class="markdownTableBodyNone">The module <span class="tt">facts</span>, see <a class="el" href="#backend_facts" title="Machine Facts">below</a>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Rules  </td><td class="markdownTableBodyNone">The <span class="tt">rule</span> families and the <span class="tt">anx let</span> tuples that instantiate them, e.g. <span class="tt">alu x86.gpr (core.wrap.add, x86.add)</span>; every annex of the plugin that is or contains a Rule is collected.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Instances  </td><td class="markdownTableBodyNone"><span class="tt">sizes</span> and <span class="tt">formats</span>: the values of a family's implicit <span class="tt">{s: Nat}</span> or <span class="tt">{pe: «2; Nat»}</span> that <span class="tt">gen</span> tries; the <span class="tt">refly.check</span>s in the instructions' types and the rule's guard keep the valid ones.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Phases  </td><td class="markdownTableBodyNone"><span class="tt">gen</span>, which the build runs as <span class="tt">_compile</span> of a stub that loads the plugin, with <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86_isel:o=&lt;isel_rules.h&gt; -<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86_isel:facts=&lt;insn_table.h&gt;</span> (<span class="tt">mim_isel_rules</span> in <span class="tt">src/mim/plug/CMakeLists.txt</span>).  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="backend_facts"></a>
+Machine Facts</h2>
+<p>What the backend needs to know about an instruction beyond its type sits in the module <span class="tt">facts</span> of the isel plugin:</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod facts</div>
+<div class="line">    anx let tied        = ((x86.fsel, 1), (x86.rsub, 1), (x86.kfload, 3));</div>
+<div class="line">    anx let commutes    = ();</div>
+<div class="line">    anx let keeps_flags = (mach.spill, mach.reload, mach.slot);</div>
+<div class="line">    anx let operands    = ((x86.div, 0, x86.reg.rax), (x86.shl, 1, x86.reg.rcx), …);</div>
+<div class="line">    anx let results     = ((x86.div, 0, x86.reg.rax), (x86.div, 1, x86.reg.rdx), …);</div>
+<div class="line">    anx let clobbers    = ((x86.div, x86.reg.rdx), …);</div>
+<div class="line">    anx let opcodes     = ((x86.add, &quot;rr&quot;, (&quot;ADD32rr&quot;, &quot;ADD32rr&quot;, &quot;ADD32rr&quot;, &quot;ADD64rr&quot;)), …);</div>
+<div class="line">end</div>
+</div><!-- fragment --></div><div class="mim-code"></div><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Table  </th><th class="markdownTableHeadNone">Entries  </th><th class="markdownTableHeadNone">Meaning  </th><th class="markdownTableHeadNone">Read by  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tied</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, i)</span>  </td><td class="markdownTableBodyNone">Two-address: the result takes the register of operand <span class="tt">i</span>.  </td><td class="markdownTableBodyNone">isel (the copy a live tied operand costs), constraints, coloring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">commutes</span>  </td><td class="markdownTableBodyNone"><span class="tt">insn</span>  </td><td class="markdownTableBodyNone">A tied instruction computes the same with its operands swapped, so the other operand may be overwritten instead.  </td><td class="markdownTableBodyNone">constraints (<span class="tt">Target::untie</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">keeps_flags</span>  </td><td class="markdownTableBodyNone"><span class="tt">insn</span>  </td><td class="markdownTableBodyNone">It leaves the flags alone; every other instruction clobbers them, see <a class="el" href="#backend_flags" title="Flags">Flags</a>.  </td><td class="markdownTableBodyNone">spilling, emission  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">operands</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, i, r)</span>  </td><td class="markdownTableBodyNone">Operand <span class="tt">i</span> must be in register <span class="tt">r</span>.  </td><td class="markdownTableBodyNone">constraints, coloring  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">results</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, j, r)</span>  </td><td class="markdownTableBodyNone">Result <span class="tt">j</span> lands in register <span class="tt">r</span>.  </td><td class="markdownTableBodyNone">constraints, coloring  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">clobbers</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, r)</span>  </td><td class="markdownTableBodyNone">It writes <span class="tt">r</span> while its operands still occupy theirs.  </td><td class="markdownTableBodyNone">coloring  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">opcodes</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, form, ops)</span>  </td><td class="markdownTableBodyNone">The LLVM opcodes that <span class="tt">emit</span> prints for <span class="tt">insn</span> in the form <span class="tt">form</span>.  </td><td class="markdownTableBodyNone">isel (costs), emission  </td></tr>
+</table>
+<p>The tables after these are about the backend as a whole, with one entry per register class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, <span class="tt">Mask</span>, and <span class="tt">Flags</span> where they name registers: <span class="tt">num_regs</span>, <span class="tt">reserved</span>, <span class="tt">callee_saved</span>, <span class="tt">saved_bits</span>, <span class="tt">arg_regs</span>, <span class="tt">ret_regs</span>, <span class="tt">c_ret_regs</span>, and <span class="tt">scratch</span> give the register file and the C ABI; <span class="tt">vec_bits</span> the widest vector per µarch; <span class="tt">scales</span>, <span class="tt">sat</span>, <span class="tt">traps_div</span>, and <span class="tt">has_extrema</span> what one instruction does; <span class="tt">has_preds</span> and <span class="tt">has_ivecs</span> what a <span class="tt">Vec</span> register holds; <span class="tt">big_by_reference</span> and <span class="tt">sret_first_arg</span> how the C ABI passes a large aggregate; <span class="tt">untie</span> the twins of a two-address instruction that <span class="tt">mach.constrain</span> and spilling may take (<span class="tt">mach.untie</span>); <span class="tt">shares_flags</span> the flag setters that <span class="tt">mach.peephole</span> may drop (<span class="tt">mach.share</span>); and <span class="tt">imm_ops</span> the operands that take a marker such as <span class="tt">reg_imm</span> wherever a rule leaves them bare, beyond those that <span class="tt">gen</span> derives from the forms <span class="tt">rr</span> and <span class="tt">ri</span> (<span class="tt">mr</span> and <span class="tt">mi</span>) of one opcode, whose immediate kind picks the marker by <span class="tt">imm_kinds</span>. <span class="tt">x86_isel.mim</span> documents each.</p>
+<ul>
+<li>An entry names an axiom, so a typo is an error; a member of a family (<span class="tt">x86.cc.o</span>) stands for the whole family. <span class="tt">gen</span> checks every entry against its axiom's type, e.g. that an operand index is below its arity.</li>
+<li><span class="tt">ops</span> in <span class="tt">opcodes</span> has one entry per register width of 8, 16, 32, and 64 bits: <span class="tt">""</span> where the instruction has no such width, and <span class="tt">+</span> joins a sequence (<span class="tt">x86.rsub</span> ↦ <span class="tt">NEG64r+ADD64rr</span>, <span class="tt">x86.idiv</span> ↦ <span class="tt">CQO+IDIV64r</span>). Widening is a fact, too: x86 has no 8-bit <span class="tt">imul</span>, and an 8-bit <span class="tt">add</span> is <span class="tt">ADD32rr</span>, since the upper bits of a narrow value are undefined anyway.</li>
+<li>A form names the kinds of the operands, register <span class="tt">r</span>, memory <span class="tt">m</span>, immediate <span class="tt">i</span>, destination first: x86 has <span class="tt">rr</span>, <span class="tt">ri</span>, <span class="tt">rm</span>, <span class="tt">mr</span>, <span class="tt">mi</span>; a conversion indexes <span class="tt">ops</span> by its source width and appends its destination width (<span class="tt">rr32</span>); <span class="tt">ri64</span> is a <span class="tt">mov</span> of an immediate beyond 32 bits. AArch64 adds <span class="tt">u</span> (<span class="tt">ldur</span>/<span class="tt">stur</span>) and <span class="tt">x</span> (register index) to a memory form, <span class="tt">bf&lt;w&gt;</span> for a bitfield move, and <span class="tt">rn</span>/<span class="tt">rl</span>/<span class="tt">rk</span> for <span class="tt">movn</span>, a logical immediate, and <span class="tt">movz</span>+<span class="tt">movk</span>.</li>
+<li><span class="tt">gen</span> derives <span class="tt">tied</span>, <span class="tt">commutes</span>, and <span class="tt">keeps_flags</span> for an instruction with <span class="tt">opcodes</span> from its catalog rows: the tie of a single opcode in a form <span class="tt">rr</span>/<span class="tt">ri</span>/<span class="tt">rm</span> (counting past <span class="tt">mach.Flags</span> operands, which LLVM keeps implicit, and not for a memory instruction, whose operands LLVM orders otherwise), <span class="tt">commutes</span> if the instruction is binary and tied and its <span class="tt">rr</span> opcodes commute, and <span class="tt">keeps_flags</span> if no opcode in any of its rows defines <span class="tt">EFLAGS</span>/<span class="tt">NZCV</span>. So the tables list only what no opcode tells: sequences (<span class="tt">x86.fsel</span>, <span class="tt">x86.rsub</span>), instructions without opcodes (<span class="tt">mach.spill</span>, <span class="tt">arm.trunc</span>), the tie of a memory instruction (<span class="tt">x86.kfload</span>), and the fixed registers. Which register holds which operand or result is no fact of an LLVM opcode (<span class="tt">DIV64r</span> defines <span class="tt">RAX</span> and <span class="tt">RDX</span> but not which is the quotient, and the <span class="tt">rdx</span> clobber comes from the <span class="tt">cqo</span> in front of it), so <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span> stay explicit.</li>
+<li><span class="tt">gen</span> checks every opcode against the catalog, and a single one also against the facts: the flags it defines, the input it ties, whether it commutes, its implicit registers (<span class="tt">CL</span> for <span class="tt">x86.shl</span>'s operand 1), whether a form's immediate and memory operands exist, the memory width, and that no register is narrower than the width. A sequence is only checked for existence.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="backend_catalog"></a>
+The LLVM Catalog</h2>
+<p><span class="tt">include/mim/plug/x86_isel/catalog.h</span> and <span class="tt">include/mim/plug/arm_isel/catalog.h</span> list the x86 and AArch64 opcodes as LLVM describes them. They are checked in and generated by <span class="tt">scripts/td2cpp.py</span>, so the build needs neither the LLVM sources nor the LLVM tools. Each holds these arrays in the namespace <span class="tt"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a>::&lt;isel&gt;::catalog</span>.</p>
+<p><span class="tt">opcodes</span> is a <span class="tt">mach::Opcode</span> per opcode (<span class="tt">include/mim/plug/mach/catalog.h</span>) that is no pseudo and whose <span class="tt">Has*</span> predicates are all admitted, sorted by name:</p>
+<div class="fragment"><div class="line">{<span class="stringliteral">&quot;ADD64rr&quot;</span>sv, <span class="stringliteral">&quot;addq $src2, $src1&quot;</span>sv, <span class="stringliteral">&quot;GR64:$dst&quot;</span>sv, <span class="stringliteral">&quot;GR64:$src1 GR64:$src2&quot;</span>sv, 0, mach::OpcodeFlags::Commutes, <span class="stringliteral">&quot;EFLAGS&quot;</span>sv, <span class="stringliteral">&quot;&quot;</span>sv, <span class="stringliteral">&quot;NoNDD&quot;</span>sv, <span class="stringliteral">&quot;&quot;</span>sv, 3},</div>
+<div class="line">{<span class="stringliteral">&quot;SHL64rCL&quot;</span>sv, <span class="stringliteral">&quot;shlq %cl, $src1&quot;</span>sv, <span class="stringliteral">&quot;GR64:$dst&quot;</span>sv, <span class="stringliteral">&quot;GR64:$src1&quot;</span>sv, 0, mach::OpcodeFlags::None, <span class="stringliteral">&quot;EFLAGS&quot;</span>sv, <span class="stringliteral">&quot;CL&quot;</span>sv, <span class="stringliteral">&quot;NoNDD&quot;</span>sv, <span class="stringliteral">&quot;&quot;</span>sv, 3},</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Column  </th><th class="markdownTableHeadNone">TableGen source  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone">the record  </td><td class="markdownTableBodyNone">LLVM's opcode name, the key that <span class="tt">opcodes</span> in the facts uses.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">asm_string</span>  </td><td class="markdownTableBodyNone"><span class="tt">AsmString</span>  </td><td class="markdownTableBodyNone">The GAS template (AT&amp;T on x86) with <span class="tt">$name</span> placeholders; <span class="tt">emit</span> fills it via <span class="tt">mach::fill</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">outs</span>, <span class="tt">ins</span>  </td><td class="markdownTableBodyNone"><span class="tt">OutOperandList</span>, <span class="tt">InOperandList</span>  </td><td class="markdownTableBodyNone">Space-separated <span class="tt">kind:$name</span>: the register class (<span class="tt">GR64</span>, <span class="tt">FR32</span>, <span class="tt">GPR64sp</span>) or operand kind (<span class="tt">i64mem</span>, <span class="tt">i32imm</span>, <span class="tt">uimm12s8</span>) and the placeholder.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">tied</span>  </td><td class="markdownTableBodyNone"><span class="tt">Constraints</span>  </td><td class="markdownTableBodyNone">The input the first output is tied to (<span class="tt">$src1 = $dst</span>), or -1.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">flags</span>  </td><td class="markdownTableBodyNone"><span class="tt">isCommutable</span>, <span class="tt">mayLoad</span>, <span class="tt">mayStore</span>, <span class="tt">hasSideEffects</span>, <span class="tt">isCodeGenOnly</span>  </td><td class="markdownTableBodyNone"><span class="tt">mach::OpcodeFlags</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">defs</span>, <span class="tt">uses</span>  </td><td class="markdownTableBodyNone"><span class="tt">Defs</span>, <span class="tt">Uses</span>  </td><td class="markdownTableBodyNone">Implicitly written and read registers: <span class="tt">EFLAGS</span>/<span class="tt">NZCV</span>, <span class="tt">CL</span>, <span class="tt">RAX RDX</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">predicates</span>  </td><td class="markdownTableBodyNone"><span class="tt">Predicates</span>  </td><td class="markdownTableBodyNone">What else the opcode needs, minus <span class="tt">TruePredicate</span> (<span class="tt">NoNDD</span>, <span class="tt">HasCMOV</span>).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">assembles_to</span>  </td><td class="markdownTableBodyNone"><span class="tt">llvm-mc --show-inst</span>  </td><td class="markdownTableBodyNone">The opcode that the assembler picks for this text if another, as for a <span class="tt">CodeGenOnly</span> twin; empty otherwise.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">size</span>  </td><td class="markdownTableBodyNone"><span class="tt">llvm-mc --show-encoding</span>  </td><td class="markdownTableBodyNone">The encoding size in bytes of an instance; 0 if the assembler rejected it.  </td></tr>
+</table>
+<p><span class="tt">costs</span> holds a row of <span class="tt">mach::Cost</span> per opcode, in the order of <span class="tt">opcodes</span>, with one <span class="tt">{latency, µops, reciprocal throughput × 100}</span> per µarch of <span class="tt">archs</span>:</p>
+<div class="fragment"><div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> std::array&lt;std::string_view, 6&gt; archs = {<span class="stringliteral">&quot;x86-64-v3&quot;</span>sv, <span class="stringliteral">&quot;skylake&quot;</span>sv, <span class="stringliteral">&quot;alderlake&quot;</span>sv, <span class="stringliteral">&quot;sapphirerapids&quot;</span>sv, <span class="stringliteral">&quot;znver4&quot;</span>sv, <span class="stringliteral">&quot;znver5&quot;</span>sv};</div>
+<div class="line">    {1, 1, 25}, {1, 1, 25}, {1, 1, 20}, {1, 1, 20}, {1, 1, 25}, {1, 1, 25}, <span class="comment">// ADD64rr</span></div>
+</div><!-- fragment --><p><span class="tt">td2cpp.py</span> gets them from <span class="tt">llvm-mca --instruction-tables</span> on one concrete instance of each template (<span class="tt">addq rdx, rbx</span>); <span class="tt">{}</span> means <span class="tt">llvm-mca</span> has no model of the opcode on that µarch.</p>
+<p><span class="tt">aliases</span> (AArch64 only) holds the <span class="tt">mach::Alias</span>es with which LLVM's printer spells an opcode where some operands are fixed (<span class="tt">InstAlias</span> with a positive <span class="tt">EmitPriority</span>):</p>
+<div class="fragment"><div class="line">{<span class="stringliteral">&quot;MADDXrrr&quot;</span>sv, <span class="stringliteral">&quot;mul $dst, $src1, $src2&quot;</span>sv, <span class="stringliteral">&quot;GPR64:$dst GPR64:$src1 GPR64:$src2 =31&quot;</span>sv, 1},</div>
+</div><!-- fragment --><p>Per operand of the opcode, <span class="tt">ops</span> is <span class="tt">kind:$name</span> for one the alias prints, <span class="tt">=r</span> for a register with the encoding <span class="tt">r</span> (<span class="tt">31</span> is <span class="tt">xzr</span>), or <span class="tt">#n</span> for an immediate; <span class="tt">mach::print</span> takes the alias of the highest priority whose fixed operands match and whose operands of one name are equal, so <span class="tt">arm.emit</span> prints <span class="tt">mul</span> for a <span class="tt">madd</span> with <span class="tt">xzr</span> and <span class="tt">mov v0.16b, v1.16b</span> for an <span class="tt">orr</span> of <span class="tt">v1</span> with itself, as LLVM does.</p>
+<p><span class="tt">reg_names</span> holds the distinct <span class="tt">mach::RegNames</span>, the name that LLVM's printer gives each register of a class by its encoding, and <span class="tt">kinds</span> classifies each operand kind of <span class="tt">opcodes</span> and <span class="tt">aliases</span> as a <span class="tt">mach::Kind</span>: the index of its names if it names a register, whether it is an immediate or a memory operand, and the bits of its register and of the memory it accesses:</p>
+<div class="fragment"><div class="line">{<span class="stringliteral">&quot;%rax&quot;</span>sv, <span class="stringliteral">&quot;%rcx&quot;</span>sv, <span class="stringliteral">&quot;%rdx&quot;</span>sv, <span class="stringliteral">&quot;%rbx&quot;</span>sv, <span class="stringliteral">&quot;%rsp&quot;</span>sv, <span class="stringliteral">&quot;%rbp&quot;</span>sv, <span class="stringliteral">&quot;%rsi&quot;</span>sv, <span class="stringliteral">&quot;%rdi&quot;</span>sv, <span class="stringliteral">&quot;%r8&quot;</span>sv, ...},</div>
+<div class="line">{<span class="stringliteral">&quot;GR64&quot;</span>sv, 7, <span class="keyword">false</span>, <span class="keyword">false</span>, 64, 0},</div>
+<div class="line">{<span class="stringliteral">&quot;i32mem&quot;</span>sv, 255, <span class="keyword">false</span>, <span class="keyword">true</span>, 0, 32},</div>
+</div><!-- fragment --><p>The register bits are those of the class's first value type, and x86's memory operands take theirs from <span class="tt">X86MemOperand</span>; the rest is the target's: x86's immediates are <span class="tt">OPERAND_IMMEDIATE</span>, while AArch64's lane indices and shift counts count as immediates too, and the offset of <span class="tt">[xN, #off]</span> stands for its memory operand (<span class="tt">aarch64_kind</span>), so <span class="tt">mach</span> knows no operand kind by name.</p>
+<p>A register operand kind is a register class, a <span class="tt">RegisterOperand</span> that prints its class plainly or, like AArch64's <span class="tt">V128</span>, by the alternative name <span class="tt">vreg</span>, or a shifted register such as <span class="tt">arith_shifted_reg64</span>; <span class="tt">mach::reg_name</span> looks a name up, so <span class="tt">GPR64</span> prints encoding 31 as <span class="tt">xzr</span> and <span class="tt">GPR64sp</span> as <span class="tt">sp</span>. Where two registers of a class share an encoding, the target's <span class="tt">shadowed</span> drops one: x86's <span class="tt">ah</span> … <span class="tt">bh</span>, which a REX prefix turns into <span class="tt">spl</span> … <span class="tt">dil</span>, and <span class="tt">rip</span>.</p>
+<p>To regenerate the catalogs, check out the LLVM release that matches the installed <span class="tt">llvm-tblgen</span>, <span class="tt">llvm-mc</span>, and <span class="tt">llvm-mca</span>, and run the script from the repository root:</p>
+<div class="fragment"><div class="line">git clone --depth 1 --branch llvmorg-&lt;version&gt; https://github.com/llvm/llvm-project.git &lt;llvm-src&gt;</div>
+<div class="line">scripts/td2cpp.py --llvm-src &lt;llvm-src&gt; -o include/mim/plug/x86_isel/catalog.h</div>
+<div class="line">scripts/td2cpp.py --llvm-src &lt;llvm-src&gt; --target AArch64 -o include/mim/plug/arm_isel/catalog.h</div>
+</div><!-- fragment --><ul>
+<li>It takes about half a minute and reports how many opcodes it wrote, how many have no asm instance, and how many lack costs per µarch.</li>
+<li>It warns if the version of the LLVM sources differs from that of the tools; the first line of <span class="tt">catalog.h</span> records both.</li>
+<li><span class="tt">--llvm-bin &lt;dir&gt;</span> takes the tools from <span class="tt">&lt;dir&gt;</span> instead of <span class="tt">PATH</span>.</li>
+<li><span class="tt">--arch &lt;cpu&gt;</span> (repeatable) replaces the default µarchs, those of <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:arch=</span>; each is an <span class="tt">-mcpu</span> of <span class="tt">llvm-mca</span>.</li>
+<li><span class="tt">--feature &lt;Has…&gt;</span> (repeatable) replaces the admitted feature predicates, which default to the x86-64-v3 level and to Armv8.2-A without SVE; EVEX opcodes (AVX-512, APX) are always left out.</li>
+<li>The output is clang-format clean as written; rerun the script rather than editing the header, and commit the script and the header together.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="backend_generated"></a>
+Generated Tables</h2>
+<p><span class="tt">&lt;backend&gt;_isel.gen</span> writes two headers into <span class="tt">build/include/mim/plug/&lt;backend&gt;/</span>, which are never checked in:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Header  </th><th class="markdownTableHeadNone">Array  </th><th class="markdownTableHeadNone">Contents  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">insn_table.h</span>  </td><td class="markdownTableBodyNone"><span class="tt">facts</span>  </td><td class="markdownTableBodyNone">A <span class="tt">mach::Facts</span> per instruction with any: <span class="tt">tied</span>, <span class="tt">commutes</span>, <span class="tt">keeps_flags</span>, keyed by the base of its axiom.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">fixed</span>  </td><td class="markdownTableBodyNone">A <span class="tt">mach::Fixed</span> per entry of <span class="tt">operands</span>, <span class="tt">results</span>, and <span class="tt">clobbers</span>, with the register's hardware encoding.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">catalog</span>, <span class="tt">costs</span>, <span class="tt">archs</span>, <span class="tt">aliases</span>  </td><td class="markdownTableBodyNone">The rows of the catalog that <span class="tt">opcodes</span> names, so the backend's library never compiles the whole catalog.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">opcodes</span>  </td><td class="markdownTableBodyNone">A <span class="tt">mach::Opcodes</span> per entry of <span class="tt">opcodes</span>: base, form, and the four widths.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">isel_rules.h</span>  </td><td class="markdownTableBodyNone"><span class="tt">matchers</span>, <span class="tt">rewrites</span>, <span class="tt">roots</span>, <span class="tt">conversions</span>, …  </td><td class="markdownTableBodyNone">The rules as matcher and builder functions and rows, see <a class="el" href="#backend_isel" title="Instruction Selection">Instruction Selection</a>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">costs</span>, <span class="tt">conversion_costs</span>  </td><td class="markdownTableBodyNone">A cost per rule and µarch, from <span class="tt">opcodes</span> and the catalog's <span class="tt">costs</span>.  </td></tr>
+</table>
+<p><span class="tt">mach::Target</span> reads <span class="tt">facts</span> and <span class="tt">fixed</span> for both backends (<span class="tt">Target::tables</span>, <span class="tt">Target::constraint</span>, and <span class="tt">untie</span>), and the tables about the backend as a whole, <span class="tt">reg_file</span>, <span class="tt">caps</span>, <span class="tt">vec_bits</span>, <span class="tt">untie</span>, and <span class="tt">shares</span>, for its register file, ABI, and capabilities; <span class="tt">x86.emit</span> looks up the opcode of an instruction by its form and width (<span class="tt">mach::Emitter::opcodes</span>) and prints the catalog row's template. So the opcode in <span class="tt">opcodes</span> is both what isel pays for and what <span class="tt">emit</span> prints.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_isel"></a>
+Instruction Selection</h1>
+<p>Instruction selection follows Buchwald &amp; Zwinkau, <em>Instruction Selection by Graph Transformation</em> (CASES 2010): the program graph is covered by matches of rewrite rules, and the choice of cover is a PBQP. MimIR generalizes the holes of a pattern from "a value in a register" to typed terms, which factors the grammar (Ebner et al., LCTES 2008).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Rules</h2>
+<p>A rule rewrites a <span class="tt">core</span>/<span class="tt">mach</span>/<span class="tt">math</span> pattern into machine instructions:</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule load  {s: Nat} (m: mem.M 0, p: I64): mach.load (Idx s) (m, p) =&gt; x86.load s (m, addr p);</div>
+<div class="line">rule icmp  (p: …, c: mach.Flags → Bool) (s: Nat, a b: Idx s): p (a, b) =&gt; c (x86.cmp (a, b));</div>
+<div class="line">rule rm    … (k: Nat, a: Idx s, m: mem.M 0, p: I64):</div>
+<div class="line">    let (mm, v) = mach.load (Idx s) (m, p); (mm, op k (a, v)) when x86.is_gpr s =&gt; x86.rm insn (m, a, addr p);</div>
+<div class="line">rule lea   (i: Bool) (a: mach.Addr i): a =&gt; x86.lea a;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><ul>
+<li>The meta variables are the holes. Each hole has a <em>want</em>, derived from its type and markers: a register (<span class="tt">Reg</span>, <span class="tt">FReg</span>), an address (<span class="tt">Base</span>, <span class="tt">Index</span>, <span class="tt">Addr</span>), a scaled index, an immediate (<span class="tt">reg_imm</span>, <span class="tt">reg_sh</span>, and <span class="tt">reg_mask</span> let a literal that fits become <span class="tt">Imm</span>, <span class="tt">Sh</span>, or <span class="tt">Mask</span>, and the table <span class="tt">facts.imm_ops</span> puts an operand that a rule leaves bare under them, as <span class="tt">b</span> of <span class="tt">x86.cmp</span> above; <span class="tt">log2</span> takes a power of two as its logarithm), or a literal (<span class="tt">mach.lit</span>). The type of the replacement is the rule's <em>non-terminal</em>.</li>
+<li>A pattern may cover several nodes: <span class="tt">rm</span> folds a load into an arithmetic instruction (<span class="tt">addq (rdi), rax</span>), and <span class="tt">mr</span> folds a load-operate-store into one instruction. Inner nodes must be <em>sole</em>, i.e., have no user outside the match, and a covered memory operation must have nothing in between.</li>
+<li>A rule whose pattern is a single hole is a <em>conversion</em> between non-terminals: <span class="tt">lea</span> makes a register of an address, <span class="tt">base</span> an address of a register, <span class="tt">mov</span> a register of a literal. Isel chains them at compile time and prices each hole by the cheapest chain.</li>
+<li>Families are instantiated at every operand size (<span class="tt">x86_isel.sizes</span>) or float format (<span class="tt">x86_isel.formats</span>) that the <span class="tt">refly.check</span>s of the instructions admit; a <span class="tt">when</span> guard decides what the types cannot, such as whether a conversion narrows or widens. A guard atom of the backend's plugin, such as <span class="tt">arm.disp</span>, makes its meta variables literals and stays in the table: isel builds it on the literals it matched and keeps the match only if the backend's normalizer yields <span class="tt">tt</span>.</li>
+<li>A rule costs the summed cost of the instructions of its replacement: each one's latency plus one, so of two equally fast covers the shorter one wins. The latency is that of the opcodes that <span class="tt">opcodes</span> names, from the <a class="el" href="#backend_catalog" title="The LLVM Catalog">catalog</a>, so a rule has a cost per µarch, which <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:arch=</span> picks. <span class="tt">mach::Gen::cost_by_form</span> takes the form that the emitter would print and the cheaper of <span class="tt">rr</span> and <span class="tt">ri</span> for an operand that may become an immediate; a backend's <span class="tt">Gen::cost</span> only prices what depends on more than the operands and the result.</li>
+</ul>
+<p>At build time, <span class="tt">&lt;backend&gt;_isel.gen</span> (<span class="tt">mach::Gen</span>) reads these rules and emits one C++ matcher per distinct pattern, one builder per distinct replacement, and one table row per rule with its root axiom, non-terminal, and wants, and a row of its costs per µarch. It also checks the rule set for solvability and fails the build naming the offending rule:</p>
+<ul>
+<li><em>Atomic completeness</em>: every operation has a rule without inner nodes whose holes every non-terminal converts into, which is always a valid fallback cover.</li>
+<li><em>Total conversions</em>: every non-terminal converts to a register, and every hole type is reachable.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+The PBQP</h2>
+<p><span class="tt">mach::ISel</span> builds one PBQP for the whole World:</p>
+<ul>
+<li>Every operation with a matching rule is a node; Vars and literals are not.</li>
+<li>A node's alternatives are one <em>root</em> alternative per rule rooted at it and one <em>inner</em> alternative per class of matches that cover it as an inner node. A rule's cost sits on its root alternative.</li>
+<li>An edge from a user to an operand prices the conversion from the operand's chosen non-terminal to the user's want, ∞ if there is none; an inner alternative must agree with the match that covers it.</li>
+<li>Conversions live on edges, so each user converts for itself: one shared address can fold into a load and be materialized by <span class="tt">lea</span> for a call.</li>
+<li>A two-address instruction (x86) charges a copy for each overwritten operand that something else uses, so the solver prefers a <span class="tt">lea</span> where an <span class="tt">add</span> would need a copy.</li>
+</ul>
+<p>After solving, the rewrite builds each root alternative's replacement with its holes substituted by the rewritten and converted operands; any <span class="tt">core</span>/<span class="tt">mem</span>/<span class="tt">math</span> operation or <span class="tt">mach.load</span>/<span class="tt">store</span> left over is an error naming the axiom.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_sched"></a>
+Scheduling</h1>
+<p>There is no list of instructions per block. Instead, the schedule is the <span class="tt">mem.M</span> chain: after <span class="tt">mach.schedule</span>, every instruction of a block sits on that block's chain, memory instructions directly and pure ones via</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm sched: {D C: *} → (D → C) → mem.M 0 → D → [mem.M 0, C]; // in mach.mim</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>e.g. <span class="tt">let (m, x) = mach.sched x86.add m (a, b)</span>.</p>
+<ul>
+<li>Each instruction is placed once, as late as possible but out of loops, and the chain follows a topological order.</li>
+<li>The chain token makes each placement a distinct Def, so copies, spills, reloads, and rematerializations at different program points never merge under hash-consing.</li>
+<li>A closed instruction (only literal operands) is rematerialized right before each use instead of being placed once.</li>
+<li>A flag setter (<span class="tt">x86.cmp</span>, <span class="tt">x86.test</span>, <span class="tt">arm.cmp</span>, <span class="tt">arm.fcmp</span>) is placed once per block that reads its flags, right before the first reader; see <a class="el" href="#backend_flags" title="Flags">Flags</a>.</li>
+<li>A condition used as a value (<span class="tt">setcc</span>, <span class="tt">cset</span>) is rematerialized right before each use like a closed instruction.</li>
+<li>Every block and function takes an <span class="tt">M</span>, and every jump and call passes the current one; a continuation without one is an error.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_funs"></a>
+Closed Blocks and Functions</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Closed Blocks</h2>
+<p><span class="tt">mach.close</span> turns the scheduled program into a form in the spirit of Appel's <em>Compiling with Continuations</em>, where no analysis needs to propagate values across jumps:</p>
+<ul>
+<li>A <em>join</em>, a block that several jumps reach or a loop header, takes every value it uses but does not define as a parameter, and every jump to it passes them.</li>
+<li>Every other block (a branch target, a return continuation, a split-off segment) has a single predecessor and stays nested in it, so its live-in values come from the end of that one block.</li>
+<li>A return continuation with live-ins forwards its parameters and live-ins to a closed block, so a value's life, and with it the restriction to registers that survive the call, ends at the call.</li>
+<li>A join's tuple parameters are split into values, and its parameters are sorted by register class, the <span class="tt">mem.M</span> first.</li>
+</ul>
+<p><span class="tt">mach.close</span> is the one place that computes liveness to a fixed point; afterwards, liveness is one backward sweep over each tree of nested blocks.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Functions</h2>
+<p>The backend phases work per <em>function</em>: a closed <span class="tt">Cn</span> with a body, with or without a return continuation.</p>
+<ul>
+<li>A block that can still return refers to its function's return continuation, so it stays nested in its function; only a block that never returns, e.g. one that ends in <span class="tt">exit</span>, may be closed and thus a function of its own, like a <span class="tt">[[noreturn]]</span> function in C.</li>
+<li><span class="tt">mach::FunPhase</span> visits the functions bottom-up, each before the functions that call or jump to it, in reverse <a class="el" href="classmim_1_1Nest.html#a28861e992a39c7c6c4f168b78cb92c95" title="mim::Nest::pre_order"><span class="tt">Nest::pre_order</span></a>; <span class="tt">mach::AsmEmit</span> emits them in the same order. Each visit builds a new version of the function in the old World, and the rewrite into the new World puts it in place of the function everywhere.</li>
+<li>A jump to another function or to a bodyless <span class="tt">Cn</span> passes its arguments like a call, drops the frame, and jumps to the symbol.</li>
+<li>A function that is neither external nor recursive and is only ever called or jumped to is <em>known</em>: it has no ABI but a convention of its own (<span class="tt">mach::Conv</span>). Its parameters arrive where it computes on them, in caller-saved registers, and a call of it clobbers only the registers it actually writes (interprocedural register allocation). Its callers, handled after it, pass its arguments in those registers and keep values across a call of it in any register outside its clobber set. The emitter reads the parameter registers back from the callee's <span class="tt">mach.in</span>s, so nothing but the IR crosses from register allocation to emission.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_ra"></a>
+Register Allocation</h1>
+<p>Allocation is SSA-based: spill until the register pressure fits, then assign registers to the still chordal interference graph, then destroy SSA while emitting.</p>
+<p><span class="tt">mach.regalloc</span> runs three steps for one function after the other, bottom-up: spilling, constraints, and coloring. So when it reaches a caller, every known callee is already colored, and both the spiller and the colorer of the caller see the callee's actual clobber set. The conventions of the known functions are a table within this one phase. The steps replace and add blocks within the function, and each <span class="tt">mach::Liveness</span> orders them by the function's late Nest as it is now, <span class="tt">Nest(fun, Nest::Place::Late)</span>. <span class="tt">mach.spilling</span> and <span class="tt">mach.constrain</span> run a single step on their own, with the ABI at every call, which is useful to inspect a step in a test.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Liveness</h2>
+<p><span class="tt">mach::Liveness</span> is a side table over one function: its blocks with their chains and the blocks their terminators jump to, live-in and live-out sets, and the maximal pressure (MaxLive) per register class. The blocks come in pre-order of the function's late Nest as it is now, so a block comes after the block it is nested in and one backward pass is exact; there are no predecessor lists. Its loop depths and loop headers are what the spiller works with. A value's class comes from its type: <span class="tt">math.F pe</span> is floating-point, <span class="tt">mach.Spill T</span> a stack slot, <span class="tt">mach.Flags</span> the flags, everything else general-purpose. A block parameter is defined at the block's entry and a jump uses its arguments, so parameters are the φs.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Spilling</h2>
+<p>The first step of <span class="tt">mach.regalloc</span> (or <span class="tt">mach.spilling</span> alone, which assumes the ABI at every call) implements Braun &amp; Hack, <em>Register Spilling and Live-Range Splitting for SSA-Form Programs</em> (CC 2009), once per register class, starting with the flags:</p>
+<ul>
+<li>Next-use distances, summarized per block along the Nest with a large penalty across a loop exit, decide which values to evict.</li>
+<li>A nested block starts with what its one predecessor holds in registers. At a join, the parameters that all jumps seen so far pass in registers come first, then those that some do; at a loop header, the values used in the loop.</li>
+<li>Per instruction, missing operands are reloaded and values are evicted until the operands, the results, and the fixed-register copies of the instruction fit into <span class="tt">k</span>.</li>
+<li>A call keeps only as many values in registers across it as its callee leaves alone: the callee-saved registers for an ABI call, everything outside the clobber set for a call of a function with a convention of its own.</li>
+<li>A spilled block parameter becomes a <em>memory φ</em> of type <span class="tt">mach.Spill T</span>.</li>
+<li><span class="tt">mach.spill</span> and <span class="tt">mach.reload</span> are pure instructions on the chain; a closed instruction is recomputed instead of reloaded.</li>
+<li>The flags are a class with one register, which the spiller handles first and recomputes instead of reloading; see <a class="el" href="#backend_flags" title="Flags">Flags</a>.</li>
+<li>A reload is a new version of the value within its block, and a jump passes the current one, so no SSA reconstruction is needed; only a block that gets a memory φ is rebuilt.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Constraints</h2>
+<p>The second step (or <span class="tt">mach.constrain</span> alone) isolates fixed registers and two-address forms by live-range splits; AArch64 has none:</p>
+<ul>
+<li>Right before an instruction with a fixed operand (<span class="tt">div</span>'s dividend in <span class="tt">rax</span>, a shift count in <span class="tt">cl</span>) or a tied operand that stays live, the block jumps to a fresh continuation that takes these operands.</li>
+<li>Right after an instruction with fixed results (<span class="tt">div</span>'s quotient in <span class="tt">rax</span> and remainder in <span class="tt">rdx</span>), the live ones go to a fresh continuation.</li>
+</ul>
+<p>So a precolored live range ends at once and the interference graph stays chordal. There is no copy instruction: a live-range split is a jump, and a jump is a parallel copy.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Coloring</h2>
+<p>The last step builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
+<ul>
+<li>Each value is a node with one option per register; reserved registers (<span class="tt">rsp</span>, <span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span>) cost ∞, callee-saved ones a little.</li>
+<li>Interfering values get ∞ on the diagonal, a two-address result and its tied operand ∞ off it.</li>
+<li>Fixed operands and results are precolored, clobbers and values live across a call cost ∞ on the affected registers.</li>
+<li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register (a known function has none), a call argument and its callee's parameter register, a returned value and the result register.</li>
+<li>The RN heuristic eliminates nodes in definition order of a dominator-first block order, a perfect elimination order of the chordal graph, so it never fails for unconstrained values.</li>
+</ul>
+<p>The result lives in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <span class="tt">mach.in r v</span>. All uses of one value share one hash-consed <span class="tt">mach.in</span>, since each value is a distinct Def. <span class="tt">mach.in</span> is no instruction and sits on no chain; literals, memory tokens, flags, and spill slots are not wrapped.</p>
+<p>A checker then recomputes <span class="tt">Liveness</span> and verifies the result: every use is wrapped with one agreeing register, simultaneously live values differ, ties and fixed registers hold, nothing live across a call is in a register the callee clobbers, and no instruction is off the chain. Then a known function gets its convention: its parameter registers and its clobber set, including what the functions it calls clobber. Any violation is an error naming the values.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_flags"></a>
+Flags</h1>
+<p>The condition flags (<span class="tt">EFLAGS</span> on x86, <span class="tt">NZCV</span> on AArch64) are a value like any other: no phase has an implicit flags register in mind, and every reader of the flags names its setter as an operand.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+In the IR</h2>
+<ul>
+<li><p class="startli"><span class="tt">mach.Flags</span> is a type. A flag setter yields it, a flag reader takes it:</p>
+<div class="mim-code"></div><div class="mim-code"> <div class="fragment"><div class="line">axm (cmp, test): {s: Nat} → «2; Idx s» → mach.Flags;                            // in x86.mim</div>
+<div class="line">axm cc.(o, …, g): mach.Flags → Bool;                                              // setcc, or jcc as a branch condition</div>
+<div class="line">axm cmovcc.(o, …, g): {s: Nat} → [mach.Flags, Idx s, Idx s] → Idx (gpr16 s);</div>
+</div><!-- fragment --></div><div class="mim-code"> </div><p class="startli">AArch64 has <span class="tt">arm.cmp</span>/<span class="tt">arm.fcmp</span> as setters and <span class="tt">arm.cc</span>, <span class="tt">arm.csel</span>, and <span class="tt">arm.fcsel</span> as readers.</p>
+</li>
+<li>The condition code is a subtag of the reader, so <span class="tt">x86.cc.l (x86.cmp (a, b))</span> is <span class="tt">a &lt; b</span>; <span class="tt">x86.cmovcc</span>'s normalizer fuses <span class="tt">cmovcc.ne (test (c, c), x, y)</span> of a condition <span class="tt">c = cc.l f</span> into <span class="tt">cmovcc.l (f, x, y)</span>.</li>
+<li>An instruction that merely clobbers the flags does not say so in its type; its one fact is <span class="tt">Constraint::clobbers_flags</span>, the negation of <span class="tt">keeps_flags</span>, which <span class="tt">gen</span> derives from the catalog's <span class="tt">Defs</span> (see <a class="el" href="#backend_facts" title="Machine Facts">Machine Facts</a>).</li>
+<li>A setter and reader that always come together are one instruction whose flags never surface: x86's <span class="tt">fcmp</span> is <span class="tt">ucomiss</span>+<span class="tt">setcc</span> and yields a <span class="tt">Bool</span>, and <span class="tt">fsel</span> is <span class="tt">test</span>+<span class="tt">jcc</span>+<span class="tt">movaps</span>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Through the Pipeline</h2>
+<ul>
+<li><b>Legalization</b>: <span class="tt">mach.legalize</span> turns a branch on <span class="tt">core.bit2.or</span>/<span class="tt">and</span> into one branch per operand, so each comparison's flags feed a branch directly instead of going through <span class="tt">setcc</span>/<span class="tt">or</span>/<span class="tt">test</span>.</li>
+<li><b>Isel</b>: a comparison rule yields the reader of a setter, <span class="tt">c (x86.cmp (a, b))</span>, where <span class="tt">c</span> is the family member of the predicate.</li>
+<li><b>Scheduling</b>: a reader that is the condition of a branch (<span class="tt">Target::is_cond</span>) is no instruction and stays unscheduled, like <span class="tt">mach.in</span>; the branch uses the flags directly, and <span class="tt">emit</span> prints the reader as <span class="tt">jcc</span>/<span class="tt">b.cc</span>. Every other reader (<span class="tt">setcc</span>, <span class="tt">cmovcc</span>, <span class="tt">cset</span>, <span class="tt">csel</span>) is scheduled like any instruction. A setter is placed once per continuation that reads its flags, right before the first reader, so a flags value never reaches a join, where <span class="tt">mach.close</span> would make it a parameter that no copy can move. The setter of a branch goes last in its block, so <span class="tt">cmp</span> and <span class="tt">jcc</span> stay adjacent and the CPU fuses them.</li>
+<li><b>Spilling</b>: the flags are a register class with one register, which the spiller handles first. An instruction that clobbers the flags occupies that register, so where the flags are live across it, the spiller must evict them. Flags are never stored: a reload recomputes the setter from the current versions of its operands, whose longer lives the general-purpose pass then sees. Before evicting, it asks <span class="tt">Target::keep_flags</span> for an equivalent that leaves the flags alone: on x86, an <span class="tt">add</span> becomes <span class="tt">add3</span> and an <span class="tt">inc</span>/<span class="tt">dec</span> a <span class="tt">lea</span>; AArch64 needs none, since its arithmetic leaves the flags alone.</li>
+<li><b>Calls</b>: every call clobbers the flags, a known callee's <span class="tt">mach::Conv</span> included.</li>
+<li><b>Peephole</b>: after register allocation, <span class="tt">mach.peephole</span> drops a setter if its readers may read the flags that the instruction right before it left, as LLVM's <span class="tt">X86InstrInfo::optimizeCompareInstr</span> does. That instruction becomes <span class="tt">mach.sched (mach.flagged f) m x</span>, which yields <span class="tt">f x</span> and its flags, and the readers take those: <span class="tt">subq rsi, rax</span> + <span class="tt">cmpq rsi, rdi</span> lose the <span class="tt">cmpq</span> if <span class="tt">rax</span> held a copy of <span class="tt">rdi</span>, and <span class="tt">andq</span> + <span class="tt">testq</span> of its result lose the <span class="tt">testq</span>. Which readers may switch is the target's table <span class="tt">facts.shares_flags</span> (<span class="tt">Target::shares_flags</span>): after <span class="tt">and</span>/<span class="tt">or</span>/<span class="tt">xor</span> every condition (CF = OF = 0, as after <span class="tt">test</span>), after <span class="tt">add</span>/<span class="tt">sub</span>/<span class="tt">inc</span>/<span class="tt">dec</span> only those on ZF, SF, and PF, and after <span class="tt">sub (a, b)</span> every condition of <span class="tt">cmp (a, b)</span>; an 8- or 16-bit instruction is emitted at 32 bits and never shares. The phase compares operands as the values they copy, through the parameters of a block with one predecessor, and keeps the setter if nothing else reads the producer's value, since that value then has no register.</li>
+<li><b>Emission</b>: <span class="tt">mach::Emitter</span> tracks which setter the flags currently hold, keeps them into a block only if they are live into it, and rejects a reader whose flags something clobbered in between. It also lets x86 zero a register by <span class="tt">xorl</span> only where no flags are live and by <span class="tt">movl $0</span> otherwise.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Not Yet</h2>
+<ul>
+<li><span class="tt">Target::shares_flags</span> on AArch64, with <span class="tt">subs</span>/<span class="tt">adds</span>/<span class="tt">ands</span>.</li>
+<li>Sharing across blocks or with a value only the setter reads: <span class="tt">x = a - b</span> used only in <span class="tt">x &lt; 0</span> is <span class="tt">cmp a, b</span> and needs no <span class="tt">sub</span> at all.</li>
+<li>A target without flags, which would branch on a condition over registers (<span class="tt">blt (a, b)</span>) that <span class="tt">Target::is_cond</span> admits.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_emit"></a>
+Emission</h1>
+<p><span class="tt">mach::Emitter</span> handles everything that is not an instruction, and <span class="tt">x86.emit</span>/<span class="tt">arm.emit</span> print the instructions:</p>
+<ul>
+<li><b>Blocks</b> are laid out by chasing each block's last jump, so a block falls through to its successor where possible.</li>
+<li><b>Jumps, calls, returns, and the entry are parallel copies</b>, which is where SSA destruction happens: spill slots first, then register moves in dependency order, breaking cycles through a scratch register (AArch64) or a free one, else with <span class="tt">xchg</span> (x86), then immediates. A call copies its arguments into the ABI registers or a known callee's parameter registers, and its return continuation's parameter out of the result register.</li>
+<li><b>The frame</b> holds the callee-saved registers in use, the spill slots, and the <span class="tt">mach.slot</span> areas, keeping the stack 16-byte aligned at calls. Spilled values that do not interfere share slots, and a vector of 16, 32, or 64 bytes gets a slot aligned to its size. x86 addresses the frame from <span class="tt">rsp</span> without a frame pointer, keeps a leaf's slots in the red zone, and realigns <span class="tt">rsp</span> with <span class="tt">andq</span> for a wider slot. AArch64 builds the frame record of <span class="tt">x29</span> and <span class="tt">x30</span> only in a function that calls.</li>
+<li><b>Flags</b> are emitted where scheduling and spilling placed the comparison; see <a class="el" href="#backend_flags" title="Flags">Flags</a>.</li>
+<li><b>Float literals</b> come from a <span class="tt">.rodata</span> constant pool (x86) or an <span class="tt">fmov</span> immediate or a general-purpose register (AArch64).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_compare"></a>
+x86-64 and AArch64 Compared</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"><span class="tt">x86</span>  </th><th class="markdownTableHeadNone"><span class="tt">arm</span>  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ABI  </td><td class="markdownTableBodyNone">System V  </td><td class="markdownTableBodyNone">AAPCS64; Mach-O syntax on Apple hosts  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Assembly  </td><td class="markdownTableBodyNone">GAS, AT&amp;T syntax  </td><td class="markdownTableBodyNone">GAS  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Registers  </td><td class="markdownTableBodyNone">15 general-purpose (<span class="tt">rsp</span> reserved), 16 XMM, all caller-saved  </td><td class="markdownTableBodyNone">26 general-purpose (<span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span> reserved), <span class="tt">d0</span>–<span class="tt">d30</span> (<span class="tt">d31</span> reserved)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Operand form  </td><td class="markdownTableBodyNone">two-address, so the constraint step ties results  </td><td class="markdownTableBodyNone">three-address, so no constraints  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Immediates  </td><td class="markdownTableBodyNone">chosen by isel per use (<span class="tt">Imm</span>, <span class="tt">x86.mov</span>)  </td><td class="markdownTableBodyNone">chosen by isel per use (<span class="tt">Imm</span>, <span class="tt">arm.mov</span> as <span class="tt">movz</span>/<span class="tt">movn</span>/<span class="tt">movk</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Address modes  </td><td class="markdownTableBodyNone"><span class="tt">Base</span>/<span class="tt">Index</span> non-terminals, folded loads (<span class="tt">rm</span>, <span class="tt">mr</span>)  </td><td class="markdownTableBodyNone"><span class="tt">[xN]</span> and <span class="tt">[sp, #off]</span> only  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Fixed registers  </td><td class="markdownTableBodyNone"><span class="tt">div</span>/<span class="tt">idiv</span> (<span class="tt">rax</span>, <span class="tt">rdx</span>), shift counts (<span class="tt">cl</span>)  </td><td class="markdownTableBodyNone">none  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Conditions  </td><td class="markdownTableBodyNone"><span class="tt">cmp</span>/<span class="tt">test</span> + <span class="tt">setcc</span>/<span class="tt">jcc</span>/<span class="tt">cmovcc</span>  </td><td class="markdownTableBodyNone"><span class="tt">cmp</span>/<span class="tt">fcmp</span> + <span class="tt">cset</span>/<span class="tt">b.cc</span>/<span class="tt">csel</span>/<span class="tt">fcsel</span>  </td></tr>
+</table>
+<p>Both support integers up to 64 bits and <span class="tt">f32</span>/<span class="tt">f64</span> floats. Vectors, aggregates, <span class="tt">math.is_finite</span>, more than six (x86) or eight (AArch64) call arguments, and indirect calls are not supported yet; see the <em>Known gaps</em> in each backend's <span class="tt">AGENTS.md</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_testing"></a>
+Testing and Debugging</h1>
+<ul>
+<li><span class="tt">lit/x86/</span> and <span class="tt">lit/arm/</span> test each stage, mostly with FileCheck over the assembly; the x86 tests also assemble and run the result on an x86-64 Linux host.</li>
+<li>Integer and float programs elsewhere in <span class="tt">lit/</span> that run under <span class="tt">-p ll</span> also run under the host's native backend, via <span class="tt">if native %{ … -p native … %}</span> RUN lines; see <span class="tt">lit/lit.cfg.py</span>.</li>
+<li><a class="el" href="coding.html#mach_ksweep" title="Native Backends at Small Register Counts"><span class="tt">scripts/mach_ksweep.sh</span></a> reruns that allowlist at small register counts <span class="tt">k</span>, which exercises spilling, memory φs, and parallel-copy cycles.</li>
+<li>Each stage dumps and round-trips, so <span class="tt">-o -</span> shows the IR after the backend: <span class="tt">mach.sched</span> chains, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, and <span class="tt">mach.in</span> registers. To stop after a stage, write a local <span class="tt">_compile</span> with just the phases you need.</li>
+<li><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:isel-dot=</span> and <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=</span> show the PBQPs and the chosen options; <span class="tt">mach.live</span> prints liveness.</li>
+<li><span class="tt">mim-pbqp-test</span> checks the solver against exhaustive search on small instances.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="backend_refs"></a>
+References</h1>
+<ul>
+<li>Buchwald, Zwinkau: <em>Instruction Selection by Graph Transformation</em>, CASES 2010.</li>
+<li>Ebner, Brandner, Scholz, Krall, Wiedermann, Kadlec: <em>Generalized Instruction Selection using SSA-Graphs</em>, LCTES 2008.</li>
+<li>Braun, Hack: <em>Register Spilling and Live-Range Splitting for SSA-Form Programs</em>, CC 2009.</li>
+<li>Buchwald, Zwinkau, Bersch: <em>SSA-based Register Allocation with PBQP</em>, CC 2011.</li>
+<li>Braun, Buchwald, Hack, Leißa, Mallon, Zwinkau: <em>Simple and Efficient Construction of Static Single Assignment Form</em>, CC 2013.</li>
+<li>Hack: <em>Register Allocation for Programs in SSA Form</em>, PhD thesis, 2007.</li>
+</ul>
+<div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><a class="el" href="phases.html" title="Phases">Phases</a>  </td><td class="markdownTableBodyRight"><a class="el" href="python.html" title="Python Bindings">Python Bindings</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

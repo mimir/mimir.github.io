@@ -1,0 +1,461 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: include/mim/plug/mach/target.h File Reference</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="include/mim/plug/mach/target.h File Reference"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('plug_2mach_2target_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">target.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="plugin_8h_source.html">mim/plugin.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="target_8h_source.html">mim/target.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="core_8h_source.html">mim/plug/core/core.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="math_8h_source.html">mim/plug/math/math.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="mem_8h_source.html">mim/plug/mem/mem.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="mach_2catalog_8h_source.html">mim/plug/mach/catalog.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="facts_8h_source.html">mim/plug/mach/facts.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mach_8h_source.html">mim/plug/mach/mach.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for target.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="plug_2mach_2target_8h__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="plug_2mach_2target_8h__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="plug_2mach_2target_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ALeaf_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Leaf" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ALeaf_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Leaf"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">mim::plug::mach::Leaf</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Leaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">A scalar of an aggregate at a byte offset.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AConstraint_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Constraint" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AConstraint_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Constraint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">mim::plug::mach::Constraint</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Constraint"><td class="mdescLeft">&#160;</td><td class="mdescRight">What an instruction on the chain prescribes about the registers of its operands; registers are hardware encodings.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AArgLoc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1ArgLoc" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AArgLoc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1ArgLoc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">mim::plug::mach::ArgLoc</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1ArgLoc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes, or neither (memory or a dead parameter).  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ATarget" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ATarget"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">mim::plug::mach::Target</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The machine facts of a native backend that the phases of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mach</a></span> need.  <a href="classmim_1_1plug_1_1mach_1_1Target.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ATarget_3A_3APiece_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Target_5F1_5F1Piece" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ATarget_3A_3APiece_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Target_5F1_5F1Piece"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#structmim_1_1plug_1_1mach_1_1Target_1_1Piece">mim::plug::mach::Target::Piece</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:mim" id="r_mim"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html">mim</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug" id="r_mim_3A_3Aplug"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach" id="r_mim_3A_3Aplug_3A_3Amach"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></td></tr>
+<tr class="memdesc:namespacemim_1_1plug_1_1mach"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="mach.html" title="The mach Plugin">The mach Plugin</a> <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ae2e018f3fd449d22a10a3d955c9eb24b" id="r_ae2e018f3fd449d22a10a3d955c9eb24b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">mim::plug::mach::ParamLocs</a> = fe::Vector&lt;<a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">ArgLoc</a>&gt;</td></tr>
+<tr class="memdesc:ae2e018f3fd449d22a10a3d955c9eb24b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a> per parameter of a function with a convention of its own.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a579f42562fc5bde1d6eb894becebc1b4" id="r_a579f42562fc5bde1d6eb894becebc1b4"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a579f42562fc5bde1d6eb894becebc1b4">mim::plug::mach::lane</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a579f42562fc5bde1d6eb894becebc1b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The lane type <span class="tt">T</span> of <span class="tt">«n; T»</span> for a literal <span class="tt">n</span>, otherwise <code class="param">type</code>.  <br /></td></tr>
+<tr class="memitem:ac0e105424e8f5e095a11fc76e0449d05" id="r_ac0e105424e8f5e095a11fc76e0449d05"><td class="memItemLeft">std::pair&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ac0e105424e8f5e095a11fc76e0449d05">mim::plug::mach::unfuse</a> (const <a class="el" href="classmim_1_1Extract.html">Extract</a> *ex)</td></tr>
+<tr class="memdesc:ac0e105424e8f5e095a11fc76e0449d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tuple and the index of <code class="param">ex</code>, where a fused <span class="tt">v#(c, j)</span> is lane <span class="tt">j</span> of <span class="tt">v#c</span>.  <br /></td></tr>
+<tr class="memitem:a5703294ec206d2b7a2218048443449a2" id="r_a5703294ec206d2b7a2218048443449a2"><td class="memItemLeft"><a class="el" href="namespacemim.html#af40c1ec684e9edd79b02c97a715ff18c">nat_t</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5703294ec206d2b7a2218048443449a2">mim::plug::mach::num_lanes</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a5703294ec206d2b7a2218048443449a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of lanes of <code class="param">type:</code> <span class="tt">n</span> of <span class="tt">«n; T»</span> for a literal <span class="tt">n</span>, otherwise 1.  <br /></td></tr>
+<tr class="memitem:a49166be26f859e1aa8ddc026faeddb98" id="r_a49166be26f859e1aa8ddc026faeddb98"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a49166be26f859e1aa8ddc026faeddb98">mim::plug::mach::is_flanes</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a49166be26f859e1aa8ddc026faeddb98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span> or <span class="tt">«n; <a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe»</span>?  <br /></td></tr>
+<tr class="memitem:a5343347b922ea98b25db6a0ca4bad0ce" id="r_a5343347b922ea98b25db6a0ca4bad0ce"><td class="memItemLeft">std::optional&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5343347b922ea98b25db6a0ca4bad0ce">mim::plug::mach::isa_ilane</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a5343347b922ea98b25db6a0ca4bad0ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of <code class="param">type</code> if it is an <span class="tt">I8</span>, <span class="tt">I16</span>, <span class="tt">I32</span>, or <span class="tt">I64</span>, the lane of a vector of integers.  <br /></td></tr>
+<tr class="memitem:aa31624bb99a8b6ceea13f9e658f886e3" id="r_aa31624bb99a8b6ceea13f9e658f886e3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aa31624bb99a8b6ceea13f9e658f886e3">mim::plug::mach::is_ilanes</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:aa31624bb99a8b6ceea13f9e658f886e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> <span class="tt">«n; <a class="el" href="classmim_1_1Idx.html" title="A built-in constant of type Nat -&gt; *.">Idx</a> s»</span> of such lanes and at least 128 bits, which is a vector of integers if it fits a register?  <br /></td></tr>
+<tr class="memitem:a144f49d6193511fc958df685e5e6b5d2" id="r_a144f49d6193511fc958df685e5e6b5d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a144f49d6193511fc958df685e5e6b5d2">mim::plug::mach::is_lit</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:a144f49d6193511fc958df685e5e6b5d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">def</code> a literal operand: a <span class="tt"><a class="el" href="classmim_1_1Lit.html">Lit</a></span>, or a vector of floats or integers whose lanes are all <span class="tt"><a class="el" href="classmim_1_1Lit.html">Lit</a></span>s, maybe viewed?  <br /></td></tr>
+<tr class="memitem:a8cf5f96950ed7f0840213b1b932633b3" id="r_a8cf5f96950ed7f0840213b1b932633b3"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a8cf5f96950ed7f0840213b1b932633b3">mim::plug::mach::lane_bits</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a8cf5f96950ed7f0840213b1b932633b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of a lane of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span> or of <span class="tt">«n; T»</span> of floats or integers.  <br /></td></tr>
+<tr class="memitem:a951f49f0a254dfe630eb4939462b189e" id="r_a951f49f0a254dfe630eb4939462b189e"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a951f49f0a254dfe630eb4939462b189e">mim::plug::mach::lit_words</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:a951f49f0a254dfe630eb4939462b189e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the literal <code class="param">def</code> of floats or integers (see <a class="el" href="namespacemim_1_1plug_1_1mach.html#a144f49d6193511fc958df685e5e6b5d2" title="Is def a literal operand: a Lit, or a vector of floats or integers whose lanes are all Lits,...">is_lit()</a>) in 64-bit words, lane 0 lowest.  <br /></td></tr>
+<tr class="memitem:a007da9add567d443382280905bb1436c" id="r_a007da9add567d443382280905bb1436c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a007da9add567d443382280905bb1436c">mim::plug::mach::is_idiom</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:a007da9add567d443382280905bb1436c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the literal <code class="param">def</code> take an idiom that loads nothing, as all zeros and all ones do?  <br /></td></tr>
+<tr class="memitem:ab9a3784e06a0a20132a9bb90d08334b0" id="r_ab9a3784e06a0a20132a9bb90d08334b0"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab9a3784e06a0a20132a9bb90d08334b0">mim::plug::mach::lane_bit_words</a> (<a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> w, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> n)</td></tr>
+<tr class="memdesc:ab9a3784e06a0a20132a9bb90d08334b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The words of at least 128 bits whose <code class="param">n</code> lanes of <code class="param">w</code> bits hold <span class="tt">1 &lt;&lt; i % w</span> in lane <span class="tt">i</span>, lowest first.  <br /></td></tr>
+<tr class="memitem:ac92a134da114b166b7ccbd5764e967bb" id="r_ac92a134da114b166b7ccbd5764e967bb"><td class="memItemLeft">std::optional&lt; std::pair&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ac92a134da114b166b7ccbd5764e967bb">mim::plug::mach::isa_pred</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:ac92a134da114b166b7ccbd5764e967bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The lane width <span class="tt">w</span> and the lane count <span class="tt">n</span> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a32205e4d89a55fc93e4e257306988b73">mach.Pred</a> w n</span> with literal <span class="tt">w</span> and <span class="tt">n</span>.  <br /></td></tr>
+<tr class="memitem:a71ab3e343af70dd5a08b8a63fc565fc6" id="r_a71ab3e343af70dd5a08b8a63fc565fc6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a71ab3e343af70dd5a08b8a63fc565fc6">mim::plug::mach::is_mask_pred</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a71ab3e343af70dd5a08b8a63fc565fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a32205e4d89a55fc93e4e257306988b73">mach.Pred</a> 1 n</span>, which lives in a mask register with a bit per lane?  <br /></td></tr>
+<tr class="memitem:a735fe855044e9e8e97fcea33f979473d" id="r_a735fe855044e9e8e97fcea33f979473d"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a735fe855044e9e8e97fcea33f979473d">mim::plug::mach::vec_width</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a735fe855044e9e8e97fcea33f979473d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span>, <span class="tt">«n; <a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe»</span>, or <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a32205e4d89a55fc93e4e257306988b73">mach.Pred</a> w n</span>.  <br /></td></tr>
+<tr class="memitem:a3b635ab22273bf76e92b0bce2c828a08" id="r_a3b635ab22273bf76e92b0bce2c828a08"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a3b635ab22273bf76e92b0bce2c828a08">mim::plug::mach::has_vec_width</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a3b635ab22273bf76e92b0bce2c828a08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does <code class="param">type</code> have a <a class="el" href="namespacemim_1_1plug_1_1mach.html#a735fe855044e9e8e97fcea33f979473d" title="The bits of math.F pe, «n; math.F pe», or mach.Pred w n.">vec_width()</a>: <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span>, <span class="tt">«n; <a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe»</span>, a vector of integers, or a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a32205e4d89a55fc93e4e257306988b73">mach.Pred</a> w n</span>?  <br /></td></tr>
+<tr class="memitem:a946a1f857eb8365d3b3d37df82de5ec0" id="r_a946a1f857eb8365d3b3d37df82de5ec0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a946a1f857eb8365d3b3d37df82de5ec0">mim::plug::mach::sized_by_op</a> (const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts">Facts</a> *fs, const <a class="el" href="classmim_1_1Def.html">Def</a> *res)</td></tr>
+<tr class="memdesc:a946a1f857eb8365d3b3d37df82de5ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the opcode of an instruction with the <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts" title="What a backend&#39;s .mim states about one of its instructions, keyed by the base of its axiom.">Facts</a> <code class="param">fs</code> and a result of type <code class="param">res</code> take the width and format of an operand, as the result has none or <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da144093315e125808a8fdc58293b672b3">facts.sized_by_op</a></span> says so?  <br /></td></tr>
+<tr class="memitem:a3188b66f95600e3acd35edd7a9ef09a4" id="r_a3188b66f95600e3acd35edd7a9ef09a4"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a3188b66f95600e3acd35edd7a9ef09a4">mim::plug::mach::width</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a3188b66f95600e3acd35edd7a9ef09a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the register that holds a value of <code class="param">type</code>; a spill slot is as wide as its value.  <br /></td></tr>
+<tr class="memitem:a90887068eaaa72b34782e3d8ec96a852" id="r_a90887068eaaa72b34782e3d8ec96a852"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a90887068eaaa72b34782e3d8ec96a852">mim::plug::mach::num_slots</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:a90887068eaaa72b34782e3d8ec96a852"><td class="mdescLeft">&#160;</td><td class="mdescRight">The 8-byte frame slots that a value of <code class="param">type</code>, or of <span class="tt">T</span> for a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ac0b03dd8363f5df9cd6cb3c0d16a62d7">mach.Spill</a> T</span>, takes when spilled.  <br /></td></tr>
+<tr class="memitem:a913b269ee33e5c3c330db55e0f8a68cb" id="r_a913b269ee33e5c3c330db55e0f8a68cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb">mim::plug::mach::leaves</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> offset, fe::Vector&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">Leaf</a> &gt; &amp;res)</td></tr>
+<tr class="memdesc:a913b269ee33e5c3c330db55e0f8a68cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the scalars of <code class="param">type</code>, an <span class="tt"><a class="el" href="classmim_1_1Idx.html" title="A built-in constant of type Nat -&gt; *.">Idx</a> s</span>, a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span>, or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> or <a class="el" href="classmim_1_1Arr.html" title="A (possibly paramterized) Array.">Arr</a> of them, at <code class="param">offset</code> to <code class="param">res</code>.  <br /></td></tr>
+<tr class="memitem:ab1adaaee01d153fdfd1ab966e975ee29" id="r_ab1adaaee01d153fdfd1ab966e975ee29"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a">Format</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab1adaaee01d153fdfd1ab966e975ee29">mim::plug::mach::lane_format</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:ab1adaaee01d153fdfd1ab966e975ee29"><td class="mdescLeft">&#160;</td><td class="mdescRight">The format <span class="tt">(p, e)</span> of the lanes of <code class="param">type</code> if it is <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span> or <span class="tt">«n; <a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe»</span> for a literal <span class="tt">pe</span>, <span class="tt">(0, w)</span> for a vector of integers or a predicate of <span class="tt">w</span> bits each, <span class="tt">w</span> being 8 or 16 for the latter, else <span class="tt">{0, 0}</span>.  <br /></td></tr>
+<tr class="memitem:a5587d40d51f3a7665680173327693946" id="r_a5587d40d51f3a7665680173327693946"><td class="memItemLeft">fe::Vector&lt; std::pair&lt; size_t, std::optional&lt; size_t &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946">mim::plug::mach::copies</a> (const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">Constraint</a> &amp;c, auto live_after)</td></tr>
+<tr class="memdesc:a5587d40d51f3a7665680173327693946"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fixed operands with their registers, and the tied one with no register if it is <code class="param">live_after</code>.  <br /></td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="structmim_1_1plug_1_1mach_1_1Leaf" id="structmim_1_1plug_1_1mach_1_1Leaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Leaf">&#9670;&#160;</a></span>mim::plug::mach::Leaf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Leaf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>A scalar of an aggregate at a byte offset. </p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00155">155</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a301e447e3d2c2f312b81546df8f1256e" name="a301e447e3d2c2f312b81546df8f1256e"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
+<td class="fieldname">
+offset</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad22277868138758967c0e5ac01b569a1" name="ad22277868138758967c0e5ac01b569a1"></a>const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>
+<td class="fieldname">
+type</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Constraint" id="structmim_1_1plug_1_1mach_1_1Constraint"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Constraint">&#9670;&#160;</a></span>mim::plug::mach::Constraint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Constraint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>What an instruction on the chain prescribes about the registers of its operands; registers are hardware encodings. </p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00190">190</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a0e4d2661830bca6120e52d838fb985df" name="a0e4d2661830bca6120e52d838fb985df"></a>Vector&lt; size_t &gt;</td>
+<td class="fieldname">
+clobbers</td>
+<td class="fielddoc">
+Registers written while the operands still occupy theirs. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8bbf395a36eeff7be71b548509e6dd28" name="a8bbf395a36eeff7be71b548509e6dd28"></a>bool</td>
+<td class="fieldname">
+clobbers_flags = false</td>
+<td class="fielddoc">
+Does it overwrite the flags other than by a <span class="tt"><a class="el" href="structmim_1_1Flags.html" title="Compiler switches that must be saved and looked up in later phases of compilation.">Flags</a></span> result? </td></tr>
+<tr><td class="fieldtype">
+<a id="a89a0a831476f8a75c24b699023e3fd77" name="a89a0a831476f8a75c24b699023e3fd77"></a>Vector&lt; pair&lt; size_t, size_t &gt; &gt;</td>
+<td class="fieldname">
+fixed</td>
+<td class="fielddoc">
+Non-literal operands that have to be in a given register. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4cf69ba43134cecd0aaba9292bdf9ddc" name="a4cf69ba43134cecd0aaba9292bdf9ddc"></a><a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a></td>
+<td class="fieldname">
+ops</td>
+<td class="fielddoc">
+See <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#aea03102a5ebf706385d0afb00e08f73f" title="The operands of insn: the argument of a sched&#39;s instruction, otherwise the arguments including the me...">Target::operands</a>. </td></tr>
+<tr><td class="fieldtype">
+<a id="a18398c538a8bcbc0f3fbb3025ad52ca0" name="a18398c538a8bcbc0f3fbb3025ad52ca0"></a>Vector&lt; pair&lt; size_t, size_t &gt; &gt;</td>
+<td class="fieldname">
+results</td>
+<td class="fielddoc">
+Results, see <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#af716517d033651e48fe524f12e799cff" title="The j-th projection of the non-memory result of insn.">Target::result</a>, that land in a given register. </td></tr>
+<tr><td class="fieldtype">
+<a id="a8f3db36f09ea1478c54d4a61977f3f9b" name="a8f3db36f09ea1478c54d4a61977f3f9b"></a>optional&lt; size_t &gt;</td>
+<td class="fieldname">
+tied</td>
+<td class="fielddoc">
+The operand whose register the (only) result takes. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1ArgLoc" id="structmim_1_1plug_1_1mach_1_1ArgLoc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1ArgLoc">&#9670;&#160;</a></span>mim::plug::mach::ArgLoc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::ArgLoc</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes, or neither (memory or a dead parameter). </p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00215">215</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a568bc69b65cf8d7f803909d3480a93aa" name="a568bc69b65cf8d7f803909d3480a93aa"></a>optional&lt; size_t &gt;</td>
+<td class="fieldname">
+reg</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aec52035df1de7cb98855f4a507ea487f" name="aec52035df1de7cb98855f4a507ea487f"></a>optional&lt; size_t &gt;</td>
+<td class="fieldname">
+stack</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="afc7002c543bea7c9fb97feebb552b4a7" name="afc7002c543bea7c9fb97feebb552b4a7"></a>size_t</td>
+<td class="fieldname">
+words = 1</td>
+<td class="fielddoc">
+The stack slots it takes, to whose number its first one is aligned. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Target_1_1Piece" id="structmim_1_1plug_1_1mach_1_1Target_1_1Piece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Target_1_1Piece">&#9670;&#160;</a></span>mim::plug::mach::Target::Piece</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Target::Piece</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The bytes from <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585">offset</a></span> of an aggregate as a <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3b7fc4be8ec78aa25f6594387cf271be">type</a></span> in a register of class <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#aa85bd7aa2e47123b4f1f60c96d6c46b3">cls</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00363">363</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="aa85bd7aa2e47123b4f1f60c96d6c46b3" name="aa85bd7aa2e47123b4f1f60c96d6c46b3"></a><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a></td>
+<td class="fieldname">
+cls</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3a73041e6739d02c55d0408831fad585" name="a3a73041e6739d02c55d0408831fad585"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
+<td class="fieldname">
+offset</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3b7fc4be8ec78aa25f6594387cf271be" name="a3b7fc4be8ec78aa25f6594387cf271be"></a>const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>
+<td class="fieldname">
+type</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html">plug</a></li><li class="navelem"><a href="dir_48ac836d35dfc7283652fe223055f975.html">mach</a></li><li class="navelem"><a href="plug_2mach_2target_8h.html">target.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: include/mim/plug/mach/liveness.h File Reference</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="include/mim/plug/mach/liveness.h File Reference"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('liveness_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">liveness.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;fe/bitset.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="def_8h_source.html">mim/def.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="lam_8h_source.html">mim/lam.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="nest_8h_source.html">mim/nest.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="rewrite_8h_source.html">mim/rewrite.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="plug_2mach_2target_8h_source.html">mim/plug/mach/target.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for liveness.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="liveness_8h__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="liveness_8h__dep__incl.svg" width="100%" height="537"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="liveness_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ALiveness" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ALiveness"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">mim::plug::mach::Liveness</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table.">Liveness</a> of the values of one scheduled function, as a side table.  <a href="classmim_1_1plug_1_1mach_1_1Liveness.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ALiveness_3A_3ABlock_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Liveness_5F1_5F1Block" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ALiveness_3A_3ABlock_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Liveness_5F1_5F1Block"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">mim::plug::mach::Liveness::Block</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ALiveness_3A_3ARead_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Liveness_5F1_5F1Read" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ALiveness_3A_3ARead_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Liveness_5F1_5F1Read"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read">mim::plug::mach::Liveness::Read</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Liveness_1_1Read"><td class="mdescLeft">&#160;</td><td class="mdescRight">An instruction or terminator that reads a value.  <a href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ABlockRewriter" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ABlockRewriter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html">mim::plug::mach::BlockRewriter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rewrites the blocks of a scheduled function into fresh blocks, which replace them everywhere and are set only once.  <a href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AAssign" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AAssign"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Assign.html">mim::plug::mach::Assign</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps every use of a value that <code class="param">regs</code> assigns a register in <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aeab711c100226464b45802cde838760f">in</a></span>.  <a href="classmim_1_1plug_1_1mach_1_1Assign.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AConv_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Conv" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AConv_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Conv"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">mim::plug::mach::Conv</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Conv"><td class="mdescLeft">&#160;</td><td class="mdescRight">The convention of a known() function: its <a class="el" href="namespacemim_1_1plug_1_1mach.html#ad2b91c4df83a6ce731dcc96111798a47" title="Where the known() function of live receives its parameters, given the registers regs that Color assig...">param_locs()</a>, where it returns, and the registers a call of it clobbers, all caller-saved.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:mim" id="r_mim"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html">mim</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug" id="r_mim_3A_3Aplug"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach" id="r_mim_3A_3Aplug_3A_3Amach"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></td></tr>
+<tr class="memdesc:namespacemim_1_1plug_1_1mach"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="mach.html" title="The mach Plugin">The mach Plugin</a> <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a5d3d05367a8cd7652f37f5f5055f535d" id="r_a5d3d05367a8cd7652f37f5f5055f535d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5d3d05367a8cd7652f37f5f5055f535d">mim::plug::mach::for_each_succ</a> (const <a class="el" href="classmim_1_1App.html">App</a> *term, auto f)</td></tr>
+<tr class="memdesc:a5d3d05367a8cd7652f37f5f5055f535d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">f</code> for each block, possibly repeatedly, that the jump <code class="param">term</code> passes control or a return continuation to.  <br /></td></tr>
+<tr class="memitem:a2fde9a8cd72cb8fc0a81dfff12f60ff7" id="r_a2fde9a8cd72cb8fc0a81dfff12f60ff7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a2fde9a8cd72cb8fc0a81dfff12f60ff7">mim::plug::mach::is_value</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *value, <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Liveness::Class</a> cls, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target)</td></tr>
+<tr class="memdesc:a2fde9a8cd72cb8fc0a81dfff12f60ff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">value</code> a value of class <code class="param">cls</code>?  <br /></td></tr>
+<tr class="memitem:a028bfd1c78f6d11b27c6266cb61a57b4" id="r_a028bfd1c78f6d11b27c6266cb61a57b4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a028bfd1c78f6d11b27c6266cb61a57b4">mim::plug::mach::for_each_use</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, auto f)</td></tr>
+<tr class="memdesc:a028bfd1c78f6d11b27c6266cb61a57b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">f</code> for each use of a value in <code class="param">live</code>.  <br /></td></tr>
+<tr class="memitem:a385c4e6800d4e1fa4e79d0d4cbcaa406" id="r_a385c4e6800d4e1fa4e79d0d4cbcaa406"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a385c4e6800d4e1fa4e79d0d4cbcaa406">mim::plug::mach::num_params</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam)</td></tr>
+<tr class="memdesc:a385c4e6800d4e1fa4e79d0d4cbcaa406"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parameters of <code class="param">lam</code> without its return continuation.  <br /></td></tr>
+<tr class="memitem:ad2b91c4df83a6ce731dcc96111798a47" id="r_ad2b91c4df83a6ce731dcc96111798a47"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ad2b91c4df83a6ce731dcc96111798a47">mim::plug::mach::param_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, const <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; size_t &gt; &amp;regs)</td></tr>
+<tr class="memdesc:ad2b91c4df83a6ce731dcc96111798a47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the known() function of <code class="param">live</code> receives its parameters, given the registers <code class="param">regs</code> that Color assigned.  <br /></td></tr>
+<tr class="memitem:a6d6393e1d64bc6227d28b5ddd20cfa11" id="r_a6d6393e1d64bc6227d28b5ddd20cfa11"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a6d6393e1d64bc6227d28b5ddd20cfa11">mim::plug::mach::result_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, const <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; size_t &gt; &amp;regs)</td></tr>
+<tr class="memdesc:a6d6393e1d64bc6227d28b5ddd20cfa11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the known() function of <code class="param">live</code> returns the results that <a class="el" href="namespacemim_1_1plug_1_1mach.html#a2de5e35a4450dbb1b8a3b9f945d81a41" title="The ArgLoc of each of the values of type dom that a return passes: the result registers of its class ...">res_locs()</a> puts in registers, given <code class="param">regs</code>.  <br /></td></tr>
+<tr class="memitem:acae7fe6951560bfd76772d33d565f11a" id="r_acae7fe6951560bfd76772d33d565f11a"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">ArgLoc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#acae7fe6951560bfd76772d33d565f11a">mim::plug::mach::arg_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg<a class="el" href="namespacemim_1_1plug_1_1mach.html#a829bc06ab754e80c16291f191b874e7c">arg</a>, size_t n, size_t num, const <a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a> *conv)</td></tr>
+<tr class="memdesc:acae7fe6951560bfd76772d33d565f11a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a>s of the first <code class="param">num</code> of the <code class="param">n</code> arguments in <code class="param">arg</code> under <code class="param">conv</code>, or the ABI if it is <span class="tt">nullptr</span>.  <br /></td></tr>
+<tr class="memitem:a350350268e453b1a82ea38d386f1152d" id="r_a350350268e453b1a82ea38d386f1152d"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a350350268e453b1a82ea38d386f1152d">mim::plug::mach::num_stack</a> (fe::View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">ArgLoc</a> &gt; locs)</td></tr>
+<tr class="memdesc:a350350268e453b1a82ea38d386f1152d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stack slots that the <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a>s <code class="param">locs</code> take.  <br /></td></tr>
+<tr class="memitem:a2de5e35a4450dbb1b8a3b9f945d81a41" id="r_a2de5e35a4450dbb1b8a3b9f945d81a41"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">ArgLoc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a2de5e35a4450dbb1b8a3b9f945d81a41">mim::plug::mach::res_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *dom)</td></tr>
+<tr class="memdesc:a2de5e35a4450dbb1b8a3b9f945d81a41"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a> of each of the values of type <code class="param">dom</code> that a return passes: the result registers of its class in order, then the stack slots below the arguments; none for the memory.  <br /></td></tr>
+<tr class="memitem:af0d689ded446eea4213c0603ac3ff723" id="r_af0d689ded446eea4213c0603ac3ff723"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#af0d689ded446eea4213c0603ac3ff723">mim::plug::mach::res_slots</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Lam.html">Lam</a> *callee)</td></tr>
+<tr class="memdesc:af0d689ded446eea4213c0603ac3ff723"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stack slots that the results of a call of <code class="param">callee</code> take, below its stack arguments.  <br /></td></tr>
+<tr class="memitem:a0b87a21a6f6146368c2953410656bb31" id="r_a0b87a21a6f6146368c2953410656bb31"><td class="memItemLeft">fe::Vector&lt; std::pair&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> *, <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">ArgLoc</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a0b87a21a6f6146368c2953410656bb31">mim::plug::mach::ret_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg<a class="el" href="namespacemim_1_1plug_1_1mach.html#a829bc06ab754e80c16291f191b874e7c">arg</a>, const <a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a> *conv)</td></tr>
+<tr class="memdesc:a0b87a21a6f6146368c2953410656bb31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Each of the <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a4e5d4f1746651aea320588f1bde7d85d" title="The number of values that def consists of: one for a vector, which a single register holds,...">Target::num_values</a> of <code class="param">arg</code> but the memory with its <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a> in <code class="param">conv</code>, or its <a class="el" href="namespacemim_1_1plug_1_1mach.html#a2de5e35a4450dbb1b8a3b9f945d81a41" title="The ArgLoc of each of the values of type dom that a return passes: the result registers of its class ...">res_locs()</a> if it is <span class="tt">nullptr</span>; <code class="param">arg</code> is a return's argument or a return continuation's <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>.  <br /></td></tr>
+<tr class="memitem:abcc41ba2217cfe9f4da5b53bf85720fd" id="r_abcc41ba2217cfe9f4da5b53bf85720fd"><td class="memItemLeft"><a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#abcc41ba2217cfe9f4da5b53bf85720fd">mim::plug::mach::called</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> &amp;block)</td></tr>
+<tr class="memdesc:abcc41ba2217cfe9f4da5b53bf85720fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The function that <code class="param">block</code> calls at its end, if any.  <br /></td></tr>
+<tr class="memitem:a4150e7be1309ac4c6ed983dde10f56c0" id="r_a4150e7be1309ac4c6ed983dde10f56c0"><td class="memItemLeft"><a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a4150e7be1309ac4c6ed983dde10f56c0">mim::plug::mach::tail_callee</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> &amp;block)</td></tr>
+<tr class="memdesc:a4150e7be1309ac4c6ed983dde10f56c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The other function or bodyless continuation that <code class="param">block</code> jumps to at its end, if any.  <br /></td></tr>
+<tr class="memitem:adc4e08010840ec0a7f9ba2175fc585fa" id="r_adc4e08010840ec0a7f9ba2175fc585fa"><td class="memItemLeft">const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">Conv</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#adc4e08010840ec0a7f9ba2175fc585fa">mim::plug::mach::callee_conv</a> (const <a class="el" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap</a>&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">Conv</a> &gt; &amp;convs, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> &amp;block)</td></tr>
+<tr class="memdesc:adc4e08010840ec0a7f9ba2175fc585fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv" title="The convention of a known() function: its param_locs(), where it returns, and the registers a call of...">Conv</a> of the callee that the call at the end of <code class="param">block</code> returns from, if it has one.  <br /></td></tr>
+<tr class="memitem:aad334d1586226b70f1eee34f1e72eddd" id="r_aad334d1586226b70f1eee34f1e72eddd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aad334d1586226b70f1eee34f1e72eddd">mim::plug::mach::clobbered</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">Conv</a> *conv, <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Target::Class</a> cls, size_t r, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> bits=0)</td></tr>
+<tr class="memdesc:aad334d1586226b70f1eee34f1e72eddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does a call of a function with the convention <code class="param">conv</code>, or of an ABI function if there is none, clobber <code class="param">r</code> for a value of <code class="param">bits</code> bits?  <br /></td></tr>
+<tr class="memitem:a478bc177dff3eb55b3005d822f462fa5" id="r_a478bc177dff3eb55b3005d822f462fa5"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a478bc177dff3eb55b3005d822f462fa5">mim::plug::mach::call_cont</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, <a class="el" href="classmim_1_1Lam.html">Lam</a> *fun, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> &amp;block)</td></tr>
+<tr class="memdesc:a478bc177dff3eb55b3005d822f462fa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The block that a call at the end of <code class="param">block</code> returns to, if any.  <br /></td></tr>
+<tr class="memitem:a4f913b33bf42e5a3272ab9c50cc6efa9" id="r_a4f913b33bf42e5a3272ab9c50cc6efa9"><td class="memTemplParams" colspan="2">template&lt;class Keep, class F&gt; </td></tr>
+<tr class="memitem:a4f913b33bf42e5a3272ab9c50cc6efa9 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a4f913b33bf42e5a3272ab9c50cc6efa9">mim::plug::mach::interferences</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">Liveness::Block</a> &amp;block, Keep keep, F f)</td></tr>
+<tr class="memdesc:a4f913b33bf42e5a3272ab9c50cc6efa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">f</code> <span class="tt">(d, v)</span> for each value <span class="tt">v</span> that is live at the definition of <span class="tt">d</span> or defined along with it.  <br /></td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block" id="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block">&#9670;&#160;</a></span>mim::plug::mach::Liveness::Block</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Liveness::Block</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock">
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00043">43</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a64464754d1e1e832bdc22226181793cf" name="a64464754d1e1e832bdc22226181793cf"></a>Vector&lt; <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> &gt;</td>
+<td class="fieldname">
+defs</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ab91d01e341322f0852f851f0bd81504b" name="ab91d01e341322f0852f851f0bd81504b"></a>Vector&lt; const <a class="el" href="classmim_1_1App.html">App</a> * &gt;</td>
+<td class="fieldname">
+insns</td>
+<td class="fielddoc">
+The <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain in execution order. </td></tr>
+<tr><td class="fieldtype">
+<a id="a2d88581a76aa8abf12e6f13d6cc40c05" name="a2d88581a76aa8abf12e6f13d6cc40c05"></a><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>
+<td class="fieldname">
+lam</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac5b9d0c2c8f285aa1680242da1eb11f0" name="ac5b9d0c2c8f285aa1680242da1eb11f0"></a><a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a></td>
+<td class="fieldname">
+live_in</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="af145689eaa1bfebbbf3fa9ae113fdbd0" name="af145689eaa1bfebbbf3fa9ae113fdbd0"></a><a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a></td>
+<td class="fieldname">
+live_out</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aad49c24eed829d710445e8a43b979cc5" name="aad49c24eed829d710445e8a43b979cc5"></a><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#ad720c27237bf94a656234f0afd6a8266">Pressure</a></td>
+<td class="fieldname">
+max_live = {}</td>
+<td class="fielddoc">
+Maximum over all program points, per <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#a9912946037cdcc48bdae13d665ff50fb">Class</a>; Stack is unbounded. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4b424b214645c134052b44188a155f50" name="a4b424b214645c134052b44188a155f50"></a>const <a class="el" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256d">Node</a> *</td>
+<td class="fieldname">
+node</td>
+<td class="fielddoc">
+Its <a class="el" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256d">Node</a> in <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#aed97468fc95bfd4c181e603de92f7949" title="The late Nest of the function as it is now.">nest()</a>. </td></tr>
+<tr><td class="fieldtype">
+<a id="a597324d7c63edff6bb46076f56095b28" name="a597324d7c63edff6bb46076f56095b28"></a><a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a></td>
+<td class="fieldname">
+params</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a666f0450b5bf3d8a009d4d65fef29b6f" name="a666f0450b5bf3d8a009d4d65fef29b6f"></a>size_t</td>
+<td class="fieldname">
+parent</td>
+<td class="fielddoc">
+The block it is nested in, or <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#a6e984985766bdfc3b27d2f776fd0d3a5">npos</a></span> for the entry. </td></tr>
+<tr><td class="fieldtype">
+<a id="aa6733e8b17a88c4df63d17c263cb2cf0" name="aa6733e8b17a88c4df63d17c263cb2cf0"></a>Vector&lt; size_t &gt;</td>
+<td class="fieldname">
+targets</td>
+<td class="fielddoc">
+The blocks its terminator jumps to. </td></tr>
+<tr><td class="fieldtype">
+<a id="a98626876b9eeff9628c3fcfe2dbb3dfe" name="a98626876b9eeff9628c3fcfe2dbb3dfe"></a><a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a></td>
+<td class="fieldname">
+term_uses</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a9116a16c5bfdb843e9c9b01c64b4fa51" name="a9116a16c5bfdb843e9c9b01c64b4fa51"></a>Vector&lt; <a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> &gt;</td>
+<td class="fieldname">
+uses</td>
+<td class="fielddoc">
+Per instruction. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Liveness_1_1Read" id="structmim_1_1plug_1_1mach_1_1Liveness_1_1Read"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read">&#9670;&#160;</a></span>mim::plug::mach::Liveness::Read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Liveness::Read</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>An instruction or terminator that reads a value. </p>
+
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00058">58</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a599195c8f3007ba0931f1183a5ca4089" name="a599195c8f3007ba0931f1183a5ca4089"></a>size_t</td>
+<td class="fieldname">
+block</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a3b98e8ff8460fde162692ce43771daff" name="a3b98e8ff8460fde162692ce43771daff"></a>size_t</td>
+<td class="fieldname">
+insn</td>
+<td class="fielddoc">
+Its position in the block's chain, or <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html#a6e984985766bdfc3b27d2f776fd0d3a5">npos</a></span> for the block's terminator. </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1Conv" id="structmim_1_1plug_1_1mach_1_1Conv"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Conv">&#9670;&#160;</a></span>mim::plug::mach::Conv</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Conv</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The convention of a known() function: its <a class="el" href="namespacemim_1_1plug_1_1mach.html#ad2b91c4df83a6ce731dcc96111798a47" title="Where the known() function of live receives its parameters, given the registers regs that Color assig...">param_locs()</a>, where it returns, and the registers a call of it clobbers, all caller-saved. </p>
+
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00222">222</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a46e8afe60bcac1bd7a5926eef2f0f925" name="a46e8afe60bcac1bd7a5926eef2f0f925"></a>array&lt; Bitset, Num_Classes &gt;</td>
+<td class="fieldname">
+clobbers</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ad379e4cd0ff3b6dcbe62296b4242f8c5" name="ad379e4cd0ff3b6dcbe62296b4242f8c5"></a><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a></td>
+<td class="fieldname">
+params</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a99c67bdb0ceec7dfebad845bae08d937" name="a99c67bdb0ceec7dfebad845bae08d937"></a><a class="el" href="namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b">ParamLocs</a></td>
+<td class="fieldname">
+results</td>
+<td class="fielddoc">
+Its <a class="el" href="namespacemim_1_1plug_1_1mach.html#a6d6393e1d64bc6227d28b5ddd20cfa11" title="Where the known() function of live returns the results that res_locs() puts in registers,...">result_locs()</a> if it has <a class="el" href="classmim_1_1plug_1_1mach_1_1Funs.html#a9d20b04e70633808adcbdec7fc448977" title="The known() functions that return in registers of their own: no call passes a return continuation on ...">Funs::own_results()</a>, else its <a class="el" href="namespacemim_1_1plug_1_1mach.html#a2de5e35a4450dbb1b8a3b9f945d81a41" title="The ArgLoc of each of the values of type dom that a return passes: the result registers of its class ...">res_locs()</a>. </td></tr>
+</table>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html">plug</a></li><li class="navelem"><a href="dir_48ac836d35dfc7283652fe223055f975.html">mach</a></li><li class="navelem"><a href="liveness_8h.html">liveness.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

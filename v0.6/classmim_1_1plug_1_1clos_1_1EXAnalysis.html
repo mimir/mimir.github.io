@@ -1,0 +1,795 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: mim::plug::clos::EXAnalysis Class Reference</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="mim::plug::clos::EXAnalysis Class Reference"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1plug_1_1clos_1_1EXAnalysis.html','','classmim_1_1plug_1_1clos_1_1EXAnalysis-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">mim::plug::clos::EXAnalysis Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tracks which projections of each <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a> a <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> extracts.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ex_8h_source.html">mim/plug/clos/ex.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Projs_5Fstructmim_5F1_5F1plug_5F1_5F1clos_5F1_5F1EXAnalysis_5F1_5F1Projs" id="r_Projs_5Fstructmim_5F1_5F1plug_5F1_5F1clos_5F1_5F1EXAnalysis_5F1_5F1Projs"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">Projs</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs"><td class="mdescLeft">&#160;</td><td class="mdescRight">The extracted projections of a tuple; a default-constructed <a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs" title="The extracted projections of a tuple; a default-constructed Projs holds none.">Projs</a> holds none.  <a href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a01f3c7192a40746e5d8ad0015fd8ca7b" id="r_a01f3c7192a40746e5d8ad0015fd8ca7b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> = <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt;<a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">Projs</a>&gt;</td></tr>
+<tr class="memitem:aa20f39ae3e5319bc80e0d4f525c47c7b" id="r_aa20f39ae3e5319bc80e0d4f525c47c7b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa20f39ae3e5319bc80e0d4f525c47c7b">State</a> = <a class="el" href="namespacemim.html#ae22bb6fc3e9170f4aa31d7f5813a553e">GIDNodeMap</a>&lt;const <a class="el" href="classmim_1_1Var.html">Var</a>*, <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a>&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5ddca6e78680fa4143bc7a2c81a8cd75" id="r_a5ddca6e78680fa4143bc7a2c81a8cd75"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5ddca6e78680fa4143bc7a2c81a8cd75">EXAnalysis</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, <a class="el" href="namespacemim_1_1plug_1_1clos.html#a2a7802f47323a09bb9fbe870d1b389e0">IsAtom</a> is_atom={})</td></tr>
+<tr class="memitem:a1ef39418744de07acdd98a90f9093e3d" id="r_a1ef39418744de07acdd98a90f9093e3d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1ef39418744de07acdd98a90f9093e3d">is_atom</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
+<tr class="memitem:ae100a04bd41aa44dc715ad0889bf983b" id="r_ae100a04bd41aa44dc715ad0889bf983b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae100a04bd41aa44dc715ad0889bf983b">include</a> (const <a class="el" href="#a5ddca6e78680fa4143bc7a2c81a8cd75">EXAnalysis</a> &amp;other)</td></tr>
+<tr class="memitem:a8421de897e2f93cddeaa58f2b109d778" id="r_a8421de897e2f93cddeaa58f2b109d778"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8421de897e2f93cddeaa58f2b109d778">include</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memitem:ab82505d88e13c0a4e3e187801fdd0ec6" id="r_ab82505d88e13c0a4e3e187801fdd0ec6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab82505d88e13c0a4e3e187801fdd0ec6">include</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;done)</td></tr>
+<tr class="memitem:ab070692ab6e355d55fc14f134fd59c67" id="r_ab070692ab6e355d55fc14f134fd59c67"><td class="memTemplParams" colspan="2">template&lt;bool fast = false&gt; </td></tr>
+<tr class="memitem:ab070692ab6e355d55fc14f134fd59c67 template"><td class="memItemLeft">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab070692ab6e355d55fc14f134fd59c67">isa_covering</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
+<tr class="memdesc:ab070692ab6e355d55fc14f134fd59c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>, <a class="el" href="classmim_1_1Extract.html" title="Extracts from a Sigma or Array-typed Extract::tuple the element at position Extract::index.">Extract</a>, or atom in the state that covers <code class="param">def</code>, if any.  <br /></td></tr>
+<tr class="memitem:a792422c1fb25b34a6ce786188cb9b560" id="r_a792422c1fb25b34a6ce786188cb9b560"><td class="memTemplParams" colspan="2">template&lt;bool fast = false&gt; </td></tr>
+<tr class="memitem:a792422c1fb25b34a6ce786188cb9b560 template"><td class="memItemLeft">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a792422c1fb25b34a6ce786188cb9b560">isa_covering</a> (const <a class="el" href="classmim_1_1Extract.html">Extract</a> *ext, const <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &amp;map, std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; prev) const</td></tr>
+<tr class="memdesc:a792422c1fb25b34a6ce786188cb9b560"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outermost covering of <code class="param">ext</code>; with <code class="param">fast</code>, the first one found, which may itself be covered.  <br /></td></tr>
+<tr class="memitem:a048710b25cb11a94776a1bb327445c82" id="r_a048710b25cb11a94776a1bb327445c82"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a048710b25cb11a94776a1bb327445c82">is_covered</a> (const <a class="el" href="classmim_1_1Extract.html">Extract</a> *ext, const <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &amp;map)</td></tr>
+<tr class="memitem:a4b9d692f574e10c1002adb1758fcba24" id="r_a4b9d692f574e10c1002adb1758fcba24"><td class="memTemplParams" colspan="2">template&lt;bool fast = false&gt; </td></tr>
+<tr class="memitem:a4b9d692f574e10c1002adb1758fcba24 template"><td class="memItemLeft"><a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4b9d692f574e10c1002adb1758fcba24">covering</a> (const <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;old) const</td></tr>
+<tr class="memdesc:a4b9d692f574e10c1002adb1758fcba24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces every <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> of <code class="param">old</code> by its covering.  <br /></td></tr>
+<tr class="memitem:a37a32d2d9de49e84f69b7517e5a5ce7b" id="r_a37a32d2d9de49e84f69b7517e5a5ce7b"><td class="memItemLeft">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37a32d2d9de49e84f69b7517e5a5ce7b">isa_ext</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *tuple, const <a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">Projs</a> &amp;projs, std::optional&lt; size_t &gt; idx) const</td></tr>
+<tr class="memitem:aec871cecd122c2e4fdf7abd20e790baf" id="r_aec871cecd122c2e4fdf7abd20e790baf"><td class="memItemLeft">const <a class="el" href="namespacemim.html#ae22bb6fc3e9170f4aa31d7f5813a553e">GIDNodeMap</a>&lt; const <a class="el" href="classmim_1_1Var.html">Var</a> *, <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aec871cecd122c2e4fdf7abd20e790baf">state</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac6accb5fdce66885e7d8c383c0acc310" id="r_ac6accb5fdce66885e7d8c383c0acc310"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac6accb5fdce66885e7d8c383c0acc310">is_atom</a> (const <a class="el" href="namespacemim_1_1plug_1_1clos.html#a2a7802f47323a09bb9fbe870d1b389e0">IsAtom</a> &amp;pred, const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:ac6accb5fdce66885e7d8c383c0acc310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">def</code> an atom according to <code class="param">pred</code>? <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s, their extractions and closed <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a>s never are.  <br /></td></tr>
+<tr class="memitem:a1bc32aa5c9e2a5f0e6b4672b25b118f3" id="r_a1bc32aa5c9e2a5f0e6b4672b25b118f3"><td class="memItemLeft">static std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1bc32aa5c9e2a5f0e6b4672b25b118f3">isa_idx</a> (const <a class="el" href="classmim_1_1Extract.html">Extract</a> *ext)</td></tr>
+<tr class="memdesc:a1bc32aa5c9e2a5f0e6b4672b25b118f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The index of <code class="param">ext</code> if it is a literal and the tuple has more than one projection.  <br /></td></tr>
+<tr class="memitem:a25c15b19ff78371bd9f053d398d1c690" id="r_a25c15b19ff78371bd9f053d398d1c690"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Var.html">Var</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a25c15b19ff78371bd9f053d398d1c690">isa_root_var</a> (const <a class="el" href="classmim_1_1Extract.html">Extract</a> *ext)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Tracks which projections of each <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a> a <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> extracts. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00018">18</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+</div><hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs" id="structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">&#9670;&#160;</a></span>mim::plug::clos::EXAnalysis::Projs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::clos::EXAnalysis::Projs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The extracted projections of a tuple; a default-constructed <a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs" title="The extracted projections of a tuple; a default-constructed Projs holds none.">Projs</a> holds none. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00021">21</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a01a8f6f60ae31325fe93411785acd08d" name="a01a8f6f60ae31325fe93411785acd08d"></a>bool</td>
+<td class="fieldname">
+all = false</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a97ceeec658ad09ab2b83b96f3d6c0300" name="a97ceeec658ad09ab2b83b96f3d6c0300"></a>Bitset</td>
+<td class="fieldname">
+idxs</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a01f3c7192a40746e5d8ad0015fd8ca7b" name="a01f3c7192a40746e5d8ad0015fd8ca7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01f3c7192a40746e5d8ad0015fd8ca7b">&#9670;&#160;</a></span>Map</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">mim::plug::clos::EXAnalysis::Map</a> = <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt;<a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">Projs</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00026">26</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+</div>
+</div>
+<a id="aa20f39ae3e5319bc80e0d4f525c47c7b" name="aa20f39ae3e5319bc80e0d4f525c47c7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa20f39ae3e5319bc80e0d4f525c47c7b">&#9670;&#160;</a></span>State</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#aa20f39ae3e5319bc80e0d4f525c47c7b">mim::plug::clos::EXAnalysis::State</a> = <a class="el" href="namespacemim.html#ae22bb6fc3e9170f4aa31d7f5813a553e">GIDNodeMap</a>&lt;const <a class="el" href="classmim_1_1Var.html">Var</a>*, <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00027">27</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5ddca6e78680fa4143bc7a2c81a8cd75" name="a5ddca6e78680fa4143bc7a2c81a8cd75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ddca6e78680fa4143bc7a2c81a8cd75">&#9670;&#160;</a></span>EXAnalysis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">mim::plug::clos::EXAnalysis::EXAnalysis </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim_1_1plug_1_1clos.html#a2a7802f47323a09bb9fbe870d1b389e0">IsAtom</a></td>          <td class="paramname"><span class="paramname"><em>is_atom</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00029">29</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00035">is_atom()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00043">include()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4b9d692f574e10c1002adb1758fcba24" name="a4b9d692f574e10c1002adb1758fcba24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b9d692f574e10c1002adb1758fcba24">&#9670;&#160;</a></span>covering()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool fast = false&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> mim::plug::clos::EXAnalysis::covering </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>old</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces every <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> of <code class="param">old</code> by its covering. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00186">186</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="a8421de897e2f93cddeaa58f2b109d778" name="a8421de897e2f93cddeaa58f2b109d778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8421de897e2f93cddeaa58f2b109d778">&#9670;&#160;</a></span>include() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::clos::EXAnalysis::include </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00090">90</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00043">include()</a>.</p>
+
+</div>
+</div>
+<a id="ab82505d88e13c0a4e3e187801fdd0ec6" name="ab82505d88e13c0a4e3e187801fdd0ec6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab82505d88e13c0a4e3e187801fdd0ec6">&#9670;&#160;</a></span>include() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::clos::EXAnalysis::include </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>done</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00095">95</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00495">mim::Def::deps()</a>, <a class="el" href="ex_8h_source.html#l00043">include()</a>, <a class="el" href="ex_8h_source.html#l00035">is_atom()</a>, <a class="el" href="ex_8h_source.html#l00182">is_covered()</a>, <a class="el" href="ex_8h_source.html#l00199">isa_idx()</a>, <a class="el" href="ex_8h_source.html#l00210">isa_root_var()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+
+</div>
+</div>
+<a id="ae100a04bd41aa44dc715ad0889bf983b" name="ae100a04bd41aa44dc715ad0889bf983b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae100a04bd41aa44dc715ad0889bf983b">&#9670;&#160;</a></span>include() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::clos::EXAnalysis::include </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a5ddca6e78680fa4143bc7a2c81a8cd75">EXAnalysis</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00043">43</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00029">EXAnalysis()</a>, <a class="el" href="ex_8h_source.html#l00043">include()</a>, <a class="el" href="ex_8h_source.html#l00182">is_covered()</a>, and <a class="el" href="ex_8h_source.html#l00229">state()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00090">include()</a>, <a class="el" href="ex_8h_source.html#l00095">include()</a>, and <a class="el" href="ex_8h_source.html#l00043">include()</a>.</p>
+
+</div>
+</div>
+<a id="a1ef39418744de07acdd98a90f9093e3d" name="a1ef39418744de07acdd98a90f9093e3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ef39418744de07acdd98a90f9093e3d">&#9670;&#160;</a></span>is_atom() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::clos::EXAnalysis::is_atom </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00041">41</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00041">is_atom()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00041">is_atom()</a>.</p>
+
+</div>
+</div>
+<a id="ac6accb5fdce66885e7d8c383c0acc310" name="ac6accb5fdce66885e7d8c383c0acc310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6accb5fdce66885e7d8c383c0acc310">&#9670;&#160;</a></span>is_atom() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::clos::EXAnalysis::is_atom </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacemim_1_1plug_1_1clos.html#a2a7802f47323a09bb9fbe870d1b389e0">IsAtom</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pred</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Is <code class="param">def</code> an atom according to <code class="param">pred</code>? <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s, their extractions and closed <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a>s never are. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00035">35</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00366">mim::Def::is_closed()</a>, and <a class="el" href="ex_8h_source.html#l00210">isa_root_var()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00029">EXAnalysis()</a>, <a class="el" href="ex_8h_source.html#l00095">include()</a>, and <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="a048710b25cb11a94776a1bb327445c82" name="a048710b25cb11a94776a1bb327445c82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a048710b25cb11a94776a1bb327445c82">&#9670;&#160;</a></span>is_covered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::clos::EXAnalysis::is_covered </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Extract.html">Extract</a> *</td>          <td class="paramname"><span class="paramname"><em>ext</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>map</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00182">182</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00095">include()</a>, and <a class="el" href="ex_8h_source.html#l00043">include()</a>.</p>
+
+</div>
+</div>
+<a id="ab070692ab6e355d55fc14f134fd59c67" name="ab070692ab6e355d55fc14f134fd59c67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab070692ab6e355d55fc14f134fd59c67">&#9670;&#160;</a></span>isa_covering() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool fast = false&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; mim::plug::clos::EXAnalysis::isa_covering </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>, <a class="el" href="classmim_1_1Extract.html" title="Extracts from a Sigma or Array-typed Extract::tuple the element at position Extract::index.">Extract</a>, or atom in the state that covers <code class="param">def</code>, if any. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00137">137</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00035">is_atom()</a>, <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>, and <a class="el" href="ex_8h_source.html#l00210">isa_root_var()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00186">covering()</a>, <a class="el" href="ex_8h_source.html#l00182">is_covered()</a>, <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>, and <a class="el" href="ex_8h_source.html#l00159">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="a792422c1fb25b34a6ce786188cb9b560" name="a792422c1fb25b34a6ce786188cb9b560"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a792422c1fb25b34a6ce786188cb9b560">&#9670;&#160;</a></span>isa_covering() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool fast = false&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; mim::plug::clos::EXAnalysis::isa_covering </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Extract.html">Extract</a> *</td>          <td class="paramname"><span class="paramname"><em>ext</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>map</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;</td>          <td class="paramname"><span class="paramname"><em>prev</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The outermost covering of <code class="param">ext</code>; with <code class="param">fast</code>, the first one found, which may itself be covered. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00159">159</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>, <a class="el" href="ex_8h_source.html#l00218">isa_ext()</a>, <a class="el" href="ex_8h_source.html#l00199">isa_idx()</a>, and <a class="el" href="tuple_8h_source.html#l00384">mim::Extract::tuple()</a>.</p>
+
+</div>
+</div>
+<a id="a37a32d2d9de49e84f69b7517e5a5ce7b" name="a37a32d2d9de49e84f69b7517e5a5ce7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37a32d2d9de49e84f69b7517e5a5ce7b">&#9670;&#160;</a></span>isa_ext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; mim::plug::clos::EXAnalysis::isa_ext </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>tuple</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs">Projs</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>projs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00218">218</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="ex_8h_source.html#l00023">mim::plug::clos::EXAnalysis::Projs::idxs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00159">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="a1bc32aa5c9e2a5f0e6b4672b25b118f3" name="a1bc32aa5c9e2a5f0e6b4672b25b118f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bc32aa5c9e2a5f0e6b4672b25b118f3">&#9670;&#160;</a></span>isa_idx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; size_t &gt; mim::plug::clos::EXAnalysis::isa_idx </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Extract.html">Extract</a> *</td>          <td class="paramname"><span class="paramname"><em>ext</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The index of <code class="param">ext</code> if it is a literal and the tuple has more than one projection. </p>
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00199">199</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="tuple_8h_source.html#l00385">mim::Extract::index()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00662">mim::Def::num_tprojs()</a>, and <a class="el" href="tuple_8h_source.html#l00384">mim::Extract::tuple()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00095">include()</a>, and <a class="el" href="ex_8h_source.html#l00159">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="a25c15b19ff78371bd9f053d398d1c690" name="a25c15b19ff78371bd9f053d398d1c690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25c15b19ff78371bd9f053d398d1c690">&#9670;&#160;</a></span>isa_root_var()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Var.html">Var</a> * mim::plug::clos::EXAnalysis::isa_root_var </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Extract.html">Extract</a> *</td>          <td class="paramname"><span class="paramname"><em>ext</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00210">210</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">References <a class="el" href="tuple_8h_source.html#l00384">mim::Extract::tuple()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="hoist__up_8cpp_source.html#l00017">annotate_environment()</a>, <a class="el" href="ex_8h_source.html#l00095">include()</a>, <a class="el" href="ex_8h_source.html#l00035">is_atom()</a>, <a class="el" href="hoist__up_8h_source.html#l00017">mim::plug::clos::is_memop_res()</a>, and <a class="el" href="ex_8h_source.html#l00137">isa_covering()</a>.</p>
+
+</div>
+</div>
+<a id="aec871cecd122c2e4fdf7abd20e790baf" name="aec871cecd122c2e4fdf7abd20e790baf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec871cecd122c2e4fdf7abd20e790baf">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespacemim.html#ae22bb6fc3e9170f4aa31d7f5813a553e">GIDNodeMap</a>&lt; const <a class="el" href="classmim_1_1Var.html">Var</a> *, <a class="el" href="#a01f3c7192a40746e5d8ad0015fd8ca7b">Map</a> &gt; &amp; mim::plug::clos::EXAnalysis::state </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ex_8h_source.html#l00229">229</a> of file <a class="el" href="ex_8h_source.html">ex.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ex_8h_source.html#l00043">include()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>include/mim/plug/clos/<a class="el" href="ex_8h_source.html">ex.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacemim.html">mim</a></li><li class="navelem"><a href="namespacemim_1_1plug.html">plug</a></li><li class="navelem"><a href="namespacemim_1_1plug_1_1clos.html">clos</a></li><li class="navelem"><a href="classmim_1_1plug_1_1clos_1_1EXAnalysis.html">EXAnalysis</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

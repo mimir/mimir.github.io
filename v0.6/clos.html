@@ -1,0 +1,456 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: The clos Plugin</title>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="The clos Plugin"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.6</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('clos.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">The clos Plugin </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2clos"></a></p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1clos.html" title="The clos Plugin">mim::plug::clos</a></dd></dl>
+<p>This plugin performs <em>typed closure conversion</em> for MimIR's dependently typed IR. Every function that is used as a first-class value becomes a closed, top-level <em>procedure</em> plus an <em>environment</em> of the values it captured; the two are packed into a <em>closure</em>. Return continuations stay second class: they are never closed, and a return continuation that a closure captures is turned into a <span class="tt">setjmp</span>/<span class="tt">longjmp</span> pair instead.</p>
+<p>The conversion is split into three phases that run back to back:</p>
+<ol type="1">
+<li><a class="el" href="#clos_hoist_up" title="Phase I: Hoisting">clos.hoist_up</a> hoists every first-class function to the top level as an <em>abstract closure</em>, following the abstract closure conversion of <a href="https://doi.org/10.1145/3192366.3192372">Bowman and Ahmed, PLDI'18</a>.</li>
+<li><a class="el" href="#clos_absclos_to_sjlj" title="Phase II: Captured Return Continuations">clos.absclos_to_sjlj</a> replaces every captured return continuation by a <span class="tt">jmp_buf</span> and a payload slot.</li>
+<li><a class="el" href="#clos_absclos_elim" title="Phase III: Closure Representation">clos.absclos_elim</a> eliminates the abstract closures in favor of a typed closure representation in the style of FCC (<a href="https://doi.org/10.1145/3720437">Geller et al., OOPSLA'25</a>).</li>
+</ol>
+<p>A fourth phase, <a class="el" href="#clos_lowering" title="Phase IV: Lowering">clos.lowering</a>, runs last and prepares the result for the <span class="tt">ll</span> backend.</p>
+<p>The C++ implementation lives in <a class="el" href="namespacemim_1_1plug_1_1clos.html" title="The clos Plugin">mim::plug::clos</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="clos_pipeline"></a>
+Pipeline</h1>
+<p>The conversion relies on phases of other plugins to prepare its input. This is the clos block of the default pipeline in the <span class="tt">opt</span> plugin:</p>
+<div class="fragment"><div class="line">        compile.cond &quot;clos&quot; (</div>
+<div class="line">            // TODO: these phases make some assumptions about the input.</div>
+<div class="line">            // to make sure that most of them are fulfilled we should place</div>
+<div class="line">            // monomorphization/etc. here</div>
+<div class="line">            compile.phases ff (</div>
+<div class="line">                // clos needs every lam and return continuation to be used either only as callee or only as first-class value.</div>
+<div class="line">                // eta_conv establishes this for lams and ret_wrap for return continuations.</div>
+<div class="line">                compile.eta_conv,</div>
+<div class="line">                compile.ret_wrap,   // after the last eta_conv, which would undo it</div>
+<div class="line">                mem.add_mem,        // clos needs a mem.M in every continuation</div>
+<div class="line">                compile.named &quot;clos.hoist_up&quot;,</div>
+<div class="line">                compile.named &quot;clos.absclos_to_sjlj&quot;,</div>
+<div class="line">                compile.named &quot;clos.absclos_elim&quot;,</div>
+<div class="line">                // TODO: this is where FCC optimizations will go, before clos.lowering turns environments into pointers</div>
+<div class="line">                compile.named &quot;clos.lowering&quot;,</div>
+<div class="line">            ),</div>
+<div class="line">        ),</div>
+</div><!-- fragment --><ul>
+<li><span class="tt">cps.conv</span> converts direct-style functions to CPS.</li>
+<li><span class="tt">compile.eta_conv</span> makes every lam either a pure callee or a pure first-class value.</li>
+<li><span class="tt">compile.ret_wrap</span> wraps every use of a return continuation that is not a call in a fresh lam. It must run <b>after</b> the last <span class="tt">compile.eta_conv</span>, which would η-reduce these wrappers back to the bare return continuation.</li>
+<li><span class="tt">mem.add_mem</span> threads a <span class="tt">mem.M</span> through every continuation.</li>
+<li>The three <span class="tt">clos</span> phases must run in this order and without other phases in between, as later ones rely on the exact shape of the annotations earlier ones produce. <span class="tt">clos.absclos_to_sjlj</span> does nothing if no return continuation is captured.</li>
+<li><span class="tt">clos.lowering</span> runs last. Optimizations on the closure representation are meant to run between <span class="tt">clos.absclos_elim</span> and <span class="tt">clos.lowering</span>.</li>
+</ul>
+<p><a class="el" href="#clos_assumptions" title="Assumptions">Assumptions</a> lists which phase relies on which of these preparations.</p>
+<h1 class="doxsection"><a class="anchor" id="clos_assumptions"></a>
+Assumptions</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">#  </th><th class="markdownTableHeadNone">Assumption  </th><th class="markdownTableHeadNone">Established by  </th><th class="markdownTableHeadCenter"><span class="tt">hoist_up</span>  </th><th class="markdownTableHeadCenter"><span class="tt">absclos_to_sjlj</span>  </th><th class="markdownTableHeadCenter"><span class="tt">absclos_elim</span>  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">The program is in CPS  </td><td class="markdownTableBodyNone"><span class="tt">cps.conv</span>  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">All lams are mutable  </td><td class="markdownTableBodyNone">(not checked before)  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">✓  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">No lam is both a return continuation and first class  </td><td class="markdownTableBodyNone"><span class="tt">compile.eta_conv</span>  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">Return continuations are only called  </td><td class="markdownTableBodyNone"><span class="tt">compile.ret_wrap</span>  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">✓  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">Every continuation threads memory  </td><td class="markdownTableBodyNone"><span class="tt">mem.add_mem</span>  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">Captured return continuations do not outlive their frame  </td><td class="markdownTableBodyNone">not checked  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">7  </td><td class="markdownTableBodyNone">No polymorphic closures (everything lives in <span class="tt">*</span>)  </td><td class="markdownTableBodyNone"><span class="tt">hoist_up</span> checks  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone">Externals are not used as first-class values  </td><td class="markdownTableBodyNone">not checked  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">✓  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">Free variables are created in dependency order  </td><td class="markdownTableBodyNone">MimIR (GID order)  </td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">10  </td><td class="markdownTableBodyNone">The <span class="tt">clos</span> annotations come only from <span class="tt">clos.hoist_up</span>  </td><td class="markdownTableBodyNone">phase order  </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">✓  </td><td class="markdownTableBodyCenter">✓  </td></tr>
+</table>
+<ol type="1">
+<li><b>The program is in CPS.</b> Every function is a continuation (<span class="tt">Cn</span>), and a returning function takes its return continuation as its last parameter.<ul>
+<li><span class="tt">hoist_up</span> classifies a lam as a return continuation by its position: the last argument of a call to a returning callee.</li>
+<li><span class="tt">absclos_to_sjlj</span> places the <span class="tt">setjmp</span> in the binder of a captured return continuation, i.e. the lam whose last parameter it is.</li>
+<li><span class="tt">absclos_elim</span> rejects every reachable lam that is not a <span class="tt">Cn</span> and keeps the last parameter of a returning <span class="tt">Cn</span> as a raw <span class="tt">Cn</span>.</li>
+</ul>
+</li>
+<li><b>All lams are mutable.</b><ul>
+<li><span class="tt">hoist_up</span> and <span class="tt">absclos_elim</span> reject immutable lams.</li>
+</ul>
+</li>
+<li><b>No lam is both a return continuation and a first-class value.</b> <span class="tt">compile.eta_conv</span> η-expands every lam used in more than one non-callee position, so each such use gets its own wrapper.<ul>
+<li><span class="tt">hoist_up</span> closes first-class lams and leaves return continuations second class, so it cannot handle a lam that is both and rejects it.</li>
+</ul>
+</li>
+<li><p class="startli"><b>Return continuations are only called.</b> Every other use (passed on, stored, captured) goes through a wrapper lam introduced by <span class="tt">compile.ret_wrap</span>.</p><ul>
+<li><span class="tt">hoist_up</span> only classifies lams, so a return continuation used as a value without a wrapper would never be closed.</li>
+<li><span class="tt">absclos_elim</span> turns every <span class="tt">Cn</span> outside a return position into a closure type, so a raw return continuation in such a position is ill-typed.</li>
+</ul>
+<p class="startli"><span class="tt">compile.ret_wrap</span> creates a single wrapper per return continuation. If the same return continuation is both passed as a return continuation and used as a value, that wrapper violates assumption 3 and <span class="tt">hoist_up</span> rejects it.</p>
+</li>
+<li><b>Every continuation threads memory.</b> The payload of a captured return continuation is its domain without the <span class="tt">mem.M</span>.<ul>
+<li><span class="tt">hoist_up</span> never captures a <span class="tt">mem.M</span>: inside a procedure, a captured memory becomes the procedure's own memory, so it rejects a closure without one.</li>
+<li><span class="tt">absclos_to_sjlj</span> needs the memory of the binder of a captured return continuation to allocate the <span class="tt">jmp_buf</span> and the payload slot and to call <span class="tt">setjmp</span>.</li>
+<li><span class="tt">absclos_to_sjlj</span> needs the memory passed to the return continuation inside a procedure to <span class="tt">store</span> the payload and <span class="tt">longjmp</span>.</li>
+</ul>
+</li>
+<li><p class="startli"><b>A captured return continuation is only invoked while its binder's frame is live, and at most once.</b></p><ul>
+<li><span class="tt">absclos_to_sjlj</span> implements a captured return continuation as an escape continuation (like C's <span class="tt">longjmp</span> or Scheme's <span class="tt">call/ec</span>).</li>
+</ul>
+<dl class="section warning"><dt>Warning</dt><dd>This is not checked. A closure that captures a return continuation and is called after the binder has returned (because it was returned, stored, or the frame was left by a tail call) jumps into a dead frame.</dd></dl>
+</li>
+<li><b>No polymorphic closures.</b> Closure types and environments must live in <span class="tt">*</span>, so a closure must neither take a type argument nor capture a type. The conversion is meant to run late in the pipeline, after polymorphism has been eliminated.<ul>
+<li><span class="tt">hoist_up</span> wraps closures in <span class="tt">clos.anno</span>, which is declared over <span class="tt">{T: *}</span>, and rejects a closure that captures a type.</li>
+<li><span class="tt">absclos_to_sjlj</span> allocates the payload slot with <span class="tt">mem.alloc</span>, which takes a type in <span class="tt">*</span>.</li>
+<li><span class="tt">absclos_elim</span> hides environments behind <span class="tt">clos.Env : *</span> with <span class="tt">clos.unsafe_cast</span>, which is declared over <span class="tt">*</span>.</li>
+</ul>
+</li>
+<li><b>Externals are not used as first-class values.</b><ul>
+<li><span class="tt">hoist_up</span> never hoists an external, so an external used as a value is not closed.</li>
+<li><span class="tt">absclos_elim</span> rewrites external signatures like any other: a <span class="tt">Cn</span> parameter other than the return continuation becomes a closure type, which changes the external's ABI.</li>
+</ul>
+</li>
+<li><b>Free variables are created in dependency order.</b><ul>
+<li><span class="tt">hoist_up</span> builds the environment as a telescope sorted by GID, so the type of a free variable may only mention free variables with a smaller GID.</li>
+</ul>
+</li>
+<li><b>The <span class="tt">clos</span> annotations come only from <span class="tt">clos.hoist_up</span>, and the three phases run consecutively.</b><ul>
+<li><span class="tt">absclos_to_sjlj</span> expects every <span class="tt">clos.anno.absclos</span> to wrap a procedure applied to its environment and every <span class="tt">clos.anno.captured_ret</span> to be a top-level slot of such an environment. <span class="tt">hoist_up</span> guarantees the latter by splitting a captured variable of a returning lam into its components.</li>
+<li><span class="tt">absclos_elim</span> rejects every annotation other than <span class="tt">clos.anno.absclos</span>, so <span class="tt">absclos_to_sjlj</span> must have run before it.</li>
+</ul>
+</li>
+</ol>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md352"></a>
+Dependencies</h1>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
+<div class="line">import compile;</div>
+<div class="line">import mem;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_hoist_up"></a>
+Phase I: Hoisting</h1>
+<p><span class="tt">clos.hoist_up</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1HoistUp.html">mim::plug::clos::HoistUp</a>) closes every lam that is used as a first-class value and hoists it to the top level. Lams that are only called, and return continuations, stay where they are. A branch <span class="tt">(a, b)#i x</span> counts as a call of each of its targets, so a block that is only reached through branches stays where it is, too.</p>
+<div class="fragment"><div class="line">con f (x: A) = e                                  // free variables y₀: B₀, …, yₙ: Bₙ</div>
+<div class="line">  ⇝</div>
+<div class="line">f  ↦  clos.anno.absclos (f&#39; (y₀, …, yₙ))</div>
+<div class="line">f&#39; := λ (env: [y₀: B₀, …, yₙ: Bₙ])@(ff) = con (x: A[env#i/yᵢ]) = e[env#i/yᵢ]</div>
+</div><!-- fragment --><p>The procedure <span class="tt">f'</span> is closed and lives at the top level. Its outer lam takes the environment and yields the original function with every free variable replaced by a projection of the environment. The application <span class="tt">f' env</span> takes the place of a closure: like the closure typing rule of CC-CC it substitutes the environment into the type of the function, which handles free variables in types. MimIR has no closure construct, so this delayed partial application is marked with <span class="tt">clos.anno.absclos</span>.</p>
+<p>Further details:</p>
+<ul>
+<li>The environment is a dependent telescope whenever the type of one free variable mentions another.</li>
+<li>A free variable that is the whole variable of a returning lam is split into its components, so that a captured return continuation always has its own slot.</li>
+<li>A captured return continuation is marked with <span class="tt">clos.anno.captured_ret</span>.</li>
+<li>A procedure is created once and reused at every site. A site inside the procedure that passes its own environment is reduced by MimIR to the inner lam itself.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md353"></a>
+anno</h2>
+<p>Annotations that mark the abstract closures for the following phases. Their normalizer never fires.</p>
+<ul>
+<li><span class="tt">absclos</span>: an abstract closure, i.e. a procedure applied to its environment. Removed by <span class="tt">clos.absclos_elim</span>.</li>
+<li><span class="tt">captured_ret</span>: a return continuation captured in an environment. Removed by <span class="tt">clos.absclos_to_sjlj</span>.</li>
+</ul>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv axm anno.(absclos, captured_ret): {T: *} → T → T, normalize_anno;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md354"></a>
+hoist_up</h2>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm hoist_up: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_absclos_to_sjlj"></a>
+Phase II: Captured Return Continuations</h1>
+<p><span class="tt">clos.absclos_to_sjlj</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html">mim::plug::clos::AbsClosSjLj</a>) turns every return continuation that is captured in an environment into an escape continuation. A return continuation is bound to the stack frame of its binder, so it cannot be stored as a value; instead, the binder saves its context with <span class="tt">setjmp</span>, and the closure jumps back with <span class="tt">longjmp</span>.</p>
+<div class="fragment"><div class="line">binder g of a captured return continuation k: Cn [mem.M 0, T]:</div>
+<div class="line">    p        = alloc T                       // payload slot, omitted if T = []</div>
+<div class="line">    b        = alloc_jmpbuf</div>
+<div class="line">    m        = expose (m, p)                 // LLVM workaround, see clos.expose; omitted if T = []</div>
+<div class="line">    (m, tag) = setjmp (m, b)</div>
+<div class="line">    tag == 0 → original body of g, the captured k replaced by (b, p): RetCont T</div>
+<div class="line">    tag != 0 → (m, v) = load (m, p); k (free (m, p), v)</div>
+<div class="line"> </div>
+<div class="line">environment slot   Cn [mem.M 0, T]   ⇝  RetCont T</div>
+<div class="line">call in procedure  k&#39; (m, v)         ⇝  longjmp (store (m, p, v), b, 1)</div>
+</div><!-- fragment --><p>Only the captured occurrences of <span class="tt">k</span> are replaced; ordinary returns of <span class="tt">g</span> stay ordinary returns. Inside a procedure, the slot is replaced by a wrapper with the original type <span class="tt">Cn [mem.M 0, T]</span> that stores the payload and jumps. This makes every other use of the slot work unchanged, e.g. passing it on as the return continuation of a call.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md355"></a>
+JmpBuf</h2>
+<p>An opaque C <span class="tt">jmp_buf</span>. Its size is only known to the backend.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx nom JmpBuf = [];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md356"></a>
+JmpBufPtr</h2>
+<p>A pointer to a JmpBuf.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let JmpBufPtr = mem.Ptr0 JmpBuf;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md357"></a>
+alloc_jmpbuf</h2>
+<p>Allocates a fresh JmpBuf and yields a pointer to it.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm alloc_jmpbuf: mem.M 0 → [mem.M 0, JmpBufPtr];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md358"></a>
+RetCont</h2>
+<p>The first-class representation of a captured return continuation that expects a payload of type <span class="tt">T</span>: the <span class="tt">jmp_buf</span> of its binder's frame and the slot for the payload. A return continuation that only takes a <span class="tt">mem.M</span> is represented by the JmpBufPtr alone.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam RetCont (T: *): * = [JmpBufPtr, mem.Ptr0 T];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md359"></a>
+setjmp</h2>
+<p>Saves the current execution context in the <span class="tt">jmp_buf</span> (like C <span class="tt">setjmp</span>). Yields <span class="tt">0</span> on the initial call and the tag passed to <span class="tt">clos.longjmp</span> when jumped to.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm setjmp: [mem.M 0, JmpBufPtr] → [mem.M 0, I32];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md360"></a>
+expose</h2>
+<p>Makes the backend treat the pointer as escaped: <span class="tt">ll</span> emits an empty <span class="tt">asm sideeffect</span> that takes the pointer and clobbers memory. <span class="tt">clos.absclos_to_sjlj</span> exposes the payload slot right before <span class="tt">clos.setjmp</span>.</p>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">Todo</a></b></dt><dd>Workaround for an LLVM bug (llvm/llvm-project#57110). LLVM has no edge for the second return of <span class="tt">setjmp</span>, so it deletes the store of the payload into a slot that has not escaped when only <span class="tt">longjmp</span> follows, and folds the load after <span class="tt">setjmp</span>. Replace it by a volatile load of the payload once <span class="tt">mem</span> has volatile memory operations. Remove it once every supported LLVM version is fixed. See "Workaround: `clos.expose`" in <span class="tt">src/mim/plug/clos/AGENTS.md</span>.</dd></dl>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm expose: {T: *} → [mem.M 0, mem.Ptr0 T] → mem.M 0;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md361"></a>
+longjmp</h2>
+<p>Restores the context saved in the <span class="tt">jmp_buf</span> and resumes right after the corresponding <span class="tt">clos.setjmp</span>, which then yields the given tag (like C <span class="tt">longjmp</span>).</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm longjmp: Cn [mem.M 0, JmpBufPtr, I32];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md362"></a>
+absclos_to_sjlj</h2>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absclos_to_sjlj: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_absclos_elim"></a>
+Phase III: Closure Representation</h1>
+<p><span class="tt">clos.absclos_elim</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1AbsClosElim.html">mim::plug::clos::AbsClosElim</a>) replaces every abstract closure by a closure value.</p>
+<div class="fragment"><div class="line">closure type   Cn A                      ⇝  rec α. [Cn [α, A&#39;], clos.Env]</div>
+<div class="line">procedure      f&#39;                        ⇝  f&#39;&#39;: Cn (rec δ. [[Cn δ, E], A&#39;])      // E: the concrete environment type</div>
+<div class="line">creation       anno.absclos (f&#39; env)     ⇝  (unsafe_cast f&#39;&#39;, unsafe_cast env)</div>
+<div class="line">application    c a                       ⇝  c#0 (c, a)</div>
+<div class="line">branch         (…, c, …)#i a             ⇝  (…, λx. c#0 (c, x), …)#i a</div>
+</div><!-- fragment --><p><span class="tt">A'</span> is <span class="tt">A</span> with every <span class="tt">Cn</span> converted to a closure type, except for the return continuation in the last position, which stays a raw <span class="tt">Cn</span>. A branch only jumps to blocks: every target that is a closure is replaced by a fresh block that applies it. The code of a closure takes the closure itself as its first argument, and an application always passes the closure it was projected from. A recursive call inside a procedure reuses the closure the procedure was called with instead of building a new one.</p>
+<p>The type of a closure is derived from the type of the abstract closure, i.e. after the environment has been substituted into it. It may therefore mention free variables of the context the closure is used in; only the procedure itself is closed.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md363"></a>
+Env</h2>
+<p>The opaque type every environment is cast to, so that closures of the same function type have the same type regardless of what they captured.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv anx nom Env = [];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md364"></a>
+unsafe_cast</h2>
+<p>Reinterprets a value of type <span class="tt">S</span> as a value of type <span class="tt">D</span>. </p><dl class="section warning"><dt>Warning</dt><dd>This is <em>unchecked</em>: <span class="tt">clos.absclos_elim</span> only uses it to hide the environment type behind <span class="tt">clos.Env</span> and to cast a procedure to the code type of its closure.</dd></dl>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv axm unsafe_cast: {S: *} → [D: *] → S → D;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md365"></a>
+absclos_elim</h2>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absclos_elim: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_lowering"></a>
+Phase IV: Lowering</h1>
+<p><span class="tt">clos.lowering</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1Lowering.html" title="Lowers what is left of clos for the ll backend; runs last.">mim::plug::clos::Lowering</a>) prepares the converted program for the <span class="tt">ll</span> backend.</p>
+<div class="fragment"><div class="line">closure type   rec α. [Cn [α, A&#39;], clos.Env]       ⇝  [Cn [l₀, …, lₖ₋₁, mem.Ptr0 I8, A&#39;], mem.Ptr0 I8]   // lᵢ: free vars of A&#39;</div>
+<div class="line">creation       (unsafe_cast f&#39;&#39;, unsafe_cast env)  ⇝  (f&#39;&#39;&#39;, p)   // p: env allocated and stored, ⊥ if env = []</div>
+<div class="line">procedure      f&#39;&#39;                                 ⇝  f&#39;&#39;&#39;        // loads its environment through p at entry</div>
+</div><!-- fragment --><ul>
+<li><span class="tt">clos.Env</span> becomes a void pointer (<span class="tt">mem.Ptr0 I8</span>), and every environment is allocated and stored at the creation of its closure. An empty environment is not allocated; its pointer is <span class="tt">⊥</span>.</li>
+<li>The free variables of a closure's argument type are lifted into extra leading parameters of the code, since the void pointer hides the environment that the types could refer to.</li>
+<li>The code of a closure that never returns gets a dummy return continuation <span class="tt">Cn [mem.M 0]</span>, and a call passes <span class="tt">⊥</span> for it.</li>
+<li><span class="tt">clos.JmpBuf</span>, <span class="tt">clos.alloc_jmpbuf</span>, <span class="tt">clos.setjmp</span>, <span class="tt">clos.expose</span> and <span class="tt">clos.longjmp</span> stay; <span class="tt">ll</span> lowers them itself.</li>
+</ul>
+<p>Environments stay values until this phase, so that optimizations on the closure representation can run between <span class="tt">clos.absclos_elim</span> and <span class="tt">clos.lowering</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
+lowering</h2>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm lowering: compile.Phase;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_design"></a>
+Design Notes</h1>
+<p>FCC (<a href="https://doi.org/10.1145/3720437">Geller et al., OOPSLA'25</a>, Section 2) lists seven requirements a typed closure representation must meet to support the usual closure optimizations.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">#  </th><th class="markdownTableHeadNone">Requirement  </th><th class="markdownTableHeadNone">clos  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">A typed closure abstraction must hide the type of the environment.  </td><td class="markdownTableBodyNone">Met: environments are cast to <span class="tt">clos.Env</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">A typed closure abstraction must enforce the calling convention.  </td><td class="markdownTableBodyNone">By construction only: <span class="tt">absclos_elim</span> always passes the closure itself, but the type does not enforce it.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">It should support the efficient flat closure representation and introduce no overhead.  </td><td class="markdownTableBodyNone">Partly: the environment is flat, but a closure is a pair of code and environment, not one record.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">Procedures (including recursive ones) are directly callable through their code pointer.  </td><td class="markdownTableBodyNone">Open.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">Procedures must have unrestricted signatures.  </td><td class="markdownTableBodyNone">Met: a procedure takes its concrete environment type; only the closure type hides it.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">The IL must satisfy subject reduction.  </td><td class="markdownTableBodyNone">Not addressed by this plugin.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">7  </td><td class="markdownTableBodyNone">(Mutually) recursive calls must not reallocate the closure.  </td><td class="markdownTableBodyNone">Partly: self-recursive calls reuse the incoming closure; mutually recursive closures are rebuilt.  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
