@@ -45,5 +45,7 @@ var namespacemim_1_1plug_1_1regex =
     [ "regex2nfa", "namespacemim_1_1plug_1_1regex.html#afbafccea4f72061dbaedab24d1fbcede", null ],
     [ "regex2nfa", "namespacemim_1_1plug_1_1regex.html#a0b697d300d25301e1f6685015daccb3d", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1regex.html#a9828979c810badaf1e7d2f40d6e19943", null ],
-    [ "Plugin_Id", "namespacemim_1_1plug_1_1regex.html#a820085ea00f02004ffc5a08691db4748", null ]
+    [ "cls_subs", "namespacemim_1_1plug_1_1regex.html#a00a9e8a5a8a5022f54c37594c9001b0f", null ],
+    [ "Plugin_Id", "namespacemim_1_1plug_1_1regex.html#a820085ea00f02004ffc5a08691db4748", null ],
+    [ "quant_subs", "namespacemim_1_1plug_1_1regex.html#a9d44bf70a2ae5e1505d120c7ef20ffbd", null ]
 ];

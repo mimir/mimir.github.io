@@ -172,7 +172,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('autodiff_2auto
   <div class="headertitle"><div class="title">autogen.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="axm_8h_source.html">mim/axm.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;<a class="el" href="axm_8h_source.html">mim/axm.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="plugin_8h_source.html">mim/plugin.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for autogen.h:</div>
@@ -204,15 +206,6 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a85d05e2cf557fabc84be53bc2fe97af5" id="r_a85d05e2cf557fabc84be53bc2fe97af5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#a85d05e2cf557fabc84be53bc2fe97af5">mim::plug::autodiff::zero_repl</a> : u32 </td></tr>
 <tr id="enum-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;autodiff.eval&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:ac51316aed17bb737f395b2054c16e4f6" id="r_ac51316aed17bb737f395b2054c16e4f6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#ac51316aed17bb737f395b2054c16e4f6">mim::plug::autodiff::eval</a> : u32 </td></tr>
-<tr id="enum-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;autodiff.diff&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:af346ace6de97eaa56da57c304e17f89c" id="r_af346ace6de97eaa56da57c304e17f89c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c">mim::plug::autodiff::diff</a> : u32 { <br />
-&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca3e1c7c0cb0758565df59b2b4acf8d6ff">mim::plug::autodiff::core_icmp_xYgLE</a> = 0x80000
-, <br />
-&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca48f6bbd0b74b75043761bdd3c24bce20">mim::plug::autodiff::core_wrap_add</a> = 0x80001
-, <br />
-&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89cabd92a780b9468178527f7bc8c1260c99">mim::plug::autodiff::core_wrap_mul</a> = 0x80002
-<br />
- }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -251,6 +244,19 @@ Variables</h2></td></tr>
 &lt;tt&gt;autodiff.sum&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:a2237dd1b65d8d48ac5466a8782dfe1e7" id="r_a2237dd1b65d8d48ac5466a8782dfe1e7"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#a2237dd1b65d8d48ac5466a8782dfe1e7">mim::plug::autodiff::sum</a> : u32 </td></tr>
 <tr class="memitem:aa3d70ec4dbce55be9c92fd122f5d99ae" id="r_aa3d70ec4dbce55be9c92fd122f5d99ae"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#aa3d70ec4dbce55be9c92fd122f5d99ae">mim::plug::autodiff::normalize_sum</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type, const <a class="el" href="classmim_1_1Def.html">Def</a> *callee, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;autodiff.diff&lt;/tt&gt;</h2></td></tr>
+<tr class="memitem:af346ace6de97eaa56da57c304e17f89c" id="r_af346ace6de97eaa56da57c304e17f89c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c">mim::plug::autodiff::diff</a> : u32 { <br />
+&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca3e1c7c0cb0758565df59b2b4acf8d6ff">mim::plug::autodiff::core_icmp_xYgLE</a> = 0x80000
+, <br />
+&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89ca48f6bbd0b74b75043761bdd3c24bce20">mim::plug::autodiff::core_wrap_add</a> = 0x80001
+, <br />
+&#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89cabd92a780b9468178527f7bc8c1260c99">mim::plug::autodiff::core_wrap_mul</a> = 0x80002
+<br />
+ }</td></tr>
+<tr class="memitem:a874de771ae6a28ed4131600ec966c82d" id="r_a874de771ae6a28ed4131600ec966c82d"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 3 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d">mim::plug::autodiff::diff_subs</a> = {&quot;core_icmp_xYgLE&quot;, &quot;core_wrap_add&quot;, &quot;core_wrap_mul&quot;}</td></tr>
+<tr class="memdesc:a874de771ae6a28ed4131600ec966c82d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1autodiff.html#af346ace6de97eaa56da57c304e17f89c">autodiff.diff</a></span>, by index.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="aaead3e7aa91ab9e3b9192ec92ef05b96" name="aaead3e7aa91ab9e3b9192ec92ef05b96"></a>
@@ -273,7 +279,7 @@ Variables</h2></td></tr>
 <div class="line">    normalizers[Annex::base&lt;sum&gt;()] = &amp;normalize_sum; \</div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="autodiff_2autogen_8h_source.html#l00086">86</a> of file <a class="el" href="autodiff_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="autodiff_2autogen_8h_source.html#l00092">92</a> of file <a class="el" href="autodiff_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>

@@ -5,5 +5,6 @@ var searchData=
   ['mim_5fll_5femit_5fepilogue_2',['mim_ll_emit_epilogue',['../classmim_1_1plug_1_1ll_1_1Emitter.html#afbea4d68ef229cede396edd88b9a6e35',1,'mim::plug::ll::Emitter']]],
   ['mim_5fll_5ffinalize_3',['mim_ll_finalize',['../classmim_1_1plug_1_1ll_1_1Emitter.html#adf2801a80435ad15c5b708e43739f5f7',1,'mim::plug::ll::Emitter']]],
   ['mim_5fmach_5femit_4',['mim_mach_emit',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a4e14e295f1eaf9d01163104f7de2ac03',1,'mim::plug::mach::Emitter']]],
-  ['mim_5fmach_5fgen_5',['mim_mach_gen',['../classmim_1_1plug_1_1mach_1_1Gen.html#ad136183e070d796aeef64f5888d7ff48',1,'mim::plug::mach::Gen']]]
+  ['mim_5fmach_5fgen_5',['mim_mach_gen',['../classmim_1_1plug_1_1mach_1_1Gen.html#ad136183e070d796aeef64f5888d7ff48',1,'mim::plug::mach::Gen']]],
+  ['mim_5fmach_5fprint_5finsn_6',['mim_mach_print_insn',['../classmim_1_1plug_1_1mach_1_1Emitter.html#aa97d8ac877b8f16befdd07950ac8f752',1,'mim::plug::mach::Emitter']]]
 ];

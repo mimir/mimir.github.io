@@ -28,6 +28,7 @@ var namespacemim_1_1plug_1_1mach_1_1rules =
     [ "is_literal", "namespacemim_1_1plug_1_1mach_1_1rules.html#a37a4ed13c78167d1b75ff016074e3439", null ],
     [ "is_param", "namespacemim_1_1plug_1_1mach_1_1rules.html#a4c6c9c1eb6551259bc58c079dd6c45d2", null ],
     [ "literal_of", "namespacemim_1_1plug_1_1mach_1_1rules.html#aa33f7e98eb4a2845a4a1ea5027107f5d", null ],
+    [ "reg_of", "namespacemim_1_1plug_1_1mach_1_1rules.html#ab0aaec13b35bbeb4eab4c652ccd56a52", null ],
     [ "reg_want", "namespacemim_1_1plug_1_1mach_1_1rules.html#acb2c8ab06fe389fcceca8865921747cb", null ],
     [ "same_class", "namespacemim_1_1plug_1_1mach_1_1rules.html#ad078c23e8be483b17d01133f167f012d", null ],
     [ "Inf", "namespacemim_1_1plug_1_1mach_1_1rules.html#a60c58ede95a224d9c157aa8a5ac27a0e", null ],

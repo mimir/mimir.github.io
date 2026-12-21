@@ -19,7 +19,14 @@ var classmim_1_1plug_1_1mach_1_1Gen =
       [ "aliases", "classmim_1_1plug_1_1mach_1_1Gen.html#a1ce8994b06e2a843be72e22d27a8750e", null ],
       [ "archs", "classmim_1_1plug_1_1mach_1_1Gen.html#aee95e62b3261b9504e9cd29779211a8d", null ],
       [ "costs", "classmim_1_1plug_1_1mach_1_1Gen.html#ad62ff5e361b1650a1489b3359a471600", null ],
-      [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e", null ]
+      [ "kinds", "classmim_1_1plug_1_1mach_1_1Gen.html#ab8e4badc1c08d9e0692f0348af4724c4", null ],
+      [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e", null ],
+      [ "reg_names", "classmim_1_1plug_1_1mach_1_1Gen.html#a62798e53f426a2844148bbdf58bf84c1", null ]
+    ] ],
+    [ "ImmOp", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1ImmOp", [
+      [ "base", "classmim_1_1plug_1_1mach_1_1Gen.html#af8d74ea0c7aba5555a67a20906097d22", null ],
+      [ "index", "classmim_1_1plug_1_1mach_1_1Gen.html#a03688feab27f1a13a5b91b1b81fae933", null ],
+      [ "want", "classmim_1_1plug_1_1mach_1_1Gen.html#a737ce9b1236955b69452cfd4b9674a38", null ]
     ] ],
     [ "OpcodeRow", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1OpcodeRow", [
       [ "axm", "classmim_1_1plug_1_1mach_1_1Gen.html#a44a22c677a795e8cfdac22bbdbf58aa0", null ],
@@ -35,9 +42,13 @@ var classmim_1_1plug_1_1mach_1_1Gen =
     [ "backend_id", "classmim_1_1plug_1_1mach_1_1Gen.html#adb661639036a14208fcee2327627b4bf", null ],
     [ "catalog", "classmim_1_1plug_1_1mach_1_1Gen.html#aaa8486d06aae2dac0ce49144e20ceb2c", null ],
     [ "copy_cost", "classmim_1_1plug_1_1mach_1_1Gen.html#ac4241a5670ed0f653cdcec15d7ebcf86", null ],
-    [ "cost", "classmim_1_1plug_1_1mach_1_1Gen.html#a6585a1d1a1c86f31d2599563daca7647", null ],
+    [ "cost", "classmim_1_1plug_1_1mach_1_1Gen.html#a014205f6b5b79b4f103bfc96480cc4e3", null ],
+    [ "cost_by_form", "classmim_1_1plug_1_1mach_1_1Gen.html#a8512e823629b1cf91459cb4f0892466d", null ],
+    [ "either", "classmim_1_1plug_1_1mach_1_1Gen.html#a1418f4f22972a8cf0c33d919a9b3050a", null ],
     [ "facts", "classmim_1_1plug_1_1mach_1_1Gen.html#a70f972cae26a45e94e44302808d96506", null ],
     [ "format", "classmim_1_1plug_1_1mach_1_1Gen.html#a94cdcb73b54b80aaeab626a6a3ac53f1", null ],
+    [ "imm_op", "classmim_1_1plug_1_1mach_1_1Gen.html#a5d68ad27f999f7a83f7006b97bfd22fa", null ],
+    [ "is_log2", "classmim_1_1plug_1_1mach_1_1Gen.html#a7e07e45a86d8d9afadbf411766bf4f5c", null ],
     [ "is_reg", "classmim_1_1plug_1_1mach_1_1Gen.html#a3f2eb79058c184ebe5eb00368d561dc2", null ],
     [ "is_vinsn", "classmim_1_1plug_1_1mach_1_1Gen.html#abf7afef5a333595ebdbad62d8a6d821d", null ],
     [ "isel", "classmim_1_1plug_1_1mach_1_1Gen.html#ac902e1d262ce3fb2c4ece27141fe2a03", null ],
@@ -45,11 +56,14 @@ var classmim_1_1plug_1_1mach_1_1Gen =
     [ "opcode_cost", "classmim_1_1plug_1_1mach_1_1Gen.html#aa8a6b41bf9188882eb378af611e2b669", null ],
     [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ac77e8490e983b8a3ba758eeb1a256bd7", null ],
     [ "opcodes_or_bail", "classmim_1_1plug_1_1mach_1_1Gen.html#a316060920e7b2ecdbee694f9ff127731", null ],
+    [ "pools", "classmim_1_1plug_1_1mach_1_1Gen.html#a524a634eb912ee1a9054368c7446fffd", null ],
+    [ "reads_pool", "classmim_1_1plug_1_1mach_1_1Gen.html#ab480eedc482b8281147988abe142f54b", null ],
     [ "start", "classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27", null ],
     [ "tie", "classmim_1_1plug_1_1mach_1_1Gen.html#ab2236c9608ce4b67e6b1b82a80a76c7c", null ],
     [ "tied", "classmim_1_1plug_1_1mach_1_1Gen.html#a30c9dc71783fe16effb35b2e88f677c4", null ],
     [ "twin", "classmim_1_1plug_1_1mach_1_1Gen.html#a61775099a88866dac8996c62e6aeef7d", null ],
     [ "value", "classmim_1_1plug_1_1mach_1_1Gen.html#a9789096130c93de13625eca93589617f", null ],
+    [ "widens", "classmim_1_1plug_1_1mach_1_1Gen.html#aaf8b3f77f3f2a2871d2c112c204c5237", null ],
     [ "width", "classmim_1_1plug_1_1mach_1_1Gen.html#a078163b94447d23167588f1951a41357", null ],
     [ "mim_mach_gen", "classmim_1_1plug_1_1mach_1_1Gen.html#ad136183e070d796aeef64f5888d7ff48", null ]
 ];

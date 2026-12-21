@@ -1,30 +1,11 @@
 var classmim_1_1plug_1_1arm_1_1Target =
 [
     [ "Target", "classmim_1_1plug_1_1arm_1_1Target.html#a4f22c6723ba1f76d38ac891326a99609", null ],
-    [ "arg_reg", "classmim_1_1plug_1_1arm_1_1Target.html#ab9ffea06761990c3089535448e1e3cc3", null ],
-    [ "big_by_reference", "classmim_1_1plug_1_1arm_1_1Target.html#a8498e395ff688bc659a93d423faa6ca9", null ],
-    [ "caller_saved", "classmim_1_1plug_1_1arm_1_1Target.html#a68a13b46c4e4b1ef6a6de260f4de6e5f", null ],
-    [ "constraint", "classmim_1_1plug_1_1arm_1_1Target.html#ad0b77f1c8f636955bef2bb445d942228", null ],
     [ "fits_imm", "classmim_1_1plug_1_1arm_1_1Target.html#a0bac6b0a00cc53546a4251bd78cbc167", null ],
     [ "fits_mask", "classmim_1_1plug_1_1arm_1_1Target.html#af3b834dbb4db5b76fe2ea2beacbd2379", null ],
-    [ "has_extrema", "classmim_1_1plug_1_1arm_1_1Target.html#afdf1159c6918a3d00260ccb9cb4305dc", null ],
-    [ "has_ivecs", "classmim_1_1plug_1_1arm_1_1Target.html#a18132444a8642835bc8b035dfcb90dad", null ],
-    [ "has_preds", "classmim_1_1plug_1_1arm_1_1Target.html#a50339300b4057f50bd68c77c1ad83a06", null ],
-    [ "has_sat", "classmim_1_1plug_1_1arm_1_1Target.html#adc4a473bec79341cb3b54701fbac5a60", null ],
+    [ "holds", "classmim_1_1plug_1_1arm_1_1Target.html#ab9f39d4d0b3c4fa243e155cc03e6950c", null ],
     [ "host_arch", "classmim_1_1plug_1_1arm_1_1Target.html#a1e54977c6f261882c57759eed29a78e7", null ],
-    [ "is_mem_insn", "classmim_1_1plug_1_1arm_1_1Target.html#a8267671d1401fb35884d95e1a8d13cea", null ],
-    [ "is_removable", "classmim_1_1plug_1_1arm_1_1Target.html#a345a3cd6a9093f2e50370675bfd12a82", null ],
+    [ "load_lit", "classmim_1_1plug_1_1arm_1_1Target.html#a178107d7b7c8ef60ab641e23e96a0e02", null ],
     [ "negate_cc", "classmim_1_1plug_1_1arm_1_1Target.html#ae4d765ad037fa1b864b9611c5e695247", null ],
-    [ "num_arg_regs", "classmim_1_1plug_1_1arm_1_1Target.html#aa57d787e562b38f98033cc5145fa63f2", null ],
-    [ "num_c_ret_regs", "classmim_1_1plug_1_1arm_1_1Target.html#a08df1805d0a28d91167e08cfb4d5cea9", null ],
-    [ "num_regs", "classmim_1_1plug_1_1arm_1_1Target.html#ac0e32fba28e45efc9d3427ce6863b62a", null ],
-    [ "num_ret_regs", "classmim_1_1plug_1_1arm_1_1Target.html#abfcd482d3095adec5622571ea7c62dc1", null ],
-    [ "pieces", "classmim_1_1plug_1_1arm_1_1Target.html#a357392624e75cc1701487094d3d897fc", null ],
-    [ "reserved", "classmim_1_1plug_1_1arm_1_1Target.html#a8ee8ea046367e2e9fb229ec4428ec5de", null ],
-    [ "ret_reg", "classmim_1_1plug_1_1arm_1_1Target.html#a695d03ae8fa11b68f5119e0684992cb7", null ],
-    [ "saves_part", "classmim_1_1plug_1_1arm_1_1Target.html#addc8baac145880014fbfb5d5797080b0", null ],
-    [ "scales", "classmim_1_1plug_1_1arm_1_1Target.html#a9f23f4f9b25968f8eda33c8911ec5cc2", null ],
-    [ "sret_first_arg", "classmim_1_1plug_1_1arm_1_1Target.html#a49c63b1209beb43c5e953a7cc847dbf7", null ],
-    [ "traps_div", "classmim_1_1plug_1_1arm_1_1Target.html#a999eb283110db9a1764afb93dc6d2aed", null ],
-    [ "vec_bits", "classmim_1_1plug_1_1arm_1_1Target.html#ac154160da6ec509846f0dc99e4b45009", null ]
+    [ "pieces", "classmim_1_1plug_1_1arm_1_1Target.html#a357392624e75cc1701487094d3d897fc", null ]
 ];

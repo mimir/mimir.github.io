@@ -21,5 +21,6 @@ var autodiff_2autogen_8h =
     [ "mim::plug::autodiff::normalize_Tangent", "namespacemim_1_1plug_1_1autodiff.html#a1dc31296e5402ebb6e3816ed82393538", null ],
     [ "mim::plug::autodiff::normalize_zero", "namespacemim_1_1plug_1_1autodiff.html#ab295e085cfcd4ba9cf9ed821621d02ef", null ],
     [ "mim::plug::autodiff::register_normalizers", "namespacemim_1_1plug_1_1autodiff.html#ae559e1df7e384d843cb9e1951c7d1d90", null ],
+    [ "mim::plug::autodiff::diff_subs", "namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d", null ],
     [ "mim::plug::autodiff::Plugin_Id", "namespacemim_1_1plug_1_1autodiff.html#a5d96c7438cbfe2c1aaed98783dbd3635", null ]
 ];

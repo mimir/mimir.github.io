@@ -246,7 +246,18 @@ var namespacemim_1_1plug =
       [ "normalize_rt", "namespacemim_1_1plug_1_1math.html#ae824a279b3d956e6c59d9a09c5f59a78", null ],
       [ "normalize_tri", "namespacemim_1_1plug_1_1math.html#ab986e8db8b11969c82009037b3e04aeb", null ],
       [ "register_normalizers", "namespacemim_1_1plug_1_1math.html#a833fd40c6365b767396b3fe2e898dd1b", null ],
-      [ "Plugin_Id", "namespacemim_1_1plug_1_1math.html#a05ac4b1ef1e0a51c44e4b0622835c4f4", null ]
+      [ "arith_subs", "namespacemim_1_1plug_1_1math.html#a87c77b6961867fc5fcaf534ed9566f52", null ],
+      [ "cmp_subs", "namespacemim_1_1plug_1_1math.html#adcb14c534d7640d42d3508ba8be0155b", null ],
+      [ "conv_subs", "namespacemim_1_1plug_1_1math.html#af092ba863bfcd1b820a7357335400ad9", null ],
+      [ "er_subs", "namespacemim_1_1plug_1_1math.html#a638f8f517b526f5ae4641d1a1a0774ae", null ],
+      [ "exp_subs", "namespacemim_1_1plug_1_1math.html#a3161458d6f615e7c89d98d52b790b77d", null ],
+      [ "extrema_subs", "namespacemim_1_1plug_1_1math.html#ab5486aff8ba917e2c7974f96cce0d09d", null ],
+      [ "gamma_subs", "namespacemim_1_1plug_1_1math.html#aa7cb729148d548e0c16bef65130a511e", null ],
+      [ "mode_subs", "namespacemim_1_1plug_1_1math.html#a9b91133111910747e1f3d4d60e031f45", null ],
+      [ "Plugin_Id", "namespacemim_1_1plug_1_1math.html#a05ac4b1ef1e0a51c44e4b0622835c4f4", null ],
+      [ "round_subs", "namespacemim_1_1plug_1_1math.html#a323b978a409e6655914f8e882a759027", null ],
+      [ "rt_subs", "namespacemim_1_1plug_1_1math.html#afe7231c2c3a05d3430349f54c8ba75eb", null ],
+      [ "tri_subs", "namespacemim_1_1plug_1_1math.html#a1473c6fa7fbc97082a52bab1a27a7258", null ]
     ] ],
     [ "mem", "namespacemim_1_1plug_1_1mem.html", "namespacemim_1_1plug_1_1mem" ],
     [ "nvptx", "namespacemim_1_1plug_1_1nvptx.html", "namespacemim_1_1plug_1_1nvptx" ],
@@ -291,7 +302,10 @@ var namespacemim_1_1plug =
       [ "normalize_struc", "namespacemim_1_1plug_1_1refly.html#abafa2a2a8de4d00529fa81e50e940a17", null ],
       [ "normalize_type", "namespacemim_1_1plug_1_1refly.html#aabcca7ba2e76b301232765af42655418", null ],
       [ "register_normalizers", "namespacemim_1_1plug_1_1refly.html#aef69fe712603cff1f76cf43576ea1e55", null ],
-      [ "Plugin_Id", "namespacemim_1_1plug_1_1refly.html#a9baeafefe6ccb99821f97f9035d52c62", null ]
+      [ "alpha_subs", "namespacemim_1_1plug_1_1refly.html#aabca74909f4941a9b0fea8fd7ff66e9d", null ],
+      [ "dbg_subs", "namespacemim_1_1plug_1_1refly.html#a5ccd501cdf3c5ea0f76a629565f5d6f8", null ],
+      [ "Plugin_Id", "namespacemim_1_1plug_1_1refly.html#a9baeafefe6ccb99821f97f9035d52c62", null ],
+      [ "struc_subs", "namespacemim_1_1plug_1_1refly.html#acf890658b52600caec6721f1ba3f6056", null ]
     ] ],
     [ "regex", "namespacemim_1_1plug_1_1regex.html", "namespacemim_1_1plug_1_1regex" ],
     [ "tensor", "namespacemim_1_1plug_1_1tensor.html", "namespacemim_1_1plug_1_1tensor" ],
@@ -345,7 +359,9 @@ var namespacemim_1_1plug =
       [ "num_vecs", "namespacemim_1_1plug_1_1vec.html#aa3deda6b62e45a535694fe4340fdef9c", null ],
       [ "register_normalizers", "namespacemim_1_1plug_1_1vec.html#a0f5ea338a78435939ef48ab0e1111e1b", null ],
       [ "shape", "namespacemim_1_1plug_1_1vec.html#aa73cfac6d136c6f4bfb171f0b0cb057c", null ],
-      [ "Plugin_Id", "namespacemim_1_1plug_1_1vec.html#ad3b6bd69dddb4ad52e620122c43f9965", null ]
+      [ "fold_subs", "namespacemim_1_1plug_1_1vec.html#a7b8a61cebd90915cbb48b5d1e8a3fc09", null ],
+      [ "Plugin_Id", "namespacemim_1_1plug_1_1vec.html#ad3b6bd69dddb4ad52e620122c43f9965", null ],
+      [ "scan_subs", "namespacemim_1_1plug_1_1vec.html#a7e18e9aaac9b683edf9772f048b8169a", null ]
     ] ],
     [ "x86", "namespacemim_1_1plug_1_1x86.html", "namespacemim_1_1plug_1_1x86" ],
     [ "x86_isel", "namespacemim_1_1plug_1_1x86__isel.html", "namespacemim_1_1plug_1_1x86__isel" ]

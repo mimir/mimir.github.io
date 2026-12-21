@@ -31,5 +31,9 @@ var namespacemim_1_1plug_1_1ord =
     [ "normalize_insert", "namespacemim_1_1plug_1_1ord.html#a978b61a05ab56605a61ead46f5081baf", null ],
     [ "normalize_size", "namespacemim_1_1plug_1_1ord.html#a43293b1d5a0e603e953bfbed048d5a99", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1ord.html#a24f01b06e141f8ed2ac155dbdd36fdd9", null ],
-    [ "Plugin_Id", "namespacemim_1_1plug_1_1ord.html#a755ae6a7f2ee39cdcf28d325d8bbfd39", null ]
+    [ "contains_subs", "namespacemim_1_1plug_1_1ord.html#a490a847010c1e56408e9c2567fc51d6b", null ],
+    [ "init_subs", "namespacemim_1_1plug_1_1ord.html#af26279badf658b58efdd7ec6375eb461", null ],
+    [ "insert_subs", "namespacemim_1_1plug_1_1ord.html#ad2e9b1ef6ec5099aa0b914357cc96c26", null ],
+    [ "Plugin_Id", "namespacemim_1_1plug_1_1ord.html#a755ae6a7f2ee39cdcf28d325d8bbfd39", null ],
+    [ "size_subs", "namespacemim_1_1plug_1_1ord.html#a929d30c01a1329e478e63f0ea0f818a3", null ]
 ];

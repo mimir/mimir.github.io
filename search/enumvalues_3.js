@@ -44,6 +44,6 @@ var searchData=
   ['d_5fparen_5fr_41',['D_paren_r',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5aee4f36d19b140744668c52ea6444ef44',1,'mim::ast::Tok']]],
   ['d_5fquote_5fl_42',['D_quote_l',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5a5be9fecd8fb8ece5f3217942ae9f6c4a',1,'mim::ast::Tok']]],
   ['d_5fquote_5fr_43',['D_quote_r',['../classmim_1_1ast_1_1Tok.html#aecc76e61c0dea79b166216fe1ef732c5add7e7307bb61b436ebfaff2f7f0e0e29',1,'mim::ast::Tok']]],
-  ['dec_44',['dec',['../namespacemim_1_1plug_1_1math.html#ac085b53e60d4fdc05fd2e75f6b4bb3eda1feea25ecb958229287f885aebe7c49b',1,'mim::plug::math']]],
+  ['dec_44',['dec',['../namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdca1feea25ecb958229287f885aebe7c49b',1,'mim::plug::mach::dec'],['../namespacemim_1_1plug_1_1math.html#ac085b53e60d4fdc05fd2e75f6b4bb3eda1feea25ecb958229287f885aebe7c49b',1,'mim::plug::math::dec']]],
   ['div_45',['div',['../namespacemim_1_1plug_1_1core.html#a457b559afe0db0d86347f478cde86292a38696558dc98494c08d951c052900a2a',1,'mim::plug::core::div'],['../namespacemim_1_1plug_1_1math.html#a1d89d0b5c90bbc5db1bf1abd4b7c0310a38696558dc98494c08d951c052900a2a',1,'mim::plug::math::div']]]
 ];

@@ -32,5 +32,6 @@ var namespacemim_1_1plug_1_1clos =
     [ "normalize_anno", "namespacemim_1_1plug_1_1clos.html#aa9f21cd60fa4b55c4a6cd6e45290d20d", null ],
     [ "procedure_arg_type", "namespacemim_1_1plug_1_1clos.html#a75061576664fb8a08b36b843dc7eef40", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0", null ],
+    [ "anno_subs", "namespacemim_1_1plug_1_1clos.html#a4325eb38efb1a94f814a6b0b847aaf22", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1clos.html#afb3bbdd3d8dedb19c3709d59468deb93", null ]
 ];

@@ -56,5 +56,10 @@ var namespacemim_1_1plug_1_1gpu =
     [ "sync_work_items", "namespacemim_1_1plug_1_1gpu.html#acf3b92f47ea023dd830e3b164550a5d0", null ],
     [ "synced_scope", "namespacemim_1_1plug_1_1gpu.html#aaede4e932e8c65fccfc40c1669c64385", null ],
     [ "with_streams", "namespacemim_1_1plug_1_1gpu.html#acb276fae8e4e067691ab9434c2c66484", null ],
+    [ "alloc_copy_subs", "namespacemim_1_1plug_1_1gpu.html#a71fb8692fba79add7f64984de2397570", null ],
+    [ "alloc_subs", "namespacemim_1_1plug_1_1gpu.html#aa3917ced44e24ec3527ac93066a86466", null ],
+    [ "copy_to_device_subs", "namespacemim_1_1plug_1_1gpu.html#aabb91261a49f93c246d950b71d38a961", null ],
+    [ "copy_to_host_subs", "namespacemim_1_1plug_1_1gpu.html#af4b0433e4048675c6e3b4b7ef3c489cd", null ],
+    [ "free_subs", "namespacemim_1_1plug_1_1gpu.html#a5aeceb4737b95bbc1b28c85ff36e601d", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1gpu.html#a95a1088c81048e5ea4c36cf70edbb484", null ]
 ];

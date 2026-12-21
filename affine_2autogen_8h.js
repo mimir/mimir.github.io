@@ -21,5 +21,7 @@ var affine_2autogen_8h =
       [ "mim::plug::affine::semiop::floordiv", "namespacemim_1_1plug_1_1affine.html#a13f34eaff826d07ed93aa6ab6710d586ae61e8ab8beab2f144c8bbf6e4143436c", null ],
       [ "mim::plug::affine::semiop::rem", "namespacemim_1_1plug_1_1affine.html#a13f34eaff826d07ed93aa6ab6710d586a5cadb523cb6909f92350f70f124adfb8", null ]
     ] ],
-    [ "mim::plug::affine::Plugin_Id", "namespacemim_1_1plug_1_1affine.html#ad7c8f6316983dab0fe34c1c97dd6322e", null ]
+    [ "mim::plug::affine::op_subs", "namespacemim_1_1plug_1_1affine.html#a2de0156b196fb21398169215f7a4f712", null ],
+    [ "mim::plug::affine::Plugin_Id", "namespacemim_1_1plug_1_1affine.html#ad7c8f6316983dab0fe34c1c97dd6322e", null ],
+    [ "mim::plug::affine::semiop_subs", "namespacemim_1_1plug_1_1affine.html#ace2434c0c84d11d0f18b0fde16e5cb20", null ]
 ];

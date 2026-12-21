@@ -36,5 +36,8 @@ var refly_2autogen_8h =
     [ "mim::plug::refly::normalize_struc", "namespacemim_1_1plug_1_1refly.html#abafa2a2a8de4d00529fa81e50e940a17", null ],
     [ "mim::plug::refly::normalize_type", "namespacemim_1_1plug_1_1refly.html#aabcca7ba2e76b301232765af42655418", null ],
     [ "mim::plug::refly::register_normalizers", "namespacemim_1_1plug_1_1refly.html#aef69fe712603cff1f76cf43576ea1e55", null ],
-    [ "mim::plug::refly::Plugin_Id", "namespacemim_1_1plug_1_1refly.html#a9baeafefe6ccb99821f97f9035d52c62", null ]
+    [ "mim::plug::refly::alpha_subs", "namespacemim_1_1plug_1_1refly.html#aabca74909f4941a9b0fea8fd7ff66e9d", null ],
+    [ "mim::plug::refly::dbg_subs", "namespacemim_1_1plug_1_1refly.html#a5ccd501cdf3c5ea0f76a629565f5d6f8", null ],
+    [ "mim::plug::refly::Plugin_Id", "namespacemim_1_1plug_1_1refly.html#a9baeafefe6ccb99821f97f9035d52c62", null ],
+    [ "mim::plug::refly::struc_subs", "namespacemim_1_1plug_1_1refly.html#acf890658b52600caec6721f1ba3f6056", null ]
 ];

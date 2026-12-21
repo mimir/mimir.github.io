@@ -172,7 +172,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gpu_2autogen_8
   <div class="headertitle"><div class="title">autogen.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="axm_8h_source.html">mim/axm.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;<a class="el" href="axm_8h_source.html">mim/axm.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="plugin_8h_source.html">mim/plugin.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for autogen.h:</div>
@@ -240,71 +242,91 @@ Enumerations</h2></td></tr>
 <tr class="memitem:ac0bbbf7e7a754481448afe3fd871ac65" id="r_ac0bbbf7e7a754481448afe3fd871ac65"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ac0bbbf7e7a754481448afe3fd871ac65">mim::plug::gpu::stream_sync</a> : u32 </td></tr>
 <tr id="enum-members-21" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.with_streams&lt;/tt&gt;</div></td></tr>
 <tr class="memitem:acb276fae8e4e067691ab9434c2c66484" id="r_acb276fae8e4e067691ab9434c2c66484"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#acb276fae8e4e067691ab9434c2c66484">mim::plug::gpu::with_streams</a> : u32 </td></tr>
-<tr id="enum-members-22" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.alloc&lt;/tt&gt;</div></td></tr>
+<tr id="enum-members-22" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.buf_alloc_copy&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:afa00d994c3a287d7453a34e759a03535" id="r_afa00d994c3a287d7453a34e759a03535"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#afa00d994c3a287d7453a34e759a03535">mim::plug::gpu::buf_alloc_copy</a> : u32 </td></tr>
+<tr id="enum-members-23" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.buf_copy_to_host&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ac0ecbad125885a1ede62f19bc9c10cb0" id="r_ac0ecbad125885a1ede62f19bc9c10cb0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ac0ecbad125885a1ede62f19bc9c10cb0">mim::plug::gpu::buf_copy_to_host</a> : u32 </td></tr>
+<tr id="enum-members-24" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.launch&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a88285a62f97371ae094d9c2cbefdda9a" id="r_a88285a62f97371ae094d9c2cbefdda9a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a88285a62f97371ae094d9c2cbefdda9a">mim::plug::gpu::launch</a> : u32 </td></tr>
+<tr id="enum-members-25" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.sync_work_items&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:acf3b92f47ea023dd830e3b164550a5d0" id="r_acf3b92f47ea023dd830e3b164550a5d0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#acf3b92f47ea023dd830e3b164550a5d0">mim::plug::gpu::sync_work_items</a> : u32 </td></tr>
+<tr id="enum-members-26" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.synced_scope&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aaede4e932e8c65fccfc40c1669c64385" id="r_aaede4e932e8c65fccfc40c1669c64385"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aaede4e932e8c65fccfc40c1669c64385">mim::plug::gpu::synced_scope</a> : u32 </td></tr>
+<tr id="enum-members-27" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.check_addr_spaces_repl&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a50454c611af6ea769fa0d56014777840" id="r_a50454c611af6ea769fa0d56014777840"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a50454c611af6ea769fa0d56014777840">mim::plug::gpu::check_addr_spaces_repl</a> : u32 </td></tr>
+<tr id="enum-members-28" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.host_malloc2gpualloc_repl&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ab605b23d2411dc152e6f8aaf235d7c2f" id="r_ab605b23d2411dc152e6f8aaf235d7c2f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ab605b23d2411dc152e6f8aaf235d7c2f">mim::plug::gpu::host_malloc2gpualloc_repl</a> : u32 </td></tr>
+<tr id="enum-members-29" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.mem_checks&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a8e43bea7c3e3b9ebdf4e1cf8876e4b6c" id="r_a8e43bea7c3e3b9ebdf4e1cf8876e4b6c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a8e43bea7c3e3b9ebdf4e1cf8876e4b6c">mim::plug::gpu::mem_checks</a> : u32 </td></tr>
+<tr id="enum-members-30" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.remove_double_syncs&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ad20e501c2a13c101463c33fd4a96de02" id="r_ad20e501c2a13c101463c33fd4a96de02"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad20e501c2a13c101463c33fd4a96de02">mim::plug::gpu::remove_double_syncs</a> : u32 </td></tr>
+<tr id="enum-members-31" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.split_apply&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a0b53f1db2cec746002744533cf5178c1" id="r_a0b53f1db2cec746002744533cf5178c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a0b53f1db2cec746002744533cf5178c1">mim::plug::gpu::split_apply</a> : u32 </td></tr>
+<tr id="enum-members-32" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.lower_btensor_map_reduce&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa792f523055930ba1860add055404fd3" id="r_aa792f523055930ba1860add055404fd3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aa792f523055930ba1860add055404fd3">mim::plug::gpu::lower_btensor_map_reduce</a> : u32 </td></tr>
+<tr id="enum-members-33" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.host_specific_phases&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a3d0972a3ce0bfdc78975e86e65c227e3" id="r_a3d0972a3ce0bfdc78975e86e65c227e3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a3d0972a3ce0bfdc78975e86e65c227e3">mim::plug::gpu::host_specific_phases</a> : u32 </td></tr>
+<tr id="enum-members-34" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.device_specific_phases&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa8ea6bc2c8bfe7e57a6d999581964d23" id="r_aa8ea6bc2c8bfe7e57a6d999581964d23"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aa8ea6bc2c8bfe7e57a6d999581964d23">mim::plug::gpu::device_specific_phases</a> : u32 </td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a95a1088c81048e5ea4c36cf70edbb484" id="r_a95a1088c81048e5ea4c36cf70edbb484"><td class="memItemLeft">static constexpr <a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a95a1088c81048e5ea4c36cf70edbb484">mim::plug::gpu::Plugin_Id</a> = 0x21158000000000000000000000000000_u128</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;gpu.alloc&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:ad355d376d2483f0a074df86b23f7ec21" id="r_ad355d376d2483f0a074df86b23f7ec21"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad355d376d2483f0a074df86b23f7ec21">mim::plug::gpu::alloc</a> : u32 { <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad355d376d2483f0a074df86b23f7ec21a14511f2f5564650d129ca7cabc333278">mim::plug::gpu::block</a> = 0x160000
 , <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad355d376d2483f0a074df86b23f7ec21acdafd35814cb81a2db371ef99baf6014">mim::plug::gpu::asyn</a> = 0x160001
 <br />
  }</td></tr>
-<tr id="enum-members-23" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.free&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa3917ced44e24ec3527ac93066a86466" id="r_aa3917ced44e24ec3527ac93066a86466"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aa3917ced44e24ec3527ac93066a86466">mim::plug::gpu::alloc_subs</a> = {&quot;block&quot;, &quot;asyn&quot;}</td></tr>
+<tr class="memdesc:aa3917ced44e24ec3527ac93066a86466"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad355d376d2483f0a074df86b23f7ec21">gpu.alloc</a></span>, by index.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;gpu.free&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:a5717de0e66c3d8fc03f91f1a202a52e9" id="r_a5717de0e66c3d8fc03f91f1a202a52e9"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a5717de0e66c3d8fc03f91f1a202a52e9">mim::plug::gpu::free</a> : u32 { <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a5717de0e66c3d8fc03f91f1a202a52e9a14511f2f5564650d129ca7cabc333278">mim::plug::gpu::block</a> = 0x170000
 , <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a5717de0e66c3d8fc03f91f1a202a52e9acdafd35814cb81a2db371ef99baf6014">mim::plug::gpu::asyn</a> = 0x170001
 <br />
  }</td></tr>
-<tr id="enum-members-24" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.copy_to_device&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a5aeceb4737b95bbc1b28c85ff36e601d" id="r_a5aeceb4737b95bbc1b28c85ff36e601d"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a5aeceb4737b95bbc1b28c85ff36e601d">mim::plug::gpu::free_subs</a> = {&quot;block&quot;, &quot;asyn&quot;}</td></tr>
+<tr class="memdesc:a5aeceb4737b95bbc1b28c85ff36e601d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a5717de0e66c3d8fc03f91f1a202a52e9">gpu.free</a></span>, by index.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;gpu.copy_to_device&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:a91f3b40562b965ed9532226050337ddb" id="r_a91f3b40562b965ed9532226050337ddb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a91f3b40562b965ed9532226050337ddb">mim::plug::gpu::copy_to_device</a> : u32 { <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a91f3b40562b965ed9532226050337ddba14511f2f5564650d129ca7cabc333278">mim::plug::gpu::block</a> = 0x180000
 , <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a91f3b40562b965ed9532226050337ddbacdafd35814cb81a2db371ef99baf6014">mim::plug::gpu::asyn</a> = 0x180001
 <br />
  }</td></tr>
-<tr id="enum-members-25" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.copy_to_host&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aabb91261a49f93c246d950b71d38a961" id="r_aabb91261a49f93c246d950b71d38a961"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aabb91261a49f93c246d950b71d38a961">mim::plug::gpu::copy_to_device_subs</a> = {&quot;block&quot;, &quot;asyn&quot;}</td></tr>
+<tr class="memdesc:aabb91261a49f93c246d950b71d38a961"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a91f3b40562b965ed9532226050337ddb">gpu.copy_to_device</a></span>, by index.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;gpu.copy_to_host&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:a6dedb58e8463b52536bc021c9112ca32" id="r_a6dedb58e8463b52536bc021c9112ca32"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6dedb58e8463b52536bc021c9112ca32">mim::plug::gpu::copy_to_host</a> : u32 { <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6dedb58e8463b52536bc021c9112ca32a14511f2f5564650d129ca7cabc333278">mim::plug::gpu::block</a> = 0x190000
 , <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6dedb58e8463b52536bc021c9112ca32acdafd35814cb81a2db371ef99baf6014">mim::plug::gpu::asyn</a> = 0x190001
 <br />
  }</td></tr>
-<tr id="enum-members-26" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.alloc_copy&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:af4b0433e4048675c6e3b4b7ef3c489cd" id="r_af4b0433e4048675c6e3b4b7ef3c489cd"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#af4b0433e4048675c6e3b4b7ef3c489cd">mim::plug::gpu::copy_to_host_subs</a> = {&quot;block&quot;, &quot;asyn&quot;}</td></tr>
+<tr class="memdesc:af4b0433e4048675c6e3b4b7ef3c489cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6dedb58e8463b52536bc021c9112ca32">gpu.copy_to_host</a></span>, by index.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;gpu.alloc_copy&lt;/tt&gt;</h2></td></tr>
 <tr class="memitem:a6881ef84726859a900865bc8d99736c8" id="r_a6881ef84726859a900865bc8d99736c8"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6881ef84726859a900865bc8d99736c8">mim::plug::gpu::alloc_copy</a> : u32 { <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6881ef84726859a900865bc8d99736c8a14511f2f5564650d129ca7cabc333278">mim::plug::gpu::block</a> = 0x1a0000
 , <br />
 &#160;&#160;<a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6881ef84726859a900865bc8d99736c8acdafd35814cb81a2db371ef99baf6014">mim::plug::gpu::asyn</a> = 0x1a0001
 <br />
  }</td></tr>
-<tr id="enum-members-27" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.buf_alloc_copy&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:afa00d994c3a287d7453a34e759a03535" id="r_afa00d994c3a287d7453a34e759a03535"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#afa00d994c3a287d7453a34e759a03535">mim::plug::gpu::buf_alloc_copy</a> : u32 </td></tr>
-<tr id="enum-members-28" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.buf_copy_to_host&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:ac0ecbad125885a1ede62f19bc9c10cb0" id="r_ac0ecbad125885a1ede62f19bc9c10cb0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ac0ecbad125885a1ede62f19bc9c10cb0">mim::plug::gpu::buf_copy_to_host</a> : u32 </td></tr>
-<tr id="enum-members-29" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.launch&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a88285a62f97371ae094d9c2cbefdda9a" id="r_a88285a62f97371ae094d9c2cbefdda9a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a88285a62f97371ae094d9c2cbefdda9a">mim::plug::gpu::launch</a> : u32 </td></tr>
-<tr id="enum-members-30" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.sync_work_items&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:acf3b92f47ea023dd830e3b164550a5d0" id="r_acf3b92f47ea023dd830e3b164550a5d0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#acf3b92f47ea023dd830e3b164550a5d0">mim::plug::gpu::sync_work_items</a> : u32 </td></tr>
-<tr id="enum-members-31" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.synced_scope&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:aaede4e932e8c65fccfc40c1669c64385" id="r_aaede4e932e8c65fccfc40c1669c64385"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aaede4e932e8c65fccfc40c1669c64385">mim::plug::gpu::synced_scope</a> : u32 </td></tr>
-<tr id="enum-members-32" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.check_addr_spaces_repl&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a50454c611af6ea769fa0d56014777840" id="r_a50454c611af6ea769fa0d56014777840"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a50454c611af6ea769fa0d56014777840">mim::plug::gpu::check_addr_spaces_repl</a> : u32 </td></tr>
-<tr id="enum-members-33" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.host_malloc2gpualloc_repl&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:ab605b23d2411dc152e6f8aaf235d7c2f" id="r_ab605b23d2411dc152e6f8aaf235d7c2f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ab605b23d2411dc152e6f8aaf235d7c2f">mim::plug::gpu::host_malloc2gpualloc_repl</a> : u32 </td></tr>
-<tr id="enum-members-34" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.mem_checks&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a8e43bea7c3e3b9ebdf4e1cf8876e4b6c" id="r_a8e43bea7c3e3b9ebdf4e1cf8876e4b6c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a8e43bea7c3e3b9ebdf4e1cf8876e4b6c">mim::plug::gpu::mem_checks</a> : u32 </td></tr>
-<tr id="enum-members-35" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.remove_double_syncs&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:ad20e501c2a13c101463c33fd4a96de02" id="r_ad20e501c2a13c101463c33fd4a96de02"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#ad20e501c2a13c101463c33fd4a96de02">mim::plug::gpu::remove_double_syncs</a> : u32 </td></tr>
-<tr id="enum-members-36" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.split_apply&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a0b53f1db2cec746002744533cf5178c1" id="r_a0b53f1db2cec746002744533cf5178c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a0b53f1db2cec746002744533cf5178c1">mim::plug::gpu::split_apply</a> : u32 </td></tr>
-<tr id="enum-members-37" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.lower_btensor_map_reduce&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:aa792f523055930ba1860add055404fd3" id="r_aa792f523055930ba1860add055404fd3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aa792f523055930ba1860add055404fd3">mim::plug::gpu::lower_btensor_map_reduce</a> : u32 </td></tr>
-<tr id="enum-members-38" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.host_specific_phases&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:a3d0972a3ce0bfdc78975e86e65c227e3" id="r_a3d0972a3ce0bfdc78975e86e65c227e3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a3d0972a3ce0bfdc78975e86e65c227e3">mim::plug::gpu::host_specific_phases</a> : u32 </td></tr>
-<tr id="enum-members-39" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;gpu.device_specific_phases&lt;/tt&gt;</div></td></tr>
-<tr class="memitem:aa8ea6bc2c8bfe7e57a6d999581964d23" id="r_aa8ea6bc2c8bfe7e57a6d999581964d23"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#aa8ea6bc2c8bfe7e57a6d999581964d23">mim::plug::gpu::device_specific_phases</a> : u32 </td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:a95a1088c81048e5ea4c36cf70edbb484" id="r_a95a1088c81048e5ea4c36cf70edbb484"><td class="memItemLeft">static constexpr <a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a95a1088c81048e5ea4c36cf70edbb484">mim::plug::gpu::Plugin_Id</a> = 0x21158000000000000000000000000000_u128</td></tr>
+<tr class="memitem:a71fb8692fba79add7f64984de2397570" id="r_a71fb8692fba79add7f64984de2397570"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a71fb8692fba79add7f64984de2397570">mim::plug::gpu::alloc_copy_subs</a> = {&quot;block&quot;, &quot;asyn&quot;}</td></tr>
+<tr class="memdesc:a71fb8692fba79add7f64984de2397570"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1gpu.html#a6881ef84726859a900865bc8d99736c8">gpu.alloc_copy</a></span>, by index.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

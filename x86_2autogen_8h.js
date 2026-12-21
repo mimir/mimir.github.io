@@ -50,8 +50,6 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::emit", "namespacemim_1_1plug_1_1x86.html#ad09952a1997b8c9f9d7a790ff1f5828d", null ],
     [ "mim::plug::x86::f2f", "namespacemim_1_1plug_1_1x86.html#a1fa71118593b4f4caf4321e9d97c1155", null ],
     [ "mim::plug::x86::f2i", "namespacemim_1_1plug_1_1x86.html#a84498d1881284a9f2b0395b5b75f6646", null ],
-    [ "mim::plug::x86::f2u", "namespacemim_1_1plug_1_1x86.html#ad3804a870bfc1ce1cdefdb12cb3ecbb0", null ],
-    [ "mim::plug::x86::fabs", "namespacemim_1_1plug_1_1x86.html#a935b6e0821c17beb3f99d2eb27b4e856", null ],
     [ "mim::plug::x86::fadd", "namespacemim_1_1plug_1_1x86.html#a41a2153dee1d38d14b00965e1884630f", null ],
     [ "mim::plug::x86::fbcast", "namespacemim_1_1plug_1_1x86.html#a9e32eb5eec73f806ce7ab62396ac7d7d", null ],
     [ "mim::plug::x86::fcmp", "namespacemim_1_1plug_1_1x86.html#a196717b247e9bcbffb49ee48957bf7a2", [
@@ -149,10 +147,9 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::pcmpeq", "namespacemim_1_1plug_1_1x86.html#afc694bf70562a7133a83384ba9dd0742", null ],
     [ "mim::plug::x86::pcmpgt", "namespacemim_1_1plug_1_1x86.html#a8578cebf8c38c44bbdbcf35a511f6233", null ],
     [ "mim::plug::x86::permpd", "namespacemim_1_1plug_1_1x86.html#ab8700a6d41e2747062bd5c47d31c69d4", null ],
-    [ "mim::plug::x86::pfrombits", "namespacemim_1_1plug_1_1x86.html#a2a05050956e5f62edf582dd1833cb1ef", null ],
     [ "mim::plug::x86::pmovsx", "namespacemim_1_1plug_1_1x86.html#aff1f66129582d1ccf2fa1fe6a9086d57", null ],
-    [ "mim::plug::x86::pnot", "namespacemim_1_1plug_1_1x86.html#a162504dc066c2db0b599857561f0ecab", null ],
     [ "mim::plug::x86::por", "namespacemim_1_1plug_1_1x86.html#a2d9d3c6844450cc60618229ed958a0b2", null ],
+    [ "mim::plug::x86::pshufb", "namespacemim_1_1plug_1_1x86.html#a13a6cd6c7b1aa07063fff4d7c6cad716", null ],
     [ "mim::plug::x86::pshufd", "namespacemim_1_1plug_1_1x86.html#a83008a77e48d25ed3168f9f8cce53d86", null ],
     [ "mim::plug::x86::pxor", "namespacemim_1_1plug_1_1x86.html#acf48dbce69841e14e350e66e400c57a1", null ],
     [ "mim::plug::x86::reg", "namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78", [
@@ -184,8 +181,6 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::store", "namespacemim_1_1plug_1_1x86.html#aebf6f3df986393b796565d0b19541af8", null ],
     [ "mim::plug::x86::sub", "namespacemim_1_1plug_1_1x86.html#af95ca5fbb8c318f0b89d0723e3473cc7", null ],
     [ "mim::plug::x86::test", "namespacemim_1_1plug_1_1x86.html#ada944ca587c730fb4df9f2a06a950751", null ],
-    [ "mim::plug::x86::trunc", "namespacemim_1_1plug_1_1x86.html#aa4aa3f47ea392fcbf61b0336b08e9d4a", null ],
-    [ "mim::plug::x86::u2f", "namespacemim_1_1plug_1_1x86.html#ab897bf014185052b7263332ebf5d42cd", null ],
     [ "mim::plug::x86::vadd", "namespacemim_1_1plug_1_1x86.html#af78575f016ca1011446b2b13fbb2f8cc", null ],
     [ "mim::plug::x86::vadds", "namespacemim_1_1plug_1_1x86.html#ac6342a3bbd6c7c4c3f588ab52983556d", null ],
     [ "mim::plug::x86::vaddus", "namespacemim_1_1plug_1_1x86.html#aa38662856401e3143a4f80a845c828a8", null ],
@@ -193,7 +188,6 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::vandn", "namespacemim_1_1plug_1_1x86.html#a8dc51a2538c300968cdec2c674b77851", null ],
     [ "mim::plug::x86::vec", "namespacemim_1_1plug_1_1x86.html#a82af5b2e8a2470d0119c7c3e3df6f91d", null ],
     [ "mim::plug::x86::vextract", "namespacemim_1_1plug_1_1x86.html#af72d3f88a12930ef2e8215ef152ca530", null ],
-    [ "mim::plug::x86::vflip", "namespacemim_1_1plug_1_1x86.html#acb90d17d8f98bf6e394c09ba4bd6568c", null ],
     [ "mim::plug::x86::vinsert", "namespacemim_1_1plug_1_1x86.html#a4fe7bc2130ebbdf7dbce71d284f85b50", null ],
     [ "mim::plug::x86::vlane0", "namespacemim_1_1plug_1_1x86.html#a88537a62196c64ff2f6e7fef720b841f", null ],
     [ "mim::plug::x86::vload", "namespacemim_1_1plug_1_1x86.html#a1ebcdd5521769c21b780e2cfc508dd94", null ],
@@ -245,7 +239,12 @@ var x86_2autogen_8h =
     [ "mim::plug::x86::normalize_lea", "namespacemim_1_1plug_1_1x86.html#aa68ccc18a8601fc9ad3c142c7268ca7b", null ],
     [ "mim::plug::x86::normalize_movsx", "namespacemim_1_1plug_1_1x86.html#afe498db561f8a72d998491f67dbc9f03", null ],
     [ "mim::plug::x86::normalize_movzx", "namespacemim_1_1plug_1_1x86.html#aaaa722e320d06bf52cebc57523a6446b", null ],
-    [ "mim::plug::x86::normalize_trunc", "namespacemim_1_1plug_1_1x86.html#a0f111a46ea483f9b2b9cfd9654631de5", null ],
     [ "mim::plug::x86::register_normalizers", "namespacemim_1_1plug_1_1x86.html#a7ca0cf0f8c1dee7c14b5dad61ba715dd", null ],
-    [ "mim::plug::x86::Plugin_Id", "namespacemim_1_1plug_1_1x86.html#a87af2817ec10726d5f2b6f0cf917e23a", null ]
+    [ "mim::plug::x86::cc_subs", "namespacemim_1_1plug_1_1x86.html#a3eb45b27bab6910225e69b0339ff86c0", null ],
+    [ "mim::plug::x86::cmovcc_subs", "namespacemim_1_1plug_1_1x86.html#a0fe1b10f3cac6f402be25f303a4a04c3", null ],
+    [ "mim::plug::x86::fcmp_subs", "namespacemim_1_1plug_1_1x86.html#afbec9c0c51037bbade56babe5a7015df", null ],
+    [ "mim::plug::x86::kreg_subs", "namespacemim_1_1plug_1_1x86.html#ad020a311c8299da6f4e469724c92560e", null ],
+    [ "mim::plug::x86::Plugin_Id", "namespacemim_1_1plug_1_1x86.html#a87af2817ec10726d5f2b6f0cf917e23a", null ],
+    [ "mim::plug::x86::reg_subs", "namespacemim_1_1plug_1_1x86.html#afb64d794ee88efc10fb1413c1822a910", null ],
+    [ "mim::plug::x86::xmm_subs", "namespacemim_1_1plug_1_1x86.html#a96c211f2d9d4a3b1030df8bbc21ed7d6", null ]
 ];

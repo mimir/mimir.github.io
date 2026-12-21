@@ -158,47 +158,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('nvptx_2autogen
 <div class="contents">
 <a href="nvptx_2autogen_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;<a class="code" href="axm_8h.html">mim/axm.h</a>&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;<a class="code" href="plugin_8h.html">mim/plugin.h</a>&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"></span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/// @namespace mim::plug::nvptx @ref nvptx</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim.html">mim</a> {</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1nvptx.html">plug::nvptx</a> {</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">   10</a></span><span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a> <a class="code hl_variable" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">Plugin_Id</a> = 0x3d745564000000000000000000000000_u128;</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"></span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">/// @name `nvptx.emit`</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">///@{</span></div>
-<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">   14</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">emit</a> : <a class="code hl_typedef" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a> {</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>};</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;<a class="code" href="axm_8h.html">mim/axm.h</a>&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;<a class="code" href="plugin_8h.html">mim/plugin.h</a>&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"></span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/// @namespace mim::plug::nvptx @ref nvptx</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim.html">mim</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1nvptx.html">plug::nvptx</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">   13</a></span><span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a> <a class="code hl_variable" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">Plugin_Id</a> = 0x3d745564000000000000000000000000_u128;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"></span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">/// @name `nvptx.emit`</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">///@{</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">   17</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">emit</a> : <a class="code hl_typedef" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>};</div>
 </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"></span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">///@}</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>} <span class="comment">// namespace plug::nvptx</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#ifndef DOXYGEN </span><span class="comment">// don&#39;t include in Doxygen documentation</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;plug::nvptx::emit&gt;</a> = <a class="code hl_variable" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">plug::nvptx::Plugin_Id</a> | 0x0;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structmim_1_1Annex.html#aac0126d5e408071ae28567cb65bf256f">Annex::Num&lt;plug::nvptx::emit&gt;</a> = 0;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"></span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">///@}</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>} <span class="comment">// namespace plug::nvptx</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#ifndef DOXYGEN </span><span class="comment">// don&#39;t include in Doxygen documentation</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="classmim_1_1Axm.html#structmim_1_1Axm_1_1IsANode">Axm::IsANode</a>&lt;<a class="code hl_namespace" href="namespacemim_1_1plug.html">plug</a>::nvptx::emit&gt; { <span class="keyword">using </span><a class="code hl_typedef" href="classmim_1_1Axm.html#a7151fc68b556560716e09c5e318d5222">type</a> = <a class="code hl_class" href="classmim_1_1Axm.html">Axm</a>; };</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>} <span class="comment">// namespace mim</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">constexpr</span> <a class="code hl_typedef" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> <a class="code hl_variable" href="structmim_1_1Annex.html#ac6aa4113e5e94cd7420ced85036ae698">Annex::Base&lt;plug::nvptx::emit&gt;</a> = <a class="code hl_variable" href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">plug::nvptx::Plugin_Id</a> | 0x0;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structmim_1_1Annex.html#aac0126d5e408071ae28567cb65bf256f">Annex::Num&lt;plug::nvptx::emit&gt;</a> = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="classmim_1_1Axm.html#structmim_1_1Axm_1_1IsANode">Axm::IsANode</a>&lt;<a class="code hl_namespace" href="namespacemim_1_1plug.html">plug</a>::nvptx::emit&gt; { <span class="keyword">using </span><a class="code hl_typedef" href="classmim_1_1Axm.html#a7151fc68b556560716e09c5e318d5222">type</a> = <a class="code hl_class" href="classmim_1_1Axm.html">Axm</a>; };</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#ifndef DOXYGEN </span><span class="comment">// don&#39;t include in Doxygen documentation</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>} <span class="comment">// namespace mim</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifndef DOXYGEN </span><span class="comment">// don&#39;t include in Doxygen documentation</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aaxm_8h_html"><div class="ttname"><a href="axm_8h.html">axm.h</a></div></div>
 <div class="ttc" id="aclassmim_1_1Axm_html"><div class="ttname"><a href="classmim_1_1Axm.html">mim::Axm</a></div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00011">axm.h:11</a></div></div>
 <div class="ttc" id="aclassmim_1_1Axm_html_a7151fc68b556560716e09c5e318d5222"><div class="ttname"><a href="classmim_1_1Axm.html#a7151fc68b556560716e09c5e318d5222">mim::Axm::IsANode::type</a></div><div class="ttdeci">App type</div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00076">axm.h:76</a></div></div>
 <div class="ttc" id="aclassmim_1_1Axm_html_structmim_1_1Axm_1_1IsANode"><div class="ttname"><a href="classmim_1_1Axm.html#structmim_1_1Axm_1_1IsANode">mim::Axm::IsANode</a></div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00075">axm.h:75</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1nvptx_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1nvptx.html">mim::plug::nvptx</a></div><div class="ttdoc">The nvptx Plugin</div><div class="ttdef"><b>Definition</b> <a href="phase_2nvptx_8h_source.html#l00012">nvptx.h:12</a></div></div>
-<div class="ttc" id="anamespacemim_1_1plug_1_1nvptx_html_a08e942c03727b7c051996fa7b39aab27"><div class="ttname"><a href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">mim::plug::nvptx::Plugin_Id</a></div><div class="ttdeci">static constexpr plugin_t Plugin_Id</div><div class="ttdef"><b>Definition</b> <a href="#l00010">autogen.h:10</a></div></div>
-<div class="ttc" id="anamespacemim_1_1plug_1_1nvptx_html_aee783dc5beb5b1593604be534c6a54ae"><div class="ttname"><a href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">mim::plug::nvptx::emit</a></div><div class="ttdeci">emit</div><div class="ttdef"><b>Definition</b> <a href="#l00014">autogen.h:14</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1nvptx_html_a08e942c03727b7c051996fa7b39aab27"><div class="ttname"><a href="namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27">mim::plug::nvptx::Plugin_Id</a></div><div class="ttdeci">static constexpr plugin_t Plugin_Id</div><div class="ttdef"><b>Definition</b> <a href="#l00013">autogen.h:13</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1nvptx_html_aee783dc5beb5b1593604be534c6a54ae"><div class="ttname"><a href="namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae">mim::plug::nvptx::emit</a></div><div class="ttdeci">emit</div><div class="ttdef"><b>Definition</b> <a href="#l00017">autogen.h:17</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_html"><div class="ttname"><a href="namespacemim_1_1plug.html">mim::plug</a></div><div class="ttdef"><b>Definition</b> <a href="affine_8h_source.html#l00010">affine.h:10</a></div></div>
 <div class="ttc" id="anamespacemim_html"><div class="ttname"><a href="namespacemim.html">mim</a></div><div class="ttdef"><b>Definition</b> <a href="ast_8h_source.html#l00016">ast.h:16</a></div></div>
 <div class="ttc" id="anamespacemim_html_a845655ef27efdc92d4c196110448cd20"><div class="ttname"><a href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">mim::plugin_t</a></div><div class="ttdeci">u128 plugin_t</div><div class="ttdef"><b>Definition</b> <a href="types_8h_source.html#l00043">types.h:43</a></div></div>

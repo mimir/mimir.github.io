@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['w_0',['w',['../structmim_1_1plug_1_1regex_1_1app__range.html#a2761d4060fc6d48c0bb624d69ad06286',1,'mim::plug::regex::app_range']]],
-  ['want_1',['want',['../structmim_1_1plug_1_1mach_1_1Demand.html#a6c7ccdfb904d6f957a4c397c3b9843b8',1,'mim::plug::mach::Demand']]],
-  ['wants_2',['wants',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d',1,'mim::plug::mach::rules::Rewrite::wants'],['../structmim_1_1plug_1_1mach_1_1rules_1_1Table.html#a5a36e045f4ab5b8ebf80c73e615b9b60',1,'mim::plug::mach::rules::Table::wants'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#adf991497562a4919e5ce4e365021f03f',1,'mim::plug::arm::rules::wants'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5cfbfa9b08848b36b841b2cec1917da6',1,'mim::plug::x86::rules::wants']]],
-  ['watchpoints_3',['watchpoints',['../structmim_1_1World_1_1State.html#a8dbf5811b2c327caf7f9aaa2e7534f6b',1,'mim::World::State']]],
-  ['words_4',['words',['../namespacemim_1_1plug_1_1mach.html#afc7002c543bea7c9fb97feebb552b4a7',1,'mim::plug::mach::ArgLoc']]],
-  ['wrap_5',['WRAP',['../namespacefences.html#ad1843e29affe6d30a6695f7b68e25f7c',1,'fences']]],
-  ['wrap_5fops_6',['wrap_ops',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a3e2a832e33665b6715cab9c74be82a5d',1,'mim::plug::mem::phase']]]
+  ['val_0',['val',['../namespacemim_1_1plug_1_1mach.html#af58d809bc196555e40a5957d695721e2',1,'mim::plug::mach::Imm::val'],['../namespacemim_1_1plug_1_1arm.html#af58d809bc196555e40a5957d695721e2',1,'mim::plug::arm::Imm::val']]],
+  ['vars_5fbit_1',['Vars_Bit',['../classmim_1_1Proxy.html#af9bad66ae0c9587ba8df91234a923389',1,'mim::Proxy']]],
+  ['vars_5fdecls_5f_2',['vars_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aaff1b1d0552221ddf170ccd92af7bd9a',1,'mim::plug::ll::Emitter']]],
+  ['vdim_3',['vdim',['../structmim_1_1plug_1_1btensor_1_1Sched__field.html#a6e7d4a650ac3d0ace18574167a7d2d19',1,'mim::plug::btensor::Sched_field']]],
+  ['vec_5fbits_4',['vec_bits',['../namespacemim_1_1plug_1_1mach.html#a788a9171c6683767411274e0b81b4d48',1,'mim::plug::mach::Tables::vec_bits'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#a934efe946bf7584104ba9376dc5f9110',1,'mim::plug::arm::insn::vec_bits'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#adb9fc9da0dd49f737e59b49b347973ab',1,'mim::plug::x86::insn::vec_bits']]],
+  ['vec_5fwidths_5',['Vec_widths',['../namespacemim_1_1plug_1_1tensor.html#aa3fb21f154d67eab24d1b1f6bb776469',1,'mim::plug::tensor']]],
+  ['version_6',['version',['../structmim_1_1Plugin.html#af99e681bd393606bb50411b319fce251',1,'mim::Plugin']]],
+  ['version_5fre_7',['VERSION_RE',['../namespacedeploy.html#a8efe508dabbcec7740b35e2cc8cc6328',1,'deploy']]],
+  ['vfcmp_5fsubs_8',['vfcmp_subs',['../namespacemim_1_1plug_1_1arm.html#abe5bfbe8569df1c057f7eeab461a0e23',1,'mim::plug::arm']]],
+  ['vicmp_5fsubs_9',['vicmp_subs',['../namespacemim_1_1plug_1_1arm.html#a0f201d7682a27bac2c6d406dd2fd08e9',1,'mim::plug::arm']]],
+  ['vis_10',['vis',['../namespacemim_1_1ast.html#a0c989d12411538968bbc979f1a81974f',1,'mim::ast::Bind::vis'],['../structmim_1_1ast_1_1Mods.html#a9983e832e725ad574dfac134a70e9af4',1,'mim::ast::Mods::vis']]]
 ];

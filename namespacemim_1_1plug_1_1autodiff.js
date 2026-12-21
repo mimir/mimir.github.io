@@ -29,5 +29,6 @@ var namespacemim_1_1plug_1_1autodiff =
     [ "tangent_type_fun", "namespacemim_1_1plug_1_1autodiff.html#a68aae344814c11b1359c6b945f109153", null ],
     [ "zero_def", "namespacemim_1_1plug_1_1autodiff.html#a5fbb31cd7dee586d07837fc5c55eed78", null ],
     [ "zero_pullback", "namespacemim_1_1plug_1_1autodiff.html#a7d78f8fc3e4b05738330a02f7f8502e9", null ],
+    [ "diff_subs", "namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1autodiff.html#a5d96c7438cbfe2c1aaed98783dbd3635", null ]
 ];

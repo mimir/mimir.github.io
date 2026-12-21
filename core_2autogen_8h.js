@@ -196,5 +196,21 @@ var core_2autogen_8h =
     [ "mim::plug::core::normalize_trait", "namespacemim_1_1plug_1_1core.html#a75e69f99817e9657fd72561f0b40c3c3", null ],
     [ "mim::plug::core::normalize_wrap", "namespacemim_1_1plug_1_1core.html#a67845d51427dee2eba8a9b9c6399d7b7", null ],
     [ "mim::plug::core::register_normalizers", "namespacemim_1_1plug_1_1core.html#a9a3103f39984e3487e3466d00107eacf", null ],
-    [ "mim::plug::core::Plugin_Id", "namespacemim_1_1plug_1_1core.html#a313da9372a97c5d81ab124e98108345e", null ]
+    [ "mim::plug::core::bit1_subs", "namespacemim_1_1plug_1_1core.html#ad988de4a532ea676af4df90d35a9f085", null ],
+    [ "mim::plug::core::bit2_subs", "namespacemim_1_1plug_1_1core.html#aaca63b466c20f32e3ce012bb62e17b6b", null ],
+    [ "mim::plug::core::conv_subs", "namespacemim_1_1plug_1_1core.html#ae6fd5be55398f489b7a0afc9c276402a", null ],
+    [ "mim::plug::core::div_subs", "namespacemim_1_1plug_1_1core.html#a23bf362ea4c153093bc0c7644023b7c2", null ],
+    [ "mim::plug::core::divnz_subs", "namespacemim_1_1plug_1_1core.html#aadb31a0bd5344f7262f45f264c6d2654", null ],
+    [ "mim::plug::core::extrema_subs", "namespacemim_1_1plug_1_1core.html#a7bf4aedb8594d45263c1061fafbaad9e", null ],
+    [ "mim::plug::core::icmp_subs", "namespacemim_1_1plug_1_1core.html#a6c58a328b2380a452bcf3f01ce12a98b", null ],
+    [ "mim::plug::core::mode_subs", "namespacemim_1_1plug_1_1core.html#ad771ed5155f239a61eb7acbb902f64c4", null ],
+    [ "mim::plug::core::nat_subs", "namespacemim_1_1plug_1_1core.html#aa649997af279212716c9efd2764a6c07", null ],
+    [ "mim::plug::core::ncmp_subs", "namespacemim_1_1plug_1_1core.html#affe5811f0e551d343410941f338e5b95", null ],
+    [ "mim::plug::core::pe_subs", "namespacemim_1_1plug_1_1core.html#a2b1a312bea2cee7aab744c8ae720b7ef", null ],
+    [ "mim::plug::core::Plugin_Id", "namespacemim_1_1plug_1_1core.html#a313da9372a97c5d81ab124e98108345e", null ],
+    [ "mim::plug::core::sat_subs", "namespacemim_1_1plug_1_1core.html#a7b4af357750f37b4f0e5dd3ebc383260", null ],
+    [ "mim::plug::core::shr_subs", "namespacemim_1_1plug_1_1core.html#a5e190b49076b00645d79b23151b532ae", null ],
+    [ "mim::plug::core::sign_subs", "namespacemim_1_1plug_1_1core.html#a004f7b6f3a0e3a3c613b6c1ed8d67a83", null ],
+    [ "mim::plug::core::trait_subs", "namespacemim_1_1plug_1_1core.html#ae8af651010465396983943c674debd06", null ],
+    [ "mim::plug::core::wrap_subs", "namespacemim_1_1plug_1_1core.html#a9cff79d77ab6eb066cc8800dc0a4e864", null ]
 ];

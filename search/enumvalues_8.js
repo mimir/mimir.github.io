@@ -11,9 +11,13 @@ var searchData=
   ['im_8',['Im',['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2ad0fa7c3b5984b6f28d08dcba9cc682ec',1,'mim::plug::math']]],
   ['im_9',['iM',['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a705d9cf5220b93288d854cdc637f44c6',1,'mim::plug::math']]],
   ['im_10',['im',['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2a73bebce395b6f1efedcf6842fbdb4d76',1,'mim::plug::math']]],
-  ['inj_11',['Inj',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da62d8e3eff7a84b91e1fac08d56e1455b',1,'mim']]],
-  ['insert_12',['Insert',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daa458be0f08b7e4ff3c0f633c100176c0',1,'mim']]],
-  ['intro_13',['Intro',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293a1cad35d4b3b9f624f82dbf237daaf188',1,'mim']]],
-  ['is_5fclosed_14',['is_closed',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e',1,'mim::plug::core']]],
-  ['is_5frec_15',['is_rec',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987',1,'mim::plug::core']]]
+  ['imm_5fkinds_11',['imm_kinds',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a727d3855108d8bc4c54455968b9cad30',1,'mim::plug::arm_isel::imm_kinds'],['../namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da727d3855108d8bc4c54455968b9cad30',1,'mim::plug::mach::imm_kinds'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a727d3855108d8bc4c54455968b9cad30',1,'mim::plug::x86_isel::imm_kinds']]],
+  ['imm_5fops_12',['imm_ops',['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a0e8368f8a1fb95f672c40aae2165cd6c',1,'mim::plug::arm_isel::imm_ops'],['../namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da0e8368f8a1fb95f672c40aae2165cd6c',1,'mim::plug::mach::imm_ops'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a0e8368f8a1fb95f672c40aae2165cd6c',1,'mim::plug::x86_isel::imm_ops']]],
+  ['in_13',['In',['../structmim_1_1plug_1_1mach_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3',1,'mim::plug::mach::FrameLoc::In'],['../structmim_1_1plug_1_1arm_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3',1,'mim::plug::arm::FrameLoc::In'],['../structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3',1,'mim::plug::x86::FrameLoc::In']]],
+  ['inc_14',['inc',['../namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdcacf9f3fde7326f1d8e64205f0e07a3695',1,'mim::plug::mach']]],
+  ['inj_15',['Inj',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da62d8e3eff7a84b91e1fac08d56e1455b',1,'mim']]],
+  ['insert_16',['Insert',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daa458be0f08b7e4ff3c0f633c100176c0',1,'mim']]],
+  ['intro_17',['Intro',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293a1cad35d4b3b9f624f82dbf237daaf188',1,'mim']]],
+  ['is_5fclosed_18',['is_closed',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da8da26ba680a4bc49270f115861546f0e',1,'mim::plug::core']]],
+  ['is_5frec_19',['is_rec',['../namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987',1,'mim::plug::core']]]
 ];

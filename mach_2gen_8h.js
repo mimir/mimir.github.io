@@ -20,7 +20,14 @@ var mach_2gen_8h =
       [ "aliases", "classmim_1_1plug_1_1mach_1_1Gen.html#a1ce8994b06e2a843be72e22d27a8750e", null ],
       [ "archs", "classmim_1_1plug_1_1mach_1_1Gen.html#aee95e62b3261b9504e9cd29779211a8d", null ],
       [ "costs", "classmim_1_1plug_1_1mach_1_1Gen.html#ad62ff5e361b1650a1489b3359a471600", null ],
-      [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e", null ]
+      [ "kinds", "classmim_1_1plug_1_1mach_1_1Gen.html#ab8e4badc1c08d9e0692f0348af4724c4", null ],
+      [ "opcodes", "classmim_1_1plug_1_1mach_1_1Gen.html#ac80978ce13d61a2bb6d8ee5a7d47076e", null ],
+      [ "reg_names", "classmim_1_1plug_1_1mach_1_1Gen.html#a62798e53f426a2844148bbdf58bf84c1", null ]
+    ] ],
+    [ "mim::plug::mach::Gen::ImmOp", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1ImmOp", [
+      [ "base", "classmim_1_1plug_1_1mach_1_1Gen.html#af8d74ea0c7aba5555a67a20906097d22", null ],
+      [ "index", "classmim_1_1plug_1_1mach_1_1Gen.html#a03688feab27f1a13a5b91b1b81fae933", null ],
+      [ "want", "classmim_1_1plug_1_1mach_1_1Gen.html#a737ce9b1236955b69452cfd4b9674a38", null ]
     ] ],
     [ "mim::plug::mach::Gen::OpcodeRow", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1OpcodeRow", [
       [ "axm", "classmim_1_1plug_1_1mach_1_1Gen.html#a44a22c677a795e8cfdac22bbdbf58aa0", null ],

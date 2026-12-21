@@ -11,8 +11,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::constrain", "namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1", null ],
     [ "mim::plug::mach::contracts", "namespacemim_1_1plug_1_1mach.html#ac75e1858e2b1dd8cd19be75062ffee63", null ],
     [ "mim::plug::mach::facts", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868d", [
-      [ "mim::plug::mach::facts::tied0", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da98f64569640bc66d8818c2340817fc02", null ],
-      [ "mim::plug::mach::facts::tied1", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da6f2662339abf435134eea28e827cf82a", null ],
+      [ "mim::plug::mach::facts::tied", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dac8c63b3203403fbd3b968a89b66e9a79", null ],
       [ "mim::plug::mach::facts::commutes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da3547de72fa26e075391aeef6adf7f98a", null ],
       [ "mim::plug::mach::facts::noncommutes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da1e313fef593d37813d7384e1b59d7fdd", null ],
       [ "mim::plug::mach::facts::keeps_flags", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dad4cee7e7c53bba412eada7a8d6c1db4f", null ],
@@ -21,7 +20,30 @@ var mach_2autogen_8h =
       [ "mim::plug::mach::facts::clobbers", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dac4fc891cb44b1b535829c61c259188db", null ],
       [ "mim::plug::mach::facts::opcodes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dab5ee8f02360ab1c9ef6bed62d3e81913", null ],
       [ "mim::plug::mach::facts::vopcodes", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da27a2cffd6b66d25e1d2ef2068960f1e9", null ],
-      [ "mim::plug::mach::facts::copies", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dabd0b3e6e8d0a4cf50d9e38ed509f257c", null ]
+      [ "mim::plug::mach::facts::copies", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dabd0b3e6e8d0a4cf50d9e38ed509f257c", null ],
+      [ "mim::plug::mach::facts::sized_by_op", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da144093315e125808a8fdc58293b672b3", null ],
+      [ "mim::plug::mach::facts::unary", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da94a69b2994dec7f49a12bb036c3d2ac8", null ],
+      [ "mim::plug::mach::facts::num_regs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868daa52fd90b54b996b28e299f83bc9cc37a", null ],
+      [ "mim::plug::mach::facts::reserved", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da7f005c3fa691e77c52d3297cc2699072", null ],
+      [ "mim::plug::mach::facts::callee_saved", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868daafddc5e88bd3522eab9428571c5e9bd6", null ],
+      [ "mim::plug::mach::facts::saved_bits", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da49bd9c55f55b53ef7512f143265e681d", null ],
+      [ "mim::plug::mach::facts::arg_regs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da79f3d4aa7d436ef133342c451edf8d60", null ],
+      [ "mim::plug::mach::facts::ret_regs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da49fa2ff71d5a80d3ddeaf21487b32ebf", null ],
+      [ "mim::plug::mach::facts::c_ret_regs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da036d8d8635dda1acb0c7292986ec4836", null ],
+      [ "mim::plug::mach::facts::scratch", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da989dd0740007f144b21dd5d7d8ddabac", null ],
+      [ "mim::plug::mach::facts::vec_bits", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da086702832a954becb9fd66b132ca08b5", null ],
+      [ "mim::plug::mach::facts::scales", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da8e7bb02b763a2e07d30b4ab24beb7fa1", null ],
+      [ "mim::plug::mach::facts::sat", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da53e8254b3222a33f42b5a6b3d156056c", null ],
+      [ "mim::plug::mach::facts::traps_div", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868daf47a06bb1ec81ed696b8f738bd383b59", null ],
+      [ "mim::plug::mach::facts::has_extrema", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da49dd8c45c2362b82d7d7db6a93e4dc98", null ],
+      [ "mim::plug::mach::facts::has_preds", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da05887e86e9840514b35cb2feb32c8604", null ],
+      [ "mim::plug::mach::facts::has_ivecs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da2ccadddfa872b629f1e94c87709bbca5", null ],
+      [ "mim::plug::mach::facts::big_by_reference", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da17eae2c4232ba44854b2ead1bbd193d5", null ],
+      [ "mim::plug::mach::facts::sret_first_arg", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da6195657b15c56efce9dcd0cb90964004", null ],
+      [ "mim::plug::mach::facts::untie", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da4c33ad0970091cd38cbb0be25ece4aaa", null ],
+      [ "mim::plug::mach::facts::shares_flags", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da509eba0d6024ebaf7ae803d92873c86f", null ],
+      [ "mim::plug::mach::facts::imm_ops", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da0e8368f8a1fb95f672c40aae2165cd6c", null ],
+      [ "mim::plug::mach::facts::imm_kinds", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da727d3855108d8bc4c54455968b9cad30", null ]
     ] ],
     [ "mim::plug::mach::farith", "namespacemim_1_1plug_1_1mach.html#a97c400311a6cff325bd3e7fc35a52b93", null ],
     [ "mim::plug::mach::farith_nnan", "namespacemim_1_1plug_1_1mach.html#ace6616dafec0bc20389ef5fb218f5429", null ],
@@ -69,6 +91,10 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::scale_8", "namespacemim_1_1plug_1_1mach.html#af9e257e9e18c32c8c670e65097df8139", null ],
     [ "mim::plug::mach::sched", "namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209", null ],
     [ "mim::plug::mach::schedule", "namespacemim_1_1plug_1_1mach.html#a1714132c9e5ff087b9153d3acef41eb8", null ],
+    [ "mim::plug::mach::share", "namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3fa", [
+      [ "mim::plug::mach::share::ops", "namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faae847897826ceb8346eb5141f8c23436a", null ],
+      [ "mim::plug::mach::share::res", "namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb", null ]
+    ] ],
     [ "mim::plug::mach::short_circuit", "namespacemim_1_1plug_1_1mach.html#a990b91b69306c53a8d650fb204da3ba6", null ],
     [ "mim::plug::mach::slot", "namespacemim_1_1plug_1_1mach.html#af0fb18508b73c2f085dcd5da004df33e", null ],
     [ "mim::plug::mach::Spill", "namespacemim_1_1plug_1_1mach.html#ac0b03dd8363f5df9cd6cb3c0d16a62d7", null ],
@@ -76,6 +102,13 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::spilling", "namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5", null ],
     [ "mim::plug::mach::Stk", "namespacemim_1_1plug_1_1mach.html#a488d7a43ab83d322f1ccd3f432aa4fe2", null ],
     [ "mim::plug::mach::store", "namespacemim_1_1plug_1_1mach.html#a8dcdb585a93938fd72f7f399b850bd6c", null ],
+    [ "mim::plug::mach::untie", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc", [
+      [ "mim::plug::mach::untie::live", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdcad0dbe915091d400bd8ee7f27f0791303", null ],
+      [ "mim::plug::mach::untie::swap", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdcaf0a1dfdc675b0a14a64099f7ac1cee83", null ],
+      [ "mim::plug::mach::untie::lit", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdcaef28f869b241b00b879922832b14da10", null ],
+      [ "mim::plug::mach::untie::inc", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdcacf9f3fde7326f1d8e64205f0e07a3695", null ],
+      [ "mim::plug::mach::untie::dec", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdca1feea25ecb958229287f885aebe7c49b", null ]
+    ] ],
     [ "mim::plug::mach::vfarith", "namespacemim_1_1plug_1_1mach.html#aa217927ac212570f2bb86ed1fa8eb1fb", null ],
     [ "mim::plug::mach::vfarith_nnan", "namespacemim_1_1plug_1_1mach.html#a22a08fa15cb4f9e81fc0338f08ff3fc2", null ],
     [ "mim::plug::mach::vffma", "namespacemim_1_1plug_1_1mach.html#a07c214d735b872bdd9f44d229cc5a908", null ],
@@ -98,5 +131,9 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::normalize_view", "namespacemim_1_1plug_1_1mach.html#ab33a7b2aac9661481ff9e5f5c106fb9e", null ],
     [ "mim::plug::mach::normalize_zext", "namespacemim_1_1plug_1_1mach.html#adc1d556279c0bc0934422dbea1c8cc60", null ],
     [ "mim::plug::mach::register_normalizers", "namespacemim_1_1plug_1_1mach.html#a75af17fd16e274454d480e1f09f15f60", null ],
-    [ "mim::plug::mach::Plugin_Id", "namespacemim_1_1plug_1_1mach.html#aeac73afb474ace21aad6855b2fb23b16", null ]
+    [ "mim::plug::mach::facts_subs", "namespacemim_1_1plug_1_1mach.html#a70ae9add12c2fe51c08b00e401941553", null ],
+    [ "mim::plug::mach::mulh_subs", "namespacemim_1_1plug_1_1mach.html#ab67a79ddaa6c3fbab3cf127747e339b0", null ],
+    [ "mim::plug::mach::Plugin_Id", "namespacemim_1_1plug_1_1mach.html#aeac73afb474ace21aad6855b2fb23b16", null ],
+    [ "mim::plug::mach::share_subs", "namespacemim_1_1plug_1_1mach.html#a7beb565c4af3b3bf66396f188a7b1fc3", null ],
+    [ "mim::plug::mach::untie_subs", "namespacemim_1_1plug_1_1mach.html#aa5fe98b210e0b30f3e762f405c4a7ba6", null ]
 ];

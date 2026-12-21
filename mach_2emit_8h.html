@@ -175,19 +175,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_2emit_8h.
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;initializer_list&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;print&gt;</code><br />
 <code>#include &lt;ranges&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;tuple&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;variant&gt;</code><br />
 <code>#include &lt;fe/algo.h&gt;</code><br />
 <code>#include &lt;fe/bitset.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
 <code>#include &quot;<a class="el" href="asm_8h_source.html">mim/plug/mach/asm.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="mach_2catalog_8h_source.html">mim/plug/mach/catalog.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="mach_2facts_8h_source.html">mim/plug/mach/facts.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="facts_8h_source.html">mim/plug/mach/facts.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="layout_8h_source.html">mim/plug/mach/layout.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="liveness_8h_source.html">mim/plug/mach/liveness.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="plug_2mach_2target_8h_source.html">mim/plug/mach/target.h</a>&quot;</code><br />
@@ -206,10 +209,14 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AImm_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Imm" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AImm_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Imm"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm">mim::plug::mach::Imm</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Imm"><td class="mdescLeft">&#160;</td><td class="mdescRight">An immediate or a condition code.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AReg" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AReg"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">mim::plug::mach::Reg</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A physical register of a register class.  <a href="structmim_1_1plug_1_1mach_1_1Reg.html#details">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ASrc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Src" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ASrc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Src"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src">mim::plug::mach::Src</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Src"><td class="mdescLeft">&#160;</td><td class="mdescRight">The source of a copy: a register or a literal; <span class="tt">reg.cls</span> is the class of either.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AFrameLoc" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AFrameLoc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1plug_1_1mach_1_1FrameLoc.html">mim::plug::mach::FrameLoc</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An 8-byte stack slot: the <code class="param">i-th</code> spill slot (<span class="tt"><a class="el" href="structmim_1_1plug_1_1mach_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa269768fb53ae05442e521c8dcf5f0030">Slot</a></span>), or of the stack slots of a call, which hold the results beyond the result registers and then the arguments beyond the argument registers, the <code class="param">i-th</code> of those that this function passes in the out() bytes (<span class="tt"><a class="el" href="classmim_1_1Out.html" title="A file name from the command line and the stream to write to;.">Out</a></span>) or receives from its caller (<span class="tt"><a class="el" href="structmim_1_1plug_1_1mach_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3">In</a></span>).  <a href="structmim_1_1plug_1_1mach_1_1FrameLoc.html#details">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AStore_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Store" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AStore_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Store"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store">mim::plug::mach::Store</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Store"><td class="mdescLeft">&#160;</td><td class="mdescRight">A slot that a jump fills with its argument, since the target block only spills that parameter on entry.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AEmitter" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AEmitter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html">mim::plug::mach::Emitter</a></td></tr>
@@ -224,6 +231,8 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:af2530f2780b45894bc0a3137e7cd8c09" id="r_af2530f2780b45894bc0a3137e7cd8c09"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#af2530f2780b45894bc0a3137e7cd8c09">mim::plug::mach::Operand</a> = std::variant&lt;size_t, <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm">Imm</a>, std::string&gt;</td></tr>
+<tr class="memdesc:af2530f2780b45894bc0a3137e7cd8c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">An operand of an <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcode.html" title="One opcode of an LLVM target as scripts/td2cpp.py writes it to a backend&#39;s catalog....">Opcode</a>'s asm template: a register, an <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm" title="An immediate or a condition code.">Imm</a>, or the text of an operand.  <br /></td></tr>
 <tr class="memitem:a7be14af005093eedac11e34f07a6d6a4" id="r_a7be14af005093eedac11e34f07a6d6a4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a7be14af005093eedac11e34f07a6d6a4">mim::plug::mach::Moves</a> = fe::Vector&lt;std::pair&lt;<a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg</a>, <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src">Src</a>&gt;&gt;</td></tr>
 <tr class="memitem:aab63a2fb2146051ba784b1bda0102ff9" id="r_aab63a2fb2146051ba784b1bda0102ff9"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aab63a2fb2146051ba784b1bda0102ff9">mim::plug::mach::Stores</a> = fe::Vector&lt;<a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store">Store</a>&gt;</td></tr>
 </table><table class="memberdecls">
@@ -231,8 +240,36 @@ Typedefs</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a22593a954333aa8c2c47613c32a1c14f" id="r_a22593a954333aa8c2c47613c32a1c14f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a22593a954333aa8c2c47613c32a1c14f">mim::plug::mach::mim_mach_emit</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html">Emitter</a> &amp;emitter, bool global)</td></tr>
 <tr class="memdesc:a22593a954333aa8c2c47613c32a1c14f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html#a4dcdb835ae88b64abeef4e5014721153">Emitter::emit</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html" title="Writes the GNU assembler code of one function on the registers that Color assigned.">Emitter</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.  <br /></td></tr>
+<tr class="memitem:af06162ffdb4a5b8d474216fce31758ac" id="r_af06162ffdb4a5b8d474216fce31758ac"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#af06162ffdb4a5b8d474216fce31758ac">mim::plug::mach::mim_mach_print_insn</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html">Emitter</a> &amp;emitter, const <a class="el" href="classmim_1_1Def.html">Def</a> *res, const <a class="el" href="classmim_1_1Def.html">Def</a> *f, const <a class="el" href="classmim_1_1Def.html">Def</a> *x)</td></tr>
+<tr class="memdesc:af06162ffdb4a5b8d474216fce31758ac"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html#aa894f790fd98548b5ab1c3ad80a08098" title="Prints the instruction f x with the result res by the opcode of its form, its operands in order,...">Emitter::print_insn</a>, likewise.  <br /></td></tr>
 </table>
 <hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
+<a name="structmim_1_1plug_1_1mach_1_1Imm" id="structmim_1_1plug_1_1mach_1_1Imm"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Imm">&#9670;&#160;</a></span>mim::plug::mach::Imm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::Imm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>An immediate or a condition code. </p>
+
+<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00040">40</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="af58d809bc196555e40a5957d695721e2" name="af58d809bc196555e40a5957d695721e2"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
+<td class="fieldname">
+val</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
 <a name="structmim_1_1plug_1_1mach_1_1Src" id="structmim_1_1plug_1_1mach_1_1Src"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Src">&#9670;&#160;</a></span>mim::plug::mach::Src</h2>
 
@@ -246,7 +283,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>The source of a copy: a register or a literal; <span class="tt">reg.cls</span> is the class of either. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00042">42</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00055">55</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -284,7 +321,7 @@ reg = {}</td>
 </div><div class="memdoc">
 <div class="textblock"><p>A slot that a jump fills with its argument, since the target block only spills that parameter on entry. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00051">51</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00073">73</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">

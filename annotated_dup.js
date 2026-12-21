@@ -80,6 +80,8 @@ var annotated_dup =
         ] ],
         [ "arm", "namespacemim_1_1plug_1_1arm.html", [
           [ "Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", "classmim_1_1plug_1_1arm_1_1Emit" ],
+          [ "FrameLoc", "structmim_1_1plug_1_1arm_1_1FrameLoc.html", "structmim_1_1plug_1_1arm_1_1FrameLoc" ],
+          [ "Imm", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Imm", "namespacemim_1_1plug_1_1arm_structmim_1_1plug_1_1arm_1_1Imm_dup" ],
           [ "Reg", "structmim_1_1plug_1_1arm_1_1Reg.html", "structmim_1_1plug_1_1arm_1_1Reg" ],
           [ "Src", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Src", "namespacemim_1_1plug_1_1arm_structmim_1_1plug_1_1arm_1_1Src_dup" ],
           [ "Target", "classmim_1_1plug_1_1arm_1_1Target.html", "classmim_1_1plug_1_1arm_1_1Target" ]
@@ -156,6 +158,7 @@ var annotated_dup =
           [ "AsmEmit", "classmim_1_1plug_1_1mach_1_1AsmEmit.html", "classmim_1_1plug_1_1mach_1_1AsmEmit" ],
           [ "Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
           [ "BlockRewriter", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html", "classmim_1_1plug_1_1mach_1_1BlockRewriter" ],
+          [ "Caps", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Caps_dup" ],
           [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
@@ -166,12 +169,15 @@ var annotated_dup =
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
           [ "Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Facts_dup" ],
           [ "Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
+          [ "FrameLoc", "structmim_1_1plug_1_1mach_1_1FrameLoc.html", "structmim_1_1plug_1_1mach_1_1FrameLoc" ],
           [ "FunBase", "classmim_1_1plug_1_1mach_1_1FunBase.html", "classmim_1_1plug_1_1mach_1_1FunBase" ],
           [ "FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", "classmim_1_1plug_1_1mach_1_1FunPhase" ],
           [ "Funs", "classmim_1_1plug_1_1mach_1_1Funs.html", "classmim_1_1plug_1_1mach_1_1Funs" ],
           [ "FunWalk", "classmim_1_1plug_1_1mach_1_1FunWalk.html", "classmim_1_1plug_1_1mach_1_1FunWalk" ],
           [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
+          [ "Imm", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Imm_dup" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
+          [ "Kind", "structmim_1_1plug_1_1mach_1_1Kind.html", "structmim_1_1plug_1_1mach_1_1Kind" ],
           [ "Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", "structmim_1_1plug_1_1mach_1_1Layout" ],
           [ "Leaf", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Leaf_dup" ],
           [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", "classmim_1_1plug_1_1mach_1_1Legalize" ],
@@ -183,14 +189,19 @@ var annotated_dup =
           [ "Peephole", "classmim_1_1plug_1_1mach_1_1Peephole.html", "classmim_1_1plug_1_1mach_1_1Peephole" ],
           [ "Reg", "structmim_1_1plug_1_1mach_1_1Reg.html", "structmim_1_1plug_1_1mach_1_1Reg" ],
           [ "RegAlloc", "classmim_1_1plug_1_1mach_1_1RegAlloc.html", "classmim_1_1plug_1_1mach_1_1RegAlloc" ],
+          [ "RegFile", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegFile", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1RegFile_dup" ],
+          [ "RegList", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1RegList_dup" ],
           [ "Rescale", "classmim_1_1plug_1_1mach_1_1Rescale.html", "classmim_1_1plug_1_1mach_1_1Rescale" ],
           [ "Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", "classmim_1_1plug_1_1mach_1_1Schedule" ],
+          [ "Share", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Share_dup" ],
           [ "ShortCircuit", "classmim_1_1plug_1_1mach_1_1ShortCircuit.html", "classmim_1_1plug_1_1mach_1_1ShortCircuit" ],
           [ "Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", "classmim_1_1plug_1_1mach_1_1Spilling" ],
           [ "Src", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Src_dup" ],
           [ "Store", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Store_dup" ],
           [ "Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", "classmim_1_1plug_1_1mach_1_1Subst" ],
-          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ]
+          [ "Tables", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Tables", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Tables_dup" ],
+          [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
+          [ "Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Untie_dup" ]
         ] ],
         [ "mem", "namespacemim_1_1plug_1_1mem.html", [
           [ "phase", "namespacemim_1_1plug_1_1mem_1_1phase.html", [
@@ -236,6 +247,7 @@ var annotated_dup =
         ] ],
         [ "x86", "namespacemim_1_1plug_1_1x86.html", [
           [ "Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", "classmim_1_1plug_1_1x86_1_1Emit" ],
+          [ "FrameLoc", "structmim_1_1plug_1_1x86_1_1FrameLoc.html", "structmim_1_1plug_1_1x86_1_1FrameLoc" ],
           [ "Reg", "structmim_1_1plug_1_1x86_1_1Reg.html", "structmim_1_1plug_1_1x86_1_1Reg" ],
           [ "Src", "namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src", "namespacemim_1_1plug_1_1x86_structmim_1_1plug_1_1x86_1_1Src_dup" ],
           [ "Target", "classmim_1_1plug_1_1x86_1_1Target.html", "classmim_1_1plug_1_1x86_1_1Target" ]

@@ -33,5 +33,7 @@ var regex_2autogen_8h =
     [ "mim::plug::regex::normalize_quant", "namespacemim_1_1plug_1_1regex.html#aceec5ccd650757e2d47331a58afeaed1", null ],
     [ "mim::plug::regex::normalize_range", "namespacemim_1_1plug_1_1regex.html#a82ed8ada05887f87eca2042aee3d1b1a", null ],
     [ "mim::plug::regex::register_normalizers", "namespacemim_1_1plug_1_1regex.html#a9828979c810badaf1e7d2f40d6e19943", null ],
-    [ "mim::plug::regex::Plugin_Id", "namespacemim_1_1plug_1_1regex.html#a820085ea00f02004ffc5a08691db4748", null ]
+    [ "mim::plug::regex::cls_subs", "namespacemim_1_1plug_1_1regex.html#a00a9e8a5a8a5022f54c37594c9001b0f", null ],
+    [ "mim::plug::regex::Plugin_Id", "namespacemim_1_1plug_1_1regex.html#a820085ea00f02004ffc5a08691db4748", null ],
+    [ "mim::plug::regex::quant_subs", "namespacemim_1_1plug_1_1regex.html#a9d44bf70a2ae5e1505d120c7ef20ffbd", null ]
 ];

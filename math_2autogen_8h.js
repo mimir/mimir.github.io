@@ -182,5 +182,16 @@ var math_2autogen_8h =
     [ "mim::plug::math::normalize_rt", "namespacemim_1_1plug_1_1math.html#ae824a279b3d956e6c59d9a09c5f59a78", null ],
     [ "mim::plug::math::normalize_tri", "namespacemim_1_1plug_1_1math.html#ab986e8db8b11969c82009037b3e04aeb", null ],
     [ "mim::plug::math::register_normalizers", "namespacemim_1_1plug_1_1math.html#a833fd40c6365b767396b3fe2e898dd1b", null ],
-    [ "mim::plug::math::Plugin_Id", "namespacemim_1_1plug_1_1math.html#a05ac4b1ef1e0a51c44e4b0622835c4f4", null ]
+    [ "mim::plug::math::arith_subs", "namespacemim_1_1plug_1_1math.html#a87c77b6961867fc5fcaf534ed9566f52", null ],
+    [ "mim::plug::math::cmp_subs", "namespacemim_1_1plug_1_1math.html#adcb14c534d7640d42d3508ba8be0155b", null ],
+    [ "mim::plug::math::conv_subs", "namespacemim_1_1plug_1_1math.html#af092ba863bfcd1b820a7357335400ad9", null ],
+    [ "mim::plug::math::er_subs", "namespacemim_1_1plug_1_1math.html#a638f8f517b526f5ae4641d1a1a0774ae", null ],
+    [ "mim::plug::math::exp_subs", "namespacemim_1_1plug_1_1math.html#a3161458d6f615e7c89d98d52b790b77d", null ],
+    [ "mim::plug::math::extrema_subs", "namespacemim_1_1plug_1_1math.html#ab5486aff8ba917e2c7974f96cce0d09d", null ],
+    [ "mim::plug::math::gamma_subs", "namespacemim_1_1plug_1_1math.html#aa7cb729148d548e0c16bef65130a511e", null ],
+    [ "mim::plug::math::mode_subs", "namespacemim_1_1plug_1_1math.html#a9b91133111910747e1f3d4d60e031f45", null ],
+    [ "mim::plug::math::Plugin_Id", "namespacemim_1_1plug_1_1math.html#a05ac4b1ef1e0a51c44e4b0622835c4f4", null ],
+    [ "mim::plug::math::round_subs", "namespacemim_1_1plug_1_1math.html#a323b978a409e6655914f8e882a759027", null ],
+    [ "mim::plug::math::rt_subs", "namespacemim_1_1plug_1_1math.html#afe7231c2c3a05d3430349f54c8ba75eb", null ],
+    [ "mim::plug::math::tri_subs", "namespacemim_1_1plug_1_1math.html#a1473c6fa7fbc97082a52bab1a27a7258", null ]
 ];

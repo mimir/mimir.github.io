@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['facts_2eh_0',['facts.h',['../mach_2facts_8h.html',1,'(Global Namespace)'],['../x86_2facts_8h.html',1,'(Global Namespace)']]],
+  ['facts_2eh_0',['facts.h',['../facts_8h.html',1,'']]],
   ['family_2eh_1',['family.h',['../family_8h.html',1,'']]],
   ['fences_2epy_2',['fences.py',['../fences_8py.html',1,'']]],
   ['flags_2eh_3',['flags.h',['../flags_8h.html',1,'']]],

@@ -24,5 +24,7 @@ var namespacemim_1_1plug_1_1affine =
     ] ],
     [ "counting_for", "namespacemim_1_1plug_1_1affine.html#a287f0a97ecbd528920344f1b789ab9b6", null ],
     [ "counting_nest", "namespacemim_1_1plug_1_1affine.html#aafb61432628fb14a7bf7193c7af5e54f", null ],
-    [ "Plugin_Id", "namespacemim_1_1plug_1_1affine.html#ad7c8f6316983dab0fe34c1c97dd6322e", null ]
+    [ "op_subs", "namespacemim_1_1plug_1_1affine.html#a2de0156b196fb21398169215f7a4f712", null ],
+    [ "Plugin_Id", "namespacemim_1_1plug_1_1affine.html#ad7c8f6316983dab0fe34c1c97dd6322e", null ],
+    [ "semiop_subs", "namespacemim_1_1plug_1_1affine.html#ace2434c0c84d11d0f18b0fde16e5cb20", null ]
 ];

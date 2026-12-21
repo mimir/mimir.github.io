@@ -20,5 +20,6 @@ var clos_2autogen_8h =
     [ "mim::plug::clos::unsafe_cast", "namespacemim_1_1plug_1_1clos.html#a2b71a619de2875962e4a2ab06d19a7ae", null ],
     [ "mim::plug::clos::normalize_anno", "namespacemim_1_1plug_1_1clos.html#aa9f21cd60fa4b55c4a6cd6e45290d20d", null ],
     [ "mim::plug::clos::register_normalizers", "namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0", null ],
+    [ "mim::plug::clos::anno_subs", "namespacemim_1_1plug_1_1clos.html#a4325eb38efb1a94f814a6b0b847aaf22", null ],
     [ "mim::plug::clos::Plugin_Id", "namespacemim_1_1plug_1_1clos.html#afb3bbdd3d8dedb19c3709d59468deb93", null ]
 ];

@@ -2,7 +2,7 @@ var searchData=
 [
   ['lam_0',['lam',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a2d88581a76aa8abf12e6f13d6cc40c05',1,'mim::plug::mach::Liveness::Block']]],
   ['lam2bb_5f_1',['lam2bb_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa633591addd9905309e2e7233a10553e',1,'mim::plug::ll::Emitter']]],
-  ['last_2',['last',['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a2f482983e067f3de59c78432ca13bfa5',1,'mim::plug::mem::EscapeAnalysis::Chain']]],
+  ['last_2',['last',['../namespacemim_1_1plug_1_1mach.html#a019e6178b4f23b43709677727ce28cbe',1,'mim::plug::mach::Share::last'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a2f482983e067f3de59c78432ca13bfa5',1,'mim::plug::mem::EscapeAnalysis::Chain::last']]],
   ['latency_3',['latency',['../structmim_1_1plug_1_1mach_1_1Cost.html#a959dad471f71a58e9eb455fb7383670f',1,'mim::plug::mach::Cost']]],
   ['lean_5flabels_4',['lean_labels',['../namespacemim.html#acaa35768c4b7133803c062227060c512',1,'mim::DotConfig']]],
   ['lenient_5',['lenient',['../structmim_1_1World_1_1State.html#a84e6059624f0d1b241fd51c2ff0bcf89',1,'mim::World::State::POD']]],
