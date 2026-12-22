@@ -13,7 +13,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "copy_word", "classmim_1_1plug_1_1mach_1_1Emitter.html#a29a3d33384fcd5494f33bbb301e042e5", null ],
     [ "def_reg", "classmim_1_1plug_1_1mach_1_1Emitter.html#acdbfb2180c7204005250e158e5e4a7a9", null ],
     [ "emit", "classmim_1_1plug_1_1mach_1_1Emitter.html#a4dcdb835ae88b64abeef4e5014721153", null ],
-    [ "flags_clobbered", "classmim_1_1plug_1_1mach_1_1Emitter.html#aa4decd6fa0bf1a68964908dda8704bf6", null ],
+    [ "flags_live", "classmim_1_1plug_1_1mach_1_1Emitter.html#ab452f93d85baedd9287aa9b03b873045", null ],
     [ "fun", "classmim_1_1plug_1_1mach_1_1Emitter.html#a4381670ab38f93c59c6dc1143d815748", null ],
     [ "function_type", "classmim_1_1plug_1_1mach_1_1Emitter.html#a454407db2ee3df10e2cba91fbbbe20f8", null ],
     [ "imm", "classmim_1_1plug_1_1mach_1_1Emitter.html#a3d8327242180ee51e87d4ddd0daf6772", null ],

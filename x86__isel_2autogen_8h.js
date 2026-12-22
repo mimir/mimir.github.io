@@ -89,6 +89,7 @@ var x86__isel_2autogen_8h =
     [ "mim::plug::x86_isel::ibcast", "namespacemim_1_1plug_1_1x86__isel.html#a82cc2d9e5bffbbf005cdea1bb98da262", null ],
     [ "mim::plug::x86_isel::icmp", "namespacemim_1_1plug_1_1x86__isel.html#a069c65c86ac057e157d89282dd5e7194", null ],
     [ "mim::plug::x86_isel::icmp0", "namespacemim_1_1plug_1_1x86__isel.html#ab496016fc5c18128f19540beceedce4f", null ],
+    [ "mim::plug::x86_isel::icmp_sub", "namespacemim_1_1plug_1_1x86__isel.html#afb7028504bdf2177f2eab0ac04653fab", null ],
     [ "mim::plug::x86_isel::ilane", "namespacemim_1_1plug_1_1x86__isel.html#a079361516aedbd832bb037501d18f832", null ],
     [ "mim::plug::x86_isel::ilane0", "namespacemim_1_1plug_1_1x86__isel.html#a4d74c2d5dc1763affb5ea1a00999fa9b", null ],
     [ "mim::plug::x86_isel::ilanes", "namespacemim_1_1plug_1_1x86__isel.html#a98b810dcdaea5273ae356d0ee05ac67c", null ],

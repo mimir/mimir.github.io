@@ -824,11 +824,12 @@ Conversions</h2>
 <div class="line">rule bsext64 (x: Bool): core.conv.s 0 i64 x =&gt; x86.sub (x86.mov 0I64, mach.zext i64 (zx x));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md864"></a>
 Comparisons</h2>
-<p>Each family takes the predicate and its condition code. <span class="tt">test a, a</span> sets the flags as <span class="tt">cmp a, 0</span> does, in one byte less; <span class="tt">icmps</span> puts it first to win the tie.</p>
+<p>Each family takes the predicate and its condition code. <span class="tt">test a, a</span> sets the flags as <span class="tt">cmp a, 0</span> does, in one byte less; <span class="tt">icmps</span> puts it first to win the tie. <span class="tt">icmp_sub</span> reads the flags of a <span class="tt">sub</span> of the same operands and wins the tie with <span class="tt">icmp</span> for registers; <span class="tt">mach.schedule</span> shares them with the <span class="tt">sub</span> that the program computes in the block of the reader, if any, and places a <span class="tt">cmp</span> otherwise.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let ICmp = {s: Nat} → «2; Idx s» → Bool;</div>
 <div class="line">rule icmp  (p: ICmp, c: mach.Flags → Bool) (s: Nat, a b: Idx s): p (a, b)              =&gt; c (x86.cmp (a, b));</div>
 <div class="line">rule icmp0 (p: ICmp, c: mach.Flags → Bool) (s: Nat, a: Idx s):   p (a, core.idx 0 s 0) =&gt; c (x86.test (a, a));</div>
-<div class="line">lam icmp2 (p: ICmp, c: mach.Flags → Bool) = (icmp0 (p, c), icmp (p, c));</div>
+<div class="line">rule icmp_sub (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) =&gt; c ((mach.flagged (x86.sub @s) (a, b))#1_2);</div>
+<div class="line">lam icmp2 (p: ICmp, c: mach.Flags → Bool) = (icmp0 (p, c), icmp_sub (p, c), icmp (p, c));</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md865"></a>
 Selects</h2>
 <p><span class="tt">x86.cmovcc</span>'s normalizer fuses a condition code into it; <span class="tt">i8</span> and <span class="tt">Bool</span>, which it has no form for, go through <span class="tt">i32</span>.</p>

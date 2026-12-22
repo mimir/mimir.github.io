@@ -1,5 +1,15 @@
 var NAVTREEINDEX29 =
 {
+"namespacemim.html#afc6cb12ae859bd6554aebf244d2db28a":[3,0,4,150],
+"namespacemim.html#afccd5f832a8d98e22ada5860ea24afd2":[3,0,4,118],
+"namespacemim.html#aff8d8623bee4fa802d053b352bc3518e":[3,0,4,136],
+"namespacemim.html#structmim_1_1DotConfig":[6,0,3,1,6,2],
+"namespacemim.html#structmim_1_1Manifest":[6,0,3,1,10,0],
+"namespacemim.html#structmim_1_1PluginArg":[6,0,3,1,14,0],
+"namespacemim.html#structmim_1_1PluginEnv":[6,0,3,1,14,1],
+"namespacemim.html#structmim_1_1PluginSym":[6,0,3,1,14,2],
+"namespacemim_1_1ast.html":[3,0,4,0],
+"namespacemim_1_1ast.html#a00267fc58f83e3eca066b5fe7fe10300":[3,0,4,0,83],
 "namespacemim_1_1ast.html#a093ff4664a025c66f9bfdfe42f971659":[3,0,4,0,57],
 "namespacemim_1_1ast.html#a0b489b572adcddde7a14ec954016d4f1":[3,0,4,0,70],
 "namespacemim_1_1ast.html#a0c989d12411538968bbc979f1a81974f":[6,0,3,1,0,0,0,1],
@@ -239,15 +249,5 @@ var NAVTREEINDEX29 =
 "namespacemim_1_1plug_1_1arm.html#a923bbf047d924eeb0e89bb0fc5eb483b":[6,0,4,1,3,1,1,2,2],
 "namespacemim_1_1plug_1_1arm.html#a92d6ccd7c0bfca6a17f6134923326f6f":[3,0,4,2,1,68],
 "namespacemim_1_1plug_1_1arm.html#a9469cfe6e99a510d395e218b6b8674fa":[3,0,4,2,1,56],
-"namespacemim_1_1plug_1_1arm.html#a949f184c5326f3f41f68f4c6a7f851fa":[3,0,4,2,1,67],
-"namespacemim_1_1plug_1_1arm.html#a96761c378b2a82535d67987115c3a6c4":[3,0,4,2,1,123],
-"namespacemim_1_1plug_1_1arm.html#a96fa08b7da86896fff9917aa7abbe5b1":[3,0,4,2,1,141],
-"namespacemim_1_1plug_1_1arm.html#a9704d907295c3cdec0a259777d03a1d2":[3,0,4,2,1,125],
-"namespacemim_1_1plug_1_1arm.html#a9a1cc5f1a2e621918b3bdb6cbf982b6b":[3,0,4,2,1,112],
-"namespacemim_1_1plug_1_1arm.html#a9aafe3e66666154e9fbf4c01ae7acb11":[3,0,4,2,1,129],
-"namespacemim_1_1plug_1_1arm.html#aa2de3df64681fd00198c4ae70462d7f2":[3,0,4,2,1,33],
-"namespacemim_1_1plug_1_1arm.html#aa3b960e7db8ee217e161f7ae09c20f1c":[3,0,4,2,1,26],
-"namespacemim_1_1plug_1_1arm.html#aa71ff0ef7d83cd952eb9aa146909f278":[3,0,4,2,1,53],
-"namespacemim_1_1plug_1_1arm.html#aab28be481785ad122be4303f24b4f852":[3,0,4,2,1,22],
-"namespacemim_1_1plug_1_1arm.html#aaca8b681ac105ab4b2ebf0e71fa39273":[3,0,4,2,1,128]
+"namespacemim_1_1plug_1_1arm.html#a949f184c5326f3f41f68f4c6a7f851fa":[3,0,4,2,1,67]
 };

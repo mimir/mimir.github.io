@@ -221,8 +221,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a6a0a719bd70a270ff1f3151bee9a0afe" id="r_a6a0a719bd70a270ff1f3151bee9a0afe"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6a0a719bd70a270ff1f3151bee9a0afe">use_reg</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
 <tr class="memdesc:a6a0a719bd70a270ff1f3151bee9a0afe"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register of the operand <code class="param">def</code>, a <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">Target::in</a>, possibly under a <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a0140653e29b93a5d22e7c2c24a4dc20f" title="Is def a zext d v or view T v, which reads v&#39;s register?">Target::is_view</a>.  <br /></td></tr>
 <tr class="memitem:a1ca50e774218fad3dc303ceec5a2ff18" id="r_a1ca50e774218fad3dc303ceec5a2ff18"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src">Src</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1ca50e774218fad3dc303ceec5a2ff18">source</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
-<tr class="memitem:aa4decd6fa0bf1a68964908dda8704bf6" id="r_aa4decd6fa0bf1a68964908dda8704bf6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa4decd6fa0bf1a68964908dda8704bf6">flags_clobbered</a> () const</td></tr>
-<tr class="memdesc:aa4decd6fa0bf1a68964908dda8704bf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Do the flags hold no result that a later instruction may read?  <br /></td></tr>
+<tr class="memitem:ab452f93d85baedd9287aa9b03b873045" id="r_ab452f93d85baedd9287aa9b03b873045"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab452f93d85baedd9287aa9b03b873045">flags_live</a> () const</td></tr>
+<tr class="memdesc:ab452f93d85baedd9287aa9b03b873045"><td class="mdescLeft">&#160;</td><td class="mdescRight">Do the flags hold a value that the current instruction or a later one reads?  <br /></td></tr>
 <tr class="memitem:a2cb0c6a5dd7469fb91d404c68b52c29c" id="r_a2cb0c6a5dd7469fb91d404c68b52c29c"><td class="memItemLeft">std::ostringstream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2cb0c6a5dd7469fb91d404c68b52c29c">body</a> ()</td></tr>
 <tr class="memitem:a7861889294aba4acf6458a73843489ee" id="r_a7861889294aba4acf6458a73843489ee"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7861889294aba4acf6458a73843489ee">widest_vec</a> () const</td></tr>
 <tr class="memdesc:a7861889294aba4acf6458a73843489ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the widest value in a register of class <span class="tt">Vec</span>.  <br /></td></tr>
@@ -725,8 +725,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="aa4decd6fa0bf1a68964908dda8704bf6" name="aa4decd6fa0bf1a68964908dda8704bf6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4decd6fa0bf1a68964908dda8704bf6">&#9670;&#160;</a></span>flags_clobbered()</h2>
+<a id="ab452f93d85baedd9287aa9b03b873045" name="ab452f93d85baedd9287aa9b03b873045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab452f93d85baedd9287aa9b03b873045">&#9670;&#160;</a></span>flags_live()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -735,7 +735,7 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool mim::plug::mach::Emitter::flags_clobbered </td>
+          <td class="memname">bool mim::plug::mach::Emitter::flags_live </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -748,7 +748,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Do the flags hold no result that a later instruction may read? </p>
+<p>Do the flags hold a value that the current instruction or a later one reads? </p>
 
 <p class="definition">Definition at line <a class="el" href="mach_2emit_8h_source.html#l00270">270</a> of file <a class="el" href="mach_2emit_8h_source.html">emit.h</a>.</p>
 

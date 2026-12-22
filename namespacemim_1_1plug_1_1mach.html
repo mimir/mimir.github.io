@@ -3862,11 +3862,11 @@ twin</td>
 
 <p>The <span class="tt">k</span> of <a class="el" href="#aca3da1642a9a23676ab3208d19e95749" title="Spills and reloads until at most k values of each register class are live at every point of a schedul...">spill_fun()</a>: <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span>, if given. </p>
 
-<p class="definition">Definition at line <a class="el" href="spilling_8cpp_source.html#l00861">861</a> of file <a class="el" href="spilling_8cpp_source.html">spilling.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spilling_8cpp_source.html#l00865">865</a> of file <a class="el" href="spilling_8cpp_source.html">spilling.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="spilling_8cpp_source.html#l00861">arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00228">mim::Driver::arg_nat()</a>, <a class="el" href="driver_8h_source.html#l00080">mim::Driver::log()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
+<p class="reference">References <a class="el" href="spilling_8cpp_source.html#l00865">arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00228">mim::Driver::arg_nat()</a>, <a class="el" href="driver_8h_source.html#l00080">mim::Driver::log()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00861">arg_k()</a>, <a class="el" href="regalloc_8h_source.html#l00084">mim::plug::mach::RegAlloc::RegAlloc()</a>, and <a class="el" href="regalloc_8h_source.html#l00061">mim::plug::mach::Spilling::Spilling()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00865">arg_k()</a>, <a class="el" href="regalloc_8h_source.html#l00084">mim::plug::mach::RegAlloc::RegAlloc()</a>, and <a class="el" href="regalloc_8h_source.html#l00061">mim::plug::mach::Spilling::Spilling()</a>.</p>
 
 </div>
 </div>
@@ -3908,7 +3908,7 @@ twin</td>
 
 <p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00212">212</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8cpp_source.html#l00212">arg_locs()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00325">mim::plug::mach::Target::arg_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00656">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00663">mim::plug::mach::Target::is_stk()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00323">mim::plug::mach::Target::num_arg_regs()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00628">mim::plug::mach::Target::strip()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8cpp_source.html#l00212">arg_locs()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00325">mim::plug::mach::Target::arg_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00678">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00685">mim::plug::mach::Target::is_stk()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00323">mim::plug::mach::Target::num_arg_regs()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00628">mim::plug::mach::Target::strip()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00212">arg_locs()</a>.</p>
 
@@ -4199,11 +4199,11 @@ twin</td>
 <p>Assigns a register to every value by one PBQP per function and register class (Buchwald, Zwinkau, Bersch, CC 2011). </p>
 <p>The result is in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">Target::in</a>. Expects the output of <a class="el" href="#aca3da1642a9a23676ab3208d19e95749" title="Spills and reloads until at most k values of each register class are live at every point of a schedul...">spill_fun()</a> and <a class="el" href="#a06b29232f11addeb41564229cc2a260b" title="Copies fixed and live tied operands by a jump right before their instruction, keeping the graph chord...">constrain_fun()</a>, so the interference graph is chordal. Removes chain instructions whose results are all dead, so its instruction implies the register of any unused result. A checker verifies the assignment on a fresh <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table.">Liveness</a>. A known() function passes itself as <code class="param">known</code>, which gets a <a class="el" href="#structmim_1_1plug_1_1mach_1_1Conv" title="The convention of a known() function: its param_locs(), where it returns, and the registers a call of...">Conv</a> in <code class="param">convs</code> for its callers, colored after it. With <code class="param">own_results</code>, its results go where their values are (<a class="el" href="#a6d6393e1d64bc6227d28b5ddd20cfa11" title="Where the known() function of live returns the results that res_locs() puts in registers,...">result_locs()</a>), not in the result registers. Returns the new version of <code class="param">fun</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="color_8cpp_source.html#l00445">445</a> of file <a class="el" href="color_8cpp_source.html">color.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="color_8cpp_source.html#l00474">474</a> of file <a class="el" href="color_8cpp_source.html">color.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00175">mim::plug::mach::Assign::Assign()</a>, <a class="el" href="color_8cpp_source.html#l00445">color_fun()</a>, and <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00175">mim::plug::mach::Assign::Assign()</a>, <a class="el" href="color_8cpp_source.html#l00474">color_fun()</a>, and <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00445">color_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00469">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00474">color_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00499">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
@@ -4240,7 +4240,7 @@ twin</td>
 
 <p class="reference">References <a class="el" href="facts_8h_source.html#l00099">column()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="facts_8h_source.html#l00099">column()</a>, <a class="el" href="facts_8h_source.html#l00109">copy_column()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00441">mim::plug::mach::Target::has_sat()</a>, <a class="el" href="facts_8h_source.html#l00121">mim::plug::mach::Opcodes::operator[]()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00420">mim::plug::mach::Target::pools()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00699">mim::plug::mach::Target::shares_flags()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="facts_8h_source.html#l00099">column()</a>, <a class="el" href="facts_8h_source.html#l00109">copy_column()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00755">mim::plug::mach::Target::flags_setter()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00441">mim::plug::mach::Target::has_sat()</a>, <a class="el" href="facts_8h_source.html#l00121">mim::plug::mach::Opcodes::operator[]()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00420">mim::plug::mach::Target::pools()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00721">mim::plug::mach::Target::shares_flags()</a>.</p>
 
 </div>
 </div>
@@ -4264,9 +4264,9 @@ twin</td>
 
 <p class="definition">Definition at line <a class="el" href="constrain_8cpp_source.html#l00051">51</a> of file <a class="el" href="constrain_8cpp_source.html">constrain.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="aggregate_8h_source.html#l00030">at()</a>, <a class="el" href="constrain_8cpp_source.html#l00051">constrain_fun()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00231">mim::plug::mach::Target::Gpr</a>, <a class="el" href="core_8h_source.html#l00225">mim::plug::core::mem_var()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00515">ops</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00580">mim::plug::mach::Target::result()</a>, <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="aggregate_8h_source.html#l00030">at()</a>, <a class="el" href="constrain_8cpp_source.html#l00051">constrain_fun()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00231">mim::plug::mach::Target::Gpr</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00225">mim::plug::core::mem_var()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00515">ops</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00580">mim::plug::mach::Target::result()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00647">mim::plug::mach::Target::sched_res()</a>, <a class="el" href="def_8cpp_source.html#l00196">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">constrain_fun()</a>, <a class="el" href="constrain_8cpp_source.html#l00133">mim::plug::mach::Constrain::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00469">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">constrain_fun()</a>, <a class="el" href="constrain_8cpp_source.html#l00134">mim::plug::mach::Constrain::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00499">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
@@ -4372,7 +4372,7 @@ template&lt;class <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html">Reg
 
 <p class="reference">References <a class="el" href="mach_8h_source.html#l00017">encoding()</a>, and <a class="el" href="plugin_8h_source.html#l00268">mim::Annex::flags2sub()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_8h_source.html#l00017">encoding()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00441">mim::plug::mach::Target::has_sat()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00699">mim::plug::mach::Target::shares_flags()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_8h_source.html#l00017">encoding()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00755">mim::plug::mach::Target::flags_setter()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00441">mim::plug::mach::Target::has_sat()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00721">mim::plug::mach::Target::shares_flags()</a>.</p>
 
 </div>
 </div>
@@ -4856,7 +4856,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00047">is_flanes()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00060">is_ilanes()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00067">is_lit()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8h_source.html#l00576">mim::Def::isa_imm()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00040">num_lanes()</a>, <a class="el" href="axm_8h_source.html#l00155">mim::Axm::peel()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00201">copies()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01874">mim::plug::mach::Gen::cost_by_form()</a>, <a class="el" href="mach_2gen_8h_source.html#l00187">mim::plug::mach::Gen::either()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00030">mim::plug::arm::Target::holds()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00037">mim::plug::x86::Target::holds()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00067">is_lit()</a>, <a class="el" href="mach_2normalizers_8cpp_source.html#l00010">normalize_lit()</a>, <a class="el" href="mach_2emit_8h_source.html#l00263">mim::plug::mach::Emitter::source()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00522">mim::plug::mach::Target::untie()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00258">mim::plug::mach::Emitter::use_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00201">copies()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01876">mim::plug::mach::Gen::cost_by_form()</a>, <a class="el" href="mach_2gen_8h_source.html#l00187">mim::plug::mach::Gen::either()</a>, <a class="el" href="plug_2arm_2target_8h_source.html#l00030">mim::plug::arm::Target::holds()</a>, <a class="el" href="plug_2x86_2target_8h_source.html#l00037">mim::plug::x86::Target::holds()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00067">is_lit()</a>, <a class="el" href="mach_2normalizers_8cpp_source.html#l00010">normalize_lit()</a>, <a class="el" href="mach_2emit_8h_source.html#l00263">mim::plug::mach::Emitter::source()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00522">mim::plug::mach::Target::untie()</a>, and <a class="el" href="mach_2emit_8h_source.html#l00258">mim::plug::mach::Emitter::use_reg()</a>.</p>
 
 </div>
 </div>
@@ -4929,7 +4929,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00122">122</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00656">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00663">mim::plug::mach::Target::is_stk()</a>, <a class="el" href="liveness_8h_source.html#l00122">is_value()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00678">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00685">mim::plug::mach::Target::is_stk()</a>, <a class="el" href="liveness_8h_source.html#l00122">is_value()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00122">is_value()</a>.</p>
 
@@ -5520,7 +5520,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00085">mim::plug::mach::Kind::kind</a>, and <a class="el" href="mach_2catalog_8h_source.html#l00094">lookup()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8h_source.html#l00104">mim::plug::mach::Gen::facts()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00284">mim::plug::mach::Target::facts()</a>, <a class="el" href="facts_8h_source.html#l00089">lookup()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00094">lookup()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00110">lookup()</a>, <a class="el" href="facts_8h_source.html#l00147">lookup()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01911">mim::plug::mach::Gen::mim_mach_gen</a>, <a class="el" href="mach_2emit_8h_source.html#l00102">mim::plug::mach::Emitter::move()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00118">opcode_cost()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00101">reg_name()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00027">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00026">mim::plug::x86::vex_twin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8h_source.html#l00104">mim::plug::mach::Gen::facts()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00284">mim::plug::mach::Target::facts()</a>, <a class="el" href="facts_8h_source.html#l00089">lookup()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00094">lookup()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00110">lookup()</a>, <a class="el" href="facts_8h_source.html#l00147">lookup()</a>, <a class="el" href="mach_2gen_8cpp_source.html#l01913">mim::plug::mach::Gen::mim_mach_gen</a>, <a class="el" href="mach_2emit_8h_source.html#l00102">mim::plug::mach::Emitter::move()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00118">opcode_cost()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00101">reg_name()</a>, <a class="el" href="x86_2target_8cpp_source.html#l00027">mim::plug::x86::Target::untied()</a>, and <a class="el" href="x86_8h_source.html#l00026">mim::plug::x86::vex_twin()</a>.</p>
 
 </div>
 </div>
@@ -5646,7 +5646,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a805763b8ea10bf22843d2c03ffbf3a27" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="mach_2gen_8cpp_source.html#l01911">1911</a> of file <a class="el" href="mach_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mach_2gen_8cpp_source.html#l01913">1913</a> of file <a class="el" href="mach_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 </div>
 </div>
@@ -6267,7 +6267,7 @@ template&lt;class Keep, class F&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00257">257</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00993">mim::Lit::as()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00316">mim::plug::mach::Target::caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00656">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00643">mim::plug::mach::Target::isa_sched()</a>, <a class="el" href="liveness_8h_source.html#l00189">num_params()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00313">mim::plug::mach::Target::num_regs()</a>, <a class="el" href="def_8h_source.html#l00486">mim::Def::num_vars()</a>, <a class="el" href="liveness_8cpp_source.html#l00257">param_locs()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00315">mim::plug::mach::Target::reserved()</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00993">mim::Lit::as()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00316">mim::plug::mach::Target::caller_saved()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00398">mim::plug::mach::Target::cls()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00678">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00643">mim::plug::mach::Target::isa_sched()</a>, <a class="el" href="liveness_8h_source.html#l00189">num_params()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00313">mim::plug::mach::Target::num_regs()</a>, <a class="el" href="def_8h_source.html#l00486">mim::Def::num_vars()</a>, <a class="el" href="liveness_8cpp_source.html#l00257">param_locs()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00315">mim::plug::mach::Target::reserved()</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00257">param_locs()</a>.</p>
 
@@ -6315,7 +6315,7 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 
 <p class="reference">References <a class="el" href="facts_8h_source.html#l00128">pick_form()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01874">mim::plug::mach::Gen::cost_by_form()</a>, and <a class="el" href="facts_8h_source.html#l00128">pick_form()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01876">mim::plug::mach::Gen::cost_by_form()</a>, and <a class="el" href="facts_8h_source.html#l00128">pick_form()</a>.</p>
 
 </div>
 </div>
@@ -6667,7 +6667,7 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00247">247</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00656">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00472">mim::plug::mach::Target::num_values()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, <a class="el" href="liveness_8cpp_source.html#l00231">res_locs()</a>, <a class="el" href="liveness_8cpp_source.html#l00247">ret_locs()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00628">mim::plug::mach::Target::strip()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00678">mim::plug::mach::Target::is_mem()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00472">mim::plug::mach::Target::num_values()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, <a class="el" href="liveness_8cpp_source.html#l00231">res_locs()</a>, <a class="el" href="liveness_8cpp_source.html#l00247">ret_locs()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00628">mim::plug::mach::Target::strip()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00247">ret_locs()</a>.</p>
 
@@ -6748,7 +6748,7 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 
 <p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00133">has_vec_width()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00516">res</a>, <a class="el" href="facts_8h_source.html#l00024">mim::plug::mach::Facts::sized_by_op</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00137">sized_by_op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01874">mim::plug::mach::Gen::cost_by_form()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00137">sized_by_op()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mach_2gen_8cpp_source.html#l01876">mim::plug::mach::Gen::cost_by_form()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00137">sized_by_op()</a>.</p>
 
 </div>
 </div>
@@ -6789,11 +6789,11 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 <p>Spills and reloads until at most <span class="tt">k</span> values of each register class are live at every point of a scheduled function. </p>
 <p>This is Belady's MIN per block with global next-use distances (Braun &amp; Hack, CC 2009), summarized per block. A jump reads its target's distances and tells the target which arguments it passes in registers. A value is spilled right after its definition, and only if it is reloaded somewhere or flows into a memory φ. A parameter that is not in a register at the entry of its block becomes a memory φ of the type <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9647542b1a91bed474d203837277a779" title="The type of the spill slot of a value of type.">Target::spill_type</a>. Expects the output of <a class="el" href="classmim_1_1plug_1_1mach_1_1Close.html" title="Closes every join of a scheduled function over its values, i.e., every block that a jump passes contr...">Close</a>: a reload is a new version within its block, and a jump passes the current one. A block nested in the one block that jumps to it starts from the versions at the end of that block. Across a call of a function with a <a class="el" href="#structmim_1_1plug_1_1mach_1_1Conv" title="The convention of a known() function: its param_locs(), where it returns, and the registers a call of...">Conv</a> in <code class="param">convs</code>, only its clobber set is lost, else the caller-saved registers. <span class="tt">k</span> is <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span>, at most the number of allocatable registers of a class, or that number. Parameters beyond <span class="tt">k</span> at the entry become <span class="tt"><a class="el" href="#a829bc06ab754e80c16291f191b874e7c">mach.arg</a></span>s: any of a <code class="param">known</code> function, else those on the ABI's stack. Returns the new version of <code class="param">fun</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="spilling_8cpp_source.html#l00869">869</a> of file <a class="el" href="spilling_8cpp_source.html">spilling.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spilling_8cpp_source.html#l00873">873</a> of file <a class="el" href="spilling_8cpp_source.html">spilling.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>, and <a class="el" href="spilling_8cpp_source.html#l00869">spill_fun()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>, and <a class="el" href="spilling_8cpp_source.html#l00873">spill_fun()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00869">spill_fun()</a>, <a class="el" href="color_8cpp_source.html#l00469">mim::plug::mach::RegAlloc::visit()</a>, and <a class="el" href="spilling_8cpp_source.html#l00885">mim::plug::mach::Spilling::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00873">spill_fun()</a>, <a class="el" href="color_8cpp_source.html#l00499">mim::plug::mach::RegAlloc::visit()</a>, and <a class="el" href="spilling_8cpp_source.html#l00889">mim::plug::mach::Spilling::visit()</a>.</p>
 
 </div>
 </div>

@@ -257,7 +257,7 @@ sched</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm sched: {D C: *} → (D → C) → mem.M 0 → D → [mem.M 0, C], normalize_sched;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md492"></a>
 flagged</h2>
-<p><span class="tt">f x</span> and the flags it leaves, which <span class="tt">peephole</span> lets a condition read instead of those of a later <span class="tt">cmp</span> or <span class="tt">test</span>. Only <span class="tt">peephole</span> introduces it, so the phases before it never see it.</p>
+<p><span class="tt">f x</span> and the flags it leaves, which <span class="tt">peephole</span> lets a condition read instead of those of a later <span class="tt">cmp</span> or <span class="tt">test</span>. <span class="tt">schedule</span> wraps every instruction that clobbers the flags into it, so a clobber is a <span class="tt">Flags</span> def that nothing reads. An isel rule reads the flags of one before <span class="tt">schedule</span> (<span class="tt">x86_isel.icmp_sub</span>), which places it as the <span class="tt">f x</span> of the program in the reader's continuation, or else as <span class="tt">Target::flags_setter</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm flagged: {D C: *} → (D → C) → D → [C, Flags];</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md493"></a>
 slot</h2>
@@ -508,7 +508,7 @@ regalloc</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm regalloc: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
 peephole</h2>
-<p>Rewrites short instruction sequences after <span class="tt">regalloc</span>, where the backend's Target allows it. A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and that instruction becomes <span class="tt">flagged</span>: <span class="tt">subq</span> + <span class="tt">cmpq</span> of the same operands, or <span class="tt">andq</span> + <span class="tt">testq</span> of its result.</p>
+<p>Rewrites short instruction sequences after <span class="tt">regalloc</span>, where the backend's Target allows it. A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and its readers read the flags of that <span class="tt">flagged</span> instruction: <span class="tt">subq</span> + <span class="tt">cmpq</span> of the same operands, or <span class="tt">andq</span> + <span class="tt">testq</span> of its result.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm peephole: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md533"></a>
 live</h2>
