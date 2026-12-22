@@ -3508,7 +3508,8 @@ axm sched: {D C: *} → (D → C) → mem.M 0 → D → [mem.M 0, C], normalize_
 /// ### flagged
 ///
 /// `f x` and the flags it leaves, which `peephole` lets a condition read instead of those of a later `cmp` or `test`.
-/// Only `peephole` introduces it, so the phases before it never see it.
+/// `schedule` wraps every instruction that clobbers the flags into it, so a clobber is a `Flags` def that nothing reads.
+/// An isel rule reads the flags of one before `schedule` (`x86_isel.icmp_sub`), which places it as the `f x` of the program in the reader's continuation, or else as `Target::flags_setter`.
 ///
 axm flagged: {D C: *} → (D → C) → D → [C, Flags];
 ///
@@ -3880,7 +3881,7 @@ axm regalloc: compile.Phase;
 /// ### peephole
 ///
 /// Rewrites short instruction sequences after `regalloc`, where the backend's Target allows it.
-/// A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and that instruction becomes `flagged`: `subq` + `cmpq` of the same operands, or `andq` + `testq` of its result.
+/// A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and its readers read the flags of that `flagged` instruction: `subq` + `cmpq` of the same operands, or `andq` + `testq` of its result.
 ///
 axm peephole: compile.Phase;
 ///
@@ -8019,11 +8020,13 @@ rule bsext64 (x: Bool): core.conv.s 0 i64 x => x86.sub (x86.mov 0I64, mach.zext 
 ///
 /// Each family takes the predicate and its condition code.
 /// `test a, a` sets the flags as `cmp a, 0` does, in one byte less; `icmps` puts it first to win the tie.
+/// `icmp_sub` reads the flags of a `sub` of the same operands and wins the tie with `icmp` for registers; `mach.schedule` shares them with the `sub` that the program computes in the block of the reader, if any, and places a `cmp` otherwise.
 ///
 let ICmp = {s: Nat} → «2; Idx s» → Bool;
 rule icmp  (p: ICmp, c: mach.Flags → Bool) (s: Nat, a b: Idx s): p (a, b)              => c (x86.cmp (a, b));
 rule icmp0 (p: ICmp, c: mach.Flags → Bool) (s: Nat, a: Idx s):   p (a, core.idx 0 s 0) => c (x86.test (a, a));
-lam icmp2 (p: ICmp, c: mach.Flags → Bool) = (icmp0 (p, c), icmp (p, c));
+rule icmp_sub (p: ICmp, c: mach.Flags → Bool) {s: Nat} (a b: Idx s): p (a, b) => c ((mach.flagged (x86.sub @s) (a, b))#1_2);
+lam icmp2 (p: ICmp, c: mach.Flags → Bool) = (icmp0 (p, c), icmp_sub (p, c), icmp (p, c));
 ///
 /// ### Selects
 ///
