@@ -4,7 +4,7 @@ var searchData=
   ['handle_1',['Handle',['../structmim_1_1Plugin.html#aeb76fcde7e35346fbfa6b654345b3bab',1,'mim::Plugin']]],
   ['handling_20helpers_2',['Error Handling Helpers',['../python.html#autotoc_md160',1,'']]],
   ['handling_20of_20mutables_3',['Handling of Mutables',['../phases.html#autotoc_md116',1,'']]],
-  ['happened_4',['✨ What Just Happened?',['../index.html#autotoc_md71',1,'']]],
+  ['happened_20to_20sq_4',['✨ What Happened to &lt;span class=&quot;tt&quot;&gt;sq&lt;/span&gt;?',['../index.html#autotoc_md72',1,'']]],
   ['hard_20elsewhere_5',['Why this is hard elsewhere',['../phases.html#autotoc_md135',1,'']]],
   ['has_5fdynamic_5ffilter_6',['has_dynamic_filter',['../classmim_1_1Lam.html#a373edec8e6ffe62696110c62d5c68894',1,'mim::Lam']]],
   ['has_5fextrema_7',['has_extrema',['../namespacemim_1_1plug_1_1mach.html#a448c5f2831e7d994d9648230cc245954',1,'mim::plug::mach::Caps::has_extrema'],['../classmim_1_1plug_1_1mach_1_1Target.html#a486dd07c1b10d8c684f1266add542450',1,'mim::plug::mach::Target::has_extrema()'],['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a49dd8c45c2362b82d7d7db6a93e4dc98',1,'mim::plug::arm_isel::has_extrema'],['../namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da49dd8c45c2362b82d7d7db6a93e4dc98',1,'mim::plug::mach::has_extrema'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a49dd8c45c2362b82d7d7db6a93e4dc98',1,'mim::plug::x86_isel::has_extrema']]],

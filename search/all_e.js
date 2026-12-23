@@ -8,6 +8,5 @@ var searchData=
   ['json_2ecpp_5',['json.cpp',['../json_8cpp.html',1,'']]],
   ['json_2eh_6',['json.h',['../json_8h.html',1,'']]],
   ['judge_7',['Judge',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293',1,'mim']]],
-  ['judge_8',['judge',['../classmim_1_1Def.html#a61e045911e5d1597f8614552668258ff',1,'mim::Def']]],
-  ['just_20happened_9',['✨ What Just Happened?',['../index.html#autotoc_md71',1,'']]]
+  ['judge_8',['judge',['../classmim_1_1Def.html#a61e045911e5d1597f8614552668258ff',1,'mim::Def']]]
 ];

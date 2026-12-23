@@ -39,7 +39,7 @@ var searchData=
   ['mim_20language_20reference_36',['Mim Language Reference',['../langref.html',1,'']]],
   ['mim_20output_37',['Mim Output',['../cli.html#autotoc_md16',1,'']]],
   ['mim_5fstatic_5fplugin_5fregistry_38',['mim_static_plugin_registry',['../mim_static_plugin_registry_cmake.html',1,'']]],
-  ['mimir_39',['MimIR',['../index.html#autotoc_md72',1,'💡 Why MimIR?'],['../mimir.html',1,'A Tour of MimIR'],['../index.html#autotoc_md77',1,'Extending MimIR'],['../index.html',1,'MimIR']]],
+  ['mimir_39',['MimIR',['../index.html#autotoc_md71',1,'💡 Why MimIR?'],['../mimir.html',1,'A Tour of MimIR'],['../index.html#autotoc_md77',1,'Extending MimIR'],['../index.html',1,'MimIR']]],
   ['mimir_20implemented_20in_20c_40',['Why is MimIR implemented in C++?',['../why_cpp.html',1,'']]],
   ['mimir_20picture_41',['The MimIR picture',['../phases.html#autotoc_md134',1,'']]],
   ['mimir_20vs_20mim_42',['🐉 Naming: MimIR vs. Mim',['../index.html#autotoc_md79',1,'']]],

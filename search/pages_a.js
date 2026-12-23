@@ -2,7 +2,7 @@ var searchData=
 [
   ['handling_20helpers_0',['Error Handling Helpers',['../python.html#autotoc_md160',1,'']]],
   ['handling_20of_20mutables_1',['Handling of Mutables',['../phases.html#autotoc_md116',1,'']]],
-  ['happened_2',['✨ What Just Happened?',['../index.html#autotoc_md71',1,'']]],
+  ['happened_20to_20sq_2',['✨ What Happened to &lt;span class=&quot;tt&quot;&gt;sq&lt;/span&gt;?',['../index.html#autotoc_md72',1,'']]],
   ['hard_20elsewhere_3',['Why this is hard elsewhere',['../phases.html#autotoc_md135',1,'']]],
   ['has_5fvec_4',['has_vec',['../mach.html#autotoc_md529',1,'']]],
   ['hash_20consing_5',['Hash-consing',['../glossary.html#gloss_hash',1,'']]],

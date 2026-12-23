@@ -1716,7 +1716,7 @@ var searchData=
   ['mim_5fversion_1713',['MIM_VERSION',['../plugin_8h.html#a2f1c22749113d1954fe381a30a0d5bb2',1,'plugin.h']]],
   ['mim_5fx86_5fisel_5fnormalizer_5fimpl_1714',['MIM_x86_isel_NORMALIZER_IMPL',['../x86__isel_2autogen_8h.html#a8652b41cb3d04e3f13d12a5347af7ae2',1,'autogen.h']]],
   ['mim_5fx86_5fnormalizer_5fimpl_1715',['MIM_x86_NORMALIZER_IMPL',['../x86_2autogen_8h.html#a19a86b196b37696e5da02168e7dca607',1,'autogen.h']]],
-  ['mimir_1716',['MimIR',['../index.html#autotoc_md72',1,'💡 Why MimIR?'],['../mimir.html',1,'A Tour of MimIR'],['../index.html#autotoc_md77',1,'Extending MimIR'],['../index.html',1,'MimIR']]],
+  ['mimir_1716',['MimIR',['../index.html#autotoc_md71',1,'💡 Why MimIR?'],['../mimir.html',1,'A Tour of MimIR'],['../index.html#autotoc_md77',1,'Extending MimIR'],['../index.html',1,'MimIR']]],
   ['mimir_20implemented_20in_20c_1717',['Why is MimIR implemented in C++?',['../why_cpp.html',1,'']]],
   ['mimir_20picture_1718',['The MimIR picture',['../phases.html#autotoc_md134',1,'']]],
   ['mimir_20vs_20mim_1719',['🐉 Naming: MimIR vs. Mim',['../index.html#autotoc_md79',1,'']]],

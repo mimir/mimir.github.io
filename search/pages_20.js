@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['✨_20what_20just_20happened_0',['✨ What Just Happened?',['../index.html#autotoc_md71',1,'']]]
+  ['✨_20what_20happened_20to_20sq_0',['✨ What Happened to &lt;span class=&quot;tt&quot;&gt;sq&lt;/span&gt;?',['../index.html#autotoc_md72',1,'']]]
 ];

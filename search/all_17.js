@@ -303,7 +303,7 @@ var searchData=
   ['splits_300',['Splits',['../namespacemim_1_1plug_1_1tensor_1_1phase.html#a9354dd9f12f084b417b3197ce31a4b83',1,'mim::plug::tensor::phase']]],
   ['splittable_301',['splittable',['../classmim_1_1RWPhase.html#a53474e5bd14bc49fda8cf94a859375d5',1,'mim::RWPhase']]],
   ['sps_302',['Sps',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a5baf8c7c39951a81f209dfcaebe38e81',1,'mim::plug::btensor::MapRedPost']]],
-  ['sq_303',['sq',['../namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eeda4bc92a7aeb9478e6bf3f989025232b22',1,'mim::plug::math']]],
+  ['sq_303',['sq',['../index.html#autotoc_md72',1,'✨ What Happened to &lt;span class=&quot;tt&quot;&gt;sq&lt;/span&gt;?'],['../namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eeda4bc92a7aeb9478e6bf3f989025232b22',1,'mim::plug::math::sq']]],
   ['sr_304',['Sr',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#ac21723a7c1e73e25692c53f1cfb1bada',1,'mim::plug::btensor::MapRedPost']]],
   ['src_305',['Src',['../namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Src',1,'mim::plug::arm::Src'],['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src',1,'mim::plug::mach::Src'],['../namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src',1,'mim::plug::x86::Src']]],
   ['src_306',['src',['../classmim_1_1Driver_1_1Imports.html#a1c2e7309c5121367c868196d5b1de0cd',1,'mim::Driver::Imports::Entry::src'],['../namespacemim_1_1plug_1_1mach.html#a604703fd9408a4d6741a0ae58dfb5a28',1,'mim::plug::mach::Store::src'],['../namespacemim_1_1plug_1_1tensor.html#aa902f273a90911d24fadef83b085944f',1,'mim::plug::tensor::PureRead::src'],['../classpbqp_1_1Graph.html#aaccea96e68334cf6c7416b4571d102a5',1,'pbqp::Graph::Ends::src']]],
