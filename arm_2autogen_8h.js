@@ -153,7 +153,7 @@ var arm_2autogen_8h =
     [ "mim::plug::arm::or_", "namespacemim_1_1plug_1_1arm.html#a5dc54ea2d25abde09a64af273f6d20a5", null ],
     [ "mim::plug::arm::orn", "namespacemim_1_1plug_1_1arm.html#ab23079b89b7cabae508bfe5cafdad774", null ],
     [ "mim::plug::arm::pand", "namespacemim_1_1plug_1_1arm.html#a9469cfe6e99a510d395e218b6b8674fa", null ],
-    [ "mim::plug::arm::pandn", "namespacemim_1_1plug_1_1arm.html#a027b3b07759890d83dc7bfab577f37e0", null ],
+    [ "mim::plug::arm::pbic", "namespacemim_1_1plug_1_1arm.html#a68039923db58f5ec7f6c1367ed44c90b", null ],
     [ "mim::plug::arm::pbits", "namespacemim_1_1plug_1_1arm.html#abdfd674fb1f9e9ad3fd09f4617da6fef", null ],
     [ "mim::plug::arm::pfrombits", "namespacemim_1_1plug_1_1arm.html#ac56b6ca013c859042bf5273c33cee1f3", null ],
     [ "mim::plug::arm::pnot", "namespacemim_1_1plug_1_1arm.html#a7b320a09bac1a0fe2b7691726e2a753a", null ],

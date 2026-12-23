@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['w_20o_20side_20effects_0',['Operations w/o Side Effects',['../mem.html#autotoc_md578',1,'']]],
-  ['w_20side_20effects_1',['Operations w/ Side Effects',['../mem.html#autotoc_md569',1,'']]],
+  ['w_20o_20side_20effects_0',['Operations w/o Side Effects',['../mem.html#autotoc_md583',1,'']]],
+  ['w_20side_20effects_1',['Operations w/ Side Effects',['../mem.html#autotoc_md574',1,'']]],
   ['walkthrough_3a_20the_20demo_20plugin_2',['Walkthrough: the demo Plugin',['../plugins.html#plugin_walkthrough',1,'']]],
   ['way_20sum_20type_20in_20one_20machine_20word_3',['&lt;span class=&quot;tt&quot;&gt;Patricia::Set&lt;/span&gt; — a four-way sum type in one machine word',['../why_cpp.html#autotoc_md169',1,'']]],
   ['what_20about_20rust_4',['What about Rust?',['../why_cpp.html#autotoc_md183',1,'']]],
@@ -14,9 +14,9 @@ var searchData=
   ['why_20mimir_11',['💡 Why MimIR?',['../index.html#autotoc_md72',1,'']]],
   ['why_20the_20guard_20exists_20at_20all_12',['Why the guard exists at all',['../phases.html#autotoc_md132',1,'']]],
   ['why_20this_20is_20hard_20elsewhere_13',['Why this is hard elsewhere',['../phases.html#autotoc_md135',1,'']]],
-  ['widening_20multiplication_14',['Widening multiplication',['../x86.html#autotoc_md825',1,'']]],
+  ['widening_20multiplication_14',['Widening multiplication',['../x86.html#autotoc_md830',1,'']]],
   ['wins_15',['Where Rust genuinely wins',['../why_cpp.html#autotoc_md185',1,'']]],
-  ['wise_20operations_16',['Element-wise Operations',['../tensor.html#autotoc_md687',1,'']]],
+  ['wise_20operations_16',['Element-wise Operations',['../tensor.html#autotoc_md692',1,'']]],
   ['with_20arena_20rollback_17',['Speculative construction with arena rollback',['../why_cpp.html#autotoc_md172',1,'']]],
   ['with_20indices_18',['Working with Indices',['../dev.html#autotoc_md63',1,'']]],
   ['with_20subtags_19',['With Subtags',['../dev.html#autotoc_md61',1,'']]],

@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1pl
 </div><!--header-->
 <div class="contents">
 
-<p>Rewrites the values of the blocks that <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5">mach.spilling</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1">mach.constrain</a></span> rebuild instruction by instruction.  
+<p>Rebuilds the blocks of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5">mach.spilling</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1">mach.constrain</a></span> instruction by instruction.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="subst_8h_source.html">mim/plug/mach/subst.h</a>&gt;</code></p>
@@ -198,12 +198,20 @@ Inheritance diagram for mim::plug::mach::Subst:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a014e9e03123ea7b231cedbd84b00731a" id="r_a014e9e03123ea7b231cedbd84b00731a"><td class="memItemLeft"><a class="el" href="classmim_1_1plug_1_1mach_1_1Subst.html">Subst</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a014e9e03123ea7b231cedbd84b00731a">at</a> (const <a class="el" href="namespacemim.html#a06961d2806f7fb3afe05273fb4c112ab">Def2Def</a> &amp;map, const <a class="el" href="classmim_1_1Def.html">Def</a> *m)</td></tr>
-<tr class="memdesc:a014e9e03123ea7b231cedbd84b00731a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Substitutes <code class="param">map</code> and the memory <code class="param">m</code> from now on.  <br /></td></tr>
 <tr class="memitem:a2890e5261d6df3d2e269e9a43374011e" id="r_a2890e5261d6df3d2e269e9a43374011e"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2890e5261d6df3d2e269e9a43374011e">rewrite</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) final</td></tr>
-<tr class="memitem:a398c2d31a9ff3a87af8392cf1f429d01" id="r_a398c2d31a9ff3a87af8392cf1f429d01"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a398c2d31a9ff3a87af8392cf1f429d01">rewrite_args</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app)</td></tr>
-<tr class="memdesc:a398c2d31a9ff3a87af8392cf1f429d01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rewrites <code class="param">app</code> per argument, so an instruction passed as the whole argument gets the new memory.  <br /></td></tr>
+<tr class="memitem:a130b0f421ca4c98295daa3cb329cc212" id="r_a130b0f421ca4c98295daa3cb329cc212"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a130b0f421ca4c98295daa3cb329cc212">rebuild</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app)</td></tr>
+<tr class="memdesc:a130b0f421ca4c98295daa3cb329cc212"><td class="mdescLeft">&#160;</td><td class="mdescRight">The instruction or jump <code class="param">app</code> on the current versions.  <br /></td></tr>
 <tr class="memitem:a0fcd5c259fb9e56fcd3b9c420b69793f" id="r_a0fcd5c259fb9e56fcd3b9c420b69793f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0fcd5c259fb9e56fcd3b9c420b69793f">BlockRewriter</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>)</td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Current Versions</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>A change invalidates what has been rewritten so far. </p>
+</div></td></tr>
+<tr class="memitem:a74857f9fc0da819b08271efa7661752e" id="r_a74857f9fc0da819b08271efa7661752e"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a74857f9fc0da819b08271efa7661752e">mem</a> () const</td></tr>
+<tr class="memitem:a6d661c431ce0d20e498959b372fe5248" id="r_a6d661c431ce0d20e498959b372fe5248"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d661c431ce0d20e498959b372fe5248">set_mem</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *mem)</td></tr>
+<tr class="memitem:a60a4517e1dd2f48d165468f54863d22d" id="r_a60a4517e1dd2f48d165468f54863d22d"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a60a4517e1dd2f48d165468f54863d22d">version</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *v) const</td></tr>
+<tr class="memdesc:a60a4517e1dd2f48d165468f54863d22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current version of <code class="param">v</code>, a value or a return continuation, or <span class="tt">nullptr</span>.  <br /></td></tr>
+<tr class="memitem:a23e4adc59781c444157a37e7906a86ca" id="r_a23e4adc59781c444157a37e7906a86ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a23e4adc59781c444157a37e7906a86ca">set_version</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, const <a class="el" href="classmim_1_1Def.html">Def</a> *new_def)</td></tr>
+<tr class="memdesc:a23e4adc59781c444157a37e7906a86ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes <code class="param">new_def</code> the version of <code class="param">def</code> or, if <code class="param">def</code> consists of several values, of each of them.  <br /></td></tr>
+<tr class="memitem:a808cb941775f0f7cf27bedc7475d5b42" id="r_a808cb941775f0f7cf27bedc7475d5b42"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a808cb941775f0f7cf27bedc7475d5b42">drop_version</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *v)</td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html">mim::plug::mach::BlockRewriter</a></td></tr>
 <tr class="memitem:a0fcd5c259fb9e56fcd3b9c420b69793f pub_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter" id="r_a0fcd5c259fb9e56fcd3b9c420b69793f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a0fcd5c259fb9e56fcd3b9c420b69793f">BlockRewriter</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;live<a class="el" href="namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8">live</a>)</td></tr>
 <tr class="memitem:a4bae7d5a80a2aa556b19d9f88463651e pub_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter" id="r_a4bae7d5a80a2aa556b19d9f88463651e"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a4bae7d5a80a2aa556b19d9f88463651e">live</a> () const</td></tr>
@@ -294,6 +302,8 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pro_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter"><td colspan="2">Protected Member Functions inherited from <a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html">mim::plug::mach::BlockRewriter</a></td></tr>
+<tr class="memitem:af94cc7605e7286ce1b0c2551ae484057 pro_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter" id="r_af94cc7605e7286ce1b0c2551ae484057"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#af94cc7605e7286ce1b0c2551ae484057">rewrite_projs</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
+<tr class="memdesc:af94cc7605e7286ce1b0c2551ae484057 pro_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tuple of the rewritten <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a4e5d4f1746651aea320588f1bde7d85d" title="The number of values that def consists of: one for a vector, which a single register holds,...">Target::num_values()</a> of <code class="param">def</code>.  <br /></td></tr>
 <tr class="memitem:a43a73bcb70d53c7b3797e34b2961fa93 pro_methods_classmim_1_1plug_1_1mach_1_1BlockRewriter" id="r_a43a73bcb70d53c7b3797e34b2961fa93"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a43a73bcb70d53c7b3797e34b2961fa93">unavailable</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *insn) const</td></tr>
 <tr class="inherit_header pro_methods_classmim_1_1Rewriter"><td colspan="2">Protected Member Functions inherited from <a class="el" href="classmim_1_1Rewriter.html">mim::Rewriter</a></td></tr>
 <tr class="memitem:ae88929887ae10a6d2d7b4911170afaa8 pro_methods_classmim_1_1Rewriter" id="r_ae88929887ae10a6d2d7b4911170afaa8"><td class="memItemLeft"><a class="el" href="namespacemim.html#a06961d2806f7fb3afe05273fb4c112ab">Def2Def</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#ae88929887ae10a6d2d7b4911170afaa8">old2new</a> ()</td></tr>
@@ -308,51 +318,16 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a05d16f2385c8e42c3fe6dd32a518c86e pro_attribs_classmim_1_1Rewriter" id="r_a05d16f2385c8e42c3fe6dd32a518c86e"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="classmim_1_1Rewriter.html#structmim_1_1Rewriter_1_1Scope">Scope</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a05d16f2385c8e42c3fe6dd32a518c86e">scopes_</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Rewrites the values of the blocks that <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5">mach.spilling</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1">mach.constrain</a></span> rebuild instruction by instruction. </p>
+<div class="textblock"><p>Rebuilds the blocks of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5">mach.spilling</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a9d112eb3a62b8bde74c26fc6a455bec1">mach.constrain</a></span> instruction by instruction. </p>
 <ul>
-<li>The keys are no <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s: <a class="el" href="#a014e9e03123ea7b231cedbd84b00731a" title="Substitutes map and the memory m from now on.">at()</a> holds the current version of each value, instructions and projections alike. After reloads, splits, and SSA reconstruction, a value has several definitions.</li>
-<li>Every <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a></span> becomes the block's current chain end.</li>
-<li>It never builds an instruction itself, since the chain places them one by one; reaching an unmapped one bails.</li>
-<li>The substitution changes after every instruction, so <a class="el" href="#a014e9e03123ea7b231cedbd84b00731a" title="Substitutes map and the memory m from now on.">at()</a> starts a new memo. </li>
+<li>After reloads, splits, and SSA reconstruction, a value has several definitions; it is rewritten to its <a class="el" href="#a60a4517e1dd2f48d165468f54863d22d" title="The current version of v, a value or a return continuation, or nullptr.">version()</a>.</li>
+<li>A block has one chain, so every <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a></span> is rewritten to <a class="el" href="namespacemim_1_1plug_1_1mem.html" title="The mem Plugin">mem()</a>, its current end.</li>
+<li>A whole <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a> or instruction is rewritten to the tuple of its projections, each of which has a version of its own.</li>
+<li>It never builds an instruction itself, since the chain places them one by one; reaching one without a version bails. </li>
 </ul>
 
 <p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00015">15</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a014e9e03123ea7b231cedbd84b00731a" name="a014e9e03123ea7b231cedbd84b00731a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a014e9e03123ea7b231cedbd84b00731a">&#9670;&#160;</a></span>at()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classmim_1_1plug_1_1mach_1_1Subst.html">Subst</a> &amp; mim::plug::mach::Subst::at </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacemim.html#a06961d2806f7fb3afe05273fb4c112ab">Def2Def</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>map</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Substitutes <code class="param">map</code> and the memory <code class="param">m</code> from now on. </p>
-
-<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00020">20</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
-
-<p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00023">mim::Rewriter::reset()</a>.</p>
-
-</div>
-</div>
 <a id="a0fcd5c259fb9e56fcd3b9c420b69793f" name="a0fcd5c259fb9e56fcd3b9c420b69793f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0fcd5c259fb9e56fcd3b9c420b69793f">&#9670;&#160;</a></span>BlockRewriter()</h2>
 
@@ -377,6 +352,95 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00140">140</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+
+</div>
+</div>
+<a id="a808cb941775f0f7cf27bedc7475d5b42" name="a808cb941775f0f7cf27bedc7475d5b42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a808cb941775f0f7cf27bedc7475d5b42">&#9670;&#160;</a></span>drop_version()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::mach::Subst::drop_version </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00031">31</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
+
+<p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00023">mim::Rewriter::reset()</a>.</p>
+
+</div>
+</div>
+<a id="a74857f9fc0da819b08271efa7661752e" name="a74857f9fc0da819b08271efa7661752e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74857f9fc0da819b08271efa7661752e">&#9670;&#160;</a></span>mem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::Subst::mem </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00022">22</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="subst_8h_source.html#l00023">set_mem()</a>.</p>
+
+</div>
+</div>
+<a id="a130b0f421ca4c98295daa3cb329cc212" name="a130b0f421ca4c98295daa3cb329cc212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a130b0f421ca4c98295daa3cb329cc212">&#9670;&#160;</a></span>rebuild()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::Subst::rebuild </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The instruction or jump <code class="param">app</code> on the current versions. </p>
+
+<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00039">39</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
+
+<p class="reference">References <a class="el" href="world_8cpp_source.html#l00396">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="subst_8cpp_source.html#l00015">rewrite()</a>, and <a class="el" href="rewrite_8h_source.html#l00033">mim::Rewriter::world()</a>.</p>
 
 </div>
 </div>
@@ -405,16 +469,16 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1BlockRewriter.html#adde599992d0a9042673f23366a282e1d">mim::plug::mach::BlockRewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="subst_8cpp_source.html#l00005">5</a> of file <a class="el" href="subst_8cpp_source.html">subst.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subst_8cpp_source.html#l00015">15</a> of file <a class="el" href="subst_8cpp_source.html">subst.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00150">mim::plug::mach::BlockRewriter::fresh()</a>, <a class="el" href="liveness_8h_source.html#l00144">mim::plug::mach::BlockRewriter::live()</a>, <a class="el" href="liveness_8cpp_source.html#l00354">mim::plug::mach::BlockRewriter::rewrite()</a>, <a class="el" href="liveness_8h_source.html#l00145">mim::plug::mach::BlockRewriter::target()</a>, <a class="el" href="world_8cpp_source.html#l00585">mim::World::tuple()</a>, <a class="el" href="liveness_8h_source.html#l00161">mim::plug::mach::BlockRewriter::unavailable()</a>, and <a class="el" href="rewrite_8h_source.html#l00033">mim::Rewriter::world()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00144">mim::plug::mach::BlockRewriter::live()</a>, <a class="el" href="liveness_8cpp_source.html#l00354">mim::plug::mach::BlockRewriter::rewrite()</a>, <a class="el" href="liveness_8h_source.html#l00162">mim::plug::mach::BlockRewriter::rewrite_projs()</a>, <a class="el" href="liveness_8h_source.html#l00145">mim::plug::mach::BlockRewriter::target()</a>, <a class="el" href="liveness_8h_source.html#l00166">mim::plug::mach::BlockRewriter::unavailable()</a>, and <a class="el" href="subst_8h_source.html#l00028">version()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="subst_8h_source.html#l00032">rewrite_args()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="subst_8h_source.html#l00039">rebuild()</a>.</p>
 
 </div>
 </div>
-<a id="a398c2d31a9ff3a87af8392cf1f429d01" name="a398c2d31a9ff3a87af8392cf1f429d01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a398c2d31a9ff3a87af8392cf1f429d01">&#9670;&#160;</a></span>rewrite_args()</h2>
+<a id="a6d661c431ce0d20e498959b372fe5248" name="a6d661c431ce0d20e498959b372fe5248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d661c431ce0d20e498959b372fe5248">&#9670;&#160;</a></span>set_mem()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -423,9 +487,9 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::Subst::rewrite_args </td>
+          <td class="memname">void mim::plug::mach::Subst::set_mem </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>mem</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -436,12 +500,69 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Rewrites <code class="param">app</code> per argument, so an instruction passed as the whole argument gets the new memory. </p>
-<p>This covers a jump and an instruction whose argument <span class="tt">(m, v)</span> η-collapsed into the instruction before it, as in <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340">load</a> (add (a, b))</span>, where a spill after the <span class="tt">add</span> must come before the <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340">load</a></span>. </p>
+<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00023">23</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00032">32</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
+<p class="reference">References <a class="el" href="subst_8h_source.html#l00022">mem()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00023">mim::Rewriter::reset()</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00396">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="lam_8h_source.html#l00295">mim::App::num_args()</a>, <a class="el" href="subst_8cpp_source.html#l00005">rewrite()</a>, and <a class="el" href="rewrite_8h_source.html#l00033">mim::Rewriter::world()</a>.</p>
+</div>
+</div>
+<a id="a23e4adc59781c444157a37e7906a86ca" name="a23e4adc59781c444157a37e7906a86ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23e4adc59781c444157a37e7906a86ca">&#9670;&#160;</a></span>set_version()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::mach::Subst::set_version </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>def</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>new_def</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Makes <code class="param">new_def</code> the version of <code class="param">def</code> or, if <code class="param">def</code> consists of several values, of each of them. </p>
+
+<p class="definition">Definition at line <a class="el" href="subst_8cpp_source.html#l00005">5</a> of file <a class="el" href="subst_8cpp_source.html">subst.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00668">mim::Def::proj()</a>, <a class="el" href="rewrite_8cpp_source.html#l00023">mim::Rewriter::reset()</a>, <a class="el" href="subst_8cpp_source.html#l00005">set_version()</a>, and <a class="el" href="liveness_8h_source.html#l00145">mim::plug::mach::BlockRewriter::target()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="subst_8cpp_source.html#l00005">set_version()</a>.</p>
+
+</div>
+</div>
+<a id="a60a4517e1dd2f48d165468f54863d22d" name="a60a4517e1dd2f48d165468f54863d22d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60a4517e1dd2f48d165468f54863d22d">&#9670;&#160;</a></span>version()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::mach::Subst::version </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The current version of <code class="param">v</code>, a value or a return continuation, or <span class="tt">nullptr</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="subst_8h_source.html#l00028">28</a> of file <a class="el" href="subst_8h_source.html">subst.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="subst_8cpp_source.html#l00015">rewrite()</a>.</p>
 
 </div>
 </div>

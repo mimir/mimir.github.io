@@ -197,6 +197,8 @@ Namespaces</h2></td></tr>
 Classes</h2></td></tr>
 <tr class="memitem:Layout_5Fstructmim_5F1_5F1plug_5F1_5F1core_5F1_5F1Layout" id="r_Layout_5Fstructmim_5F1_5F1plug_5F1_5F1core_5F1_5F1Layout"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="#structmim_1_1plug_1_1core_1_1Layout">Layout</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1core_1_1Layout"><td class="mdescLeft">&#160;</td><td class="mdescRight">The memory layout of a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> or, if <code class="param">overlap</code>, a <a class="el" href="#a9ff9ba4afb90fb29f2209fc53089d458">Union</a> of <code class="param">fields</code>; <span class="tt"><a class="el" href="#a5d686d0f5f903da5e61312d73f0c8dea">size</a></span> is not padded to <span class="tt"><a class="el" href="#a2ff3d294935f70d0e05f0df3ae6562fe">align</a></span>.  <a href="#structmim_1_1plug_1_1core_1_1Layout">More...</a><br /></td></tr>
+<tr class="memitem:Leaf_5Fstructmim_5F1_5F1plug_5F1_5F1core_5F1_5F1Leaf" id="r_Leaf_5Fstructmim_5F1_5F1plug_5F1_5F1core_5F1_5F1Leaf"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="#structmim_1_1plug_1_1core_1_1Leaf">Leaf</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1core_1_1Leaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">A scalar of an aggregate at a byte offset.  <a href="#structmim_1_1plug_1_1core_1_1Leaf">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -222,6 +224,12 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:aface42e4cb4fed11da5a1aca6f3a9460" id="r_aface42e4cb4fed11da5a1aca6f3a9460"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aface42e4cb4fed11da5a1aca6f3a9460">is_scalar</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:aface42e4cb4fed11da5a1aca6f3a9460"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> a scalar that C can hold in a struct or array? Pointers do not count.  <br /></td></tr>
+<tr class="memitem:abd763cd51314f1f6cbb29d0b259d18ba" id="r_abd763cd51314f1f6cbb29d0b259d18ba"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abd763cd51314f1f6cbb29d0b259d18ba">is_aggregate</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:abd763cd51314f1f6cbb29d0b259d18ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> a struct or array of at least two scalars?  <br /></td></tr>
+<tr class="memitem:a4aa5a68515113106957d27f8818f7076" id="r_a4aa5a68515113106957d27f8818f7076"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4aa5a68515113106957d27f8818f7076">leaves</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> offset, fe::Vector&lt; <a class="el" href="#structmim_1_1plug_1_1core_1_1Leaf">Leaf</a> &gt; &amp;res)</td></tr>
+<tr class="memdesc:a4aa5a68515113106957d27f8818f7076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the scalars of <code class="param">type</code>, a scalar or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> or <a class="el" href="classmim_1_1Arr.html" title="A (possibly paramterized) Array.">Arr</a> of them, at <code class="param">offset</code> to <code class="param">res</code>.  <br /></td></tr>
 <tr class="memitem:acfe50a92991efaa728fc58203bb1617c" id="r_acfe50a92991efaa728fc58203bb1617c"><td class="memItemLeft">constexpr <a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a>&#160;</td><td class="memItemRight"><a class="el" href="#acfe50a92991efaa728fc58203bb1617c">wrapping</a> (<a class="el" href="#a399c149b6f35bfd66091d0106dfb6565">sat</a> id)</td></tr>
 <tr class="memdesc:acfe50a92991efaa728fc58203bb1617c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">core.wrap</a> that <a class="el" href="#a399c149b6f35bfd66091d0106dfb6565">core.sat</a> <code class="param">id</code> clamps.  <br /></td></tr>
 <tr class="memitem:a9a5d5850e304d4508e8b7760bfbf68d6" id="r_a9a5d5850e304d4508e8b7760bfbf68d6"><td class="memItemLeft">constexpr <a class="el" href="#a399c149b6f35bfd66091d0106dfb6565">sat</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9a5d5850e304d4508e8b7760bfbf68d6">saturating</a> (<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id)</td></tr>
@@ -784,6 +792,38 @@ offsets</td>
 <a id="a5d686d0f5f903da5e61312d73f0c8dea" name="a5d686d0f5f903da5e61312d73f0c8dea"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
 <td class="fieldname">
 size = 0</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1core_1_1Leaf" id="structmim_1_1plug_1_1core_1_1Leaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1core_1_1Leaf">&#9670;&#160;</a></span>mim::plug::core::Leaf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::core::Leaf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>A scalar of an aggregate at a byte offset. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00022">22</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a411c75d074323361d714c69ec3872ad5" name="a411c75d074323361d714c69ec3872ad5"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
+<td class="fieldname">
+offset</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac4769bfc76fb629448b50cc8d3c46d2a" name="ac4769bfc76fb629448b50cc8d3c46d2a"></a>const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>
+<td class="fieldname">
+type</td>
 <td class="fielddoc">
 </td></tr>
 </table>
@@ -2068,6 +2108,39 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 </div>
 </div>
+<a id="abd763cd51314f1f6cbb29d0b259d18ba" name="abd763cd51314f1f6cbb29d0b259d18ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd763cd51314f1f6cbb29d0b259d18ba">&#9670;&#160;</a></span>is_aggregate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::core::is_aggregate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Is <code class="param">type</code> a struct or array of at least two scalars? </p>
+
+<p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00013">13</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
+
+<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00029">mim::plug::mach::leaves()</a>, and <a class="el" href="mach_2aggregate_8h_source.html#l00107">mim::plug::mach::load_leaves()</a>.</p>
+
+</div>
+</div>
 <a id="acbd5614f102369fa1900e8775c866f78" name="acbd5614f102369fa1900e8775c866f78"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acbd5614f102369fa1900e8775c866f78">&#9670;&#160;</a></span>is_max_minus()</h2>
 
@@ -2093,6 +2166,39 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 <p class="reference">References <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00112">neg</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00134">xor_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>.</p>
+
+</div>
+</div>
+<a id="aface42e4cb4fed11da5a1aca6f3a9460" name="aface42e4cb4fed11da5a1aca6f3a9460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aface42e4cb4fed11da5a1aca6f3a9460">&#9670;&#160;</a></span>is_scalar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::plug::core::is_scalar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Is <code class="param">type</code> a scalar that C can hold in a struct or array? Pointers do not count. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00010">10</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
+
+<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, and <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, and <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>.</p>
 
 </div>
 </div>
@@ -2262,7 +2368,49 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00385">align</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00384">size</a>, and <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00161">mim::plug::mach::leaves()</a>, <a class="el" href="aggregate_8h_source.html#l00037">mim::plug::mach::leaves()</a>, <a class="el" href="aggregate_8h_source.html#l00115">mim::plug::mach::load_leaves()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00029">mim::plug::mach::leaves()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00107">mim::plug::mach::load_leaves()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>.</p>
+
+</div>
+</div>
+<a id="a4aa5a68515113106957d27f8818f7076" name="a4aa5a68515113106957d27f8818f7076"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aa5a68515113106957d27f8818f7076">&#9670;&#160;</a></span>leaves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::core::leaves </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">fe::Vector&lt; <a class="el" href="#structmim_1_1plug_1_1core_1_1Leaf">Leaf</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends the scalars of <code class="param">type</code>, a scalar or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> or <a class="el" href="classmim_1_1Arr.html" title="A (possibly paramterized) Array.">Arr</a> of them, at <code class="param">offset</code> to <code class="param">res</code>. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00028">28</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
+
+<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, and <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>, <a class="el" href="arm_2target_8cpp_source.html#l00042">mim::plug::arm::Target::pieces()</a>, and <a class="el" href="x86_2target_8cpp_source.html#l00107">mim::plug::x86::Target::pieces()</a>.</p>
 
 </div>
 </div>
@@ -2396,7 +2544,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, <a class="el" href="core_8h_source.html#l00227">mem_var()</a>, and <a class="el" href="abi_8cpp_source.html#l00252">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, <a class="el" href="core_8h_source.html#l00227">mem_var()</a>, and <a class="el" href="mach_2abi_8cpp_source.html#l00252">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
 
 </div>
 </div>
@@ -3341,7 +3489,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00372">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00230">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="seo_8cpp_source.html#l00369">mim::plug::mem::phase::mk_op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="rescale_8cpp_source.html#l00039">mim::plug::mach::offset()</a>, <a class="el" href="core_8h_source.html#l00163">op()</a>, <a class="el" href="core_8h_source.html#l00170">op()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00165">op()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="rescale_8cpp_source.html#l00021">mim::plug::mach::scale()</a>, <a class="el" href="core_8h_source.html#l00238">strip_mem_ty()</a>, <a class="el" href="aggregate_8h_source.html#l00016">mim::plug::mach::trait()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="ll_8h_source.html#l00284">mim::plug::ll::Emitter::convert_sret()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00345">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00230">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="seo_8cpp_source.html#l00369">mim::plug::mem::phase::mk_op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="rescale_8cpp_source.html#l00039">mim::plug::mach::offset()</a>, <a class="el" href="core_8h_source.html#l00163">op()</a>, <a class="el" href="core_8h_source.html#l00170">op()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00165">op()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="rescale_8cpp_source.html#l00021">mim::plug::mach::scale()</a>, <a class="el" href="core_8h_source.html#l00238">strip_mem_ty()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00016">mim::plug::mach::trait()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
 
 </div>
 </div>
@@ -3767,7 +3915,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">u</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00836">mim::plug::mach::Legalize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00616">mim::plug::mach::Legalize::rewrite_imm_Extract()</a>, <a class="el" href="legalize_8cpp_source.html#l00693">mim::plug::mach::Legalize::rewrite_imm_Insert()</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00838">mim::plug::mach::Legalize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00618">mim::plug::mach::Legalize::rewrite_imm_Extract()</a>, <a class="el" href="legalize_8cpp_source.html#l00695">mim::plug::mach::Legalize::rewrite_imm_Insert()</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
 
 </div>
 </div>

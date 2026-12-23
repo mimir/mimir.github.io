@@ -1,6 +1,6 @@
 var classmim_1_1plug_1_1mach_1_1Emitter =
 [
-    [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html#afc09df9cd047bb6ee568774f569f2a3b", null ],
+    [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html#ad586b786a1431b71cbe0da120faa1237", null ],
     [ "~Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html#af84e2a9efd5bde9445e8986f281cad53", null ],
     [ "backend", "classmim_1_1plug_1_1mach_1_1Emitter.html#af0071d03ac8ae86c75e5691ecef1021f", null ],
     [ "body", "classmim_1_1plug_1_1mach_1_1Emitter.html#a2cb0c6a5dd7469fb91d404c68b52c29c", null ],
@@ -37,6 +37,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "opcodes", "classmim_1_1plug_1_1mach_1_1Emitter.html#ac3c7100ff3b4ea6ebf845e3f7dacdaed", null ],
     [ "opcodes", "classmim_1_1plug_1_1mach_1_1Emitter.html#add84769d5fce73b97000c3b4d77cd40f", null ],
     [ "out", "classmim_1_1plug_1_1mach_1_1Emitter.html#a4b61c93edde39c9f495d107c0fb4147e", null ],
+    [ "pool_label", "classmim_1_1plug_1_1mach_1_1Emitter.html#a6d0a71182e53246e8e67e20db13cd374", null ],
     [ "print", "classmim_1_1plug_1_1mach_1_1Emitter.html#a08bde8ba41beff2cedf0d95c0994f7da", null ],
     [ "print", "classmim_1_1plug_1_1mach_1_1Emitter.html#a0cc32408022a11bded0029535a18c836", null ],
     [ "print_insn", "classmim_1_1plug_1_1mach_1_1Emitter.html#aa894f790fd98548b5ab1c3ad80a08098", null ],

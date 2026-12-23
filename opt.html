@@ -188,13 +188,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt.html','','
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2opt"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1opt.html" title="The opt Plugin">mim::plug::opt</a></dd></dl>
 <p>Manages the default compilation pipeline of <a class="el" href="namespaceMim.html">Mim</a> programs using plugins.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md596"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md601"></a>
 Dependencies</h1>
 <p><span class="tt">opt</span> depends on <span class="tt">compile</span> and on <span class="tt">mem</span>, whose SEO is the general-purpose optimizer, so it references their phases directly. Every other plugin is referenced <em>by name</em> through <span class="tt">compile.named</span> (which resolves to the plugin's annex iff it is loaded) and <span class="tt">compile.cond</span> (which gates a whole sub-pipeline on a plugin being loaded). This way the default pipeline does not have to import any of the optional plugins.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin compile;</div>
 <div class="line">plugin core;</div>
 <div class="line">plugin mem;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md597"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md602"></a>
 The default pipeline</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern lam _default_compile (): compile.Phase =</div>
 <div class="line">    let optimize =</div>
@@ -286,8 +286,6 @@ The default pipeline</h1>
 <div class="line">        compile.named &quot;refly.remove_dbg_repl&quot;,</div>
 <div class="line">        compile.named &quot;gpu.check_addr_spaces_repl&quot;,</div>
 <div class="line"> </div>
-<div class="line">        // llvm</div>
-<div class="line">        compile.named &quot;ll.emit&quot;,</div>
 <div class="line">        compile.named &quot;nvptx.emit&quot;,</div>
 <div class="line"> </div>
 <div class="line">        let native_prologue =</div>
@@ -313,25 +311,30 @@ The default pipeline</h1>
 <div class="line">                compile.named &quot;mach.peephole&quot;,</div>
 <div class="line">            );</div>
 <div class="line"> </div>
-<div class="line">        // x86</div>
-<div class="line">        compile.cond &quot;x86&quot; (</div>
+<div class="line">        let ll =</div>
+<div class="line">            compile.phases ff (</div>
+<div class="line">                compile.named &quot;ll.abi&quot;,</div>
+<div class="line">                compile.named &quot;ll.emit&quot;,</div>
+<div class="line">            );</div>
+<div class="line"> </div>
+<div class="line">        let x86 =</div>
 <div class="line">            compile.phases ff (</div>
 <div class="line">                native_prologue,</div>
 <div class="line">                compile.named &quot;x86.isel&quot;,</div>
 <div class="line">                native_epilogue,</div>
 <div class="line">                compile.named &quot;x86.emit&quot;,</div>
-<div class="line">            )</div>
-<div class="line">        ),</div>
+<div class="line">            );</div>
 <div class="line"> </div>
-<div class="line">        // arm</div>
-<div class="line">        compile.cond &quot;arm&quot; (</div>
+<div class="line">        let arm =</div>
 <div class="line">            compile.phases ff (</div>
 <div class="line">                native_prologue,</div>
 <div class="line">                compile.named &quot;arm.isel&quot;,</div>
 <div class="line">                native_epilogue,</div>
 <div class="line">                compile.named &quot;arm.emit&quot;,</div>
-<div class="line">            )</div>
-<div class="line">        ),</div>
+<div class="line">            );</div>
+<div class="line"> </div>
+<div class="line">        // One target only; a native one wins, since a program loads `ll` for its loop hints, too.</div>
+<div class="line">        ((ll, arm)#(compile.is_loaded &quot;arm&quot;), x86)#(compile.is_loaded &quot;x86&quot;),</div>
 <div class="line">    );</div>
 </div><!-- fragment --></div><div class="mim-code"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

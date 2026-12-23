@@ -2,8 +2,8 @@ var classmim_1_1plug_1_1x86_1_1Target =
 [
     [ "Target", "classmim_1_1plug_1_1x86_1_1Target.html#aa10f17e7412b9e0b8248d1651fae0599", null ],
     [ "constraint", "classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e", null ],
+    [ "extra_size", "classmim_1_1plug_1_1x86_1_1Target.html#a6ee23c24e949d8d4644be8a00c22a409", null ],
     [ "fits_imm", "classmim_1_1plug_1_1x86_1_1Target.html#a4a632a4a25cd867241cdb0a1961711a6", null ],
-    [ "holds", "classmim_1_1plug_1_1x86_1_1Target.html#a666a302f0775901cc7c773b187778c05", null ],
     [ "host_arch", "classmim_1_1plug_1_1x86_1_1Target.html#a5144a86a585fcdf29997b20848f3483d", null ],
     [ "load_lit", "classmim_1_1plug_1_1x86_1_1Target.html#a6a27c6bbabe16d884ab0c8543bb6ad81", null ],
     [ "mask_preds", "classmim_1_1plug_1_1x86_1_1Target.html#ae2bf48f72fedc6881844bf321f44a284", null ],

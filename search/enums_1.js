@@ -27,5 +27,7 @@ var searchData=
   ['bsext8_24',['bsext8',['../namespacemim_1_1plug_1_1x86__isel.html#a0983ea6864bf175e73389e943cc3422a',1,'mim::plug::x86_isel']]],
   ['buf_25',['Buf',['../namespacemim_1_1plug_1_1buffer.html#afbdf2e82d98b3e91c99354380831a9a1',1,'mim::plug::buffer']]],
   ['buf_5falloc_5fcopy_26',['buf_alloc_copy',['../namespacemim_1_1plug_1_1gpu.html#afa00d994c3a287d7453a34e759a03535',1,'mim::plug::gpu']]],
-  ['buf_5fcopy_5fto_5fhost_27',['buf_copy_to_host',['../namespacemim_1_1plug_1_1gpu.html#ac0ecbad125885a1ede62f19bc9c10cb0',1,'mim::plug::gpu']]]
+  ['buf_5fcopy_5fto_5fhost_27',['buf_copy_to_host',['../namespacemim_1_1plug_1_1gpu.html#ac0ecbad125885a1ede62f19bc9c10cb0',1,'mim::plug::gpu']]],
+  ['byref_28',['ByRef',['../namespacemim_1_1plug_1_1ll.html#af0e03e014a1062996b52d39717166f1b',1,'mim::plug::ll']]],
+  ['byval_29',['ByVal',['../namespacemim_1_1plug_1_1ll.html#a84c3aa8f62aef6b78a3686a754cc5be9',1,'mim::plug::ll']]]
 ];

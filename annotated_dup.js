@@ -120,7 +120,8 @@ var annotated_dup =
             [ "LowerDynExtract", "classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract.html", "classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract" ],
             [ "LowerVariant", "classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant.html", "classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant" ]
           ] ],
-          [ "Layout", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout", "namespacemim_1_1plug_1_1core_structmim_1_1plug_1_1core_1_1Layout_dup" ]
+          [ "Layout", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout", "namespacemim_1_1plug_1_1core_structmim_1_1plug_1_1core_1_1Layout_dup" ],
+          [ "Leaf", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Leaf", "namespacemim_1_1plug_1_1core_structmim_1_1plug_1_1core_1_1Leaf_dup" ]
         ] ],
         [ "cps", "namespacemim_1_1plug_1_1cps.html", [
           [ "Conv", "classmim_1_1plug_1_1cps_1_1Conv.html", "classmim_1_1plug_1_1cps_1_1Conv" ]
@@ -135,10 +136,14 @@ var annotated_dup =
           ] ]
         ] ],
         [ "ll", "namespacemim_1_1plug_1_1ll.html", [
+          [ "phase", "namespacemim_1_1plug_1_1ll_1_1phase.html", [
+            [ "Abi", "classmim_1_1plug_1_1ll_1_1phase_1_1Abi.html", "classmim_1_1plug_1_1ll_1_1phase_1_1Abi" ]
+          ] ],
           [ "BB", "structmim_1_1plug_1_1ll_1_1BB.html", "structmim_1_1plug_1_1ll_1_1BB" ],
           [ "DropHints", "classmim_1_1plug_1_1ll_1_1DropHints.html", "classmim_1_1plug_1_1ll_1_1DropHints" ],
           [ "Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", "classmim_1_1plug_1_1ll_1_1Emit" ],
-          [ "Emitter", "classmim_1_1plug_1_1ll_1_1Emitter.html", "classmim_1_1plug_1_1ll_1_1Emitter" ]
+          [ "Emitter", "classmim_1_1plug_1_1ll_1_1Emitter.html", "classmim_1_1plug_1_1ll_1_1Emitter" ],
+          [ "Legalize", "classmim_1_1plug_1_1ll_1_1Legalize.html", "classmim_1_1plug_1_1ll_1_1Legalize" ]
         ] ],
         [ "mach", "namespacemim_1_1plug_1_1mach.html", [
           [ "rules", "namespacemim_1_1plug_1_1mach_1_1rules.html", [
@@ -179,7 +184,6 @@ var annotated_dup =
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
           [ "Kind", "structmim_1_1plug_1_1mach_1_1Kind.html", "structmim_1_1plug_1_1mach_1_1Kind" ],
           [ "Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", "structmim_1_1plug_1_1mach_1_1Layout" ],
-          [ "Leaf", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Leaf_dup" ],
           [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", "classmim_1_1plug_1_1mach_1_1Legalize" ],
           [ "LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", "classmim_1_1plug_1_1mach_1_1LibCall" ],
           [ "Live", "classmim_1_1plug_1_1mach_1_1Live.html", "classmim_1_1plug_1_1mach_1_1Live" ],

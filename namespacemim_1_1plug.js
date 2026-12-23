@@ -363,6 +363,7 @@ var namespacemim_1_1plug =
       [ "num_vecs", "namespacemim_1_1plug_1_1vec.html#aa3deda6b62e45a535694fe4340fdef9c", null ],
       [ "register_normalizers", "namespacemim_1_1plug_1_1vec.html#a0f5ea338a78435939ef48ab0e1111e1b", null ],
       [ "shape", "namespacemim_1_1plug_1_1vec.html#aa73cfac6d136c6f4bfb171f0b0cb057c", null ],
+      [ "unroll", "namespacemim_1_1plug_1_1vec.html#ad3a17c6eaab82574094c4c48b405ecfe", null ],
       [ "fold_subs", "namespacemim_1_1plug_1_1vec.html#a7b8a61cebd90915cbb48b5d1e8a3fc09", null ],
       [ "Plugin_Id", "namespacemim_1_1plug_1_1vec.html#ad3b6bd69dddb4ad52e620122c43f9965", null ],
       [ "scan_subs", "namespacemim_1_1plug_1_1vec.html#a7e18e9aaac9b683edf9772f048b8169a", null ]

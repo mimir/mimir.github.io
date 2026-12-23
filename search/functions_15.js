@@ -14,7 +14,7 @@ var searchData=
   ['vec_5fwidth_11',['vec_width',['../namespacemim_1_1plug_1_1mach.html#a735fe855044e9e8e97fcea33f979473d',1,'mim::plug::mach']]],
   ['vectorize_12',['vectorize',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aec564a365e9319d10b5f4660484bef2b',1,'mim::plug::ll::Emitter']]],
   ['verify_13',['verify',['../classmim_1_1World.html#a5b9a9472a5b36bf076bdce94bcb0b672',1,'mim::World']]],
-  ['version_14',['version',['../classmim_1_1Driver.html#a5e7d9604187e806e3a156717bcfba540',1,'mim::Driver::version()'],['../classmim_1_1Analysis.html#a07b16850f29a35f1f7311aa861302c40',1,'mim::Analysis::version()']]],
+  ['version_14',['version',['../classmim_1_1Driver.html#a5e7d9604187e806e3a156717bcfba540',1,'mim::Driver::version()'],['../classmim_1_1Analysis.html#a07b16850f29a35f1f7311aa861302c40',1,'mim::Analysis::version()'],['../classmim_1_1plug_1_1mach_1_1Subst.html#a60a4517e1dd2f48d165468f54863d22d',1,'mim::plug::mach::Subst::version()']]],
   ['vex_15',['vex',['../classmim_1_1plug_1_1x86_1_1Target.html#a018eb340deed55d746d1a32b1cb05b1a',1,'mim::plug::x86::Target']]],
   ['vex_5ftwin_16',['vex_twin',['../namespacemim_1_1plug_1_1x86.html#a351e895053ae04d70990f584513466e5',1,'mim::plug::x86']]],
   ['vfcmp_5fform_17',['vfcmp_form',['../namespacemim_1_1plug_1_1arm.html#ae6afbec50204c97f468c4baf54702092',1,'mim::plug::arm']]],

@@ -1,9 +1,5 @@
 var plug_2mach_2target_8h =
 [
-    [ "mim::plug::mach::Leaf", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf", [
-      [ "offset", "namespacemim_1_1plug_1_1mach.html#a301e447e3d2c2f312b81546df8f1256e", null ],
-      [ "type", "namespacemim_1_1plug_1_1mach.html#ad22277868138758967c0e5ac01b569a1", null ]
-    ] ],
     [ "mim::plug::mach::Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", [
       [ "clobbers", "namespacemim_1_1plug_1_1mach.html#a0e4d2661830bca6120e52d838fb985df", null ],
       [ "clobbers_flags", "namespacemim_1_1plug_1_1mach.html#a8bbf395a36eeff7be71b548509e6dd28", null ],
@@ -37,7 +33,6 @@ var plug_2mach_2target_8h =
     [ "mim::plug::mach::lane_bit_words", "namespacemim_1_1plug_1_1mach.html#ab9a3784e06a0a20132a9bb90d08334b0", null ],
     [ "mim::plug::mach::lane_bits", "namespacemim_1_1plug_1_1mach.html#a8cf5f96950ed7f0840213b1b932633b3", null ],
     [ "mim::plug::mach::lane_format", "namespacemim_1_1plug_1_1mach.html#ab1adaaee01d153fdfd1ab966e975ee29", null ],
-    [ "mim::plug::mach::leaves", "namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb", null ],
     [ "mim::plug::mach::lit_words", "namespacemim_1_1plug_1_1mach.html#a951f49f0a254dfe630eb4939462b189e", null ],
     [ "mim::plug::mach::num_lanes", "namespacemim_1_1plug_1_1mach.html#a5703294ec206d2b7a2218048443449a2", null ],
     [ "mim::plug::mach::num_slots", "namespacemim_1_1plug_1_1mach.html#a90887068eaaa72b34782e3d8ec96a852", null ],

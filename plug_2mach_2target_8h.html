@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plug_2mach_2ta
 <code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="plugin_8h_source.html">mim/plugin.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="target_8h_source.html">mim/target.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="core_2aggregate_8h_source.html">mim/plug/core/aggregate.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="core_8h_source.html">mim/plug/core/core.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="math_8h_source.html">mim/plug/math/math.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="mem_8h_source.html">mim/plug/mem/mem.h</a>&gt;</code><br />
@@ -212,8 +213,6 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ALeaf_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Leaf" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ALeaf_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Leaf"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">mim::plug::mach::Leaf</a></td></tr>
-<tr class="memdesc:structmim_1_1plug_1_1mach_1_1Leaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">A scalar of an aggregate at a byte offset.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AConstraint_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Constraint" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AConstraint_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Constraint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">mim::plug::mach::Constraint</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Constraint"><td class="mdescLeft">&#160;</td><td class="mdescRight">What an instruction on the chain prescribes about the registers of its operands; registers are hardware encodings.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AArgLoc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1ArgLoc" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AArgLoc_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1ArgLoc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1ArgLoc">mim::plug::mach::ArgLoc</a></td></tr>
@@ -272,46 +271,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:a3188b66f95600e3acd35edd7a9ef09a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the register that holds a value of <code class="param">type</code>; a spill slot is as wide as its value.  <br /></td></tr>
 <tr class="memitem:a90887068eaaa72b34782e3d8ec96a852" id="r_a90887068eaaa72b34782e3d8ec96a852"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a90887068eaaa72b34782e3d8ec96a852">mim::plug::mach::num_slots</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
 <tr class="memdesc:a90887068eaaa72b34782e3d8ec96a852"><td class="mdescLeft">&#160;</td><td class="mdescRight">The 8-byte frame slots that a value of <code class="param">type</code>, or of <span class="tt">T</span> for a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ac0b03dd8363f5df9cd6cb3c0d16a62d7">mach.Spill</a> T</span>, takes when spilled.  <br /></td></tr>
-<tr class="memitem:a913b269ee33e5c3c330db55e0f8a68cb" id="r_a913b269ee33e5c3c330db55e0f8a68cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a913b269ee33e5c3c330db55e0f8a68cb">mim::plug::mach::leaves</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type, <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> offset, fe::Vector&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf">Leaf</a> &gt; &amp;res)</td></tr>
-<tr class="memdesc:a913b269ee33e5c3c330db55e0f8a68cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the scalars of <code class="param">type</code>, an <span class="tt"><a class="el" href="classmim_1_1Idx.html" title="A built-in constant of type Nat -&gt; *.">Idx</a> s</span>, a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span>, or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> or <a class="el" href="classmim_1_1Arr.html" title="A (possibly paramterized) Array.">Arr</a> of them, at <code class="param">offset</code> to <code class="param">res</code>.  <br /></td></tr>
 <tr class="memitem:ab1adaaee01d153fdfd1ab966e975ee29" id="r_ab1adaaee01d153fdfd1ab966e975ee29"><td class="memItemLeft"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a">Format</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ab1adaaee01d153fdfd1ab966e975ee29">mim::plug::mach::lane_format</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
 <tr class="memdesc:ab1adaaee01d153fdfd1ab966e975ee29"><td class="mdescLeft">&#160;</td><td class="mdescRight">The format <span class="tt">(p, e)</span> of the lanes of <code class="param">type</code> if it is <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span> or <span class="tt">«n; <a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe»</span> for a literal <span class="tt">pe</span>, <span class="tt">(0, w)</span> for a vector of integers or a predicate of <span class="tt">w</span> bits each, <span class="tt">w</span> being 8 or 16 for the latter, else <span class="tt">{0, 0}</span>.  <br /></td></tr>
 <tr class="memitem:a5587d40d51f3a7665680173327693946" id="r_a5587d40d51f3a7665680173327693946"><td class="memItemLeft">fe::Vector&lt; std::pair&lt; size_t, std::optional&lt; size_t &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946">mim::plug::mach::copies</a> (const <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint">Constraint</a> &amp;c, auto live_after)</td></tr>
 <tr class="memdesc:a5587d40d51f3a7665680173327693946"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fixed operands with their registers, and the tied one with no register if it is <code class="param">live_after</code>.  <br /></td></tr>
 </table>
 <hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
-<a name="structmim_1_1plug_1_1mach_1_1Leaf" id="structmim_1_1plug_1_1mach_1_1Leaf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Leaf">&#9670;&#160;</a></span>mim::plug::mach::Leaf</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">struct mim::plug::mach::Leaf</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<div class="textblock"><p>A scalar of an aggregate at a byte offset. </p>
-
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00155">155</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
-</div><table class="fieldtable">
-<tr><th colspan="3">Class Members</th></tr>
-<tr><td class="fieldtype">
-<a id="a301e447e3d2c2f312b81546df8f1256e" name="a301e447e3d2c2f312b81546df8f1256e"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
-<td class="fieldname">
-offset</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ad22277868138758967c0e5ac01b569a1" name="ad22277868138758967c0e5ac01b569a1"></a>const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>
-<td class="fieldname">
-type</td>
-<td class="fielddoc">
-</td></tr>
-</table>
-
-</div>
-</div>
 <a name="structmim_1_1plug_1_1mach_1_1Constraint" id="structmim_1_1plug_1_1mach_1_1Constraint"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1Constraint">&#9670;&#160;</a></span>mim::plug::mach::Constraint</h2>
 
@@ -325,7 +290,7 @@ type</td>
 </div><div class="memdoc">
 <div class="textblock"><p>What an instruction on the chain prescribes about the registers of its operands; registers are hardware encodings. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00190">190</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00170">170</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -381,7 +346,7 @@ The operand whose register the (only) result takes. </td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes, or neither (memory or a dead parameter). </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00215">215</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00195">195</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -419,7 +384,7 @@ The stack slots it takes, to whose number its first one is aligned. </td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>The bytes from <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585">offset</a></span> of an aggregate as a <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3b7fc4be8ec78aa25f6594387cf271be">type</a></span> in a register of class <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#aa85bd7aa2e47123b4f1f60c96d6c46b3">cls</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00363">363</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00336">336</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">

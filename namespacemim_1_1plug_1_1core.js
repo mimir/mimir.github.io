@@ -2,6 +2,7 @@ var namespacemim_1_1plug_1_1core =
 [
     [ "phase", "namespacemim_1_1plug_1_1core_1_1phase.html", "namespacemim_1_1plug_1_1core_1_1phase" ],
     [ "Layout", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout", "namespacemim_1_1plug_1_1core_structmim_1_1plug_1_1core_1_1Layout_dup" ],
+    [ "Leaf", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Leaf", "namespacemim_1_1plug_1_1core_structmim_1_1plug_1_1core_1_1Leaf_dup" ],
     [ "VMode", "namespacemim_1_1plug_1_1core.html#a3528f63dbef237c0150d660d51249822", null ],
     [ "abs", "namespacemim_1_1plug_1_1core.html#a6a3d3f47c06a20b7f7e2ac1c4f744230", null ],
     [ "bit1", "namespacemim_1_1plug_1_1core.html#a7021da1be8aefe08ea6836c10569ff5a", [
@@ -193,12 +194,15 @@ var namespacemim_1_1plug_1_1core =
     [ "has_flag", "namespacemim_1_1plug_1_1core.html#a49dfbc4c9d2e1cb275678a1c209584da", null ],
     [ "has_mem_ty", "namespacemim_1_1plug_1_1core.html#a219271eb2c5863473b39356d1bddecd0", null ],
     [ "is", "namespacemim_1_1plug_1_1core.html#a910fce931ed6d1ec020ac79eb479cdc5", null ],
+    [ "is_aggregate", "namespacemim_1_1plug_1_1core.html#abd763cd51314f1f6cbb29d0b259d18ba", null ],
     [ "is_max_minus", "namespacemim_1_1plug_1_1core.html#acbd5614f102369fa1900e8775c866f78", null ],
+    [ "is_scalar", "namespacemim_1_1plug_1_1core.html#aface42e4cb4fed11da5a1aca6f3a9460", null ],
     [ "is_unsigned", "namespacemim_1_1plug_1_1core.html#a59f2ea7dd59e00093d98718bdf960afb", null ],
     [ "isa_mem", "namespacemim_1_1plug_1_1core.html#a153015a4f894c1d3dfdc9f596f9f6d6a", null ],
     [ "isa_odd_idx", "namespacemim_1_1plug_1_1core.html#a3460a746ff6b73c758e1552092fe20fe", null ],
     [ "isa_odd_idx_op", "namespacemim_1_1plug_1_1core.html#ab2999edea7b90634ba5c832e39b4b435", null ],
     [ "layout", "namespacemim_1_1plug_1_1core.html#a68e84e6c89abb3495bf2378e7b01043f", null ],
+    [ "leaves", "namespacemim_1_1plug_1_1core.html#a4aa5a68515113106957d27f8818f7076", null ],
     [ "make_truth_table", "namespacemim_1_1plug_1_1core.html#a8304669574ba226976b98fca1d5d0727", null ],
     [ "mem_def", "namespacemim_1_1plug_1_1core.html#a8938e009dbeb34a5b0c03063f0fe5109", null ],
     [ "mem_def", "namespacemim_1_1plug_1_1core.html#aea145ebb90c1baf854e91227dbbae161", null ],

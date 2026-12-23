@@ -375,7 +375,7 @@ Condition Codes</h1>
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
 csel</h2>
-<p><span class="tt">csel.&lt;c&gt; (f, x, y)</span> yields <span class="tt">y</span> if <span class="tt">&lt;c&gt;</span> holds on <span class="tt">f</span>, else <span class="tt">x</span>, like <span class="tt">(x, y)#cond</span>. <span class="tt">csel.ne (cmp (cc.&lt;c&gt; f, 0), x, y)</span> normalizes to <span class="tt">csel.&lt;c&gt; (f, x, y)</span>.</p>
+<p><span class="tt">csel.&lt;c&gt; (f, x, y)</span> yields <span class="tt">x</span> if <span class="tt">&lt;c&gt;</span> holds on <span class="tt">f</span>, else <span class="tt">y</span>, like <span class="tt">(y, x)#cond</span>. <span class="tt">csel.ne (cmp (cc.&lt;c&gt; f, 0), x, y)</span> normalizes to <span class="tt">csel.&lt;c&gt; (f, x, y)</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm csel.(eq, ne, cs, cc, mi, pl, vs, vc, hi, ls, ge, lt, gt, le, al, nv): {s: Nat} → [mach.Flags, Idx s, Idx s] → Idx s, normalize_csel;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
 cneg</h2>
@@ -383,7 +383,7 @@ cneg</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm cneg.(eq, ne, cs, cc, mi, pl, vs, vc, hi, ls, ge, lt, gt, le, al, nv): {s: Nat} → [mach.Flags, Idx s] → Idx s;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
 fcsel</h2>
-<p><span class="tt">fcsel.&lt;c&gt; (f, x, y)</span> yields <span class="tt">y</span> if <span class="tt">&lt;c&gt;</span> holds on <span class="tt">f</span>, else <span class="tt">x</span>, and normalizes like <span class="tt">csel</span>.</p>
+<p><span class="tt">fcsel.&lt;c&gt; (f, x, y)</span> yields <span class="tt">x</span> if <span class="tt">&lt;c&gt;</span> holds on <span class="tt">f</span>, else <span class="tt">y</span>, and normalizes like <span class="tt">csel</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm fcsel.(eq, ne, cs, cc, mi, pl, vs, vc, hi, ls, ge, lt, gt, le, al, nv): {pe: «2; Nat»} → [mach.Flags, math.F pe, math.F pe] → math.F (mach.fpe pe), normalize_fcsel;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
 cc</h2>
@@ -416,7 +416,7 @@ Floating-Point Arithmetic</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fadd, fsub, fmul, fdiv): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fmin</span>/<span class="tt">fmax</span> emit <span class="tt">fminnm</span>/<span class="tt">fmaxnm</span> (IEEE maxNum/minNum, also <span class="tt">minimumNumber</span>/<span class="tt">maximumNumber</span>); <span class="tt">ieee754min</span>/<span class="tt">ieee754max</span> emit <span class="tt">fmin</span>/<span class="tt">fmax</span> (IEEE 754-2019 <span class="tt">minimum</span>/<span class="tt">maximum</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fmin, fmax, ieee754min, ieee754max): {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fmadd (c, a, b)</span> is <span class="tt">c + a * b</span> on one lane (<span class="tt">fmadd</span>), <span class="tt">fmla</span> on 128 bits, where it overwrites <span class="tt">c</span>.</p>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">fmadd (a, b, c)</span> is <span class="tt">a * b + c</span> on one lane, and <span class="tt">fmla (c, a, b)</span> on 128 bits, where it overwrites <span class="tt">c</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (fmadd, fmla): {n: Nat} → {pe: «2; Nat»} → «3; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
 Lanes</h2>
@@ -426,9 +426,9 @@ Lanes</h2>
 <div class="line">axm vzip1: {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
 Predicates</h2>
-<p><span class="tt">vfcmp.(e, g, ge) (a, b)</span> compares the lanes of <span class="tt">a</span> and <span class="tt">b</span> into a <span class="tt">mach.Pred</span> of their width; the other predicates of <span class="tt">math.cmp</span> are built from these. <span class="tt">pand</span>, <span class="tt">por</span>, <span class="tt">pxor</span>, and <span class="tt">pandn</span> (<span class="tt">¬a ∧ b</span>) combine predicates bitwise, and <span class="tt">pnot</span> complements one. <span class="tt">vblend (p, x, y)</span> is <span class="tt">x</span> where <span class="tt">p</span> holds and <span class="tt">y</span> elsewhere (<span class="tt">bsl</span>, which overwrites <span class="tt">p</span>).</p>
+<p><span class="tt">vfcmp.(e, g, ge) (a, b)</span> compares the lanes of <span class="tt">a</span> and <span class="tt">b</span> into a <span class="tt">mach.Pred</span> of their width; the other predicates of <span class="tt">math.cmp</span> are built from these. <span class="tt">pand</span>, <span class="tt">por</span>, <span class="tt">pxor</span>, and <span class="tt">pbic</span> (<span class="tt">a ∧ ¬b</span>) combine predicates bitwise, and <span class="tt">pnot</span> complements one. <span class="tt">vblend (p, x, y)</span> is <span class="tt">x</span> where <span class="tt">p</span> holds and <span class="tt">y</span> elsewhere (<span class="tt">bsl</span>, which overwrites <span class="tt">p</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vfcmp.(e, g, ge): {n: Nat} → {pe: «2; Nat»} → [«n; math.F pe», «n; math.F pe»] → mach.Pred (mach.lbits (mach.fpe pe)) (vec (n, pe));</div>
-<div class="line">axm (pand, por, pxor, pandn): {w n: Nat} → «2; mach.Pred w n» → mach.Pred w n;</div>
+<div class="line">axm (pand, por, pxor, pbic): {w n: Nat} → «2; mach.Pred w n» → mach.Pred w n;</div>
 <div class="line">axm pnot: {w n: Nat} → mach.Pred w n → mach.Pred w n;</div>
 <div class="line">axm vblend: {w n: Nat} → {pe: «2; Nat»} → [mach.Pred w n, «n; math.F pe», «n; math.F pe»] → «vec (n, pe); math.F (mach.fpe pe)»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
@@ -479,9 +479,9 @@ Arithmetic</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vshl, vushr, vsshr): {n s: Nat} → [«n; Idx s», Idx s] → «ivec (n, s); Idx s»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
 Lanes</h2>
-<p><span class="tt">vumov (v, i)</span> is lane <span class="tt">i</span> of <span class="tt">v</span> in a general-purpose register (<span class="tt">umov</span>), <span class="tt">vins (v, x, i)</span> replaces lane <span class="tt">i</span> of <span class="tt">v</span> by <span class="tt">x</span> (<span class="tt">ins</span>, which overwrites <span class="tt">v</span>), and <span class="tt">vdupr n x</span> puts <span class="tt">x</span> into each of <span class="tt">n</span> lanes (<span class="tt">dup</span>).</p>
+<p><span class="tt">vumov (v, i)</span> is lane <span class="tt">i</span> of <span class="tt">v</span> in a general-purpose register (<span class="tt">umov</span>), <span class="tt">vins (v, i, x)</span> replaces lane <span class="tt">i</span> of <span class="tt">v</span> by <span class="tt">x</span> (<span class="tt">ins</span>, which overwrites <span class="tt">v</span>), and <span class="tt">vdupr n x</span> puts <span class="tt">x</span> into each of <span class="tt">n</span> lanes (<span class="tt">dup</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vumov: {n s: Nat} → [«n; Idx s», I8] → Idx (ivok (n, s) s);</div>
-<div class="line">axm vins: {n s: Nat} → [«n; Idx s», Idx s, I8] → «ivec (n, s); Idx s»;</div>
+<div class="line">axm vins: {n s: Nat} → [«n; Idx s», I8, Idx s] → «ivec (n, s); Idx s»;</div>
 <div class="line">axm vdupr: [n: Nat] → {s: Nat} → Idx s → «ivec (n, s); Idx s»;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
 Comparisons</h2>

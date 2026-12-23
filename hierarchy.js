@@ -84,7 +84,7 @@ var hierarchy =
     [ "mim::plug::mach::Kind", "structmim_1_1plug_1_1mach_1_1Kind.html", null ],
     [ "mim::plug::core::Layout", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout", null ],
     [ "mim::plug::mach::Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", null ],
-    [ "mim::plug::mach::Leaf", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Leaf", null ],
+    [ "mim::plug::core::Leaf", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Leaf", null ],
     [ "mim::plug::tensor::phase::Leaf", "namespacemim_1_1plug_1_1tensor_1_1phase.html#structmim_1_1plug_1_1tensor_1_1phase_1_1Leaf", null ],
     [ "fe::Lexer", null, [
       [ "mim::ast::Lexer", "classmim_1_1ast_1_1Lexer.html", null ],
@@ -180,7 +180,9 @@ var hierarchy =
         [ "mim::plug::clos::AbsClosSjLj", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html", null ],
         [ "mim::plug::clos::HoistUp", "classmim_1_1plug_1_1clos_1_1HoistUp.html", null ],
         [ "mim::plug::clos::Lowering", "classmim_1_1plug_1_1clos_1_1Lowering.html", null ],
-        [ "mim::plug::core::phase::GuardDiv", "classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html", null ],
+        [ "mim::plug::core::phase::GuardDiv", "classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html", [
+          [ "mim::plug::ll::Legalize", "classmim_1_1plug_1_1ll_1_1Legalize.html", null ]
+        ] ],
         [ "mim::plug::core::phase::LegalizeIdx", "classmim_1_1plug_1_1core_1_1phase_1_1LegalizeIdx.html", null ],
         [ "mim::plug::core::phase::LowerDynExtract", "classmim_1_1plug_1_1core_1_1phase_1_1LowerDynExtract.html", null ],
         [ "mim::plug::core::phase::LowerVariant", "classmim_1_1plug_1_1core_1_1phase_1_1LowerVariant.html", null ],
@@ -189,6 +191,7 @@ var hierarchy =
         [ "mim::plug::gpu::phase::SplitApply", "classmim_1_1plug_1_1gpu_1_1phase_1_1SplitApply.html", null ],
         [ "mim::plug::gpu::phase::SplitOffKernels", "classmim_1_1plug_1_1gpu_1_1phase_1_1SplitOffKernels.html", null ],
         [ "mim::plug::ll::DropHints", "classmim_1_1plug_1_1ll_1_1DropHints.html", null ],
+        [ "mim::plug::ll::phase::Abi", "classmim_1_1plug_1_1ll_1_1phase_1_1Abi.html", null ],
         [ "mim::plug::mach::Abi", "classmim_1_1plug_1_1mach_1_1Abi.html", null ],
         [ "mim::plug::mach::ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", null ],
         [ "mim::plug::mach::Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", null ],

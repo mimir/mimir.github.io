@@ -561,6 +561,7 @@ Coloring</h2>
 <li>Interfering values get ∞ on the diagonal, a two-address result and its tied operand ∞ off it.</li>
 <li>Fixed operands and results are precolored, clobbers and values live across a call cost ∞ on the affected registers.</li>
 <li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register (a known function has none), a call argument and its callee's parameter register, a returned value and the result register.</li>
+<li>A register that makes an instruction longer (<span class="tt">Target::extra_size</span>) costs one per byte, but at most 7 per value, less than a callee-saved register or a copy: on x86 <span class="tt">r8</span>–<span class="tt">r15</span> where nothing else needs a REX prefix, and any register but <span class="tt">rax</span> for an operation on a 32-bit immediate.</li>
 <li>The RN heuristic eliminates nodes in definition order of a dominator-first block order, a perfect elimination order of the chordal graph, so it never fails for unconstrained values.</li>
 </ul>
 <p>The result lives in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <span class="tt">mach.in r v</span>. All uses of one value share one hash-consed <span class="tt">mach.in</span>, since each value is a distinct Def. <span class="tt">mach.in</span> is no instruction and sits on no chain; literals, memory tokens, flags, and spill slots are not wrapped.</p>
