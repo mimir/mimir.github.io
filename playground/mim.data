@@ -4,6 +4,8 @@
 ///
 /// [TOC]
 ///
+/// Counted `for` loops with loop-carried accumulators, and affine index arithmetic.
+///
 /// ## Dependencies
 ///
 import mem;
@@ -1427,20 +1429,13 @@ end
 ///
 /// [TOC]
 ///
-/// Bufferized tensor operations: a generic `map_reduce` loop-nest abstraction plus the pointwise and
-/// indexing operations (broadcast, pad, concat, gather, scatter), lowered to `affine.For` loop nests over
-/// `buffer` element operations.
+/// Bufferized tensor operations: a generic `map_reduce` loop-nest abstraction plus the pointwise and indexing operations (broadcast, pad, concat, gather, scatter), lowered to `affine.For` loop nests over `buffer` element operations.
 ///
-/// This is the bufferized mirror of the `tensor` plugin: every op here is the `buffer.Buf` counterpart of a
-/// `tensor.*` op, takes the same groups in the same order, and threads `mem.M` on top.
-/// Every op is in destination-passing style: it takes the output buffer `dst` right after the memory,
-/// writes into it, and returns it.
-/// Allocation is thus explicit and belongs to the caller (`buffer.alloc`), and an in-place update is a mere
-/// choice of `dst`.
+/// This is the bufferized mirror of the `tensor` plugin: every op here is the `buffer.Buf` counterpart of a `tensor.*` op, takes the same groups in the same order, and threads `mem.M` on top.
+/// Every op is in destination-passing style: it takes the output buffer `dst` right after the memory, writes into it, and returns it.
+/// Allocation is thus explicit and belongs to the caller (`buffer.alloc`), and an in-place update is a mere choice of `dst`.
 /// `tensor.lower_to_mem` bufferizes the SSA-world `tensor.*` ops onto these.
-/// Only the differences from that counterpart are documented below, and shapes are stated as the
-/// *logical* ones — `buffer.Buf` normalizes literal size-1 axes away and the loop generation folds its
-/// read/write indices to match.
+/// Only the differences from that counterpart are documented below, and shapes are stated as the *logical* ones — `buffer.Buf` normalizes literal size-1 axes away and the loop generation folds its read/write indices to match.
 ///
 /// ## Dependencies
 ///
@@ -2506,6 +2501,8 @@ axm static_arg_opt: Phase;
 ///
 /// [TOC]
 ///
+/// The basic types and operations every other plugin builds on: natural numbers, fixed-width integers, conversions, and the memory and pointer types.
+///
 /// ## Dependencies
 ///
 import compile;
@@ -3001,6 +2998,8 @@ end
 ///
 /// [TOC]
 ///
+/// Conversion between direct style and continuation-passing style.
+///
 /// This plugin has two jobs:
 ///
 /// 1. Convert direct-style calls (and the functions they call) to CPS.
@@ -3032,23 +3031,24 @@ axm conv: compile.Phase;
 ///
 /// @see mim::plug::demo
 ///
-/// A minimal demo plugin.
+/// Minimum and maximum of natural numbers.
 ///
 /// [TOC]
 ///
 /// ## Operations
 ///
-/// ### const_idx
+/// ### minmax
 ///
-/// The constant `42`, evaluated by a normalizer.
-/// Requires `n > 42`.
+/// The smaller (`min`) or larger (`max`) of two natural numbers.
 ///
-axm const_idx: [n: Nat] → Idx n, normalize_const;
+axm minmax.(min, max): [Nat, Nat] → Nat, normalize_minmax;
 /// # The gpu Plugin {#gpu}
 ///
 /// @see mim::plug::gpu
 ///
 /// [TOC]
+///
+/// GPU programming: address spaces, device memory, streams, and kernel launches.
 ///
 /// ## Dependencies
 ///
@@ -4278,6 +4278,8 @@ end
 ///
 /// [TOC]
 ///
+/// Memory: pointers, loads, stores, and allocations, sequenced by the effect token `mem.M`.
+///
 /// ## Dependencies
 ///
 import compile;
@@ -5072,9 +5074,7 @@ attributes #4 = { cold noreturn nounwind }
 ///
 /// [TOC]
 ///
-/// SSA-world tensor operations: a generic `map_reduce` loop-nest abstraction plus derived operations
-/// (reshape, slice, convolution, pooling, dot product, ...), lowered via `affine` loops and bufferized
-/// onto the `buffer` layer.
+/// SSA-world tensor operations: a generic `map_reduce` loop-nest abstraction plus derived operations (reshape, slice, convolution, pooling, dot product, ...), lowered via `affine` loops and bufferized onto the `buffer` layer.
 ///
 /// ## Dependencies
 ///
