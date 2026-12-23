@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: A Tour of MimIR</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="A Tour of MimIR"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -185,11 +189,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mimir.html',''
 <p>This tour walks through <a class="el" href="namespaceMim.html">Mim</a>'s syntax, MimIR's plugin architecture, then three MimIR programs. These are compiled by the <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> <a class="el" href="cli.html" title="Command-Line Reference">CLI</a> and the graphs shown are generated automatically from the source via <span class="tt"><a class="el" href="namespacemim.html">mim</a> --output-dot</span>.</p>
 <ol type="1">
 <li>A classic <a href="https://en.wikipedia.org/wiki/Static_single-assignment_form"><b>SSA</b></a> computation — a counting loop — written in <a href="https://en.wikipedia.org/wiki/Continuation-passing_style"><b>continuation-passing style (CPS)</b></a>.</li>
-<li>A switch to <b>direct style</b> that adds <a href="https://en.wikipedia.org/wiki/Higher-order_function"><b>higher-order functions</b></a> and <a href="https://en.wikipedia.org/wiki/Parametric_polymorphism"><b>parametric polymorphism</b></a>.</li>
+<li>A switch to <b>direct style</b> that adds <a href="https://en.wikipedia.org/wiki/Higher-order_function"><b>higher-order functions</b></a> and <a href="https://en.wikipedia.org/wiki/Parametric_polymorphism"><b>parametric polymorphism</b></a> — a program that neither LLVM nor MLIR can represent directly.</li>
 <li>A demonstration of MimIR's defining trait: <b>types are ordinary values</b>, computed in the same graph as terms — the basis for <a href="https://en.wikipedia.org/wiki/Dependent_type"><b>dependent types</b></a>.</li>
 </ol>
 <p>Under the hood, MimIR is not a list of instructions but a <b>graph</b>. The <span class="tt">let</span> bindings in the examples below are pure surface sugar — they only name subexpressions. Inlining them or adding more yields the <b>exact same graph</b>, because in MimIR the graph <em>is</em> the program.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Syntax</h1>
 <p>Before we dive in, here is just enough <a class="el" href="namespaceMim.html">Mim</a> syntax to read the examples. Much of it is merely <b>syntactic sugar</b> over that graph:</p>
 <ul>
@@ -233,14 +237,14 @@ Plugins</h1>
 <li>a shared library that registers their runtime behavior: normalizers and plugin-specific compiler <a class="el" href="phases.html" title="Phases">phases</a>.</li>
 </ul>
 <p>The examples below use the <a class="el" href="core.html" title="The core Plugin"><span class="tt">core</span></a> plugin throughout, hence the <span class="tt">plugin core;</span> at the top of each file.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Annexes</h2>
 <p>An <b>annex</b> is any entity a plugin exports; you reference it with the <span class="tt">plugin.path</span> syntax, such as <span class="tt">core.wrap.add</span> or <span class="tt">core.select</span> from the <a class="el" href="core.html" title="The core Plugin"><span class="tt">core</span></a> plugin. Annexes come in two flavors: Axioms and other definitions.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 Axioms</h3>
 <p>These are opaque primitives with <em>no</em> <a class="el" href="namespaceMim.html">Mim</a> definition. Their meaning comes from the plugin's C++ side (see below), not from any <a class="el" href="namespaceMim.html">Mim</a> code. <span class="tt">core.wrap.add</span> (machine addition) and <span class="tt">core.pe.is_closed</span> (which checks whether an expression contains no free variables) are treated as axioms.</p>
 <p>Axioms get their behavior from <b>normalizers</b>: small C++ functions that live <em>inside</em> the plugin's shared library, each attached to an axiom. Whenever a node is constructed, MimIR fires the matching normalizer <b>eagerly, on the fly</b> — so the simplified node is the only one that ever exists. <a href="https://en.wikipedia.org/wiki/Constant_folding">Constant folding</a> and <a href="https://en.wikipedia.org/wiki/Peephole_optimization">peephole</a> rewrites such as <span class="tt">x + 0 → x</span> are implemented exactly this way: you never build <span class="tt">core.wrap.add (x, 0)</span> and optimize it away later — it collapses to <span class="tt">x</span> at construction time.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Other Definitions</h3>
 <p>These are ordinary <a class="el" href="namespaceMim.html">Mim</a> values, written as plain <a class="el" href="namespaceMim.html">Mim</a>. <span class="tt">core.select</span>, for instance, is just</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// inside core.mim</div>
@@ -274,8 +278,7 @@ SSA via CPS</h1>
 <div class="line">  ret i32 %acc</div>
 <div class="line">}</div>
 </div><!-- fragment --></div><div class="llvm-code"></div><p>MimIR expresses the <b>same</b> program through the well-established correspondence between SSA form and CPS (see <a href="https://dl.acm.org/doi/10.1145/202530.202532">Kelsey'95</a> and <a href="https://dl.acm.org/doi/10.1145/278283.278285">Appel'98</a>): every basic block becomes a <b>continuation</b> (<span class="tt">con</span> is a function that never returns). However, in contrast to other CPS representations, functions and other binders in MimIR are <b>scopeless</b>: they are <b>not</b> explicitly nested inside one another. This makes MimIR's take on CPS much more faithful to the original SSA formulation (see <a class="el" href="#mimir_scopeless" title="Scopeless Binders">Scopeless Binders</a>):</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// RUN: %mim -p ll %s</div>
-<div class="line">plugin core;</div>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line"> </div>
 <div class="line">use core.ops.u.w;</div>
 <div class="line"> </div>
@@ -332,7 +335,7 @@ The MimIR graph of `count` (type edges elided)</div></div>
 <object type="image/svg+xml" data="count-dark.svg" style="pointer-events: none;"></object>
 <div class="caption">
 The MimIR graph of `count` (type edges elided)</div></div>
-<dl class="section note"><dt>Note</dt><dd><b>Reading the graphs.</b> Each box is a <a class="el" href="classmim_1_1Def.html" title="mim::Def"><span class="tt">Def</span></a> — one node of the program graph — labelled with its kind. Boxes with a solid <b>title bar</b> are <em>mutable</em> binders (functions and other recursive nodes); rounded boxes are <em>immutable</em>, <a href="https://en.wikipedia.org/wiki/Hash_consing">hash-consed</a> expressions. The bottom row of a box holds one slot per operand: an edge leaves a <span class="tt">•</span> slot for its operand, whereas a literal or axiom is printed right into its slot. A dotted edge leads from a variable back to its binder. The dashed frames group the nodes by binder; they are not part of the graph, see <a class="el" href="#mimir_scopeless" title="Scopeless Binders">Scopeless Binders</a>.</dd>
+<p><a class="anchor" id="mimir_reading_graphs"></a></p><dl class="section note"><dt>Note</dt><dd><b>Reading the graphs.</b> Each box is a <a class="el" href="classmim_1_1Def.html" title="mim::Def"><span class="tt">Def</span></a> — one node of the program graph — labelled with its kind. Boxes with a solid <b>title bar</b> are <em>mutable</em> binders (functions and other recursive nodes); rounded boxes are <em>immutable</em>, <a href="https://en.wikipedia.org/wiki/Hash_consing">hash-consed</a> expressions. The bottom row of a box holds one slot per operand: an edge leaves a <span class="tt">•</span> slot for its operand, whereas a literal or axiom is printed right into its slot. A dotted edge leads from a variable back to its binder, and a dashed edge, shown only where a caption says so, leads to a type. The dashed frames group the nodes by binder; they are not part of the graph, see <a class="el" href="#mimir_scopeless" title="Scopeless Binders">Scopeless Binders</a>.</dd>
 <dd>
 <span class="tt">extern</span> marks <span class="tt">count</span> as a root of the program graph. Without it, MimIR's sea-of-nodes cleanup would prune the unused function away.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="mimir_scopeless"></a>
@@ -374,8 +377,7 @@ Scopeless Binders</h2>
 Polymorphic Iteration</h1>
 <p>CPS is not the only option. MimIR equally supports <b>direct-style</b> functions that simply return a value, and these compose with higher-order functions and polymorphism. The two styles even mix within one curried function: the outer arguments can be direct-style while the final one is a continuation, as in <span class="tt">con {T: *} (x: T) = …</span>.</p>
 <p>The function <span class="tt">iter f (n, x)</span> applies <span class="tt">f</span> to <span class="tt">x</span> exactly <span class="tt">n</span> times. It is <a href="https://en.wikipedia.org/wiki/Parametric_polymorphism"><b>polymorphic</b></a> — the element type <span class="tt">T</span> is just another argument, passed implicitly in <span class="tt">{}</span> — and recursive. The <span class="tt">@(core.pe.is_closed n)</span> filter is a <a href="https://en.wikipedia.org/wiki/Partial_evaluation"><b>partial-evaluation</b></a> directive: whenever <span class="tt">n</span> is a constant, MimIR unrolls the recursion away at compile time:</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// RUN: %mim %s</div>
-<div class="line">plugin core;</div>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin refly;</div>
 <div class="line"> </div>
 <div class="line">use core.ops.n;</div>
@@ -395,7 +397,8 @@ Polymorphic Iteration</h1>
 <div class="line">lam mul  (x: Nat) (y: Nat): Nat = iter (add x) (y, 0);</div>
 <div class="line">lam pow  (x: Nat) (y: Nat): Nat = iter (mul x) (y, 1);</div>
 <div class="line">let _ = refly.struc.e (pow 3 5, 243);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p>The rest of the file puts <span class="tt">iter</span> to work, building a small tower of arithmetic purely by <a href="https://en.wikipedia.org/wiki/Partial_application"><b>partial application</b></a>:</p>
+</div><!-- fragment --></div><div class="mim-code"></div><p>You <b>cannot</b> represent this program directly in <a href="https://en.wikipedia.org/wiki/LLVM">LLVM</a> or <a href="https://en.wikipedia.org/wiki/MLIR_(software)">MLIR</a>: <span class="tt">iter</span> is polymorphic over <span class="tt">T</span> <em>and</em> takes a first-class function as an argument, neither of which those IRs model natively. Getting there requires <em>at least partially lowering</em> the program first — <a href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">closure conversion</a> for the higher-order arguments, <a href="https://en.wikipedia.org/wiki/Type_erasure">type erasure</a> or monomorphization for the polymorphism, and so on. MimIR represents it as written — and, as the rest of this section shows, even evaluates it at compile time.</p>
+<p>The rest of the file puts <span class="tt">iter</span> to work, building a small tower of arithmetic purely by <a href="https://en.wikipedia.org/wiki/Partial_application"><b>partial application</b></a>:</p>
 <ul>
 <li><span class="tt">succ</span> adds one;</li>
 <li><span class="tt">add x y</span> iterates <span class="tt">succ</span> — <span class="tt">x</span> times, starting from <span class="tt">y</span>;</li>
@@ -415,13 +418,11 @@ The MimIR graph of `iter` — only the `extern` root survives (type edges elided
 <div class="caption">
 The MimIR graph of `iter` — only the `extern` root survives (type edges elided)</div></div>
 <p>The two branches <span class="tt">alt</span> and <span class="tt">cons</span> are <b>floating functions</b>: MimIR references them as ordinary nodes selected by <span class="tt">cond</span> instead of nesting them inside <span class="tt">iter</span>, and the recursive call simply points straight back at the <span class="tt">iter</span> node. They are drawn inside <span class="tt">iter</span>'s frames only because they use <span class="tt">iter</span>'s variables <span class="tt">n</span>, <span class="tt">x</span>, and <span class="tt">f</span>; the frames come from the <a class="el" href="#mimir_scopeless" title="Scopeless Binders">nesting tree</a>, not from the IR. This is MimIR's sea-of-nodes representation in action — the same machinery that expressed the counting loop above, now carrying a higher-order, polymorphic, direct-style function.</p>
-<p>You <b>cannot</b> represent this program directly in <a href="https://en.wikipedia.org/wiki/LLVM">LLVM</a> or <a href="https://en.wikipedia.org/wiki/MLIR_(software)">MLIR</a>: <span class="tt">iter</span> is polymorphic over <span class="tt">T</span> <em>and</em> takes a first-class function as an argument, neither of which those IRs model natively. Getting there requires <em>at least partially lowering</em> the program first — <a href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">closure conversion</a> for the higher-order arguments, <a href="https://en.wikipedia.org/wiki/Type_erasure">type erasure</a> or monomorphization for the polymorphism, and so on. MimIR represents — and here even partially evaluates — it as written.</p>
 <dl class="section note"><dt>Note</dt><dd>Unlike <span class="tt">count</span>, <span class="tt">iter</span> is a <span class="tt">lam</span> in <b>direct style</b>: it returns a <span class="tt">T</span> directly instead of threading a return continuation. The same graph substrate represents both styles uniformly.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="mimir_dep"></a>
 Types Are Values</h1>
 <p>So far you have seen higher-order, polymorphic, partially evaluated code in both CPS and direct style. MimIR's defining feature ties all of that together: <b>types live in the same graph as terms</b>, built and normalized by the same machinery. So a type can be computed by an ordinary function, depend on a runtime value, and be partially evaluated — all for free. Watch a <em>type</em> come out of an ordinary function:</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// RUN: %mim %s</div>
-<div class="line">plugin refly;</div>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin refly;</div>
 <div class="line"> </div>
 <div class="line">// `Vec` is an ordinary `lam` — but it returns a *type*: it is a function `Nat → *`.</div>
 <div class="line">extern lam Vec (n: Nat): * = «n; Nat»;</div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['fences_0',['fences',['../namespacefences.html',1,'']]]
+  ['excerpt_0',['excerpt',['../namespaceexcerpt.html',1,'']]]
 ];

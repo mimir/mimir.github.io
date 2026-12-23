@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: src/mim/plug/mach/gen.cpp Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="src/mim/plug/mach/gen.cpp Source File"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -57,6 +60,7 @@ window.$ = (() => {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -1264,9 +1268,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_2gen_8cpp
 <div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>            std::println(os, <span class="stringliteral">&quot;    {{{}, Ref::{}}},&quot;</span>, <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1math.html#a60cad15bb1ceece8798036015e8a2fdfa4b43b0aee35624cd95b910189b3dc231">r</a>.cover, refs[<span class="keywordtype">size_t</span>(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1math.html#a60cad15bb1ceece8798036015e8a2fdfa4b43b0aee35624cd95b910189b3dc231">r</a>.kind)]);</div>
 <div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>    std::println(os, <span class="stringliteral">&quot;}};&quot;</span>);</div>
 <div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>    std::println(os);</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>    <span class="keyword">auto</span> max = [&amp;](<span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">f</a>) { <span class="keywordflow">return</span> std::ranges::max(shapes | std::views::transform(f)); };</div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>    std::println(os, <span class="stringliteral">&quot;inline constexpr size_t Max_Refs   = {};&quot;</span>, max([](<span class="keyword">const</span> Shape&amp; s) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>.refs.size(); }));</div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>    std::println(os, <span class="stringliteral">&quot;inline constexpr size_t Max_Covers = {};&quot;</span>, max([](<span class="keyword">const</span> Shape&amp; s) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>.covers.size(); }));</div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>    <span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = [&amp;](<span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">f</a>) { <span class="keywordflow">return</span> std::ranges::max(shapes | std::views::transform(f)); };</div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>    std::println(os, <span class="stringliteral">&quot;inline constexpr size_t Max_Refs   = {};&quot;</span>, <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a>([](<span class="keyword">const</span> Shape&amp; s) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>.refs.size(); }));</div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>    std::println(os, <span class="stringliteral">&quot;inline constexpr size_t Max_Covers = {};&quot;</span>, <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a>([](<span class="keyword">const</span> Shape&amp; s) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>.covers.size(); }));</div>
 <div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>    std::println(os, <span class="stringliteral">&quot;inline constexpr size_t Max_Metas  = {};&quot;</span>,</div>
 <div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                 std::ranges::max(rewrites_ | std::views::transform([](<span class="keyword">const</span> Rewrite&amp; r) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1math.html#a60cad15bb1ceece8798036015e8a2fdfa4b43b0aee35624cd95b910189b3dc231">r</a>.metas.size(); })));</div>
 <div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>    std::println(os);</div>
@@ -2224,6 +2228,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_2gen_8cpp
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">mim::plug::core::ncmp::f</a></div><div class="ttdeci">@ f</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00058">autogen.h:58</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">mim::plug::core::ncmp::t</a></div><div class="ttdeci">@ t</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00072">autogen.h:72</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_ad69b7c761e08fe1271ec353c16f6c76d"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#ad69b7c761e08fe1271ec353c16f6c76d">mim::plug::core::pe</a></div><div class="ttdeci">pe</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00398">autogen.h:398</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">mim::plug::demo::minmax::max</a></div><div class="ttdeci">@ max</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00019">autogen.h:19</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_1_1rules_html_a50f834c10821de6019234bb223f3e1ae"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae">mim::plug::mach::rules::Ref</a></div><div class="ttdeci">Ref</div><div class="ttdoc">How the lhs refers to one of its inner nodes.</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00059">rule_table.h:59</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_1_1rules_html_a50f834c10821de6019234bb223f3e1aeadba5553473d129a7985fb532dc249ff4"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1aeadba5553473d129a7985fb532dc249ff4">mim::plug::mach::rules::Ref::Mem</a></div><div class="ttdeci">@ Mem</div><div class="ttdoc">By its memory, which only the match uses.</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00061">rule_table.h:61</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_1_1rules_html_a5fd6b9b2b549b9836f635c9ceae19c1da1a79a39f343f2224748ec987ccf8431f"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach_1_1rules.html#a5fd6b9b2b549b9836f635c9ceae19c1da1a79a39f343f2224748ec987ccf8431f">mim::plug::mach::rules::Other::Lane</a></div><div class="ttdeci">@ Lane</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00107">rule_table.h:107</a></div></div>

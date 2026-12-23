@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: add_mim_plugin</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="add_mim_plugin"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -186,6 +190,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('add_mim_plugin
 <div class="fragment"><div class="line">add_mim_plugin(&lt;plugin-name&gt;</div>
 <div class="line">    [SOURCES &lt;source&gt;...]</div>
 <div class="line">    [PRIVATE &lt;private-item&gt;...]</div>
+<div class="line">    [GROUP &lt;group&gt;]</div>
 <div class="line">    [BOOTSTRAP])</div>
 </div><!-- fragment --><p><span class="tt">&lt;plugin-name&gt;</span> may only contain letters, digits, and underscores, and must satisfy MimIR's plugin naming constraints.</p>
 <p>The command creates two targets:</p><ul>
@@ -193,7 +198,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('add_mim_plugin
 <li><span class="tt">mim_&lt;plugin-name&gt;</span> builds the actual <span class="tt">MODULE</span> library (<span class="tt">STATIC</span> with <span class="tt">MIM_STATIC_PLUGINS</span>) that contains normalizers, phases/stages, and backends. One of the listed source files must export <span class="tt">mim_get_plugin</span>.</li>
 </ul>
 <p><span class="tt">SOURCES</span> lists the source files that are compiled into the loadable plugin. <span class="tt">PRIVATE</span> lists additional private link dependencies.</p>
-<p><span class="tt">BOOTSTRAP</span> marks a plugin that only the build loads, such as the instruction-selection rules of a native backend. It is built and documented, but not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; its documentation appears under <em>Bootstrap Plugins</em> rather than <em>Plugins</em>.</p>
+<p><span class="tt">GROUP</span> files the plugin under one of <span class="tt">basics</span>, <span class="tt">domains</span>, <span class="tt">lowering</span>, <span class="tt">backends</span>, <span class="tt">examples</span>, or <span class="tt">extra</span> (the default) in the documentation's plugin menu and overview. The overview summarizes each plugin with the first line of prose below the title of its <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> documentation.</p>
+<p><span class="tt">BOOTSTRAP</span> marks a plugin that only the build loads, such as the instruction-selection rules of a native backend. It is built and documented, but not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; the documentation marks it as build-only.</p>
 <p>Unless <span class="tt">BOOTSTRAP</span>, the plugin module, its <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> file, and the generated <span class="tt">autogen.h</span> are installed. The export name <span class="tt">mim-targets</span> must be exported accordingly; see CMake's <span class="tt">install(EXPORT ...)</span> documentation.</p>
 <p>Additional target properties can be set afterwards, for example: </p><div class="fragment"><div class="line">target_include_directories(mim_&lt;plugin-name&gt; &lt;path&gt;...)</div>
 </div><!-- fragment --> </div></div><!-- contents -->

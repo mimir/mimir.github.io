@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['✨_20a_20taste_20of_20mim_0',['✨ A Taste of Mim',['../index.html#autotoc_md148',1,'']]]
+  ['✨_20what_20just_20happened_0',['✨ What Just Happened?',['../index.html#autotoc_md71',1,'']]]
 ];

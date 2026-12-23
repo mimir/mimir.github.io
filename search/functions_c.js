@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['main_0',['main',['../namespacedeploy.html#a7431cb90017e54fe695b23d4190db046',1,'deploy.main()'],['../namespacefences.html#a51af30a60f9f02777c6396b8247e356f',1,'fences.main()'],['../main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main():&#160;main.cpp']]],
+  ['main_0',['main',['../namespacedeploy.html#a7431cb90017e54fe695b23d4190db046',1,'deploy.main()'],['../namespacefences.html#a51af30a60f9f02777c6396b8247e356f',1,'fences.main()'],['../namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f',1,'plugin_overview.main()'],['../main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main():&#160;main.cpp']]],
   ['make_5fbinary_5ftree_1',['make_binary_tree',['../namespacemim_1_1plug_1_1regex.html#af81cf78b33c5d7b68c0c2d58e1b05edc',1,'mim::plug::regex']]],
   ['make_5fdense_2',['make_dense',['../classmim_1_1Analysis.html#a496981c42113362621010d00370e84e7',1,'mim::Analysis']]],
   ['make_5ftruth_5ftable_3',['make_truth_table',['../namespacemim_1_1plug_1_1core.html#a8304669574ba226976b98fca1d5d0727',1,'mim::plug::core']]],

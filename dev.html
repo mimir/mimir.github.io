@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: Developer Guide</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="Developer Guide"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -377,7 +381,7 @@ Local vs. Global</h4>
 <p>Recall that the operand graph is a <a href="https://en.wikipedia.org/wiki/Directed_acyclic_graph">DAG</a> of immutables that is only ever "broken" by mutables (see <a class="el" href="#mut" title="Immutables vs. Mutables">Immutables vs. Mutables</a>). MimIR exploits this by splitting the analysis at the mutable boundary:</p>
 <ul>
 <li><a class="el" href="classmim_1_1Def.html#a3f5a341398bd97b516f9fd7d1d170e5b" title="mim::Def::local_vars"><span class="tt">mim::Def::local_vars</span></a> / <a class="el" href="classmim_1_1Def.html#a8a6a0861bea1acfecbf8e2260774b212" title="mim::Def::local_muts"><span class="tt">mim::Def::local_muts</span></a> only follow <b>immutable</b> <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d" title="mim::Def::deps"><span class="tt">deps</span></a>. They stop as soon as they hit a mutable and record <em>that</em> mutable instead of descending into it. Because immutables are <a href="https://en.wikipedia.org/wiki/Hash_consing">hash-consed</a>, these sets are computed once at construction time, cached, and shared. By definition, <span class="tt">var-&gt;local_vars()</span> is <span class="tt">{var}</span> and <span class="tt">mut-&gt;local_muts()</span> is <span class="tt">{mut}</span>.</li>
-<li><a class="el" href="classmim_1_1Def.html#aed49f75ef33a07d498daffbcc3d2d838" title="mim::Def::free_vars"><span class="tt">mim::Def::free_vars</span></a> gives the actual set of free <a class="el" href="classmim_1_1Var.html" title="mim::Var"><span class="tt">Var</span>s</a>. It extends <span class="tt">local_vars()</span> by transitively resolving the <span class="tt">local_muts()</span>. Since mutables may be (mutually) recursive, this is a fixed-point iteration whose result is cached inside each mutable.</li>
+<li><a class="el" href="classmim_1_1Def.html#aed49f75ef33a07d498daffbcc3d2d838" title="mim::Def::free_vars"><span class="tt">mim::Def::free_vars</span></a> gives the actual set of free <a class="el" href="classmim_1_1Var.html" title="mim::Var"><span class="tt">Var</span>s</a>. It extends <span class="tt">local_vars()</span> by transitively resolving the <span class="tt">local_muts()</span>. Since mutables may be (mutually) recursive, this is a fixed-point iteration whose result is cached inside each mutable. For realistic programs a query costs <b>O(n log n)</b> in the size of the subgraph, and <b>O(1)</b> once memoized; see the <a href="https://doi.org/10.48550/arXiv.2604.09961">PLDI'26 paper</a>.</li>
 </ul>
 <div class="fragment"><div class="line"><a class="code hl_typedef" href="namespacemim.html#aaa812145285556e31140df683b2367f7">Vars</a> fvs  = def-&gt;free_vars(); <span class="comment">// all Vars that still occur free in def</span></div>
 <div class="line"><span class="keywordtype">bool</span> open = def-&gt;is_open();   <span class="comment">// fvs is non-empty</span></div>
@@ -765,7 +769,7 @@ Iterating over the Program</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="plugins.html" title="Plugins">Plugins</a>  </td><td class="markdownTableBodyRight"><a class="el" href="rewriting.html" title="Rewriting">Rewriting</a>  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="plugins.html" title="Plugins">Writing Plugins</a>  </td><td class="markdownTableBodyRight"><a class="el" href="rewriting.html" title="Rewriting">Rewriting</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

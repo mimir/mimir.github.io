@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: MimIR</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="MimIR"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -181,50 +185,65 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
   <div class="headertitle"><div class="title">MimIR </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_docs_2README"></a></p>
-<p><a href="https://github.com/mimir/mimir/stargazers"><img src="https://img.shields.io/github/stars/mimir/mimir" alt="Stars" class="inline"/></a> <a href="https://github.com/mimir/mimir/fork"><img src="https://img.shields.io/github/forks/mimir/mimir" alt="Forks" class="inline"/></a> <a href="https://discord.gg/FPp7hdj3fQ"><img src="https://img.shields.io/discord/960975142459179068?style=social&amp;logo=discord&amp;logoColor=black" alt="Discord" class="inline"/></a></p>
-<p><a href="https://github.com/mimir/mimir/releases"><img src="https://img.shields.io/github/v/release/mimir/mimir?style=flat-square&amp;logo=starship&amp;color=blue&amp;label=Release" alt="Release" class="inline"/></a> <a href="https://mimir.github.io"><img src="https://img.shields.io/badge/Docs-master/v0.6/v0.5/v0.4/v0.3/v0.2/v0.1-blue?style=flat-square&amp;logo=gitbook&amp;logoColor=white" alt="Docs" class="inline"/></a> <a href="https://github.com/mimir/mimir/blob/master/LICENSE.TXT"><img src="https://img.shields.io/github/license/mimir/mimir?style=flat-square&amp;color=blue&amp;logo=opensourceinitiative&amp;logoColor=white&amp;label=License" alt="License" class="inline"/></a> <a href="https://en.wikipedia.org/wiki/C%2B%2B#Standardization"><img src="https://img.shields.io/badge/C%2B%2B-23-blue?style=flat-square&amp;logo=cplusplus" alt="C++23" class="inline"/></a> <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3.10-blue?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python" class="inline"/></a></p>
-<p><a href="https://github.com/mimir/mimir/actions/workflows/doxygen.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/mimir/mimir/doxygen.yml?style=flat-square&amp;logo=doxygen&amp;logoSize=auto&amp;label=&amp;labelColor=555&amp;branch=master" alt="Doxygen" class="inline"/></a> <a href="https://github.com/mimir/mimir/actions/workflows/linux.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/mimir/mimir/linux.yml?style=flat-square&amp;logo=linux&amp;label=Linux&amp;logoColor=white&amp;branch=master" alt="Linux" class="inline"/></a> <a href="https://github.com/mimir/mimir/actions/workflows/macos.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/mimir/mimir/macos.yml?style=flat-square&amp;logo=apple&amp;label=macOS&amp;branch=master" alt="macOS" class="inline"/></a> <a href="https://github.com/mimir/mimir/actions/workflows/windows.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/mimir/mimir/windows.yml?style=flat-square&amp;label=⊞%20Windows&amp;branch=master" alt="Windows" class="inline"/></a></p>
-<div class="big-button"><a href="https://mimir.github.io/playground/">▶ Try MimIR in your Browser</a></div><p><b>MimIR</b> is a pure, graph-based, <a href="https://en.wikipedia.org/wiki/Higher-order_function">higher-order</a> intermediate representation rooted in the <a href="https://en.wikipedia.org/wiki/Calculus_of_constructions"><b>Calculus of Constructions</b></a>. MimIR provides:</p>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Higher-order_function"><b>Higher-order functions</b></a>, <a href="https://en.wikipedia.org/wiki/Parametric_polymorphism"><b>parametric polymorphism</b></a>, and <a href="https://en.wikipedia.org/wiki/Dependent_type"><b>dependent types</b></a> out of the box</li>
-<li><b>Extensible plugins</b> for domain-specific axioms, types, normalizers, and code generation</li>
-<li><a href="https://en.wikipedia.org/wiki/Static_single-assignment_form"><b>SSA</b></a> <b>without dominance</b>: a scopeless IR for higher-order programs based on free-variable nesting</li>
-<li>A <a href="https://github.com/SeaOfNodes"><b>sea-of-nodes</b></a> style IR with on-the-fly normalization, type checking, and <a href="https://en.wikipedia.org/wiki/Partial_evaluation">partial evaluation</a></li>
-<li><b>High-performance output</b> through <a class="el" href="ll.html" title="The ll Plugin">LLVM</a> and MimIR's own native <a class="el" href="x86.html" title="The x86 Plugin">x86</a> and <a class="el" href="arm.html" title="The ARM Plugin">ARM</a> backends</li>
-</ul>
-<p>MimIR is well suited for <a href="https://en.wikipedia.org/wiki/Domain-specific_language">DSL</a> compilers, tensor compilers, <a href="https://en.wikipedia.org/wiki/Automatic_differentiation">automatic differentiation</a>, <a href="https://en.wikipedia.org/wiki/Regular_expression">regex</a> engines, and other systems that need high-performance code from high-level abstractions.</p>
-<p>MimIR brings two worlds together: typed functional IRs supply the abstractions — polymorphism, dependent types — while sea-of-nodes graphs supply the performance. It has both at once, by extending sea-of-nodes to the Calculus of Constructions. And it pays off in practice: the <a class="el" href="regex.html" title="The regex Plugin">regex</a> plugin is the fastest engine in our evaluation (see the <a href="https://doi.org/10.1145/3704840">POPL'25 paper</a>).</p>
-<dl class="section note"><dt>Note</dt><dd>🆕 <b>New here?</b><ul>
-<li>🧭 Read the <a class="el" href="mimir.html" title="A Tour of MimIR"><b>Tour of MimIR</b></a> — it walks through <a class="el" href="namespaceMim.html">Mim</a>'s syntax and MimIR's plugin architecture.</li>
-<li>🎓 Take the <a class="el" href="tutorial.html" title="Tutorial"><b>Tutorial</b></a> — every <a class="el" href="namespaceMim.html">Mim</a> construct in one annotated file, runnable in the <a href="https://mimir.github.io/playground/">playground</a>.</li>
-<li>📚 Then, read the rest of the <a href="https://mimir.github.io/usergroup0.html">documentation</a>.</li>
-</ul>
-</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
-✨ A Taste of Mim</h1>
-<p>The following function <span class="tt">sq</span> squares <span class="tt">x</span> for <b>any</b> type <span class="tt">T</span>, as long as you hand it a multiplication on <span class="tt">T</span>. Then, <span class="tt">f</span> instantiates <span class="tt">sq</span> for <span class="tt">Nat</span>:</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// RUN: %mim %s</div>
-<div class="line">plugin core as *;</div>
+<div class="textblock"><p><a class="anchor" id="md_docs_2index"></a></p>
+
+<div class="hero">
+<div class="hero-tagline">One graph, from dependent types down to assembly.</div>
+<div class="hero-sub">MimIR is a pure, higher-order intermediate representation rooted in the Calculus of Constructions, built as a sea of nodes and extended by plugins: for DSL compilers, tensor compilers, automatic differentiation, regex engines, and anything else that needs fast code from high-level abstractions.</div>
+<div class="hero-buttons">
+<span class="big-button"><a href="https://mimir.github.io/playground/">▶ Try it in your Browser</a></span>
+<span class="big-button secondary"><a href="mimir.html">🧭 Take the Tour</a></span>
+</div>
+</div>
+<div class="hero-split">
+<div>
+<div class="hero-label"><b>You write</b> a polymorphic <code>sq</code> and use it at <code>Nat</code>:</div>
+ <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core as *;</div>
 <div class="line"> </div>
 <div class="line">lam sq {T: *} (`*: [T, T] → T) (x: T): T = x * x;</div>
 <div class="line"> </div>
 <div class="line">extern fun f(x: Nat): Nat =</div>
 <div class="line">    return (sq nat.mul x);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><dl class="section note"><dt>Note</dt><dd>▶ Every <a class="el" href="namespaceMim.html">Mim</a> snippet in these docs comes with a run button that opens it in the <a href="https://mimir.github.io/playground/">playground</a>: hit it to play around with the code right away.</dd></dl>
-<p>The type <span class="tt">T</span> sits in <span class="tt">{}</span> and is therefore an <b>implicit</b> argument: <span class="tt">f</span> just writes <span class="tt">sq nat.mul</span>, and MimIR infers <span class="tt">T = Nat</span> from the type of <span class="tt">nat.mul</span>. The remaining parameter is named <span class="tt"> `* </span> — the <a class="el" href="langref.html#infix" title="Infix Operators">infix operator</a> <span class="tt">*</span> escaped into an ordinary identifier — so the body's <span class="tt">x * x</span> is nothing but an application of that very parameter. Its type <span class="tt">[T, T] → T</span> mentions <span class="tt">T</span>, which makes <span class="tt">sq</span> a <a href="https://en.wikipedia.org/wiki/Dependent_type#%CE%A0_type"><b>dependent function</b></a>. In MimIR, types are ordinary <a href="https://en.wikipedia.org/wiki/First-class_citizen"><b>first-class values</b></a>: <span class="tt">T</span> and <span class="tt"> `* </span> are just arguments, so polymorphism, <a href="https://en.wikipedia.org/wiki/Type_constructor">type operators</a>, and dependent types all fall out of the same mechanism. (<span class="tt">plugin core as *</span> splices <span class="tt">core</span>'s annexes into the top-level scope, which is why <span class="tt">nat.mul</span> needs no <span class="tt">core.</span> prefix.)</p>
-<p>And under the hood, MimIR is not a list of instructions but a <b>graph</b> — and that graph <em>is</em> the program. The graph is also <b>complete</b>: it holds everything needed to make sense of the program, with no auxiliary side structure. Contrast a traditional instruction list, which is meaningless on its own and only becomes intelligible once you pair it with a separately maintained <a href="https://en.wikipedia.org/wiki/Control-flow_graph">control-flow graph</a>.</p>
-<p>Watch what happens to <span class="tt">sq</span>. When <span class="tt">f</span> applies <span class="tt">sq nat.mul</span>, that application is <a href="https://en.wikipedia.org/wiki/Lambda_calculus">β-reduced</a> <b>on the fly, during graph construction</b> — not in any later pass. This is permitted because <span class="tt">sq</span> carries the default <span class="tt">tt</span> <a class="el" href="classmim_1_1Lam.html#a077994a2dbd8255456a1b9dbbdde4521" title="mim::Lam::filter"><span class="tt">filter</span></a> that every direct-style function gets, which greenlights inlining. What remains is the bare <span class="tt">x * x</span>, with <b>no trace</b> of <span class="tt">sq</span> or its abstraction over <span class="tt">T</span> and <span class="tt"> `* </span>. The original <span class="tt">sq</span> lambda is now simply unreachable from the world's <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5" title="mim::World::externals">roots</a> (<span class="tt">sq</span> is not <span class="tt">extern</span>), so traversing the graph never reaches it; a <a class="el" href="classmim_1_1Cleanup.html" title="mim::Cleanup"><span class="tt">Cleanup</span></a> phase later drops it for good:</p>
-<div class="image">
+</div><!-- fragment --></div><div class="mim-code"></div> 
+<div class="hero-label"><b>Native x86-64</b>, no LLVM involved:</div>
+ <div class="asm-code"></div><div class="asm-code"><div class="fragment"><div class="line">f:</div>
+<div class="line">    movq %rdi, %rax</div>
+<div class="line">    imulq %rax, %rax</div>
+<div class="line">    ret</div>
+</div><!-- fragment --></div><div class="asm-code"></div> 
+<div class="hero-label"><b>Native AArch64</b>, likewise:</div>
+ <div class="asm-code"></div><div class="asm-code"><div class="fragment"><div class="line">f:</div>
+<div class="line">    mul x0, x0, x0</div>
+<div class="line">    ret</div>
+</div><!-- fragment --></div><div class="asm-code"></div> 
+</div>
+<div>
+<div class="hero-label"><b>MimIR builds</b> this graph, and <code>sq</code> has already evaporated:</div>
+ <div class="image">
 <object type="image/svg+xml" data="sq.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The MimIR graph of `f` — the abstraction has evaporated (type edges elided)</div></div>
+</div>
  <div class="image">
 <object type="image/svg+xml" data="sq-dark.svg" style="pointer-events: none;"></object>
-<div class="caption">
-The MimIR graph of `f` — the abstraction has evaporated (type edges elided)</div></div>
-<p>For the full picture, with more examples and the graphs MimIR builds for them, read the <a class="el" href="mimir.html" title="A Tour of MimIR">Tour of MimIR</a>. With MimIR's Python bindings, you can write full-blown DSL compilers embedded in Python; see the <a class="el" href="python.html" title="Python Bindings">embedded Python DSL</a> for a complete end-to-end example. Or, naturally, you can continue exploring the rest of the <a href="https://mimir.github.io/usergroup0.html">documentation</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+</div>
+ 
+</div>
+</div>
+<div class="cards">
+<div class="card"><a href="mimir.html#mimir_dep"><b>🧮 Types are values</b><span>Polymorphism, type operators, and dependent types all come from one mechanism: the Calculus of Constructions.</span></a></div>
+<div class="card"><a href="dev.html#mut"><b>🌊 Sea of nodes</b><span>Hash-consing, normalization, type checking, and partial evaluation happen while the graph is built.</span></a></div>
+<div class="card"><a href="mimir.html#mimir_scopeless"><b>🪾 SSA without dominance</b><span>Free-variable nesting replaces the CFG and the dominator tree, even for higher-order code (PLDI'26).</span></a></div>
+<div class="card"><a href="plugins.html"><b>🧩 Plugins</b><span>New types, operations, normalizers, and phases come from one <code>.mim</code> file and a C++ library.</span></a></div>
+<div class="card"><a href="backend.html"><b>🔩 Backends in the IR</b><span>The x86 and ARM backends are plugins: every stage down to assembly is a phase on the same graph.</span></a></div>
+<div class="card"><a href="#index_pubs"><b>⚡ Fast</b><span>Through LLVM, 0.73× the CPU run time of an upstream MLIR pipeline on 33 KernelBench models, at less than half its compile time (CGO'27).</span></a></div>
+</div>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+✨ What Just Happened?</h1>
+<p><span class="tt">sq</span> squares <span class="tt">x</span> for <b>any</b> type <span class="tt">T</span>, as long as you hand it a multiplication on <span class="tt">T</span>, and <span class="tt">f</span> instantiates it for <span class="tt">Nat</span>. The type <span class="tt">T</span> sits in <span class="tt">{}</span> and is therefore an <b>implicit</b> argument: <span class="tt">f</span> just writes <span class="tt">sq nat.mul</span>, and MimIR infers <span class="tt">T = Nat</span> from the type of <span class="tt">nat.mul</span>. The remaining parameter is named <span class="tt"> `* </span> — the <a class="el" href="langref.html#infix" title="Infix Operators">infix operator</a> <span class="tt">*</span> escaped into an ordinary identifier — so the body's <span class="tt">x * x</span> is nothing but an application of that very parameter. Its type <span class="tt">[T, T] → T</span> mentions <span class="tt">T</span>, which makes <span class="tt">sq</span> a <a href="https://en.wikipedia.org/wiki/Dependent_type#%CE%A0_type"><b>dependent function</b></a>. In MimIR, types are ordinary <a href="https://en.wikipedia.org/wiki/First-class_citizen"><b>first-class values</b></a>: <span class="tt">T</span> and <span class="tt"> `* </span> are just arguments, so polymorphism, <a href="https://en.wikipedia.org/wiki/Type_constructor">type operators</a>, and dependent types all fall out of the same mechanism. (<span class="tt">plugin core as *</span> splices <span class="tt">core</span>'s annexes into the top-level scope, which is why <span class="tt">nat.mul</span> needs no <span class="tt">core.</span> prefix.)</p>
+<p>And under the hood, MimIR is not a list of instructions but a <b>graph</b> — and that graph <em>is</em> the program. The graph is also <b>complete</b>: it holds everything needed to make sense of the program, with no auxiliary side structure. Contrast a traditional instruction list, which is meaningless on its own and only becomes intelligible once you pair it with a separately maintained <a href="https://en.wikipedia.org/wiki/Control-flow_graph">control-flow graph</a>.</p>
+<p>Watch what happens to <span class="tt">sq</span>. When <span class="tt">f</span> applies <span class="tt">sq nat.mul</span>, that application is <a href="https://en.wikipedia.org/wiki/Lambda_calculus">β-reduced</a> <b>on the fly, during graph construction</b> — not in any later pass. This is permitted because <span class="tt">sq</span> carries the default <span class="tt">tt</span> <a class="el" href="classmim_1_1Lam.html#a077994a2dbd8255456a1b9dbbdde4521" title="mim::Lam::filter"><span class="tt">filter</span></a> that every direct-style function gets, which greenlights inlining. What remains is the bare <span class="tt">x * x</span>, with <b>no trace</b> of <span class="tt">sq</span> or its abstraction over <span class="tt">T</span> and <span class="tt"> `* </span>. The original <span class="tt">sq</span> lambda is now simply unreachable from the world's <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5" title="mim::World::externals">roots</a> (<span class="tt">sq</span> is not <span class="tt">extern</span>), so traversing the graph never reaches it; a <a class="el" href="classmim_1_1Cleanup.html" title="mim::Cleanup"><span class="tt">Cleanup</span></a> phase later drops it for good.</p>
+<p>The graph above shows the result; see <a class="el" href="mimir.html#mimir_reading_graphs" title="mimir_reading_graphs">Reading the graphs</a> for the notation.</p>
+<p>For the full picture, with more examples and the graphs MimIR builds for them, read the <a class="el" href="mimir.html" title="A Tour of MimIR">Tour of MimIR</a>. With MimIR's Python bindings, you can write full-blown DSL compilers embedded in Python; see the <a class="el" href="python.html" title="Python Bindings">embedded Python DSL</a> for a complete end-to-end example. Or, naturally, you can continue exploring the rest of the <a class="el" href="#index_docs" title="📚 Documentation">documentation</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 💡 Why MimIR?</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -251,60 +270,59 @@ The MimIR graph of `f` — the abstraction has evaporated (type edges elided)</d
  dominance  </td><td class="markdownTableBodyNone">CFG / regions + <br  />
  dominance  </td><td class="markdownTableBodyNone">Free variables + nesting  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Code generation  </td><td class="markdownTableBodyNone">Separate machine IR  </td><td class="markdownTableBodyNone">Translated to LLVM IR  </td><td class="markdownTableBodyNone">Same graph down to assembly <br  />
+ (backends are plugins)  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">DSL embedding / <br  />
  semantics retention  </td><td class="markdownTableBodyNone">⬇️ Low  </td><td class="markdownTableBodyNone">➡️ Medium <br  />
  (dialects, lowering)  </td><td class="markdownTableBodyNone">⬆️ High (<a href="https://en.wikipedia.org/wiki/Calculus_of_constructions">CC</a>, <a href="https://en.wikipedia.org/wiki/Partial_evaluation">partial evaluation</a>, typed axioms, normalizers, lowering)  </td></tr>
 </table>
 <dl class="section note"><dt>Note</dt><dd>The table compares native IR-level support and representation, not what can be emulated via custom IR extensions, closure conversion, lowering, or external analyses.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 🚀 Quick Start</h1>
 <div class="fragment"><div class="line">git clone --recursive git@github.com:mimir/mimir.git</div>
 <div class="line">cd mimir</div>
 <div class="line">cmake --preset debug</div>
 <div class="line">cmake --build --preset debug</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 📦 Install (Optional)</h2>
 <div class="fragment"><div class="line">cmake --preset release -DCMAKE_INSTALL_PREFIX=/my/local/install/prefix</div>
 <div class="line">cmake --build --preset release --target install</div>
 </div><!-- fragment --><p>See the <a class="el" href="coding.html#presets" title="Presets">presets</a> and the full <a class="el" href="coding.html#building" title="Contributor Quick Start">build options</a> in the <a class="el" href="coding.html" title="Contributing &amp; Debugging">Contributing &amp; Debugging</a> guide.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
-🔥 Key Innovations</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
-🧩 Plugins</h2>
-<p>Declare new types, operations, and normalizers in a single <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> file. For example, the <a class="el" href="demo.html" title="The demo Plugin"><span class="tt">demo</span></a> plugin declares one axiom and wires it to a C++ normalizer:</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">/// the 42 constant, folded by the `normalize_const` C++ normalizer</div>
-<div class="line">axm demo.const_idx: [n: Nat] → Idx n, normalize_const;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p>The matching shared library implements <span class="tt">normalize_const</span> and any lowering or <a class="el" href="phases.html" title="Phases">phases</a>; C++ does the heavy lifting of optimization, lowering, and code generation.</p>
-<p>Explore the <a href="https://mimir.github.io/plugins">Plugin Registry</a> to discover and share community-developed plugins.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
-🌊 Sea of Nodes</h2>
-<p>MimIR uses a <a href="https://github.com/SeaOfNodes">sea-of-nodes-style</a> program graph and extends it to the Calculus of Constructions with higher-order functions, polymorphism, and dependent types. MimIR hits the <a class="el" href="dev.html#mut" title="Immutables vs. Mutables"><b>sweet spot</b></a> between a fully mutable IR, which is easy to construct, and a fully immutable IR:</p>
+<h1 class="doxsection"><a class="anchor" id="index_docs"></a>
+📚 Documentation</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+Learn</h2>
 <ul>
-<li><p class="startli"><b>Non-binder expressions are immutable</b>:</p>
-<p class="startli"><a href="https://en.wikipedia.org/wiki/Hash_consing">Hash-consing</a>, normalization, type checking, and partial evaluation happen <b>automatically</b> during graph construction.</p>
-</li>
-<li><p class="startli"><b>Binders are mutable where needed</b>:</p>
-<p class="startli">They support variables and recursion by “tying the knot” through in-place mutation.</p>
-</li>
-<li><p class="startli"><b>Terms and types share one graph</b>:</p>
-<p class="startli">Terms, types, and type-level computations all live in the same program graph as ordinary expressions.</p>
-</li>
+<li>🧭 <a class="el" href="mimir.html" title="A Tour of MimIR">A Tour of MimIR</a> — <a class="el" href="namespaceMim.html">Mim</a>'s syntax, MimIR's graphs, and the plugin architecture.</li>
+<li>🎓 <a class="el" href="tutorial.html" title="Tutorial">Tutorial</a> — every <a class="el" href="namespaceMim.html">Mim</a> construct in one annotated, lit-tested file.</li>
+<li>▶ <a href="https://mimir.github.io/playground/">Playground</a> — edit and run <a class="el" href="namespaceMim.html">Mim</a> in the browser, with graph, LLVM, and assembly views.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
-🪾 SSA without Dominance</h2>
-<p>Forget CFG dominance. MimIR uses free-variable nesting:</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+Reference</h2>
 <ul>
-<li><b>Free variables</b> replace dominance; the <b>nesting tree</b> replaces the dominator tree</li>
-<li><p class="startli">Free-variable queries “just work”:</p>
-<div class="fragment"><div class="line"><span class="keywordflow">if</span> (expr-&gt;free_vars().contains(x))           <span class="comment">// x free in expr</span></div>
-<div class="line"><span class="keywordflow">if</span> (expr-&gt;free_vars().has_intersection(xyz)) <span class="comment">// x, y, or z free in expr</span></div>
-</div><!-- fragment --><p class="startli">This is always correct. MimIR maintains free-variable information <b>lazily</b>, <b>locally</b>, and <b>transparently</b>: results are computed on demand, memoized, and invalidated only where needed. For realistic programs a query costs <b>O(n log n)</b> in the size of the subgraph, and <b>O(1)</b> once memoized (see the <a href="https://doi.org/10.48550/arXiv.2604.09961">PLDI'26 paper</a>).</p>
-</li>
-<li>Data dependencies remain precise, even for higher-order code</li>
-<li>Loop peeling and unrolling reduce to simple β-reduction</li>
-<li>Mutual recursion and higher-order functions are handled naturally</li>
+<li>📖 <a class="el" href="langref.html" title="Mim Language Reference">Mim Language Reference</a> — the full surface syntax.</li>
+<li>💻 <a class="el" href="cli.html" title="Command-Line Reference">Mim Command-Line Reference</a> — the <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> driver and its options.</li>
+<li>🗂️ <a class="el" href="plugin_overview.html" title="Plugin Overview">Plugin Overview</a> — every plugin, grouped, with a one-line summary.</li>
+<li>📇 <a class="el" href="glossary.html" title="Glossary">Glossary</a> — MimIR's vocabulary, from annex to zonk.</li>
+<li>🐍 <a class="el" href="python.html" title="Python Bindings">Python Bindings</a> — build MimIR programs from Python, including an embedded DSL end to end.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+Extending MimIR</h2>
+<ul>
+<li>🧩 <a class="el" href="plugins.html" title="Plugins">Writing Plugins</a> — a plugin with a normalizer and a test, step by step, then everything else about plugins.</li>
+<li>🛠️ <a class="el" href="dev.html" title="Developer Guide">Developer Guide</a> — the C++ API: immutables vs. mutables, matching IR, and traversals.</li>
+<li>🔁 <a class="el" href="rewriting.html" title="Rewriting">Rewriting</a> — rebuilding a graph into a new <span class="tt">World</span> while preserving sharing.</li>
+<li>⚙️ <a class="el" href="phases.html" title="Phases">Phases</a> — <span class="tt">Phase</span>, <span class="tt">Analysis</span>, <span class="tt">RWPhase</span>, and <span class="tt">PhaseMan</span>, with SCCP as a worked example.</li>
+<li>🔩 <a class="el" href="backend.html" title="Native Backends">Native Backends</a> — how the x86 and ARM backends work.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+Contributing</h2>
+<ul>
+<li>🤝 <a class="el" href="coding.html" title="Contributing &amp; Debugging">Contributing &amp; Debugging</a> — building, testing, oracles, logging, and profiling.</li>
+<li>🌐 <a class="el" href="playground.html" title="Playground">Building the Playground</a> — the WebAssembly build of <span class="tt"><a class="el" href="namespacemim.html">mim</a></span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 🐉 Naming: MimIR vs. Mim</h1>
 <p><b>MimIR</b> is a recursive acronym for <em>MimIR is my Intermediate Representation</em>.</p>
 <p>In Norse mythology, <a href="https://en.wikipedia.org/wiki/M%C3%ADmir">Mímir</a> was a being of immense wisdom. After being beheaded in the Æsir–Vanir War, Odin preserved his head, which continued to speak secret knowledge and offer counsel.</p>
@@ -315,7 +333,7 @@ The MimIR graph of `f` — the abstraction has evaporated (type edges elided)</d
 </ul>
 <p>Throughout the codebase, we consistently use <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> / <span class="tt">MIM</span> for namespaces, macros, CMake variables, and related identifiers.</p>
 <p><b>Acknowledgments</b>: We gratefully acknowledge <a href="https://github.com/AlexWendland">Alex Wendland</a> and the other maintainers of the former <span class="tt">MimIR</span> GitHub organization for kindly making the organization name available for this project. The previous organization has been renamed to <a href="https://github.com/mimir-depricated"><span class="tt">mimir-depricated</span></a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 💬 Community</h1>
 <ul>
 <li>💬 <b>Discord</b> → <a href="https://discord.gg/FPp7hdj3fQ">Join the chat</a></li>
@@ -324,12 +342,17 @@ The MimIR graph of `f` — the abstraction has evaporated (type edges elided)</d
 </ul>
 <p><b>Ready to build the next generation of DSL compilers?</b></p>
 <p><a href="https://github.com/mimir/mimir">⭐ Star MimIR on GitHub</a>, join Discord, and let's make high-performance DSLs easy.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 ⚖️ License</h1>
 <p>MimIR is licensed under the <a href="https://github.com/mimir/mimir/blob/master/LICENSE.TXT">MIT License</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
+<h1 class="doxsection"><a class="anchor" id="index_pubs"></a>
 📖 Publications</h1>
 <ul>
+<li><b>Principles for Multi-Level Compiler Design</b> <br  />
+ Joachim Totzeck, Al-Harith Farhad, Chong Zhang, Friedrich Tschirpke, Roland Leißa, Michel Steuwer, Sebastian Hack <br  />
+ <a href="https://conf.researchr.org/home/cgo-2027"><img src="https://img.shields.io/badge/CGO-2027-blue?style=flat-square" alt="CGO 2027" class="inline"/></a> <a href="https://doi.org/10.5281/zenodo.24303581"><img src="https://img.shields.io/badge/-10.5281/zenodo.24303581-blue?style=flat-square&amp;logo=zenodo&amp;logoColor=white&amp;labelColor=555&amp;logoSize=auto" alt="zenodo" class="inline"/></a> <br  />
+<br  />
+</li>
 <li><b>SSA without Dominance for Higher-Order Programs</b> <br  />
  Roland Leißa, Johannes Griebler <br  />
  <a href="https://pldi26.sigplan.org"><img src="https://img.shields.io/badge/PLDI-2026-blue?style=flat-square" alt="PLDI 2026" class="inline"/></a> <a href="https://raw.githubusercontent.com/leissa/leissa/main/pdf/lg26.pdf"><img src="https://img.shields.io/badge/PDF-grey?style=flat-square&amp;logo=readthedocs" alt="PDF" class="inline"/></a> <a href="https://doi.org/10.1145/3808286"><img src="https://img.shields.io/badge/ACM-10.1145/3808286-blue?style=flat-square&amp;logo=acm" alt="ACM" class="inline"/></a> <a href="https://doi.org/10.48550/arXiv.2604.09961"><img src="https://img.shields.io/badge/arXiv-10.48550/arXiv.2604.09961-blue?style=flat-square&amp;logo=arxiv" alt="arXiv" class="inline"/></a> <a href="https://doi.org/10.5281/zenodo.19069678"><img src="https://img.shields.io/badge/-10.5281/zenodo.19069678-blue?style=flat-square&amp;logo=zenodo&amp;logoColor=white&amp;labelColor=555&amp;logoSize=auto" alt="zenodo" class="inline"/></a> <a href="https://www.youtube.com/watch?v=Xo5N0SGkuHg"><img src="https://img.shields.io/badge/YouTube-grey?style=flat-square&amp;logo=youtube" alt="YouTube" class="inline"/></a> <a href="https://dblp.uni-trier.de/rec/journals/pacmpl/LeissaG26.html?view=bibtex"><img src="https://img.shields.io/badge/dblp-grey?style=flat-square&amp;logo=dblp" alt="dblp" class="inline"/></a> <br  />

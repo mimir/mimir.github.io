@@ -22,12 +22,13 @@ var searchData=
   ['meta_19',['meta',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a752ec154f7186e28dd9fc549cd31287b',1,'mim::plug::btensor::MapRedPost']]],
   ['metas_20',['metas',['../namespacemim_1_1plug_1_1mach.html#ae15a2f75a31eca32ffccd3ab45b86347',1,'mim::plug::mach::Alt']]],
   ['mim_5ftyped_5flet_21',['mim_typed_let',['../structmim_1_1Flags.html#a6fce7dfde53fe6c26ad650dafd265aa9',1,'mim::Flags']]],
-  ['minor_22',['minor',['../structmim_1_1Version.html#a3e91ae9feba6716ce5d6adc9ce45bc49',1,'mim::Version']]],
-  ['mode_23',['mode',['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ae8ed5b5f53606a5da63877b7ea58e31e',1,'mim::plug::mem::phase::SEO::Step']]],
-  ['mode_5fsubs_24',['mode_subs',['../namespacemim_1_1plug_1_1core.html#ad771ed5155f239a61eb7acbb902f64c4',1,'mim::plug::core::mode_subs'],['../namespacemim_1_1plug_1_1math.html#a9b91133111910747e1f3d4d60e031f45',1,'mim::plug::math::mode_subs']]],
-  ['mods_25',['mods',['../classmim_1_1ast_1_1Scopes.html#a928fbbd454909b0506bcebcf1c089194',1,'mim::ast::Scopes::Barrier']]],
-  ['mr_26',['mr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#ac613228b2170fabea8997757fa4b9ad8',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
-  ['mul_27',['mul',['../structmim_1_1plug_1_1btensor_1_1Ring__field.html#adce519db6d16134d506745cd69fd5235',1,'mim::plug::btensor::Ring_field']]],
-  ['mulh_5fsubs_28',['mulh_subs',['../namespacemim_1_1plug_1_1mach.html#ab67a79ddaa6c3fbab3cf127747e339b0',1,'mim::plug::mach']]],
-  ['muts_5fbit_29',['Muts_Bit',['../classmim_1_1Proxy.html#a9f87fdd48c7e93abfefedb8aa149d94e',1,'mim::Proxy']]]
+  ['minmax_5fsubs_22',['minmax_subs',['../namespacemim_1_1plug_1_1demo.html#a4fd8d192735fb19fa56fb35bb826df4b',1,'mim::plug::demo']]],
+  ['minor_23',['minor',['../structmim_1_1Version.html#a3e91ae9feba6716ce5d6adc9ce45bc49',1,'mim::Version']]],
+  ['mode_24',['mode',['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ae8ed5b5f53606a5da63877b7ea58e31e',1,'mim::plug::mem::phase::SEO::Step']]],
+  ['mode_5fsubs_25',['mode_subs',['../namespacemim_1_1plug_1_1core.html#ad771ed5155f239a61eb7acbb902f64c4',1,'mim::plug::core::mode_subs'],['../namespacemim_1_1plug_1_1math.html#a9b91133111910747e1f3d4d60e031f45',1,'mim::plug::math::mode_subs']]],
+  ['mods_26',['mods',['../classmim_1_1ast_1_1Scopes.html#a928fbbd454909b0506bcebcf1c089194',1,'mim::ast::Scopes::Barrier']]],
+  ['mr_27',['mr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#ac613228b2170fabea8997757fa4b9ad8',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['mul_28',['mul',['../structmim_1_1plug_1_1btensor_1_1Ring__field.html#adce519db6d16134d506745cd69fd5235',1,'mim::plug::btensor::Ring_field']]],
+  ['mulh_5fsubs_29',['mulh_subs',['../namespacemim_1_1plug_1_1mach.html#ab67a79ddaa6c3fbab3cf127747e339b0',1,'mim::plug::mach']]],
+  ['muts_5fbit_30',['Muts_Bit',['../classmim_1_1Proxy.html#a9f87fdd48c7e93abfefedb8aa149d94e',1,'mim::Proxy']]]
 ];

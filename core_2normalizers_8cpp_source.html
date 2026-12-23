@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: src/mim/plug/core/normalizers.cpp Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="src/mim/plug/core/normalizers.cpp Source File"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -57,6 +60,7 @@ window.$ = (() => {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -298,7 +302,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('core_2normaliz
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> idx_shl_nuw(<a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>, <a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a0cc175b9c0f1b6a831c399e269772661">a</a>, <span class="keywordtype">int</span> k) {</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> x   = <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a0cc175b9c0f1b6a831c399e269772661">a</a>;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> max = idx_unsigned_max(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = idx_unsigned_max(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>);</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">while</span> (k--) {</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">if</span> (x &gt; max / 2) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
@@ -311,7 +315,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('core_2normaliz
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> idx_shl_nsw(<a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>, <a class="code hl_typedef" href="namespacemim.html#ab9173995994f7c5d9becb34a18acdbde">u128</a> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a0cc175b9c0f1b6a831c399e269772661">a</a>, <span class="keywordtype">int</span> k) {</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keyword">auto</span> x   = idx_sext(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>, <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a18952107e0788070dcebbee2ee5e5d87a0cc175b9c0f1b6a831c399e269772661">a</a>);</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keyword">auto</span> y   = x.mag;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">auto</span> max = x.neg ? idx_signed_min_abs(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>) : idx_signed_max(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = x.neg ? idx_signed_min_abs(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>) : idx_signed_max(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a362ac9a3c2bc610158da6094737c4800af7bd60b75b29d79b660a2859395c1a24">size</a>);</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">while</span> (k--) {</div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordflow">if</span> (y &gt; max / 2) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        y *= 2;</div>
@@ -1739,6 +1743,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('core_2normaliz
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_af9d9013ee2de9117cc3576555e8df6c5"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#af9d9013ee2de9117cc3576555e8df6c5">mim::plug::core::normalize_shr</a></div><div class="ttdeci">const Def * normalize_shr(const Def *type, const Def *c, const Def *arg)</div><div class="ttdef"><b>Definition</b> <a href="#l00873">normalizers.cpp:873</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_afdcd692c2efec3c0b4d8b7a5618dda34"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#afdcd692c2efec3c0b4d8b7a5618dda34">mim::plug::core::icmp_mask</a></div><div class="ttdeci">constexpr u32 icmp_mask</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00015">core.h:15</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_afe9dc903608352a0accd3d00e71f9863"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#afe9dc903608352a0accd3d00e71f9863">mim::plug::core::sign</a></div><div class="ttdeci">sign</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00212">autogen.h:212</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">mim::plug::demo::minmax::max</a></div><div class="ttdeci">@ max</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00019">autogen.h:19</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb">mim::plug::mach::share::res</a></div><div class="ttdeci">@ res</div><div class="ttdef"><b>Definition</b> <a href="mach_2autogen_8h_source.html#l00516">autogen.h:516</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1math_html_a2d266e10db09a1800fe468f7fb9845c8"><div class="ttname"><a href="namespacemim_1_1plug_1_1math.html#a2d266e10db09a1800fe468f7fb9845c8">mim::plug::math::converse</a></div><div class="ttdeci">constexpr cmp converse(cmp id)</div><div class="ttdoc">The predicate that holds for the swapped operands: g and l trade places.</div><div class="ttdef"><b>Definition</b> <a href="math_2normalizers_8cpp_source.html#l00487">normalizers.cpp:487</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1math_html_a35b61c7372e9012ddc5e26214fdf1eedad0d7fdb6977b26929fb68c6083c0b439"><div class="ttname"><a href="namespacemim_1_1plug_1_1math.html#a35b61c7372e9012ddc5e26214fdf1eedad0d7fdb6977b26929fb68c6083c0b439">mim::plug::math::rt::cb</a></div><div class="ttdeci">@ cb</div><div class="ttdef"><b>Definition</b> <a href="math_2autogen_8h_source.html#l00246">autogen.h:246</a></div></div>

@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: src/pbqp/json.cpp Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="src/pbqp/json.cpp Source File"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -57,6 +60,7 @@ window.$ = (() => {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -301,7 +305,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('json_8cpp_sour
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    std::int64_t <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb">res</a> = 0;</div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">if</span> (std::from_chars(sv.data(), sv.data() + sv.size(), res).ec == std::errc::result_out_of_range)</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">return</span> sv.starts_with(<span class="charliteral">&#39;-&#39;</span>) ? std::numeric_limits&lt;std::int64_t&gt;::min()</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                                   : std::numeric_limits&lt;std::int64_t&gt;::max();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                                   : std::numeric_limits&lt;std::int64_t&gt;::<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">max</a>();</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb">res</a>;</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
@@ -681,6 +685,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('json_8cpp_sour
 <div class="ttc" id="anamespacemim_1_1plug_1_1arm_html_a650d74f739483e919235c77c831f22b1ae1671797c52e15f763380b45e841ec32"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html#a650d74f739483e919235c77c831f22b1ae1671797c52e15f763380b45e841ec32">mim::plug::arm::vfcmp::e</a></div><div class="ttdeci">@ e</div><div class="ttdef"><b>Definition</b> <a href="arm_2autogen_8h_source.html#l00552">autogen.h:552</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1buffer_html_a12b4827240edb80d422a4ff722d9e7c5"><div class="ttname"><a href="namespacemim_1_1plug_1_1buffer.html#a12b4827240edb80d422a4ff722d9e7c5">mim::plug::buffer::init</a></div><div class="ttdeci">init</div><div class="ttdef"><b>Definition</b> <a href="buffer_2autogen_8h_source.html#l00048">autogen.h:48</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">mim::plug::core::ncmp::t</a></div><div class="ttdeci">@ t</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00072">autogen.h:72</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114">mim::plug::demo::minmax::max</a></div><div class="ttdeci">@ max</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00019">autogen.h:19</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3faa9b207167e5381c47682c6b4f58a623fb">mim::plug::mach::share::res</a></div><div class="ttdeci">@ res</div><div class="ttdef"><b>Definition</b> <a href="mach_2autogen_8h_source.html#l00516">autogen.h:516</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_a2b62e70f5980c76bd9693e3f4cc11d7d"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#a2b62e70f5980c76bd9693e3f4cc11d7d">mim::plug::mach::view</a></div><div class="ttdeci">view</div><div class="ttdef"><b>Definition</b> <a href="mach_2autogen_8h_source.html#l00060">autogen.h:60</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1math_html_a2df202540742d90a2e4cb05dcbbc2bffad95679752134a2d9eb61dbd7b91c4bcc"><div class="ttname"><a href="namespacemim_1_1plug_1_1math.html#a2df202540742d90a2e4cb05dcbbc2bffad95679752134a2d9eb61dbd7b91c4bcc">mim::plug::math::cmp::o</a></div><div class="ttdeci">@ o</div><div class="ttdef"><b>Definition</b> <a href="math_2autogen_8h_source.html#l00359">autogen.h:359</a></div></div>

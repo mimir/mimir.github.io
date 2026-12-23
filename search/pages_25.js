@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['📖_20publications_0',['📖 Publications',['../index.html#autotoc_md159',1,'']]]
+  ['📚_20documentation_0',['📚 Documentation',['../index.html#index_docs',1,'']]]
 ];

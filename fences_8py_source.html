@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: docs/fences.py Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="docs/fences.py Source File"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -57,6 +60,7 @@ window.$ = (() => {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -167,7 +171,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fences_8py_sou
 <div class="contents">
 <a href="fences_8py.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacefences.html">    1</a></span><span class="comment">#!/usr/bin/env python3</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">&quot;&quot;&quot;Doxygen input filter: wraps every Mim, EBNF, and LLVM listing in a `&lt;lang&gt;-code` div.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">&quot;&quot;&quot;Doxygen input filter: wraps every Mim, EBNF, LLVM, and assembly listing in a `&lt;lang&gt;-code` div.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral"></span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">Doxygen discards the language of a fenced code block, so the lexers of `docs/code.js` need the wrapper to tell such a listing from any other verbatim block.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
@@ -175,27 +179,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('fences_8py_sou
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> re</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> sys</div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespacefences.html#ad1843e29affe6d30a6695f7b68e25f7c">   11</a></span>WRAP = re.compile(<span class="stringliteral">r&#39;^([ \t]*)(?:```(mim|ebnf|llvm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(mim)&quot;)$&#39;</span>, re.M | re.S)</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespacefences.html#ad1843e29affe6d30a6695f7b68e25f7c">   11</a></span>WRAP = re.compile(<span class="stringliteral">r&#39;^([ \t]*)(?:```(mim|ebnf|llvm|asm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(mim|s)&quot;)$&#39;</span>, re.M | re.S)</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="namespacefences.html#a2c3126b55594aad2cfd6a9aad2ddd041">   12</a></span>LANG = {<span class="stringliteral">&#39;s&#39;</span>: <span class="stringliteral">&#39;asm&#39;</span>}</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="foldopen" id="foldopen00014" data-start="" data-end="">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">   14</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">wrap</a>(match):</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    indent, lang = match.group(1), match.group(2) <span class="keywordflow">or</span> match.group(3)</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">return</span> f<span class="stringliteral">&#39;{indent}&lt;div class=&quot;{lang}-code&quot;&gt;\n\n{match.group(0)}\n\n{indent}&lt;/div&gt;&#39;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="" data-end="">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">   15</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">wrap</a>(match):</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    indent, lang = match.group(1), match.group(2) <span class="keywordflow">or</span> LANG.get(match.group(3), match.group(3))</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">return</span> f<span class="stringliteral">&#39;{indent}&lt;div class=&quot;{lang}-code&quot;&gt;\n\n{match.group(0)}\n\n{indent}&lt;/div&gt;&#39;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 </div>
-<div class="foldopen" id="foldopen00019" data-start="" data-end="">
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">   19</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">with</span> open(sys.argv[1], encoding=<span class="stringliteral">&#39;utf-8&#39;</span>) <span class="keyword">as</span> file:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        sys.stdout.write(WRAP.sub(wrap, file.read()))</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="" data-end="">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">   20</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">with</span> open(sys.argv[1], encoding=<span class="stringliteral">&#39;utf-8&#39;</span>) <span class="keyword">as</span> file:</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        sys.stdout.write(WRAP.sub(wrap, file.read()))</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&#39;__main__&#39;</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_function" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">main</a>()</div>
-<div class="ttc" id="anamespacefences_html_a1860a2c3ee82830834e0390e285a4e0b"><div class="ttname"><a href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">fences.wrap</a></div><div class="ttdeci">wrap(match)</div><div class="ttdef"><b>Definition</b> <a href="#l00014">fences.py:14</a></div></div>
-<div class="ttc" id="anamespacefences_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">fences.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Definition</b> <a href="#l00019">fences.py:19</a></div></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&#39;__main__&#39;</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">main</a>()</div>
+<div class="ttc" id="anamespacefences_html_a1860a2c3ee82830834e0390e285a4e0b"><div class="ttname"><a href="namespacefences.html#a1860a2c3ee82830834e0390e285a4e0b">fences.wrap</a></div><div class="ttdeci">wrap(match)</div><div class="ttdef"><b>Definition</b> <a href="#l00015">fences.py:15</a></div></div>
+<div class="ttc" id="anamespacefences_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespacefences.html#a51af30a60f9f02777c6396b8247e356f">fences.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Definition</b> <a href="#l00020">fences.py:20</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

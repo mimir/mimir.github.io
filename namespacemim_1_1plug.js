@@ -35,9 +35,13 @@ var namespacemim_1_1plug =
     [ "core", "namespacemim_1_1plug_1_1core.html", "namespacemim_1_1plug_1_1core" ],
     [ "cps", "namespacemim_1_1plug_1_1cps.html", "namespacemim_1_1plug_1_1cps" ],
     [ "demo", "namespacemim_1_1plug_1_1demo.html", [
-      [ "const_idx", "namespacemim_1_1plug_1_1demo.html#ab0117bf86e5c00e3a1406a0e5acab686", null ],
-      [ "normalize_const", "namespacemim_1_1plug_1_1demo.html#ab917477fbcc57a3f25e21953c7d70954", null ],
+      [ "minmax", "namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364", [
+        [ "min", "namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364ad8bd79cc131920d5de426f914d17405a", null ],
+        [ "max", "namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364a2ffe4e77325d9a7152f7086ea7aa5114", null ]
+      ] ],
+      [ "normalize_minmax", "namespacemim_1_1plug_1_1demo.html#a99bb360910981112b0b31ecd175926f0", null ],
       [ "register_normalizers", "namespacemim_1_1plug_1_1demo.html#ae296affd3e0486ee32cf817d398dc72b", null ],
+      [ "minmax_subs", "namespacemim_1_1plug_1_1demo.html#a4fd8d192735fb19fa56fb35bb826df4b", null ],
       [ "Plugin_Id", "namespacemim_1_1plug_1_1demo.html#a8e835071634d3978aea424f632e35d08", null ]
     ] ],
     [ "gpu", "namespacemim_1_1plug_1_1gpu.html", "namespacemim_1_1plug_1_1gpu" ],

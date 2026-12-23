@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: The CPS Plugin</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="The CPS Plugin"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -183,24 +187,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cps.html','','
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2cps"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1cps.html" title="The CPS Plugin">mim::plug::cps</a></dd></dl>
+<p>Conversion between direct style and continuation-passing style.</p>
 <p>This plugin has two jobs:</p>
 <ol type="1">
 <li>Convert direct-style calls (and the functions they call) to CPS.</li>
 <li>Call CPS functions in direct style using an axiom.</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md423"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md430"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">import compile;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md424"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md431"></a>
 Operations</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md425"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md432"></a>
 cps2ds</h2>
 <p>This axiom lets the user call a CPS function in direct style. The function is not converted; only the call site is changed. <span class="tt">cps.cps2ds_dep</span> is the dependently-typed general form; <span class="tt">cps.cps2ds</span> is the non-dependent shorthand.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm cps2ds_dep: {T: *} → [U: T → *] → [Fn [t: T] → U t] → [[t: T] → U t], 3;</div>
 <div class="line">anx lam cps2ds {T U: *} (f: Fn T → U): T → U = cps2ds_dep (λ (_: T): * = U) f;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md426"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md433"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md427"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md434"></a>
 conv</h2>
 <p>Converts direct-style functions and calls to CPS.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm conv: compile.Phase;</div>

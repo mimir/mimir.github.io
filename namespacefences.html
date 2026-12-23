@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: fences Namespace Reference</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="fences Namespace Reference"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -189,10 +193,11 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ad1843e29affe6d30a6695f7b68e25f7c" id="r_ad1843e29affe6d30a6695f7b68e25f7c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1843e29affe6d30a6695f7b68e25f7c">WRAP</a> = re.compile(r'^([ \t]*)(?:```(<a class="el" href="namespacemim.html">mim</a>|ebnf|llvm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(<a class="el" href="namespacemim.html">mim</a>)&quot;)$', re.M | re.S)</td></tr>
+<tr class="memitem:ad1843e29affe6d30a6695f7b68e25f7c" id="r_ad1843e29affe6d30a6695f7b68e25f7c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1843e29affe6d30a6695f7b68e25f7c">WRAP</a> = re.compile(r'^([ \t]*)(?:```(<a class="el" href="namespacemim.html">mim</a>|ebnf|llvm|asm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(<a class="el" href="namespacemim.html">mim</a>|s)&quot;)$', re.M | re.S)</td></tr>
+<tr class="memitem:a2c3126b55594aad2cfd6a9aad2ddd041" id="r_a2c3126b55594aad2cfd6a9aad2ddd041"><td class="memItemLeft">dict&#160;</td><td class="memItemRight"><a class="el" href="#a2c3126b55594aad2cfd6a9aad2ddd041">LANG</a> = {'s': 'asm'}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">Doxygen input filter: wraps every Mim, EBNF, and LLVM listing in a `&lt;lang&gt;-code` div.
+<div class="textblock"><pre class="fragment">Doxygen input filter: wraps every Mim, EBNF, LLVM, and assembly listing in a `&lt;lang&gt;-code` div.
 
 Doxygen discards the language of a fenced code block, so the lexers of `docs/code.js` need the wrapper to tell such a listing from any other verbatim block.
 </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -211,11 +216,11 @@ Doxygen discards the language of a fenced code block, so the lexers of `docs/cod
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fences_8py_source.html#l00019">19</a> of file <a class="el" href="fences_8py_source.html">fences.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fences_8py_source.html#l00020">20</a> of file <a class="el" href="fences_8py_source.html">fences.py</a>.</p>
 
-<p class="reference">References <a class="el" href="fences_8py_source.html#l00019">main()</a>.</p>
+<p class="reference">References <a class="el" href="fences_8py_source.html#l00020">main()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fences_8py_source.html#l00019">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fences_8py_source.html#l00020">main()</a>.</p>
 
 </div>
 </div>
@@ -234,11 +239,27 @@ Doxygen discards the language of a fenced code block, so the lexers of `docs/cod
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fences_8py_source.html#l00014">14</a> of file <a class="el" href="fences_8py_source.html">fences.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fences_8py_source.html#l00015">15</a> of file <a class="el" href="fences_8py_source.html">fences.py</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a2c3126b55594aad2cfd6a9aad2ddd041" name="a2c3126b55594aad2cfd6a9aad2ddd041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c3126b55594aad2cfd6a9aad2ddd041">&#9670;&#160;</a></span>LANG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">dict fences.LANG = {'s': 'asm'}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="fences_8py_source.html#l00012">12</a> of file <a class="el" href="fences_8py_source.html">fences.py</a>.</p>
+
+</div>
+</div>
 <a id="ad1843e29affe6d30a6695f7b68e25f7c" name="ad1843e29affe6d30a6695f7b68e25f7c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad1843e29affe6d30a6695f7b68e25f7c">&#9670;&#160;</a></span>WRAP</h2>
 
@@ -246,7 +267,7 @@ Doxygen discards the language of a fenced code block, so the lexers of `docs/cod
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">fences.WRAP = re.compile(r'^([ \t]*)(?:```(<a class="el" href="namespacemim.html">mim</a>|ebnf|llvm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(<a class="el" href="namespacemim.html">mim</a>)&quot;)$', re.M | re.S)</td>
+          <td class="memname">fences.WRAP = re.compile(r'^([ \t]*)(?:```(<a class="el" href="namespacemim.html">mim</a>|ebnf|llvm|asm)\n.*?^[ \t]*```|\\include &quot;[^&quot;]*\.(<a class="el" href="namespacemim.html">mim</a>|s)&quot;)$', re.M | re.S)</td>
         </tr>
       </table>
 </div><div class="memdoc">

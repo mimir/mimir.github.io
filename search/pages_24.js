@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['💬_20community_0',['💬 Community',['../index.html#autotoc_md157',1,'']]]
+  ['📖_20publications_0',['📖 Publications',['../index.html#index_pubs',1,'']]]
 ];

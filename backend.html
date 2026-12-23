@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: Native Backends</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="Native Backends"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -73,6 +76,7 @@ window.MathJax = {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -226,28 +230,28 @@ Example</h2>
 <div class="line">use core.ops.u.w;</div>
 <div class="line"> </div>
 <div class="line">extern fun f(a b: I64): I64 = return ((a + b) * 3I64);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">-p x86</span> yields</p>
-<div class="fragment"><div class="line">f:</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">-p x86</span> yields (directives elided)</p>
+<div class="asm-code"></div><div class="asm-code"><div class="fragment"><div class="line">f:</div>
 <div class="line">    movq %rdi, %rax</div>
 <div class="line">    addq %rsi, %rax</div>
 <div class="line">    imulq $3, %rax, %rax</div>
 <div class="line">    ret</div>
-</div><!-- fragment --><p>and <span class="tt">-p arm</span></p>
-<div class="fragment"><div class="line">f:</div>
-<div class="line">    stp x29, x30, [sp, #-16]!</div>
-<div class="line">    mov x29, sp</div>
+</div><!-- fragment --></div><div class="asm-code"></div><p>and <span class="tt">-p arm</span></p>
+<div class="asm-code"></div><div class="asm-code"><div class="fragment"><div class="line">f:</div>
 <div class="line">    add x0, x0, x1</div>
-<div class="line">    ldr x17, =3</div>
-<div class="line">    mul x0, x17, x0</div>
-<div class="line">    mov sp, x29</div>
-<div class="line">    ldp x29, x30, [sp], #16</div>
+<div class="line">    movz w1, #3</div>
+<div class="line">    mul x0, x0, x1</div>
 <div class="line">    ret</div>
-</div><!-- fragment --><p>Right before emission, the x86 World reads (with <span class="tt">-o -</span>, slightly edited):</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern con f (m: mem.M 0, a b: I64, ret: Cn [mem.M 0, I64]) =</div>
-<div class="line">    let (m, x) = mach.sched (x86.add  @ 0) m (mach.in x86.rax a, mach.in x86.rsi b);</div>
-<div class="line">    let (m, y) = mach.sched (x86.imul @ 0) m (mach.in x86.rax x, 3I64);</div>
-<div class="line">    ret (m, mach.in x86.rax y);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><p>Every instruction sits on the <span class="tt">mem.M</span> chain via <span class="tt">mach.sched</span>, and every use of a value states its register with <span class="tt">mach.in</span>. The entry parameter <span class="tt">a</span> arrives in <span class="tt">rdi</span> but lives in <span class="tt">rax</span>, so the emitter copies it there; the return is the copy <span class="tt">rax → rax</span>, which vanishes.</p>
+</div><!-- fragment --></div><div class="asm-code"></div><p>Right before emission, the x86 World reads (the function from <span class="tt">-o -</span>):</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern con f (_1: core.M 0, _2: I64, _3: I64, return_1: Cn [core.M 0, I64]) as _4 =</div>
+<div class="line">    let _5 = mach.in @ 16 0I4 @ I64 _2;</div>
+<div class="line">    let _6 = mach.in @ 16 6I4 @ I64 _3;</div>
+<div class="line">    let _7 = mach.sched @ («2; I64», [I64, mach.Flags]) (mach.flagged @ («2; I64», I64) (x86.add @ i64)) _1 (_5, _6);</div>
+<div class="line">    let _8 = mach.in @ 16 0I4 @ I64 _7#tt#ff;</div>
+<div class="line">    let _9 = mach.sched @ («2; I64», [I64, mach.Flags]) (mach.flagged @ («2; I64», I64) (x86.imul @ i64)) _7#ff (_8, 3I64);</div>
+<div class="line">    let _10 = mach.in @ 16 0I4 @ I64 _9#tt#ff;</div>
+<div class="line">    return_1 (_9#ff, _10);</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p>Every instruction sits on the <span class="tt">mem.M</span> chain via <span class="tt">mach.sched</span>, and <span class="tt">mach.flagged</span> marks those that clobber the flags. Every use of a value states its register with <span class="tt">mach.in</span>, as an index into the backend's registers: <span class="tt">0I4</span> is <span class="tt">rax</span> and <span class="tt">6I4</span> is <span class="tt">rsi</span>. The entry parameter <span class="tt">a</span> arrives in <span class="tt">rdi</span> but lives in <span class="tt">rax</span>, so the emitter copies it there; the return is the copy <span class="tt">rax → rax</span>, which vanishes.</p>
 <h1 class="doxsection"><a class="anchor" id="backend_code"></a>
 Code Organization</h1>
 <table class="markdownTable">
@@ -652,7 +656,7 @@ References</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="phases.html" title="Phases">Phases</a>  </td><td class="markdownTableBodyRight"><a class="el" href="python.html" title="Python Bindings">Python Bindings</a>  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="phases.html" title="Phases">Phases</a>  </td><td class="markdownTableBodyRight"><a class="el" href="coding.html" title="Contributing &amp; Debugging">Contributing &amp; Debugging</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

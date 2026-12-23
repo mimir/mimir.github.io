@@ -25,47 +25,58 @@
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
 {text:"📚 Documentation",url:"usergroup0.html",children:[
+{text:"Learn",url:"usergroup1.html",children:[
 {text:"A Tour of MimIR",url:"mimir.html"},
 {text:"Tutorial",url:"tutorial.html"},
-{text:"Mim Command-Line Reference",url:"cli.html"},
+{text:"Playground ▶",url:"^https://mimir.github.io/playground/"}]},
+{text:"Reference",url:"usergroup2.html",children:[
 {text:"Mim Language Reference",url:"langref.html"},
-{text:"Contributing & Debugging",url:"coding.html"},
-{text:"Plugins",url:"plugins.html"},
+{text:"Mim Command-Line Reference",url:"cli.html"},
+{text:"Python Bindings",url:"python.html"},
+{text:"Glossary",url:"glossary.html"}]},
+{text:"Extending MimIR",url:"usergroup3.html",children:[
+{text:"Writing Plugins",url:"plugins.html"},
 {text:"Developer Guide",url:"dev.html"},
 {text:"Rewriting",url:"rewriting.html"},
 {text:"Phases",url:"phases.html"},
-{text:"Native Backends",url:"backend.html"},
-{text:"Python Bindings",url:"python.html"},
-{text:"Playground",url:"playground.html"}]},
-{text:"🧩 Plugins",url:"usergroup1.html",children:[
+{text:"Native Backends",url:"backend.html"}]},
+{text:"Contributing",url:"usergroup4.html",children:[
+{text:"Contributing & Debugging",url:"coding.html"},
+{text:"Building the Playground",url:"playground.html"}]}]},
+{text:"🧩 Plugins",url:"usergroup5.html",children:[
+{text:"Overview",url:"plugin_overview.html"},
+{text:"Basics",url:"usergroup6.html",children:[
 {text:"affine",url:"affine.html"},
-{text:"autodiff",url:"autodiff.html"},
-{text:"btensor",url:"btensor.html"},
-{text:"buffer",url:"buffer.html"},
-{text:"clos",url:"clos.html"},
-{text:"compile",url:"compile.html"},
 {text:"core",url:"core.html"},
-{text:"cps",url:"cps.html"},
-{text:"demo",url:"demo.html"},
-{text:"gpu",url:"gpu.html"},
-{text:"ll",url:"ll.html"},
 {text:"math",url:"math.html"},
 {text:"mem",url:"mem.html"},
-{text:"nvptx",url:"nvptx.html"},
-{text:"opt",url:"opt.html"},
 {text:"option",url:"option.html"},
 {text:"ord",url:"ord.html"},
 {text:"refly",url:"refly.html"},
-{text:"regex",url:"regex.html"},
-{text:"tensor",url:"tensor.html"},
 {text:"tuple",url:"tuple.html"},
-{text:"vec",url:"vec.html"},
+{text:"vec",url:"vec.html"}]},
+{text:"Domains",url:"usergroup7.html",children:[
+{text:"autodiff",url:"autodiff.html"},
+{text:"btensor",url:"btensor.html"},
+{text:"buffer",url:"buffer.html"},
+{text:"gpu",url:"gpu.html"},
+{text:"regex",url:"regex.html"},
+{text:"tensor",url:"tensor.html"}]},
+{text:"Pipeline and Lowering",url:"usergroup8.html",children:[
+{text:"clos",url:"clos.html"},
+{text:"compile",url:"compile.html"},
+{text:"cps",url:"cps.html"},
+{text:"opt",url:"opt.html"}]},
+{text:"Backends",url:"usergroup9.html",children:[
 {text:"arm",url:"arm.html"},
+{text:"arm_isel 🔨",url:"arm_isel.html"},
+{text:"ll",url:"ll.html"},
 {text:"mach",url:"mach.html"},
-{text:"x86",url:"x86.html"}]},
-{text:"🔨 Bootstrap Plugins",url:"usergroup2.html",children:[
-{text:"arm_isel",url:"arm_isel.html"},
-{text:"x86_isel",url:"x86_isel.html"}]},
+{text:"nvptx",url:"nvptx.html"},
+{text:"x86",url:"x86.html"},
+{text:"x86_isel 🔨",url:"x86_isel.html"}]},
+{text:"Examples",url:"usergroup10.html",children:[
+{text:"demo",url:"demo.html"}]}]},
 {text:"📦 Namespaces",url:"namespaces.html",children:[
 {text:"Namespace List",url:"namespaces.html"},
 {text:"Namespace Members",url:"namespacemembers.html",children:[

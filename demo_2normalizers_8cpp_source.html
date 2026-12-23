@@ -7,6 +7,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MimIR: src/mim/plug/demo/normalizers.cpp Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
 <meta property="og:title" content="src/mim/plug/demo/normalizers.cpp Source File"/>
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="640"/>
 <meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">
 // Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
@@ -31,6 +33,7 @@ window.$ = (() => {
 <script type="text/javascript" src="code.js"></script>
 <script type="text/javascript" src="ebnf.js"></script>
 <script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
 <script type="text/javascript" src="share-link.js"></script>
 <script type="text/javascript" src="mim.js"></script>
 <script type="text/javascript">
@@ -57,6 +60,7 @@ window.$ = (() => {
 <link href="dotgraph.css" rel="stylesheet" type="text/css"/>
 <link href="fences.css" rel="stylesheet" type="text/css"/>
 <link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
 <link href="code.css" rel="stylesheet" type="text/css"/>
 <link href="ebnf.css" rel="stylesheet" type="text/css"/>
 <link href="mim.css" rel="stylesheet" type="text/css"/>
@@ -165,29 +169,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('demo_2normaliz
   <div class="headertitle"><div class="title">normalizers.cpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="demo_2normalizers_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;<a class="code" href="world_8h.html">mim/world.h</a>&gt;</span></div>
+<a href="demo_2normalizers_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="demo_8h.html">mim/plug/demo/demo.h</a>&quot;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;<a class="code" href="world_8h.html">mim/world.h</a>&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="foldopen" id="foldopen00005" data-start="{" data-end="}">
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1demo.html">    5</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1demo.html">mim::plug::demo</a> {</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="demo_8h.html">mim/plug/demo/demo.h</a>&quot;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1demo.html#ab917477fbcc57a3f25e21953c7d70954">    7</a></span><span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* <a class="code hl_function" href="namespacemim_1_1plug_1_1demo.html#ab917477fbcc57a3f25e21953c7d70954">normalize_const</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* type, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>*, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* arg) {</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keyword">auto</span>&amp; world = type-&gt;world();</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keywordflow">return</span> world.lit(world.type_idx(arg), 42);</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>}</div>
-</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><a class="code hl_define" href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1demo.html">    7</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1demo.html">mim::plug::demo</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">template</span>&lt;minmax <span class="keywordtype">id</span>&gt;</div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1demo.html#a99bb360910981112b0b31ecd175926f0">   10</a></span><span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* <a class="code hl_function" href="namespacemim_1_1plug_1_1demo.html#a99bb360910981112b0b31ecd175926f0">normalize_minmax</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* type, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* callee, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* arg) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keyword">auto</span>&amp; world = type-&gt;world();</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">auto</span> [a, b] = arg-&gt;projs&lt;2&gt;();</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>} <span class="comment">// namespace mim::plug::demo</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">if</span> (a == b) <span class="keywordflow">return</span> a;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classmim_1_1Def.html#a23956f1efe4c0eec4532fbda986e5d4b">Def::commute</a>(a, b)) std::swap(a, b);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span> lb = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa</a>(b)) {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> la = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa</a>(a)) <span class="keywordflow">return</span> world.lit_nat(<span class="keywordtype">id</span> == <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364ad8bd79cc131920d5de426f914d17405a">minmax::min</a> ? std::min(*la, *lb) : std::max(*la, *lb));</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">if</span> (*lb == 0) <span class="keywordflow">return</span> <span class="keywordtype">id</span> == <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364ad8bd79cc131920d5de426f914d17405a">minmax::min</a> ? b : a;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">return</span> world.raw_app(type, callee, {a, b});</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><a class="code hl_define" href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>} <span class="comment">// namespace mim::plug::demo</span></div>
 </div>
 <div class="ttc" id="aclassmim_1_1Def_html"><div class="ttname"><a href="classmim_1_1Def.html">mim::Def</a></div><div class="ttdoc">Base class for all Defs.</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00283">def.h:283</a></div></div>
-<div class="ttc" id="ademo_2autogen_8h_html_a1ba8774a500268cb4745a2d4400ea419"><div class="ttname"><a href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></div><div class="ttdeci">#define MIM_demo_NORMALIZER_IMPL</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00025">autogen.h:25</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html_a23956f1efe4c0eec4532fbda986e5d4b"><div class="ttname"><a href="classmim_1_1Def.html#a23956f1efe4c0eec4532fbda986e5d4b">mim::Def::commute</a></div><div class="ttdeci">static bool commute(const Def *a, const Def *b)</div><div class="ttdoc">Do the operands of a commutative operation swap places? A Lit goes right, otherwise the smaller one g...</div><div class="ttdef"><b>Definition</b> <a href="def_8cpp_source.html#l00567">def.cpp:567</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lit_html_a429b15b3da51e9b60ffab09a744896b7"><div class="ttname"><a href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">mim::Lit::isa</a></div><div class="ttdeci">static std::optional&lt; T &gt; isa(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00987">def.h:987</a></div></div>
+<div class="ttc" id="ademo_2autogen_8h_html_a1ba8774a500268cb4745a2d4400ea419"><div class="ttname"><a href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></div><div class="ttdeci">#define MIM_demo_NORMALIZER_IMPL</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00032">autogen.h:32</a></div></div>
 <div class="ttc" id="ademo_8h_html"><div class="ttname"><a href="demo_8h.html">demo.h</a></div></div>
-<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html">mim::plug::demo</a></div><div class="ttdoc">The demo Plugin</div><div class="ttdef"><b>Definition</b> <a href="#l00005">normalizers.cpp:5</a></div></div>
-<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_ab917477fbcc57a3f25e21953c7d70954"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#ab917477fbcc57a3f25e21953c7d70954">mim::plug::demo::normalize_const</a></div><div class="ttdeci">const Def * normalize_const(const Def *type, const Def *, const Def *arg)</div><div class="ttdef"><b>Definition</b> <a href="#l00007">normalizers.cpp:7</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html">mim::plug::demo</a></div><div class="ttdoc">The demo Plugin</div><div class="ttdef"><b>Definition</b> <a href="#l00007">normalizers.cpp:7</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_a366a3784a56d78eb17467d5490b31364ad8bd79cc131920d5de426f914d17405a"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#a366a3784a56d78eb17467d5490b31364ad8bd79cc131920d5de426f914d17405a">mim::plug::demo::minmax::min</a></div><div class="ttdeci">@ min</div><div class="ttdef"><b>Definition</b> <a href="demo_2autogen_8h_source.html#l00018">autogen.h:18</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1demo_html_a99bb360910981112b0b31ecd175926f0"><div class="ttname"><a href="namespacemim_1_1plug_1_1demo.html#a99bb360910981112b0b31ecd175926f0">mim::plug::demo::normalize_minmax</a></div><div class="ttdeci">const Def * normalize_minmax(const Def *type, const Def *callee, const Def *arg)</div><div class="ttdef"><b>Definition</b> <a href="#l00010">normalizers.cpp:10</a></div></div>
 <div class="ttc" id="aworld_8h_html"><div class="ttname"><a href="world_8h.html">world.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

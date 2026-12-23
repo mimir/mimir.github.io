@@ -26,49 +26,68 @@ var NAVTREE =
 [
   [ "MimIR", "index.html", [
     [ "📚 Documentation", "usergroup0.html", [
-      [ "A Tour of MimIR", "mimir.html", null ],
-      [ "Tutorial", "tutorial.html", null ],
-      [ "Mim Command-Line Reference", "cli.html", null ],
-      [ "Mim Language Reference", "langref.html", null ],
-      [ "Contributing & Debugging", "coding.html", null ],
-      [ "Plugins", "plugins.html", null ],
-      [ "Developer Guide", "dev.html", null ],
-      [ "Rewriting", "rewriting.html", null ],
-      [ "Phases", "phases.html", null ],
-      [ "Native Backends", "backend.html", null ],
-      [ "Python Bindings", "python.html", null ],
-      [ "Playground", "playground.html", null ]
+      [ "Learn", "usergroup1.html", [
+        [ "A Tour of MimIR", "mimir.html", null ],
+        [ "Tutorial", "tutorial.html", null ],
+        [ "Playground ▶", "^https://mimir.github.io/playground/", null ]
+      ] ],
+      [ "Reference", "usergroup2.html", [
+        [ "Mim Language Reference", "langref.html", null ],
+        [ "Mim Command-Line Reference", "cli.html", null ],
+        [ "Python Bindings", "python.html", null ],
+        [ "Glossary", "glossary.html", null ]
+      ] ],
+      [ "Extending MimIR", "usergroup3.html", [
+        [ "Writing Plugins", "plugins.html", null ],
+        [ "Developer Guide", "dev.html", null ],
+        [ "Rewriting", "rewriting.html", null ],
+        [ "Phases", "phases.html", null ],
+        [ "Native Backends", "backend.html", null ]
+      ] ],
+      [ "Contributing", "usergroup4.html", [
+        [ "Contributing & Debugging", "coding.html", null ],
+        [ "Building the Playground", "playground.html", null ]
+      ] ]
     ] ],
-    [ "🧩 Plugins", "usergroup1.html", [
-      [ "affine", "affine.html", null ],
-      [ "autodiff", "autodiff.html", null ],
-      [ "btensor", "btensor.html", null ],
-      [ "buffer", "buffer.html", null ],
-      [ "clos", "clos.html", null ],
-      [ "compile", "compile.html", null ],
-      [ "core", "core.html", null ],
-      [ "cps", "cps.html", null ],
-      [ "demo", "demo.html", null ],
-      [ "gpu", "gpu.html", null ],
-      [ "ll", "ll.html", null ],
-      [ "math", "math.html", null ],
-      [ "mem", "mem.html", null ],
-      [ "nvptx", "nvptx.html", null ],
-      [ "opt", "opt.html", null ],
-      [ "option", "option.html", null ],
-      [ "ord", "ord.html", null ],
-      [ "refly", "refly.html", null ],
-      [ "regex", "regex.html", null ],
-      [ "tensor", "tensor.html", null ],
-      [ "tuple", "tuple.html", null ],
-      [ "vec", "vec.html", null ],
-      [ "arm", "arm.html", null ],
-      [ "mach", "mach.html", null ],
-      [ "x86", "x86.html", null ]
-    ] ],
-    [ "🔨 Bootstrap Plugins", "usergroup2.html", [
-      [ "arm_isel", "arm_isel.html", null ],
-      [ "x86_isel", "x86_isel.html", null ]
+    [ "🧩 Plugins", "usergroup5.html", [
+      [ "Overview", "plugin_overview.html", null ],
+      [ "Basics", "usergroup6.html", [
+        [ "affine", "affine.html", null ],
+        [ "core", "core.html", null ],
+        [ "math", "math.html", null ],
+        [ "mem", "mem.html", null ],
+        [ "option", "option.html", null ],
+        [ "ord", "ord.html", null ],
+        [ "refly", "refly.html", null ],
+        [ "tuple", "tuple.html", null ],
+        [ "vec", "vec.html", null ]
+      ] ],
+      [ "Domains", "usergroup7.html", [
+        [ "autodiff", "autodiff.html", null ],
+        [ "btensor", "btensor.html", null ],
+        [ "buffer", "buffer.html", null ],
+        [ "gpu", "gpu.html", null ],
+        [ "regex", "regex.html", null ],
+        [ "tensor", "tensor.html", null ]
+      ] ],
+      [ "Pipeline and Lowering", "usergroup8.html", [
+        [ "clos", "clos.html", null ],
+        [ "compile", "compile.html", null ],
+        [ "cps", "cps.html", null ],
+        [ "opt", "opt.html", null ]
+      ] ],
+      [ "Backends", "usergroup9.html", [
+        [ "arm", "arm.html", null ],
+        [ "arm_isel 🔨", "arm_isel.html", null ],
+        [ "ll", "ll.html", null ],
+        [ "mach", "mach.html", null ],
+        [ "nvptx", "nvptx.html", null ],
+        [ "x86", "x86.html", null ],
+        [ "x86_isel 🔨", "x86_isel.html", null ]
+      ] ],
+      [ "Examples", "usergroup10.html", [
+        [ "demo", "demo.html", null ]
+      ] ]
     ] ],
     [ "📦 Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
@@ -138,41 +157,41 @@ var NAVTREEINDEX =
 "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html#ac9d346d77e7267e845477b9f4bd5eed9",
 "classpbqp_1_1Graph.html#a4a7b1079bcc5bf18210b2983f418869d",
 "dir_78d50f5e9392a83b0326955836e457eb.html",
-"hierarchy.html",
-"namespacemembers_func_e.html",
-"namespacemim.html#afc6cb12ae859bd6554aebf244d2db28a",
-"namespacemim_1_1plug_1_1arm.html#a96761c378b2a82535d67987115c3a6c4",
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a1864193f9331790c45cd200f1ded09d3",
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a54864f2bfa5d09ad1c7c0b2e46f7eb28",
-"namespacemim_1_1plug_1_1arm_1_1rules.html#a9233e3250bb0370445eeb52e19716812",
-"namespacemim_1_1plug_1_1arm_1_1rules.html#ad2f1704030903f7a520e15ab75df7a9e",
-"namespacemim_1_1plug_1_1arm__isel.html#a8daa8129bf8bc96537b30666433144f8",
-"namespacemim_1_1plug_1_1compile.html#a5771dccada75b8233a043ad32ea15dec",
-"namespacemim_1_1plug_1_1core.html#af5e15c494725bac5555065a3fd8ed680",
-"namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da2ccadddfa872b629f1e94c87709bbca5",
-"namespacemim_1_1plug_1_1mach_1_1rules.html#afd0519ae868217d281a108cb84f9a836",
-"namespacemim_1_1plug_1_1mem.html#ae22de884df815481d063ceda8244366d",
-"namespacemim_1_1plug_1_1tensor.html#aa8276642faa3f1f0a5a1ddcf386f4428",
-"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a5fb4c09ffcf0a2564a2eca001edde421",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a09c7a1aa1a6bf86fe04750e431ee9476",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a1efef414259755678e6832109723460b",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a32baf184967f7864ec931f89caf49025",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a477b5bc326a1898996603b5e5219469d",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a5c9fadfc86bc14200aad6eec0b21bf9d",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a70dad676724a7195270900c8722b8c12",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a833c8c0075b67b7d3c352d8966cf77aa",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#a97ca0b442a2c740eec778eab0649fff8",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#aa9de86384baa5627c5b3949b998db9e9",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#abc7e5bb1019d36e4b0a657ad56d2e901",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#ad08e8f0889dff98443c65543334e13e8",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#ae39945b81dd50b1e578801fa135f1f85",
-"namespacemim_1_1plug_1_1x86_1_1rules.html#af88a3c00677c6e3d17ca4c5c6f59c32d",
-"namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600aa52fd90b54b996b28e299f83bc9cc37a",
-"refly_8h.html",
-"structmim_1_1Plugin.html",
-"structmim_1_1plug_1_1btensor_1_1MapRedPost_1_1Ranks.html#a3d03d5ea66382b5993f6e3afa40c96ae",
-"structmim_1_1plug_1_1mach_1_1Reg.html",
-"x86_8cpp.html#aa30c86ecc03df689fa78008a95273ef0"
+"heap2stack_8cpp_source.html",
+"namespacemembers_func.html",
+"namespacemim.html#afb12dbffaaa27bca46f171517d96256dabd2b7e5f85a6ea65065c4ebc6d7c95bb",
+"namespacemim_1_1plug_1_1arm.html#a8f91a30f4fe0b5f6907dd62858bb33cd",
+"namespacemim_1_1plug_1_1arm_1_1rules.html#a175365dfdc3f8fc5f2084304c7a647e8",
+"namespacemim_1_1plug_1_1arm_1_1rules.html#a52a246bbf64041cd7384ffb69af4ca4c",
+"namespacemim_1_1plug_1_1arm_1_1rules.html#a913bf1f17eb0c18360b07b8120102feb",
+"namespacemim_1_1plug_1_1arm_1_1rules.html#ad222087f935feb241537aa236aeaf755",
+"namespacemim_1_1plug_1_1arm__isel.html#a83c1587c5ee9f5839e3175c48eacf93c",
+"namespacemim_1_1plug_1_1compile.html#a12898a01307a6ca827e2312830686435",
+"namespacemim_1_1plug_1_1core.html#ae8ce640520a7d30ad3bdf2a09a0445db",
+"namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da036d8d8635dda1acb0c7292986ec4836",
+"namespacemim_1_1plug_1_1mach_1_1rules.html#ac3385d58f93d663af82c5a0cc6169f0e",
+"namespacemim_1_1plug_1_1mem.html#ab99baf440a63253884295dec51fdd4b5",
+"namespacemim_1_1plug_1_1tensor.html#a99f9f77a6b5be9770487e1f643c975d3",
+"namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78a004fabe7cfcb250d5662eb53b16293a2",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a090aee93ac5410775e677fdf707e3a92",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a1db4fd2a60ae320010d20a72b9358675",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a32092cff97739ca2084a832b8412c793",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a46c44f897e1af84a743f5a0118910995",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a5be031e8c24c9db084ee0ab91db871ce",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a6fc59a4a996a357593cd7915a337aa9b",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a82a3e7bd15b7714dd060c9989622158c",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#a9757a2ccc03bd957b752194b4d6d18b0",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#aa96c7b028b0fffbcb104ad69d4a1a0f6",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#abbcd9ddf1caf35254cfa3aa9c90b22b0",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#acff31b846cfb31c7ebdc0ce884103672",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#ae2ca05ad8660ebb18c81ef40276003a9",
+"namespacemim_1_1plug_1_1x86_1_1rules.html#af7eac54da57b5ac08d306a59d9bf4143",
+"namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600a53e8254b3222a33f42b5a6b3d156056c",
+"reassoc_8cpp.html",
+"structmim_1_1Nest_1_1Node_1_1SiblDeps.html",
+"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#ac21723a7c1e73e25692c53f1cfb1bada",
+"structmim_1_1plug_1_1mach_1_1Opcodes.html",
+"vec_8h.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
