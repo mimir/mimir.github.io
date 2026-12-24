@@ -304,7 +304,7 @@ Assumptions</h1>
 </ul>
 </li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md359"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md360"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">import compile;</div>
@@ -324,7 +324,7 @@ Phase I: Hoisting</h1>
 <li>A captured return continuation is marked with <span class="tt">clos.anno.captured_ret</span>.</li>
 <li>A procedure is created once and reused at every site. A site inside the procedure that passes its own environment is reduced by MimIR to the inner lam itself.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md360"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md361"></a>
 anno</h2>
 <p>Annotations that mark the abstract closures for the following phases. Their normalizer never fires.</p>
 <ul>
@@ -332,7 +332,7 @@ anno</h2>
 <li><span class="tt">captured_ret</span>: a return continuation captured in an environment. Removed by <span class="tt">clos.absclos_to_sjlj</span>.</li>
 </ul>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv axm anno.(absclos, captured_ret): {T: *} → T → T, normalize_anno;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md361"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md362"></a>
 hoist_up</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm hoist_up: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_absclos_to_sjlj"></a>
@@ -341,44 +341,44 @@ Phase II: Captured Return Continuations</h1>
 <div class="fragment"><div class="line">binder g of a captured return continuation k: Cn [mem.M 0, T]:</div>
 <div class="line">    p        = alloc T                       // payload slot, omitted if T = []</div>
 <div class="line">    b        = alloc_jmpbuf</div>
-<div class="line">    m        = expose (m, p)                 // LLVM workaround, see clos.expose; omitted if T = []</div>
-<div class="line">    (m, tag) = setjmp (m, b)</div>
+<div class="line">    m        = expose m p                    // LLVM workaround, see clos.expose; omitted if T = []</div>
+<div class="line">    (m, tag) = setjmp m b</div>
 <div class="line">    tag == 0 → original body of g, the captured k replaced by (b, p): RetCont T</div>
-<div class="line">    tag != 0 → (m, v) = load (m, p); k (free (m, p), v)</div>
+<div class="line">    tag != 0 → (m, v) = load m p; k (free m p, v)</div>
 <div class="line"> </div>
 <div class="line">environment slot   Cn [mem.M 0, T]   ⇝  RetCont T</div>
-<div class="line">call in procedure  k&#39; (m, v)         ⇝  longjmp (store (m, p, v), b, 1)</div>
+<div class="line">call in procedure  k&#39; (m, v)         ⇝  longjmp (store m (p, v), b, 1)</div>
 </div><!-- fragment --><p>Only the captured occurrences of <span class="tt">k</span> are replaced; ordinary returns of <span class="tt">g</span> stay ordinary returns. Inside a procedure, the slot is replaced by a wrapper with the original type <span class="tt">Cn [mem.M 0, T]</span> that stores the payload and jumps. This makes every other use of the slot work unchanged, e.g. passing it on as the return continuation of a call.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md362"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md363"></a>
 JmpBuf</h2>
 <p>An opaque C <span class="tt">jmp_buf</span>. Its size is only known to the backend.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx nom JmpBuf = [];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md363"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md364"></a>
 JmpBufPtr</h2>
 <p>A pointer to a JmpBuf.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let JmpBufPtr = mem.Ptr0 JmpBuf;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md364"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md365"></a>
 alloc_jmpbuf</h2>
 <p>Allocates a fresh JmpBuf and yields a pointer to it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm alloc_jmpbuf: mem.M 0 → [mem.M 0, JmpBufPtr];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md365"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
 RetCont</h2>
 <p>The first-class representation of a captured return continuation that expects a payload of type <span class="tt">T</span>: the <span class="tt">jmp_buf</span> of its binder's frame and the slot for the payload. A return continuation that only takes a <span class="tt">mem.M</span> is represented by the JmpBufPtr alone.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam RetCont (T: *): * = [JmpBufPtr, mem.Ptr0 T];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md366"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md367"></a>
 setjmp</h2>
 <p>Saves the current execution context in the <span class="tt">jmp_buf</span> (like C <span class="tt">setjmp</span>). Yields <span class="tt">0</span> on the initial call and the tag passed to <span class="tt">clos.longjmp</span> when jumped to.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm setjmp: [mem.M 0, JmpBufPtr] → [mem.M 0, I32];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md367"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm setjmp: mem.M 0 → JmpBufPtr → [mem.M 0, I32];</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md368"></a>
 expose</h2>
 <p>Makes the backend treat the pointer as escaped: <span class="tt">ll</span> emits an empty <span class="tt">asm sideeffect</span> that takes the pointer and clobbers memory. <span class="tt">clos.absclos_to_sjlj</span> exposes the payload slot right before <span class="tt">clos.setjmp</span>.</p>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">Todo</a></b></dt><dd>Workaround for an LLVM bug (llvm/llvm-project#57110). LLVM has no edge for the second return of <span class="tt">setjmp</span>, so it deletes the store of the payload into a slot that has not escaped when only <span class="tt">longjmp</span> follows, and folds the load after <span class="tt">setjmp</span>. Replace it by a volatile load of the payload once <span class="tt">mem</span> has volatile memory operations. Remove it once every supported LLVM version is fixed. See "Workaround: `clos.expose`" in <span class="tt">src/mim/plug/clos/AGENTS.md</span>.</dd></dl>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm expose: {T: *} → [mem.M 0, mem.Ptr0 T] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md368"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm expose: {T: *} → mem.M 0 → mem.Ptr0 T → mem.M 0;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md369"></a>
 longjmp</h2>
 <p>Restores the context saved in the <span class="tt">jmp_buf</span> and resumes right after the corresponding <span class="tt">clos.setjmp</span>, which then yields the given tag (like C <span class="tt">longjmp</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm longjmp: Cn [mem.M 0, JmpBufPtr, I32];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md369"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md370"></a>
 absclos_to_sjlj</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absclos_to_sjlj: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_absclos_elim"></a>
@@ -391,15 +391,15 @@ Phase III: Closure Representation</h1>
 <div class="line">branch         (…, c, …)#i a             ⇝  (…, λx. c#0 (c, x), …)#i a</div>
 </div><!-- fragment --><p><span class="tt">A'</span> is <span class="tt">A</span> with every <span class="tt">Cn</span> converted to a closure type, except for the return continuation in the last position, which stays a raw <span class="tt">Cn</span>. A branch only jumps to blocks: every target that is a closure is replaced by a fresh block that applies it. The code of a closure takes the closure itself as its first argument, and an application always passes the closure it was projected from. A recursive call inside a procedure reuses the closure the procedure was called with instead of building a new one.</p>
 <p>The type of a closure is derived from the type of the abstract closure, i.e. after the environment has been substituted into it. It may therefore mention free variables of the context the closure is used in; only the procedure itself is closed.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md370"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md371"></a>
 Env</h2>
 <p>The opaque type every environment is cast to, so that closures of the same function type have the same type regardless of what they captured.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv anx nom Env = [];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md371"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md372"></a>
 unsafe_cast</h2>
 <p>Reinterprets a value of type <span class="tt">S</span> as a value of type <span class="tt">D</span>. </p><dl class="section warning"><dt>Warning</dt><dd>This is <em>unchecked</em>: <span class="tt">clos.absclos_elim</span> only uses it to hide the environment type behind <span class="tt">clos.Env</span> and to cast a procedure to the code type of its closure.</dd></dl>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv axm unsafe_cast: {S: *} → [D: *] → S → D;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md372"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md373"></a>
 absclos_elim</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absclos_elim: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_lowering"></a>
@@ -415,7 +415,7 @@ Phase IV: Lowering</h1>
 <li><span class="tt">clos.JmpBuf</span>, <span class="tt">clos.alloc_jmpbuf</span>, <span class="tt">clos.setjmp</span>, <span class="tt">clos.expose</span> and <span class="tt">clos.longjmp</span> stay; <span class="tt">ll</span> lowers them itself.</li>
 </ul>
 <p>Environments stay values until this phase, so that optimizations on the closure representation can run between <span class="tt">clos.absclos_elim</span> and <span class="tt">clos.lowering</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md373"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md374"></a>
 lowering</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm lowering: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_design"></a>

@@ -75,6 +75,8 @@ var hierarchy =
     [ "mim::plug::arm::Imm", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Imm", null ],
     [ "mim::plug::mach::Imm", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm", null ],
     [ "mim::plug::mach::Gen::ImmOp", "classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1ImmOp", null ],
+    [ "mim::ast::Implicits", "classmim_1_1ast_1_1Implicits.html", null ],
+    [ "mim::Implicits&lt; Id &gt;", "structmim_1_1Implicits.html", null ],
     [ "mim::Driver::Imports", "classmim_1_1Driver_1_1Imports.html", null ],
     [ "mim::plug::gpu::phase::LowerMapReduce::Call::In", "structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call_1_1In", null ],
     [ "pbqp::Instance", "namespacepbqp.html#structpbqp_1_1Instance", null ],
@@ -82,6 +84,7 @@ var hierarchy =
     [ "mim::Axm::IsANode&lt; T &gt;", "classmim_1_1Axm.html#structmim_1_1Axm_1_1IsANode", null ],
     [ "mim::plug::ord::Key_field", "structmim_1_1plug_1_1ord_1_1Key__field.html", null ],
     [ "mim::plug::mach::Kind", "structmim_1_1plug_1_1mach_1_1Kind.html", null ],
+    [ "mim::plug::vec::Lanes", "classmim_1_1plug_1_1vec_1_1Lanes.html", null ],
     [ "mim::plug::core::Layout", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Layout", null ],
     [ "mim::plug::mach::Layout", "structmim_1_1plug_1_1mach_1_1Layout.html", null ],
     [ "mim::plug::core::Leaf", "namespacemim_1_1plug_1_1core.html#structmim_1_1plug_1_1core_1_1Leaf", null ],
@@ -124,6 +127,7 @@ var hierarchy =
     [ "mim::PluginArg", "namespacemim.html#structmim_1_1PluginArg", null ],
     [ "mim::PluginEnv", "namespacemim.html#structmim_1_1PluginEnv", null ],
     [ "mim::PluginSym", "namespacemim.html#structmim_1_1PluginSym", null ],
+    [ "mim::plug::vec::PMZip", "structmim_1_1plug_1_1vec_1_1PMZip.html", null ],
     [ "mim::World::State::POD", "structmim_1_1World_1_1State.html#structmim_1_1World_1_1State_1_1POD", null ],
     [ "mim::Rewriter::Pop", "classmim_1_1Rewriter_1_1Pop.html", null ],
     [ "mim::plug::clos::EXAnalysis::Projs", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs", null ],
@@ -159,8 +163,11 @@ var hierarchy =
         [ "mim::Cleanup", "classmim_1_1Cleanup.html", null ],
         [ "mim::DS2CPS", "classmim_1_1DS2CPS.html", [
           [ "mim::plug::cps::Conv", "classmim_1_1plug_1_1cps_1_1Conv.html", null ],
-          [ "mim::plug::mach::LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", null ],
-          [ "mim::plug::tensor::phase::LowerToMem", "classmim_1_1plug_1_1tensor_1_1phase_1_1LowerToMem.html", null ]
+          [ "mim::plug::tensor::phase::LowerToMem", "classmim_1_1plug_1_1tensor_1_1phase_1_1LowerToMem.html", null ],
+          [ "mim::plug::vec::BranchLanes", "classmim_1_1plug_1_1vec_1_1BranchLanes.html", [
+            [ "mim::plug::ll::BranchLanes", "classmim_1_1plug_1_1ll_1_1BranchLanes.html", null ],
+            [ "mim::plug::mach::LibCall", "classmim_1_1plug_1_1mach_1_1LibCall.html", null ]
+          ] ]
         ] ],
         [ "mim::DispatchNormalize", "classmim_1_1DispatchNormalize.html", null ],
         [ "mim::EtaConv", "classmim_1_1EtaConv.html", null ],
@@ -518,6 +525,7 @@ var hierarchy =
       [ "mim::ast::TuplePtrn", "classmim_1_1ast_1_1TuplePtrn.html", null ],
       [ "mim::ast::VariantExpr", "classmim_1_1ast_1_1VariantExpr.html", null ]
     ] ],
+    [ "mim::plug::mach::VOp", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp", null ],
     [ "mim::detail::w2f_&lt; int &gt;", null, null ],
     [ "mim::detail::w2s_&lt; int &gt;", null, null ],
     [ "mim::detail::w2s_&lt; 1 &gt;", null, null ],

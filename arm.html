@@ -334,6 +334,8 @@ Conversions</h2>
 Comparisons</h2>
 <p><span class="tt">cmp a, b</span> sets the flags from <span class="tt">a - b</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm cmp: {s: Nat} → «2; Idx s» → mach.Flags;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">tst a, b</span> sets the flags from <span class="tt">a &amp; b</span>, but <span class="tt">V</span> and <span class="tt">C</span> to <span class="tt">0</span>.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm tst: {s: Nat} → «2; Idx s» → mach.Flags;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
 Condition Codes</h1>
 <p>The condition codes in hardware encoding order:</p>
@@ -488,13 +490,17 @@ Comparisons</h2>
 <p><span class="tt">vicmp.(eq, gt, ge, hi, hs) (a, b)</span> compares the lanes of <span class="tt">a</span> and <span class="tt">b</span> for equality, signed greater (or equal), and unsigned greater (or equal) into a <span class="tt">mach.Pred</span> of their width (<span class="tt">cmeq</span>, <span class="tt">cmgt</span>, <span class="tt">cmge</span>, <span class="tt">cmhi</span>, <span class="tt">cmhs</span>); the other predicates of <span class="tt">core.icmp</span> swap the operands or complement <span class="tt">eq</span>. <span class="tt">vbsl (p, x, y)</span> is <span class="tt">x</span> where <span class="tt">p</span> holds and <span class="tt">y</span> elsewhere (<span class="tt">bsl</span>, which overwrites <span class="tt">p</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vicmp.(eq, gt, ge, hi, hs): {n s: Nat} → «2; «n; Idx s»» → mach.Pred (lbits s) (ivec (n, s));</div>
 <div class="line">axm vbsl: {w n s: Nat} → [mach.Pred w n, «n; Idx s», «n; Idx s»] → «ivec (n, s); Idx s»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
+Conversions</h2>
+<p><span class="tt">vushll (m, d) (v, c)</span> zero-extends the lower half of <span class="tt">v</span>, <span class="tt">m</span> lanes, to <span class="tt">Idx d</span> and shifts each lane left by <span class="tt">c</span>, and <span class="tt">vushll2</span> the upper half; <span class="tt">vsshll</span> and <span class="tt">vsshll2</span> sign-extend.</p>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vushll, vushll2, vsshll, vsshll2): [m d: Nat] → {n s: Nat} → [«n; Idx s», I8] → «ivec (m, d); Idx d»;</div>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
 isel</h2>
 <p>Instruction selection for <span class="tt">core</span>, <span class="tt">mem</span>, and <span class="tt">math</span> by the rules of <span class="tt">arm_isel</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm isel: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md270"></a>
 emit</h2>
 <p>Emits GNU assembler code (AArch64 syntax) to <span class="tt">&lt;world&gt;.s</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm emit: compile.Phase;</div>

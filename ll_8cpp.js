@@ -1,6 +1,7 @@
 var ll_8cpp =
 [
     [ "mim::plug::ll::DropHints", "classmim_1_1plug_1_1ll_1_1DropHints.html", "classmim_1_1plug_1_1ll_1_1DropHints" ],
+    [ "mim::plug::ll::BranchLanes", "classmim_1_1plug_1_1ll_1_1BranchLanes.html", "classmim_1_1plug_1_1ll_1_1BranchLanes" ],
     [ "mim::plug::ll::Legalize", "classmim_1_1plug_1_1ll_1_1Legalize.html", "classmim_1_1plug_1_1ll_1_1Legalize" ],
     [ "mim::plug::ll::Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", "classmim_1_1plug_1_1ll_1_1Emit" ],
     [ "mim::plug::ll::div_insn", "namespacemim_1_1plug_1_1ll.html#aa90a2ab1aebdf4c70ccfb069528dfa7d", null ],
@@ -9,11 +10,13 @@ var ll_8cpp =
     [ "mim::plug::ll::icmp_pred", "namespacemim_1_1plug_1_1ll.html#a829d2ff7cdef719da61fb85553fb3223", null ],
     [ "mim::plug::ll::idx_bitwidth", "namespacemim_1_1plug_1_1ll.html#a9eb95e419e92671d41cfbbae58df3d46", null ],
     [ "mim::plug::ll::is_elementwise", "namespacemim_1_1plug_1_1ll.html#a813505f96641eacaed2f3f77a9648cf3", null ],
+    [ "mim::plug::ll::is_gather_scatter", "namespacemim_1_1plug_1_1ll.html#a72ce8e1bdac36ecdbcceb2ac350cb02f", null ],
     [ "mim::plug::ll::lost_mem", "namespacemim_1_1plug_1_1ll.html#ae91a856b230ce824033f245f74ca3616", null ],
     [ "mim::plug::ll::mim_ll_convert", "namespacemim_1_1plug_1_1ll.html#a5709117c1c7e2f0202ba3c2e12f8b859", null ],
     [ "mim::plug::ll::mim_ll_emit_bb", "namespacemim_1_1plug_1_1ll.html#adb15d93ae000eb338a9ac9393b46871f", null ],
     [ "mim::plug::ll::mim_ll_emit_epilogue", "namespacemim_1_1plug_1_1ll.html#a49a92b1e60fe5fd877a6dd7b2a155f2c", null ],
     [ "mim::plug::ll::mim_ll_finalize", "namespacemim_1_1plug_1_1ll.html#a44f9f086306b842d57b6ee8a1cfacf40", null ],
+    [ "mim::plug::ll::mim_ll_legalize", "namespacemim_1_1plug_1_1ll.html#af15f7e00bc3d63ec19af574d5310ec63", null ],
     [ "MIM_PLUGIN_ENTRY", "ll_8cpp.html#a9a27282cb62c5c34e84cafd47dd8b28a", null ],
     [ "mim::plug::ll::ncmp_pred", "namespacemim_1_1plug_1_1ll.html#a38144772f7337e34d6388d345960f721", null ],
     [ "reg_phases", "ll_8cpp.html#a8abebad40345a2355ec701aaea26d9a4", null ],

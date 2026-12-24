@@ -10,6 +10,7 @@ var dir_3f6d0e947440f9d0b42426d30577ffdc =
     [ "dot.cpp", "mim_2dot_8cpp.html", null ],
     [ "driver.cpp", "driver_8cpp.html", "driver_8cpp" ],
     [ "dump.cpp", "dump_8cpp.html", "dump_8cpp" ],
+    [ "infer.cpp", "infer_8cpp.html", "infer_8cpp" ],
     [ "lam.cpp", "lam_8cpp.html", "lam_8cpp" ],
     [ "manifest.cpp", "manifest_8cpp.html", "manifest_8cpp" ],
     [ "nest.cpp", "nest_8cpp.html", null ],

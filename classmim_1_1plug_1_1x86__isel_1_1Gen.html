@@ -200,7 +200,7 @@ Inheritance diagram for mim::plug::x86_isel::Gen:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2ad68b159f572196552c0c6946ce9928" id="r_a2ad68b159f572196552c0c6946ce9928"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2ad68b159f572196552c0c6946ce9928">Gen</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world, <a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> annex)</td></tr>
 <tr class="memitem:a2da96f6e292384981444803e82d8202d" id="r_a2da96f6e292384981444803e82d8202d"><td class="memItemLeft">std::optional&lt; <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2da96f6e292384981444803e82d8202d">cost</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn, size_t arch, const <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;imms) const final</td></tr>
-<tr class="memdesc:a2da96f6e292384981444803e82d8202d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cost of the memory forms and masks of another instruction, and of an extension that is a copy.  <br /></td></tr>
+<tr class="memdesc:a2da96f6e292384981444803e82d8202d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cost of the memory forms and masks of another instruction, of a gather or scatter by its index, and of an extension that is a copy.  <br /></td></tr>
 <tr class="memitem:a96aa0937eeaab3d703eeec2af7a70ecf" id="r_a96aa0937eeaab3d703eeec2af7a70ecf"><td class="memItemLeft">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a96aa0937eeaab3d703eeec2af7a70ecf">tied</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const final</td></tr>
 <tr class="memdesc:a96aa0937eeaab3d703eeec2af7a70ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The operand whose register the result of the two-address instruction <code class="param">insn</code> takes; by default, from its Facts.  <br /></td></tr>
 <tr class="memitem:aa5dd745736b1266c1c6b97117acc897d" id="r_aa5dd745736b1266c1c6b97117acc897d"><td class="memItemLeft"><a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Catalog">Catalog</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa5dd745736b1266c1c6b97117acc897d">catalog</a> () const final</td></tr>
@@ -353,9 +353,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#aaa8486d06aae2dac0ce49144e20ceb2c">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00091">91</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00099">99</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="x86__isel_2catalog_8h_source.html#l00014">mim::plug::x86_isel::catalog::archs</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l10039">mim::plug::x86_isel::catalog::costs</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l20082">mim::plug::x86_isel::catalog::kinds</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l00016">mim::plug::x86_isel::catalog::opcodes</a>, and <a class="el" href="x86__isel_2catalog_8h_source.html#l20062">mim::plug::x86_isel::catalog::reg_names</a>.</p>
+<p class="reference">References <a class="el" href="x86__isel_2catalog_8h_source.html#l00014">mim::plug::x86_isel::catalog::archs</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l10087">mim::plug::x86_isel::catalog::costs</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l20178">mim::plug::x86_isel::catalog::kinds</a>, <a class="el" href="x86__isel_2catalog_8h_source.html#l00016">mim::plug::x86_isel::catalog::opcodes</a>, and <a class="el" href="x86__isel_2catalog_8h_source.html#l20158">mim::plug::x86_isel::catalog::reg_names</a>.</p>
 
 </div>
 </div>
@@ -391,13 +391,13 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The cost of the memory forms and masks of another instruction, and of an extension that is a copy. </p>
+<p>The cost of the memory forms and masks of another instruction, of a gather or scatter by its index, and of an extension that is a copy. </p>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a014205f6b5b79b4f103bfc96480cc4e3">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00044">44</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00045">45</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00300">mim::App::axm()</a>, <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, <a class="el" href="axm_8h_source.html#l00068">mim::Axm::base()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="mach_2gen_8h_source.html#l00159">mim::plug::mach::Gen::copy_cost()</a>, <a class="el" href="lam_8h_source.html#l00038">mim::Pi::dom()</a>, <a class="el" href="mach_2gen_8h_source.html#l00187">mim::plug::mach::Gen::either()</a>, <a class="el" href="mach_2gen_8h_source.html#l00134">mim::plug::mach::Gen::format()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00211">mim::plug::mach::Target::Gpr</a>, <a class="el" href="x86_8h_source.html#l00032">mim::plug::x86::is_rm_form()</a>, <a class="el" href="lam_8h_source.html#l00295">mim::App::num_args()</a>, <a class="el" href="x86_8h_source.html#l00035">mim::plug::x86::op()</a>, <a class="el" href="mach_2gen_8h_source.html#l00154">mim::plug::mach::Gen::opcode_cost()</a>, <a class="el" href="mach_2gen_8h_source.html#l00146">mim::plug::mach::Gen::opcodes_or_bail()</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="mach_2gen_8h_source.html#l00142">mim::plug::mach::Gen::value()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00136">mim::plug::mach::Gen::width()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00300">mim::App::axm()</a>, <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>, <a class="el" href="axm_8h_source.html#l00068">mim::Axm::base()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="mach_2gen_8h_source.html#l00159">mim::plug::mach::Gen::copy_cost()</a>, <a class="el" href="lam_8h_source.html#l00038">mim::Pi::dom()</a>, <a class="el" href="mach_2gen_8h_source.html#l00187">mim::plug::mach::Gen::either()</a>, <a class="el" href="mach_2gen_8h_source.html#l00134">mim::plug::mach::Gen::format()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00215">mim::plug::mach::Target::Gpr</a>, <a class="el" href="x86_8h_source.html#l00032">mim::plug::x86::is_rm_form()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00085">mim::plug::mach::lane_bits()</a>, <a class="el" href="lam_8h_source.html#l00295">mim::App::num_args()</a>, <a class="el" href="x86_8h_source.html#l00035">mim::plug::x86::op()</a>, <a class="el" href="mach_2gen_8h_source.html#l00154">mim::plug::mach::Gen::opcode_cost()</a>, <a class="el" href="mach_2gen_8h_source.html#l00146">mim::plug::mach::Gen::opcodes_or_bail()</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="mach_2gen_8h_source.html#l00142">mim::plug::mach::Gen::value()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00136">mim::plug::mach::Gen::width()</a>.</p>
 
 </div>
 </div>
@@ -432,7 +432,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a3f2eb79058c184ebe5eb00368d561dc2">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00095">95</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00103">103</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +467,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#ab480eedc482b8281147988abe142f54b">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00087">87</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00095">95</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="plugin_8h_source.html#l00303">mim::Annex::Base</a>.</p>
 
@@ -500,7 +500,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#ab2236c9608ce4b67e6b1b82a80a76c7c">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00083">83</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00091">91</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="x86_8h_source.html#l00032">mim::plug::x86::is_rm_form()</a>, <a class="el" href="x86_8h_source.html#l00035">mim::plug::x86::op()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00089">mim::plug::mach::Gen::tie()</a>.</p>
 
@@ -533,7 +533,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a30c9dc71783fe16effb35b2e88f677c4">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00077">77</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00085">85</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="mach_2gen_8h_source.html#l00104">mim::plug::mach::Gen::facts()</a>, <a class="el" href="x86_8h_source.html#l00032">mim::plug::x86::is_rm_form()</a>, <a class="el" href="x86_8h_source.html#l00042">mim::plug::x86::mem_tied()</a>, <a class="el" href="x86_8h_source.html#l00035">mim::plug::x86::op()</a>, and <a class="el" href="mach_2gen_8h_source.html#l00084">mim::plug::mach::Gen::tied()</a>.</p>
 
@@ -566,7 +566,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1mach_1_1Gen.html#a61775099a88866dac8996c62e6aeef7d">mim::plug::mach::Gen</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00107">107</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="x86__isel_2gen_8cpp_source.html#l00115">115</a> of file <a class="el" href="x86__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="x86__isel_2catalog_8h_source.html#l00016">mim::plug::x86_isel::catalog::opcodes</a>, and <a class="el" href="x86_8h_source.html#l00026">mim::plug::x86::vex_twin()</a>.</p>
 

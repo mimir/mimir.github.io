@@ -28,6 +28,7 @@ var plug_2mach_2target_8h =
     [ "mim::plug::mach::is_lit", "namespacemim_1_1plug_1_1mach.html#a144f49d6193511fc958df685e5e6b5d2", null ],
     [ "mim::plug::mach::is_mask_pred", "namespacemim_1_1plug_1_1mach.html#a71ab3e343af70dd5a08b8a63fc565fc6", null ],
     [ "mim::plug::mach::isa_ilane", "namespacemim_1_1plug_1_1mach.html#a5343347b922ea98b25db6a0ca4bad0ce", null ],
+    [ "mim::plug::mach::isa_lane_bits", "namespacemim_1_1plug_1_1mach.html#ada732688f97fb117a407a8c197661a1a", null ],
     [ "mim::plug::mach::isa_pred", "namespacemim_1_1plug_1_1mach.html#ac92a134da114b166b7ccbd5764e967bb", null ],
     [ "mim::plug::mach::lane", "namespacemim_1_1plug_1_1mach.html#a579f42562fc5bde1d6eb894becebc1b4", null ],
     [ "mim::plug::mach::lane_bit_words", "namespacemim_1_1plug_1_1mach.html#ab9a3784e06a0a20132a9bb90d08334b0", null ],

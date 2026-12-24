@@ -218,6 +218,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1RegFile"><td class="mdescLeft">&#160;</td><td class="mdescRight">The register file and C ABI of a backend, per register class <span class="tt">Gpr</span>, <span class="tt">Vec</span>, <span class="tt">Mask</span>, <span class="tt"><a class="el" href="structmim_1_1Flags.html" title="Compiler switches that must be saved and looked up in later phases of compilation.">Flags</a></span>, and <span class="tt">Stack</span>, whose entry stays empty; see the tables of the same names in <span class="tt">x86_isel.mim</span>.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegFile">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3ACaps_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Caps" id="r_mim_3A_3Aplug_3A_3Amach_3A_3ACaps_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Caps"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps">mim::plug::mach::Caps</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Caps"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a backend does in one instruction; see the tables of the same names in <span class="tt">x86_isel.mim</span>.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps">More...</a><br /></td></tr>
+<tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AVOp_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1VOp" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AVOp_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1VOp"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp">mim::plug::mach::VOp</a></td></tr>
+<tr class="memdesc:structmim_1_1plug_1_1mach_1_1VOp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The isel rules cover a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a4cc2d32461497799224ef61c16f83023">vec.pzip</a></span> of the operation <code class="param">op</code>, or <code class="param">op</code> itself for one of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mach</a></span>, given wide enough registers; <span class="tt">gen</span> derives it from them.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AUntie_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Untie" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AUntie_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Untie"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie">mim::plug::mach::Untie</a></td></tr>
 <tr class="memdesc:structmim_1_1plug_1_1mach_1_1Untie"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row of the table <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">untie</a></span>: <code class="param">base</code> becomes <code class="param">twin</code> as the subtag <code class="param">how</code> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">mach.untie</a></span> says.  <a href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3Aplug_3A_3Amach_3A_3AShare_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Share" id="r_mim_3A_3Aplug_3A_3Amach_3A_3AShare_5Fstructmim_5F1_5F1plug_5F1_5F1mach_5F1_5F1Share"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share">mim::plug::mach::Share</a></td></tr>
@@ -423,6 +425,12 @@ saved_bits = {}</td>
 scratch = {-1, -1, -1, -1, -1}</td>
 <td class="fielddoc">
 </td></tr>
+<tr><td class="fieldtype">
+<a id="a64ebe9189c63ecad4f25b04badd40a0c" name="a64ebe9189c63ecad4f25b04badd40a0c"></a><a class="el" href="namespacemim.html#ac4e6752bd834d28cb851c128dfa5b8c7">s8</a></td>
+<td class="fieldname">
+sret_reg = -1</td>
+<td class="fielddoc">
+A <span class="tt">Gpr</span>. </td></tr>
 </table>
 
 </div>
@@ -440,7 +448,7 @@ scratch = {-1, -1, -1, -1, -1}</td>
 </div><div class="memdoc">
 <div class="textblock"><p>What a backend does in one instruction; see the tables of the same names in <span class="tt">x86_isel.mim</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00060">60</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00061">61</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -468,29 +476,55 @@ has_preds = false</td>
 <td class="fielddoc">
 </td></tr>
 <tr><td class="fieldtype">
-<a id="a2afce3e24ace4dfe6afe2241b7c0f738" name="a2afce3e24ace4dfe6afe2241b7c0f738"></a>array&lt; <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a>, 4 &gt;</td>
-<td class="fieldname">
-sat = {}</td>
-<td class="fielddoc">
-Per subtag of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1core.html#a399c149b6f35bfd66091d0106dfb6565">core.sat</a></span>, bit <span class="tt">k</span> for lanes of <span class="tt">8 &lt;&lt; k</span> bits. </td></tr>
-<tr><td class="fieldtype">
 <a id="af16ea538e9170faffb2e502d5f018e69" name="af16ea538e9170faffb2e502d5f018e69"></a><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a></td>
 <td class="fieldname">
 scales = 0</td>
 <td class="fielddoc">
 Bit <span class="tt">c</span> for the scale <span class="tt">c</span>. </td></tr>
 <tr><td class="fieldtype">
-<a id="a38999bf89a1373c0cc26d459d9284a97" name="a38999bf89a1373c0cc26d459d9284a97"></a>bool</td>
-<td class="fieldname">
-sret_first_arg = false</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
 <a id="adfde4db7a9914de7fec6b5731e84ec99" name="adfde4db7a9914de7fec6b5731e84ec99"></a>bool</td>
 <td class="fieldname">
 traps_div = true</td>
 <td class="fielddoc">
 </td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmim_1_1plug_1_1mach_1_1VOp" id="structmim_1_1plug_1_1mach_1_1VOp"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1plug_1_1mach_1_1VOp">&#9670;&#160;</a></span>mim::plug::mach::VOp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct mim::plug::mach::VOp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>The isel rules cover a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a4cc2d32461497799224ef61c16f83023">vec.pzip</a></span> of the operation <code class="param">op</code>, or <code class="param">op</code> itself for one of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mach</a></span>, given wide enough registers; <span class="tt">gen</span> derives it from them. </p>
+
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00072">72</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Class Members</th></tr>
+<tr><td class="fieldtype">
+<a id="a231eb1dc80c4d6e9a0eddea0216abd72" name="a231eb1dc80c4d6e9a0eddea0216abd72"></a><a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+<td class="fieldname">
+lanes</td>
+<td class="fielddoc">
+Bit <span class="tt">k</span> for lanes of <span class="tt">8 &lt;&lt; k</span> bits. </td></tr>
+<tr><td class="fieldtype">
+<a id="af8bb71ff5788c7a4c888f14187665580" name="af8bb71ff5788c7a4c888f14187665580"></a><a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a></td>
+<td class="fieldname">
+op</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a8a440a2479de1e157e98518538e5a56f" name="a8a440a2479de1e157e98518538e5a56f"></a><a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a></td>
+<td class="fieldname">
+vec_bits</td>
+<td class="fielddoc">
+The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968fe16510bfc7e56e040ce800" title="The widest vector that a register of class Vec holds on arch(), in bits; 0 if it only holds a single ...">Target::vec_bits</a>. </td></tr>
 </table>
 
 </div>
@@ -508,7 +542,7 @@ traps_div = true</td>
 </div><div class="memdoc">
 <div class="textblock"><p>A row of the table <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">untie</a></span>: <code class="param">base</code> becomes <code class="param">twin</code> as the subtag <code class="param">how</code> of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc">mach.untie</a></span> says. </p>
 
-<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00072">72</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00079">79</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -546,7 +580,7 @@ twin</td>
 </div><div class="memdoc">
 <div class="textblock"><p>A row of the table <span class="tt">shares_flags</span>, whose readers are <span class="tt">share_readers[<a class="el" href="namespacemim_1_1plug_1_1mach.html#a3de7a8244232153fa7eb11878fb26b6a">first</a>, <a class="el" href="namespacemim_1_1plug_1_1mach.html#a019e6178b4f23b43709677727ce28cbe">last</a>)</span>, or any if empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00079">79</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00086">86</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -602,7 +636,7 @@ setter</td>
 </div><div class="memdoc">
 <div class="textblock"><p>The tables of a backend's <span class="tt">insn_table.h</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00155">155</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="facts_8h_source.html#l00162">162</a> of file <a class="el" href="facts_8h_source.html">facts.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -654,6 +688,12 @@ fixed</td>
 <td class="fielddoc">
 </td></tr>
 <tr><td class="fieldtype">
+<a id="a07549f72c81259caec132ea0771bee72" name="a07549f72c81259caec132ea0771bee72"></a>View&lt; <a class="el" href="namespacemim.html#aff8d8623bee4fa802d053b352bc3518e">u16</a> &gt;</td>
+<td class="fieldname">
+gathers</td>
+<td class="fielddoc">
+Per µarch of archs. </td></tr>
+<tr><td class="fieldtype">
 <a id="a89d5346b8e68ff9e5288b9909747e3fe" name="a89d5346b8e68ff9e5288b9909747e3fe"></a>View&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Kind.html">Kind</a> &gt;</td>
 <td class="fieldname">
 kinds</td>
@@ -701,6 +741,12 @@ Sorted by base. </td></tr>
 vec_bits</td>
 <td class="fielddoc">
 Per µarch of archs. </td></tr>
+<tr><td class="fieldtype">
+<a id="a1166e17bc6e1fcf5a0df4b79488dcd08" name="a1166e17bc6e1fcf5a0df4b79488dcd08"></a>View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp">VOp</a> &gt;</td>
+<td class="fieldname">
+vops</td>
+<td class="fielddoc">
+</td></tr>
 </table>
 
 </div>

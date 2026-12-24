@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1pl
 </div><!--header-->
 <div class="contents">
 
-<p>Computes each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a65ea64c48c051fd391c42e6cbc489940">vec.mzip</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a504f740e62abfa2d87a52362d61a44e9">vec.select</a></span> lane by lane that LLVM has no vector instruction for.  
+<p>Computes each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a4cc2d32461497799224ef61c16f83023">vec.pzip</a></span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#ab52abfe053d7cdcfb1f1a2b80d6cd493">vec.pmzip</a></span>, and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a504f740e62abfa2d87a52362d61a44e9">vec.select</a></span> lane by lane that LLVM has no vector instruction for.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for mim::plug::ll::Legalize:</div>
@@ -194,13 +194,10 @@ Inheritance diagram for mim::plug::ll::Legalize:</div>
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classmim_1_1plug_1_1ll_1_1Legalize__inherit__graph.svg" width="262" height="359"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:aa06e9623706642a94fca81a24f23ee88" id="r_aa06e9623706642a94fca81a24f23ee88"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa06e9623706642a94fca81a24f23ee88">rewrite_mut_Lam</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam) final</td></tr>
-<tr class="memitem:ad6770df864340958ff0ab7757ca356e5" id="r_ad6770df864340958ff0ab7757ca356e5"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad6770df864340958ff0ab7757ca356e5">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app) final</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
-Additional Inherited Members</h2></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae260c7ff09b17669d2bcd124f8f9c25e" id="r_ae260c7ff09b17669d2bcd124f8f9c25e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae260c7ff09b17669d2bcd124f8f9c25e">Legalize</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world, bool simd=true)</td></tr>
+<tr class="memdesc:ae260c7ff09b17669d2bcd124f8f9c25e"><td class="mdescLeft">&#160;</td><td class="mdescRight">For an <a class="el" href="classmim_1_1plug_1_1ll_1_1Emitter.html">Emitter</a> without LLVM vectors unless <code class="param">simd</code>.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html">mim::plug::core::phase::GuardDiv</a></td></tr>
 <tr class="memitem:aad92a9e04f31c2c5fb96ab0ed6719c62 pub_methods_classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv" id="r_aad92a9e04f31c2c5fb96ab0ed6719c62"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html#aad92a9e04f31c2c5fb96ab0ed6719c62">GuardDiv</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world)</td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1RWPhase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1RWPhase.html">mim::RWPhase</a></td></tr>
@@ -314,14 +311,25 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:af3f4e88d1f1f82bab1914c7f2f186553 pub_methods_classmim_1_1Rewriter" id="r_af3f4e88d1f1f82bab1914c7f2f186553"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#af3f4e88d1f1f82bab1914c7f2f186553">rewrite_mut_Pi</a> (<a class="el" href="classmim_1_1Pi.html">Pi</a> *)</td></tr>
 <tr class="memitem:a375c68f78cb83d1f6802f582ce242938 pub_methods_classmim_1_1Rewriter" id="r_a375c68f78cb83d1f6802f582ce242938"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a375c68f78cb83d1f6802f582ce242938">rewrite_mut_Sigma</a> (<a class="el" href="classmim_1_1Sigma.html">Sigma</a> *)</td></tr>
 <tr class="memitem:a9e5b0c4f65787cd3e3c5ec9ac3d8b4a9 pub_methods_classmim_1_1Rewriter" id="r_a9e5b0c4f65787cd3e3c5ec9ac3d8b4a9"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a9e5b0c4f65787cd3e3c5ec9ac3d8b4a9">rewrite_mut_Arr</a> (<a class="el" href="classmim_1_1Arr.html">Arr</a> *)</td></tr>
-<tr class="memitem:abafdce11ee9ebc348da80584ee512fdb pub_methods_classmim_1_1Rewriter" id="r_abafdce11ee9ebc348da80584ee512fdb"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#abafdce11ee9ebc348da80584ee512fdb">rewrite_mut_Pack</a> (<a class="el" href="classmim_1_1Pack.html">Pack</a> *)</td></tr>
 <tr class="memitem:a774d62a669366e57a2eed64a3cd02c14 pub_methods_classmim_1_1Rewriter" id="r_a774d62a669366e57a2eed64a3cd02c14"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a774d62a669366e57a2eed64a3cd02c14">rewrite_mut_Variant</a> (<a class="el" href="classmim_1_1Variant.html">Variant</a> *)</td></tr>
 <tr class="memitem:ab085f0206c0e3cb5efe31d56be6964bb pub_methods_classmim_1_1Rewriter" id="r_ab085f0206c0e3cb5efe31d56be6964bb"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#ab085f0206c0e3cb5efe31d56be6964bb">rewrite_mut_Rho</a> (<a class="el" href="classmim_1_1Rho.html">Rho</a> *)</td></tr>
 <tr class="memitem:ae2999b37ad9a4f217e2ee00917a1eda7 pub_methods_classmim_1_1Rewriter" id="r_ae2999b37ad9a4f217e2ee00917a1eda7"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#ae2999b37ad9a4f217e2ee00917a1eda7">rewrite_mut_Rule</a> (<a class="el" href="classmim_1_1Rule.html">Rule</a> *)</td></tr>
 <tr class="memitem:a2a27820f2a968a37e4024cdba81a870c pub_methods_classmim_1_1Rewriter" id="r_a2a27820f2a968a37e4024cdba81a870c"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a2a27820f2a968a37e4024cdba81a870c">rewrite_imm_Seq</a> (const <a class="el" href="classmim_1_1Seq.html">Seq</a> *seq)</td></tr>
 <tr class="memitem:a509aa94f5f2daf12f190a684001dd58d pub_methods_classmim_1_1Rewriter" id="r_a509aa94f5f2daf12f190a684001dd58d"><td class="memItemLeft">virtual const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a509aa94f5f2daf12f190a684001dd58d">rewrite_mut_Seq</a> (<a class="el" href="classmim_1_1Seq.html">Seq</a> *seq)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:aa06e9623706642a94fca81a24f23ee88" id="r_aa06e9623706642a94fca81a24f23ee88"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa06e9623706642a94fca81a24f23ee88">rewrite_mut_Lam</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam) final</td></tr>
+<tr class="memitem:a9874a78877f7b4f18161d828bef61cd1" id="r_a9874a78877f7b4f18161d828bef61cd1"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a9874a78877f7b4f18161d828bef61cd1">rewrite_mut_Pack</a> (<a class="el" href="classmim_1_1Pack.html">Pack</a> *pack) final</td></tr>
+<tr class="memdesc:a9874a78877f7b4f18161d828bef61cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1plug_1_1ll_1_1Emitter.html">Emitter</a> cannot emit a body that depends on the index.  <br /></td></tr>
+<tr class="memitem:ad6770df864340958ff0ab7757ca356e5" id="r_ad6770df864340958ff0ab7757ca356e5"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad6770df864340958ff0ab7757ca356e5">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app) final</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
 <tr class="memitem:ab20fd6698cad275eac67db852feb79e4" id="r_ab20fd6698cad275eac67db852feb79e4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#ab20fd6698cad275eac67db852feb79e4">mentions</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, auto pred)</td></tr>
 <tr class="memdesc:ab20fd6698cad275eac67db852feb79e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does <code class="param">def</code> reach a <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that satisfies <code class="param">pred</code>?  <br /></td></tr>
+<tr class="memitem:a5317d6f1307c665d42f8687d55308341" id="r_a5317d6f1307c665d42f8687d55308341"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a5317d6f1307c665d42f8687d55308341">mentions</a> (std::ranges::range auto &amp;&amp;defs, auto pred)</td></tr>
+<tr class="memdesc:a5317d6f1307c665d42f8687d55308341"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does one of the <code class="param">defs</code>?  <br /></td></tr>
 <tr class="inherit_header pub_static_methods_classmim_1_1Phase"><td colspan="2">Static Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
 <tr class="memitem:ac17c7524655ffa3640f8a3189f6e3af1 pub_static_methods_classmim_1_1Phase" id="r_ac17c7524655ffa3640f8a3189f6e3af1"><td class="memItemLeft">static std::unique_ptr&lt; <a class="el" href="classmim_1_1Phase.html#a5c9e1cb4322b15d946feaaabcc057260">Phase</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#ac17c7524655ffa3640f8a3189f6e3af1">create</a> (const <a class="el" href="namespacemim.html#af732126e419c1fc8a783e1ad804a5e9b">Flags2Phases</a> &amp;phases, const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
 <tr class="memitem:a19df66aeb259f2d7208c70f4484ab7c3 pub_static_methods_classmim_1_1Phase" id="r_a19df66aeb259f2d7208c70f4484ab7c3"><td class="memTemplParams" colspan="2">template&lt;class A, class <a class="el" href="classP.html">P</a>&gt; </td></tr>
@@ -362,11 +370,49 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a05d16f2385c8e42c3fe6dd32a518c86e pro_attribs_classmim_1_1Rewriter" id="r_a05d16f2385c8e42c3fe6dd32a518c86e"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="classmim_1_1Rewriter.html#structmim_1_1Rewriter_1_1Scope">Scope</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Rewriter.html#a05d16f2385c8e42c3fe6dd32a518c86e">scopes_</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a65ea64c48c051fd391c42e6cbc489940">vec.mzip</a></span> and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a504f740e62abfa2d87a52362d61a44e9">vec.select</a></span> lane by lane that LLVM has no vector instruction for. </p>
+<div class="textblock"><p>Computes each <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a4cc2d32461497799224ef61c16f83023">vec.pzip</a></span>, <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#ab52abfe053d7cdcfb1f1a2b80d6cd493">vec.pmzip</a></span>, and <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1vec.html#a504f740e62abfa2d87a52362d61a44e9">vec.select</a></span> lane by lane that LLVM has no vector instruction for. </p>
 <p>Closes each function that captures nothing but memory, which LLVM does not pass anyway. </p>
 
-<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00061">61</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00100">100</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae260c7ff09b17669d2bcd124f8f9c25e" name="ae260c7ff09b17669d2bcd124f8f9c25e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae260c7ff09b17669d2bcd124f8f9c25e">&#9670;&#160;</a></span>Legalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">mim::plug::ll::Legalize::Legalize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1World.html">World</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>simd</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>For an <a class="el" href="classmim_1_1plug_1_1ll_1_1Emitter.html">Emitter</a> without LLVM vectors unless <code class="param">simd</code>. </p>
+
+<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00103">103</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="guard__div_8h_source.html#l00013">mim::plug::core::phase::GuardDiv::GuardDiv()</a>, and <a class="el" href="classmim_1_1RWPhase.html#ab2f627b52ee66162e8dcf2249f67ed3e">mim::RWPhase::world()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ll_8cpp_source.html#l01492">mim::plug::ll::mim_ll_legalize()</a>, and <a class="el" href="ll_8cpp_source.html#l00187">mim::plug::ll::Emit::start()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ad6770df864340958ff0ab7757ca356e5" name="ad6770df864340958ff0ab7757ca356e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad6770df864340958ff0ab7757ca356e5">&#9670;&#160;</a></span>rewrite_imm_App()</h2>
 
@@ -392,9 +438,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1plug_1_1core_1_1phase_1_1GuardDiv.html#a2422be8c8d6723c765a846291b4ecb75">mim::plug::core::phase::GuardDiv</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00087">87</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00137">137</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ll_8cpp_source.html#l00036">mim::plug::ll::is_elementwise()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="phase_8h_source.html#l00425">mim::RWPhase::old_world()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>.</p>
+<p class="reference">References <a class="el" href="tuple_8h_source.html#l00290">mim::Seq::body()</a>, <a class="el" href="ll_8cpp_source.html#l00038">mim::plug::ll::is_elementwise()</a>, <a class="el" href="ll_8cpp_source.html#l00052">mim::plug::ll::is_gather_scatter()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="ll_8h_source.html#l00048">MIM_LL_BE</a>, <a class="el" href="phase_8h_source.html#l00430">mim::RWPhase::old_world()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>.</p>
 
 </div>
 </div>
@@ -423,9 +469,42 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00081">81</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00123">123</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="def_8cpp_source.html#l00366">mim::Def::is_closed()</a>, <a class="el" href="def_8h_source.html#l00390">mim::Def::is_set()</a>, <a class="el" href="lam_8h_source.html#l00143">mim::Lam::isa_returning()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>.</p>
+
+</div>
+</div>
+<a id="a9874a78877f7b4f18161d828bef61cd1" name="a9874a78877f7b4f18161d828bef61cd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9874a78877f7b4f18161d828bef61cd1">&#9670;&#160;</a></span>rewrite_mut_Pack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::ll::Legalize::rewrite_mut_Pack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1Pack.html">Pack</a> *</td>          <td class="paramname"><span class="paramname"><em>pack</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel private">private</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="classmim_1_1plug_1_1ll_1_1Emitter.html">Emitter</a> cannot emit a body that depends on the index. </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#abafdce11ee9ebc348da80584ee512fdb">mim::Rewriter</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="ll_8cpp_source.html#l00130">130</a> of file <a class="el" href="ll_8cpp_source.html">ll.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00430">mim::RWPhase::old_world()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite()</a>.</p>
 
 </div>
 </div>

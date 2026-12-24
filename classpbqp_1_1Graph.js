@@ -11,15 +11,13 @@ var classpbqp_1_1Graph =
     [ "edge_matrix", "classpbqp_1_1Graph.html#a420d5f3c8110eebbbef41107f5adf3e3", null ],
     [ "edge_matrix", "classpbqp_1_1Graph.html#a0134e0a2008e979ab54b510d4edeb076", null ],
     [ "edges", "classpbqp_1_1Graph.html#a7d5c37769037988929062ca97dae4383", null ],
-    [ "incident_edges", "classpbqp_1_1Graph.html#a3302fdfa2279dfb7f5717e8ded81e224", null ],
     [ "link", "classpbqp_1_1Graph.html#adf8f27c39786eed8871ba4c2fb6a98fe", null ],
+    [ "node_costs", "classpbqp_1_1Graph.html#a8b204af9f81827ca6d53ae70a3bbe4be", null ],
     [ "node_costs", "classpbqp_1_1Graph.html#a4a7b1079bcc5bf18210b2983f418869d", null ],
     [ "nodes", "classpbqp_1_1Graph.html#a5d66debdb57e0d375a1de499eed2f271", null ],
     [ "num_edges", "classpbqp_1_1Graph.html#a4742168db3241951670d761cc6e99d68", null ],
     [ "num_matrices", "classpbqp_1_1Graph.html#a36b55d3b5cf4680a15e707f82ed0a6a2", null ],
     [ "num_nodes", "classpbqp_1_1Graph.html#a3fef443fa8d9c14c80a0b49d6fa7fca4", null ],
     [ "num_options", "classpbqp_1_1Graph.html#a24210e222807f6bd5d218334cd43bd39", null ],
-    [ "set_edge_costs", "classpbqp_1_1Graph.html#a8f84e754993358435295edaa8f3c07a6", null ],
-    [ "set_node_costs", "classpbqp_1_1Graph.html#a066fc828fc4dee474d86f0639f248085", null ],
     [ "npos", "classpbqp_1_1Graph.html#a0e84de39e79c86c382f1214e29932f86", null ]
 ];

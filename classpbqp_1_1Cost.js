@@ -6,7 +6,6 @@ var classpbqp_1_1Cost =
     [ "inf", "classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395", null ],
     [ "is_inf", "classpbqp_1_1Cost.html#ae7c2ed5ef02691695b96b4787a9faf36", null ],
     [ "min", "classpbqp_1_1Cost.html#a14ab3ef938a66b680a5567af9b73a7ce", null ],
-    [ "operator Rep", "classpbqp_1_1Cost.html#a80ea17f659d2342e47416100c2313fd3", null ],
     [ "operator+=", "classpbqp_1_1Cost.html#aa71b28c59e0efc499cad86f480b024a0", null ],
     [ "value", "classpbqp_1_1Cost.html#a7f001201e6c0a6909a029841d899c25f", null ],
     [ "operator+", "classpbqp_1_1Cost.html#a06dd4620358eaf92fff6d3abfbed79dc", null ],

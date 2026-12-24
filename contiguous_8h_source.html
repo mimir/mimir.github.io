@@ -1,0 +1,294 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: include/mim/plug/vec/contiguous.h Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="include/mim/plug/vec/contiguous.h Source File"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.7-dev</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('contiguous_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">contiguous.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="contiguous_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;<a class="code" href="mem_8h.html">mim/plug/mem/mem.h</a>&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="vec_8h.html">mim/plug/vec/vec.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1vec.html">    7</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1vec.html">mim::plug::vec</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"></span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/// Computes single lanes of vectors, each one on its own even within nested `vec.pzip`s.</span></div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="};">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1vec_1_1Lanes.html">   10</a></span><span class="keyword">class </span><a class="code hl_class" href="classmim_1_1plug_1_1vec_1_1Lanes.html">Lanes</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">public</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">    /// Lane @p i of the vector @p v of @p n lanes.</span></div>
+<div class="foldopen" id="foldopen00013" data-start="{" data-end="}">
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1vec_1_1Lanes.html#abea1e1578109ac39db6685e0e07ff876">   13</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* <a class="code hl_function" href="classmim_1_1plug_1_1vec_1_1Lanes.html#abea1e1578109ac39db6685e0e07ff876">operator()</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* v, <a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> n, <a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> i) {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        <span class="keyword">auto</span> <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a> = <a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa&lt;pzip&gt;</a>(v);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keywordflow">if</span> (!<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a>) <span class="keywordflow">return</span> v-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a0f9f1712cb342d713c51aaf519d18592">proj</a>(n, i);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> lanes = fe::lookup(done_, v); lanes &amp;&amp; (*lanes)[i]) <span class="keywordflow">return</span> (*lanes)[i];</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">auto</span> vecs   = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a>-&gt;arg()-&gt;projs(<a class="code hl_function" href="namespacemim_1_1plug_1_1vec.html#aa0b4440fdf4fda83e7a83fb3611e1b96">num_vecs</a>(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a>));</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">auto</span> args   = <a class="code hl_typedef" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>(vecs.size(), [&amp;](<span class="keywordtype">size_t</span> j) { return (*this)(vecs[j], n, i); });</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keyword">auto</span>&amp; lanes = done_[v];</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        lanes.resize(<span class="keywordtype">size_t</span>(n));</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span> lanes[i] = <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a>-&gt;world().app(<a class="code hl_function" href="namespacemim_1_1plug_1_1vec.html#a16f03738b28f11af743cb5f52a06b8e2">fn</a>(<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">zip</a>), args);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_typedef" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap&lt;DefVec&gt;</a> done_; <span class="comment">///&lt; Without it, shared operands would take exponential time.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>};</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"></span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/// Splits @p index into `(x, c)`, where @p index is `x + c` modulo 2^64, or just `c` if `x` is `nullptr`.</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1vec.html#a77da0c2ca69afd5dd07d0b8586dc4458">   29</a></span><span class="keyword">inline</span> std::pair&lt;const Def*, u64&gt; <a class="code hl_function" href="namespacemim_1_1plug_1_1vec.html#a77da0c2ca69afd5dd07d0b8586dc4458">split_offset</a>(<a class="code hl_class" href="classmim_1_1plug_1_1vec_1_1Lanes.html">Lanes</a>&amp; lane, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* index) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> offset = 0; <span class="keyword">true</span>;) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> l = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa&lt;u64&gt;</a>(index)) <span class="keywordflow">return</span> {<span class="keyword">nullptr</span>, offset + *l};</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">auto</span> size = <a class="code hl_function" href="classmim_1_1Idx.html#ab6aa921a9f36cb7f3f7ddee0ae22726a">Idx::isa_lit</a>(index-&gt;type());</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> extract = index-&gt;isa&lt;<a class="code hl_class" href="classmim_1_1Extract.html">Extract</a>&gt;()) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <span class="keyword">auto</span> i = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa&lt;u64&gt;</a>(extract-&gt;index());</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            <span class="keyword">auto</span> n = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa&lt;u64&gt;</a>(extract-&gt;tuple()-&gt;arity());</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <span class="keywordflow">if</span> (!i || !n || !<a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa&lt;pzip&gt;</a>(extract-&gt;tuple())) <span class="keywordflow">return</span> {index, offset};</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            index = lane(extract-&gt;tuple(), *n, *i);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<span class="keyword">auto</span> conv = <a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa</a>(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254a7b774effe4a349c6dd82ad4f4f21d34c">core::conv::u</a>, index);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                   conv &amp;&amp; (!size || <a class="code hl_function" href="namespacemim_1_1plug_1_1core.html#a727b8240bd5d1e6b073644641266860b">core::conv_fits</a>(conv, <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457a1cb6ecf47d175b4055a768fee5f76e97">core::Mode::nuw</a>, *size))) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            index = conv-&gt;arg();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<span class="keyword">auto</span> add = <a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa</a>(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a34ec78fcc91ffb1e54cd85e4a0924332">core::wrap::add</a>, index)) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            <span class="keyword">auto</span> [x, y] = add-&gt;args&lt;2&gt;();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keyword">auto</span> l      = <a class="code hl_function" href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">Lit::isa&lt;u64&gt;</a>(y);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <span class="keyword">auto</span> nuw    = <a class="code hl_function" href="namespacemim_1_1plug_1_1core.html#a49dfbc4c9d2e1cb275678a1c209584da">core::has_flag</a>(<a class="code hl_function" href="namespacemim_1_1plug_1_1core.html#a151ac2a9b56ad54f2c4f50920ae04bc8">core::wrap_mode</a>(add), <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457a1cb6ecf47d175b4055a768fee5f76e97">core::Mode::nuw</a>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            <span class="comment">// Under `nuw`, `x - 1` may be ⊥ in an inactive first lane although `x` is fine.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <span class="keywordflow">if</span> (!l || (nuw ? *l &gt;&gt; 63 : size != <a class="code hl_function" href="classmim_1_1Idx.html#a3aefac7d2c2be3ad33ddd6b063f52120">Idx::bitwidth2size</a>(64))) <span class="keywordflow">return</span> {index, offset};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            index = x;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            offset += *l;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <span class="keywordflow">return</span> {index, offset};</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"></span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">/// The @p n lanes of the pointers @p ps if they are `mem.lea`s to consecutive elements of one array, else empty.</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="namespacemim_1_1plug_1_1vec.html#aeb56951eb802583fd0058743c5a7a1ca">   56</a></span><span class="keyword">inline</span> <a class="code hl_typedef" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a> <a class="code hl_function" href="namespacemim_1_1plug_1_1vec.html#aeb56951eb802583fd0058743c5a7a1ca">contiguous</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* ps, <a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> n) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">auto</span> lane  = <a class="code hl_class" href="classmim_1_1plug_1_1vec_1_1Lanes.html">Lanes</a>();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">auto</span> res   = <a class="code hl_typedef" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">auto</span> base  = (<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>*)<span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">auto</span> <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef">first</a> = std::pair&lt;const Def*, u64&gt;();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> i = 0; i != n; ++i) {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">auto</span> lea = <a class="code hl_function" href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">Axm::isa&lt;mem::lea&gt;</a>(res.emplace_back(lane(ps, n, i)));</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (!lea || !<a class="code hl_function" href="namespacemim_1_1plug_1_1mem.html#a66bb966b460d43a27279dacb69860af5">mem::pointee</a>(lea-&gt;arg(2, 0))-&gt;isa&lt;<a class="code hl_class" href="classmim_1_1Arr.html">Arr</a>&gt;()) <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">auto</span> [p, index] = lea-&gt;args&lt;2&gt;();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keyword">auto</span> [x, c]     = <a class="code hl_function" href="namespacemim_1_1plug_1_1vec.html#a77da0c2ca69afd5dd07d0b8586dc4458">split_offset</a>(lane, index);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (i == 0) base = p, <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef">first</a> = {x, c};</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (base != p || <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef">first</a>.first != x || c != <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef">first</a>.second + i) <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
+</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <span class="comment">// namespace mim::plug::vec</span></div>
+</div>
+<div class="ttc" id="aclassmim_1_1Arr_html"><div class="ttname"><a href="classmim_1_1Arr.html">mim::Arr</a></div><div class="ttdoc">A (possibly paramterized) Array.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8h_source.html#l00315">tuple.h:315</a></div></div>
+<div class="ttc" id="aclassmim_1_1Axm_html_a606d1a978089ad57ff1369cb233f6338"><div class="ttname"><a href="classmim_1_1Axm.html#a606d1a978089ad57ff1369cb233f6338">mim::Axm::isa</a></div><div class="ttdeci">static auto isa(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="axm_8h_source.html#l00118">axm.h:118</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html"><div class="ttname"><a href="classmim_1_1Def.html">mim::Def</a></div><div class="ttdoc">Base class for all Defs.</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00283">def.h:283</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html_a0f9f1712cb342d713c51aaf519d18592"><div class="ttname"><a href="classmim_1_1Def.html#a0f9f1712cb342d713c51aaf519d18592">mim::Def::proj</a></div><div class="ttdeci">const Def * proj(nat_t a, nat_t i) const</div><div class="ttdoc">Similar to World::extract while assuming an arity of a, but also works on Sigmas and Arrays.</div><div class="ttdef"><b>Definition</b> <a href="def_8cpp_source.html#l00668">def.cpp:668</a></div></div>
+<div class="ttc" id="aclassmim_1_1Extract_html"><div class="ttname"><a href="classmim_1_1Extract.html">mim::Extract</a></div><div class="ttdoc">Extracts from a Sigma or Array-typed Extract::tuple the element at position Extract::index.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8h_source.html#l00374">tuple.h:374</a></div></div>
+<div class="ttc" id="aclassmim_1_1Idx_html_a3aefac7d2c2be3ad33ddd6b063f52120"><div class="ttname"><a href="classmim_1_1Idx.html#a3aefac7d2c2be3ad33ddd6b063f52120">mim::Idx::bitwidth2size</a></div><div class="ttdeci">static constexpr nat_t bitwidth2size(u64 n)</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l01050">def.h:1050</a></div></div>
+<div class="ttc" id="aclassmim_1_1Idx_html_ab6aa921a9f36cb7f3f7ddee0ae22726a"><div class="ttname"><a href="classmim_1_1Idx.html#ab6aa921a9f36cb7f3f7ddee0ae22726a">mim::Idx::isa_lit</a></div><div class="ttdeci">static std::optional&lt; nat_t &gt; isa_lit(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="def_8cpp_source.html#l00698">def.cpp:698</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lit_html_a429b15b3da51e9b60ffab09a744896b7"><div class="ttname"><a href="classmim_1_1Lit.html#a429b15b3da51e9b60ffab09a744896b7">mim::Lit::isa</a></div><div class="ttdeci">static std::optional&lt; T &gt; isa(const Def *def)</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00987">def.h:987</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1vec_1_1Lanes_html"><div class="ttname"><a href="classmim_1_1plug_1_1vec_1_1Lanes.html">mim::plug::vec::Lanes</a></div><div class="ttdoc">Computes single lanes of vectors, each one on its own even within nested vec.pzips.</div><div class="ttdef"><b>Definition</b> <a href="#l00010">contiguous.h:10</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1vec_1_1Lanes_html_abea1e1578109ac39db6685e0e07ff876"><div class="ttname"><a href="classmim_1_1plug_1_1vec_1_1Lanes.html#abea1e1578109ac39db6685e0e07ff876">mim::plug::vec::Lanes::operator()</a></div><div class="ttdeci">const Def * operator()(const Def *v, u64 n, u64 i)</div><div class="ttdoc">Lane i of the vector v of n lanes.</div><div class="ttdef"><b>Definition</b> <a href="#l00013">contiguous.h:13</a></div></div>
+<div class="ttc" id="amem_8h_html"><div class="ttname"><a href="mem_8h.html">mem.h</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a151ac2a9b56ad54f2c4f50920ae04bc8"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a151ac2a9b56ad54f2c4f50920ae04bc8">mim::plug::core::wrap_mode</a></div><div class="ttdeci">const Def * wrap_mode(const Def *op)</div><div class="ttdoc">The mode of the core.wrap op.</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00064">core.h:64</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a49dfbc4c9d2e1cb275678a1c209584da"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a49dfbc4c9d2e1cb275678a1c209584da">mim::plug::core::has_flag</a></div><div class="ttdeci">bool has_flag(const Def *mode, Mode flag)</div><div class="ttdoc">Is mode a literal that has flag?</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00067">core.h:67</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a727b8240bd5d1e6b073644641266860b"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a727b8240bd5d1e6b073644641266860b">mim::plug::core::conv_fits</a></div><div class="ttdeci">bool conv_fits(const Def *op, Mode flag, nat_t d)</div><div class="ttdoc">Does every value of the core.conv op fit into Idx d, by its mode&#39;s flag or by its source size?</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00073">core.h:73</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a771bf30dbd94b17039604dde58959254a7b774effe4a349c6dd82ad4f4f21d34c"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a771bf30dbd94b17039604dde58959254a7b774effe4a349c6dd82ad4f4f21d34c">mim::plug::core::conv::u</a></div><div class="ttdeci">@ u</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00355">autogen.h:355</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a7e513e530b899b293ab704e0a1d0fc95a34ec78fcc91ffb1e54cd85e4a0924332"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a7e513e530b899b293ab704e0a1d0fc95a34ec78fcc91ffb1e54cd85e4a0924332">mim::plug::core::wrap::add</a></div><div class="ttdeci">@ add</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00173">autogen.h:173</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a933016aa3ac1b0fbaf3121ce90c5c457a1cb6ecf47d175b4055a768fee5f76e97"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a933016aa3ac1b0fbaf3121ce90c5c457a1cb6ecf47d175b4055a768fee5f76e97">mim::plug::core::Mode::nuw</a></div><div class="ttdeci">@ nuw</div><div class="ttdoc">No Unsigned Wrap around.</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00023">core.h:23</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mem_html_a66bb966b460d43a27279dacb69860af5"><div class="ttname"><a href="namespacemim_1_1plug_1_1mem.html#a66bb966b460d43a27279dacb69860af5">mim::plug::mem::pointee</a></div><div class="ttdeci">const Def * pointee(const Def *ptr)</div><div class="ttdef"><b>Definition</b> <a href="core_8h_source.html#l00279">core.h:279</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html">mim::plug::vec</a></div><div class="ttdoc">The vec Plugin</div><div class="ttdef"><b>Definition</b> <a href="#l00007">contiguous.h:7</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_a16f03738b28f11af743cb5f52a06b8e2"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#a16f03738b28f11af743cb5f52a06b8e2">mim::plug::vec::fn</a></div><div class="ttdeci">const Def * fn(Axm::IsA&lt; pzip, App &gt; zip)</div><div class="ttdoc">The function that the vec.pzip zip applies per lane.</div><div class="ttdef"><b>Definition</b> <a href="vec_8h_source.html#l00020">vec.h:20</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_a395b2dfc6543e733444b1a6d90ac64ef"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef">mim::plug::vec::first</a></div><div class="ttdeci">first</div><div class="ttdef"><b>Definition</b> <a href="vec_2autogen_8h_source.html#l00110">autogen.h:110</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_a77da0c2ca69afd5dd07d0b8586dc4458"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#a77da0c2ca69afd5dd07d0b8586dc4458">mim::plug::vec::split_offset</a></div><div class="ttdeci">std::pair&lt; const Def *, u64 &gt; split_offset(Lanes &amp;lane, const Def *index)</div><div class="ttdoc">Splits index into (x, c), where index is x + c modulo 2^64, or just c if x is nullptr.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">contiguous.h:29</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_aa0b4440fdf4fda83e7a83fb3611e1b96"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#aa0b4440fdf4fda83e7a83fb3611e1b96">mim::plug::vec::num_vecs</a></div><div class="ttdeci">u64 num_vecs(Axm::IsA&lt; pzip, App &gt; zip)</div><div class="ttdoc">The number of vectors that the vec.pzip zip combines; a sole one is its whole argument.</div><div class="ttdef"><b>Definition</b> <a href="vec_8h_source.html#l00018">vec.h:18</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_aeb56951eb802583fd0058743c5a7a1ca"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#aeb56951eb802583fd0058743c5a7a1ca">mim::plug::vec::contiguous</a></div><div class="ttdeci">DefVec contiguous(const Def *ps, u64 n)</div><div class="ttdoc">The n lanes of the pointers ps if they are mem.leas to consecutive elements of one array,...</div><div class="ttdef"><b>Definition</b> <a href="#l00056">contiguous.h:56</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1vec_html_af67d424263b232a4ea3967db4496616f"><div class="ttname"><a href="namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f">mim::plug::vec::zip</a></div><div class="ttdeci">zip</div><div class="ttdef"><b>Definition</b> <a href="vec_2autogen_8h_source.html#l00041">autogen.h:41</a></div></div>
+<div class="ttc" id="anamespacemim_html_a879f9e518002de13d65d757536033f0e"><div class="ttname"><a href="namespacemim.html#a879f9e518002de13d65d757536033f0e">mim::DefMap</a></div><div class="ttdeci">GIDMap&lt; const Def *, To &gt; DefMap</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00091">def.h:91</a></div></div>
+<div class="ttc" id="anamespacemim_html_aa432220e1051080319865a2d84b1cdaf"><div class="ttname"><a href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">mim::DefVec</a></div><div class="ttdeci">fe::Vector&lt; const Def * &gt; DefVec</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00096">def.h:96</a></div></div>
+<div class="ttc" id="anamespacemim_html_ad8bae182cdb06699fc07a348105f193c"><div class="ttname"><a href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">mim::u64</a></div><div class="ttdeci">uint64_t u64</div><div class="ttdef"><b>Definition</b> <a href="types_8h_source.html#l00029">types.h:29</a></div></div>
+<div class="ttc" id="avec_8h_html"><div class="ttname"><a href="vec_8h.html">vec.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html">plug</a></li><li class="navelem"><a href="dir_790e36b05aa822470df67637c5175292.html">vec</a></li><li class="navelem"><a href="contiguous_8h.html">contiguous.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

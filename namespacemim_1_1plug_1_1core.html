@@ -287,6 +287,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:a8938e009dbeb34a5b0c03063f0fe5109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <code class="param">def</code> if it is a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a> a</span>, or else its first projection that is.  <br /></td></tr>
 <tr class="memitem:aea145ebb90c1baf854e91227dbbae161" id="r_aea145ebb90c1baf854e91227dbbae161"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aea145ebb90c1baf854e91227dbbae161">mem_def</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def, const <a class="el" href="classmim_1_1Def.html">Def</a> *a)</td></tr>
 <tr class="memdesc:aea145ebb90c1baf854e91227dbbae161"><td class="mdescLeft">&#160;</td><td class="mdescRight">As above, but only a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> of address space <code class="param">a</code>.  <br /></td></tr>
+<tr class="memitem:a3ade43e336cabb67bfd3b42d754c70fc" id="r_a3ade43e336cabb67bfd3b42d754c70fc"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3ade43e336cabb67bfd3b42d754c70fc">op_mem</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app)</td></tr>
+<tr class="memdesc:a3ade43e336cabb67bfd3b42d754c70fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The memory <code class="param">app</code> acts on: the <a class="el" href="#a8938e009dbeb34a5b0c03063f0fe5109" title="Returns def if it is a core.M a, or else its first projection that is.">mem_def()</a> of the last argument along its curried spine that has one.  <br /></td></tr>
+<tr class="memitem:a72243fd740dc41ca4d7fd6034abfc422" id="r_a72243fd740dc41ca4d7fd6034abfc422"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a72243fd740dc41ca4d7fd6034abfc422">op_addr_space</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app)</td></tr>
+<tr class="memdesc:a72243fd740dc41ca4d7fd6034abfc422"><td class="mdescLeft">&#160;</td><td class="mdescRight">The address space of the memory <code class="param">app</code> acts on.  <br /></td></tr>
+<tr class="memitem:ae553842139c9ee35e130e222dcc2ef5b" id="r_ae553842139c9ee35e130e222dcc2ef5b"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae553842139c9ee35e130e222dcc2ef5b">with_mem</a> (const <a class="el" href="classmim_1_1App.html">App</a> *app, const <a class="el" href="classmim_1_1Def.html">Def</a> *to)</td></tr>
+<tr class="memdesc:ae553842139c9ee35e130e222dcc2ef5b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code class="param">app</code> acting on the memory <code class="param">to</code> where its <a class="el" href="#a3ade43e336cabb67bfd3b42d754c70fc" title="The memory app acts on: the mem_def() of the last argument along its curried spine that has one.">op_mem()</a> was.  <br /></td></tr>
 <tr class="memitem:a946b8805ec30391b47968e3d183f6395" id="r_a946b8805ec30391b47968e3d183f6395"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a946b8805ec30391b47968e3d183f6395">mem_var</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam)</td></tr>
 <tr class="memdesc:a946b8805ec30391b47968e3d183f6395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the memory argument of a function if it has one.  <br /></td></tr>
 <tr class="memitem:a589313033799aae8ff9abc658ee0f087" id="r_a589313033799aae8ff9abc658ee0f087"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a589313033799aae8ff9abc658ee0f087">mem_var</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam, const <a class="el" href="classmim_1_1Def.html">Def</a> *a)</td></tr>
@@ -552,8 +558,8 @@ Mode</h2></td></tr>
  }</td></tr>
 <tr class="memitem:a23bf362ea4c153093bc0c7644023b7c2" id="r_a23bf362ea4c153093bc0c7644023b7c2"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 4 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a23bf362ea4c153093bc0c7644023b7c2">div_subs</a> = {&quot;sdiv&quot;, &quot;udiv&quot;, &quot;srem&quot;, &quot;urem&quot;}</td></tr>
 <tr class="memdesc:a23bf362ea4c153093bc0c7644023b7c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="#af5e15c494725bac5555065a3fd8ed680">core.div</a></span>, by index.  <br /></td></tr>
-<tr class="memitem:a187b665397b625fd768c9228db7e9518" id="r_a187b665397b625fd768c9228db7e9518"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#af5e15c494725bac5555065a3fd8ed680">div</a> id&gt; </td></tr>
-<tr class="memitem:a187b665397b625fd768c9228db7e9518 template"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a187b665397b625fd768c9228db7e9518">normalize_div</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *full_type, const <a class="el" href="classmim_1_1Def.html">Def</a> *, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg)</td></tr>
+<tr class="memitem:a8ae0fb6eab5f5b8f63528ab4b141ca60" id="r_a8ae0fb6eab5f5b8f63528ab4b141ca60"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#af5e15c494725bac5555065a3fd8ed680">div</a> id&gt; </td></tr>
+<tr class="memitem:a8ae0fb6eab5f5b8f63528ab4b141ca60 template"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a8ae0fb6eab5f5b8f63528ab4b141ca60">normalize_div</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *full_type, const <a class="el" href="classmim_1_1Def.html">Def</a> *c, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
 &lt;tt&gt;core.divnz&lt;/tt&gt;</h2></td></tr>
@@ -870,7 +876,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00344">344</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00345">345</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -900,7 +906,7 @@ type</td>
 <tr><td class="fieldname"><a id="a7021da1be8aefe08ea6836c10569ff5aae358efa489f58062f10dd7316b65649e" name="a7021da1be8aefe08ea6836c10569ff5aae358efa489f58062f10dd7316b65649e"></a>t&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00110">110</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00111">111</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -942,7 +948,7 @@ type</td>
 <tr><td class="fieldname"><a id="a969c3cdacb677d5f26584bcc7b3c36daae358efa489f58062f10dd7316b65649e" name="a969c3cdacb677d5f26584bcc7b3c36daae358efa489f58062f10dd7316b65649e"></a>t&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00127">127</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00128">128</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -966,7 +972,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00375">375</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00376">376</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -994,7 +1000,7 @@ type</td>
 <tr><td class="fieldname"><a id="a771bf30dbd94b17039604dde58959254a7b774effe4a349c6dd82ad4f4f21d34c" name="a771bf30dbd94b17039604dde58959254a7b774effe4a349c6dd82ad4f4f21d34c"></a>u&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00352">352</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00353">353</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1024,7 +1030,7 @@ type</td>
 <tr><td class="fieldname"><a id="af5e15c494725bac5555065a3fd8ed680ae1851600007553e51484056678cdb3d1" name="af5e15c494725bac5555065a3fd8ed680ae1851600007553e51484056678cdb3d1"></a>urem&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00224">224</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00225">225</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1054,7 +1060,7 @@ type</td>
 <tr><td class="fieldname"><a id="aa64a2bc3921956a93bd2e7ad45d4f57aae1851600007553e51484056678cdb3d1" name="aa64a2bc3921956a93bd2e7ad45d4f57aae1851600007553e51484056678cdb3d1"></a>urem&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00241">241</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00242">242</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1088,7 +1094,7 @@ type</td>
 <tr><td class="fieldname"><a id="acb2d0de17e1b9d6dfdc2767c4e941a77abd92ac5ba2dc1a7673c98858cfbab0af" name="acb2d0de17e1b9d6dfdc2767c4e941a77abd92ac5ba2dc1a7673c98858cfbab0af"></a>smax&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00323">323</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00324">324</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1158,7 +1164,7 @@ type</td>
 <tr><td class="fieldname"><a id="a4daafbe4ba8a64428cb6a41876473766ae358efa489f58062f10dd7316b65649e" name="a4daafbe4ba8a64428cb6a41876473766ae358efa489f58062f10dd7316b65649e"></a>t&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00266">266</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00267">267</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1182,7 +1188,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00102">102</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00103">103</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1206,7 +1212,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00367">367</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00368">368</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1230,7 +1236,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00450">450</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00451">451</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1254,7 +1260,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00443">443</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00444">444</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1278,7 +1284,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00429">429</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00430">430</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1302,7 +1308,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00436">436</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00437">437</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1326,7 +1332,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00017">17</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00018">18</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1350,7 +1356,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00188">188</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00189">189</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1417,7 +1423,7 @@ type</td>
 <tr><td class="fieldname"><a id="a0ebc702bef42bb44f53f5feb1c92c2cba3dc736418b67aa8ad4d9c2c6f7d4bd12" name="a0ebc702bef42bb44f53f5feb1c92c2cba3dc736418b67aa8ad4d9c2c6f7d4bd12"></a>nsuw&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00085">85</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00086">86</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1441,7 +1447,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00258">258</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00259">259</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1472,7 +1478,7 @@ type</td>
 <tr><td class="fieldname"><a id="a457b559afe0db0d86347f478cde86292a5cadb523cb6909f92350f70f124adfb8" name="a457b559afe0db0d86347f478cde86292a5cadb523cb6909f92350f70f124adfb8"></a>rem&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00038">38</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00039">39</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1514,7 +1520,7 @@ type</td>
 <tr><td class="fieldname"><a id="a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e" name="a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e"></a>t&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00056">56</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00057">57</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1544,7 +1550,7 @@ type</td>
 <tr><td class="fieldname"><a id="ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987" name="ad69b7c761e08fe1271ec353c16f6c76da00e54ea431dabb169a4ae247b0151987"></a>is_rec&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00398">398</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00399">399</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1568,7 +1574,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00024">24</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00025">25</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1598,7 +1604,7 @@ type</td>
 <tr><td class="fieldname"><a id="a399c149b6f35bfd66091d0106dfb6565abc192716b0e1d5c96a67961dd0d3f9da" name="a399c149b6f35bfd66091d0106dfb6565abc192716b0e1d5c96a67961dd0d3f9da"></a>shl&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00195">195</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00196">196</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1622,7 +1628,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00422">422</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00423">423</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1646,7 +1652,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00415">415</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00416">416</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1674,7 +1680,7 @@ type</td>
 <tr><td class="fieldname"><a id="a18952107e0788070dcebbee2ee5e5d87a2db95e8e1a9267b7a1188556b2013b33" name="a18952107e0788070dcebbee2ee5e5d87a2db95e8e1a9267b7a1188556b2013b33"></a>l&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00156">156</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00157">157</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1702,7 +1708,7 @@ type</td>
 <tr><td class="fieldname"><a id="afe9dc903608352a0accd3d00e71f9863a7b774effe4a349c6dd82ad4f4f21d34c" name="afe9dc903608352a0accd3d00e71f9863a7b774effe4a349c6dd82ad4f4f21d34c"></a>u&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00212">212</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00213">213</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1730,7 +1736,7 @@ type</td>
 <tr><td class="fieldname"><a id="a362ac9a3c2bc610158da6094737c4800af792d1afb0399dce47533bead9d71a8a" name="a362ac9a3c2bc610158da6094737c4800af792d1afb0399dce47533bead9d71a8a"></a>align&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00383">383</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00384">384</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1754,7 +1760,7 @@ type</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00031">31</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00032">32</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1784,7 +1790,7 @@ type</td>
 <tr><td class="fieldname"><a id="a7e513e530b899b293ab704e0a1d0fc95abc192716b0e1d5c96a67961dd0d3f9da" name="a7e513e530b899b293ab704e0a1d0fc95abc192716b0e1d5c96a67961dd0d3f9da"></a>shl&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00171">171</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00172">172</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -1827,7 +1833,7 @@ type</td>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, and <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, and <a class="el" href="contiguous_8h_source.html#l00029">mim::plug::vec::split_offset()</a>.</p>
 
 </div>
 </div>
@@ -1860,7 +1866,7 @@ type</td>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="lam_8h_source.html#l00281">mim::App::decurry()</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>, and <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>.</p>
 
 </div>
 </div>
@@ -1887,7 +1893,7 @@ type</td>
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00914">914</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00196">add</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00197">sub</a>, <a class="el" href="core_2autogen_8h_source.html#l00327">umax</a>, and <a class="el" href="core_2autogen_8h_source.html#l00325">umin</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00197">add</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00198">sub</a>, <a class="el" href="core_2autogen_8h_source.html#l00328">umax</a>, and <a class="el" href="core_2autogen_8h_source.html#l00326">umin</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>.</p>
 
@@ -1918,7 +1924,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00971">971</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00966">is()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00944">narrow_operand()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00041">saturating()</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">shl</a>, <a class="el" href="def_8h_source.html#l01051">mim::Idx::size2bitwidth()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00958">slit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00331">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00329">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">sub</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00327">umax</a>, <a class="el" href="core_2autogen_8h_source.html#l00325">umin</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00966">is()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00944">narrow_operand()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00041">saturating()</a>, <a class="el" href="core_2autogen_8h_source.html#l00176">shl</a>, <a class="el" href="def_8h_source.html#l01051">mim::Idx::size2bitwidth()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00958">slit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00332">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00330">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">sub</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00328">umax</a>, <a class="el" href="core_2autogen_8h_source.html#l00326">umin</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>.</p>
 
@@ -1947,7 +1953,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00933">933</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00933">fuse_sat_sub()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00197">sub</a>, and <a class="el" href="core_2autogen_8h_source.html#l00327">umax</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00933">fuse_sat_sub()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00198">sub</a>, and <a class="el" href="core_2autogen_8h_source.html#l00328">umax</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00933">fuse_sat_sub()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>.</p>
 
@@ -1995,7 +2001,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00080">80</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00172">add</a>, <a class="el" href="core_8h_source.html#l00080">guard_div()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2autogen_8h_source.html#l00244">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">sub</a>, <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00243">udiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00294">ule</a>, <a class="el" href="core_2autogen_8h_source.html#l00327">umax</a>, and <a class="el" href="core_2autogen_8h_source.html#l00245">urem</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">add</a>, <a class="el" href="core_8h_source.html#l00080">guard_div()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2autogen_8h_source.html#l00245">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">sub</a>, <a class="el" href="core_2autogen_8h_source.html#l00073">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00244">udiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00295">ule</a>, <a class="el" href="core_2autogen_8h_source.html#l00328">umax</a>, and <a class="el" href="core_2autogen_8h_source.html#l00246">urem</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00080">guard_div()</a>, and <a class="el" href="guard__div_8h_source.html#l00017">mim::plug::core::phase::GuardDiv::rewrite_imm_App()</a>.</p>
 
@@ -2034,7 +2040,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, and <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="rescale_8cpp_source.html#l00010">mim::plug::mach::isa_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00713">normalize_abs()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="rescale_8cpp_source.html#l00010">mim::plug::mach::isa_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00713">normalize_abs()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>, and <a class="el" href="contiguous_8h_source.html#l00029">mim::plug::vec::split_offset()</a>.</p>
 
 </div>
 </div>
@@ -2063,11 +2069,11 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p>Is <code class="param">type</code> <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> or a <a class="el" href="classmim_1_1Sigma.html" title="A dependent tuple type.">Sigma</a> with a <span class="tt"><a class="el" href="#af2da8f998199a512d19325a2aeec6395">core.M</a></span> component? </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00230">230</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00252">252</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00230">has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00252">has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00230">has_mem_ty()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00252">has_mem_ty()</a>.</p>
 
 </div>
 </div>
@@ -2102,7 +2108,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00966">966</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00966">is()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00966">is()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00966">is()</a>.</p>
 
@@ -2135,7 +2141,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00013">13</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>.</p>
+<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00073">t</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2aggregate_8h_source.html#l00013">is_aggregate()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00029">mim::plug::mach::leaves()</a>, and <a class="el" href="mach_2aggregate_8h_source.html#l00107">mim::plug::mach::load_leaves()</a>.</p>
 
@@ -2163,7 +2169,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00900">900</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00112">neg</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00134">xor_</a>.</p>
+<p class="reference">References <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00113">neg</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00135">xor_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00900">is_max_minus()</a>.</p>
 
@@ -2229,7 +2235,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00092">92</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00270">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00268">f</a>, <a class="el" href="core_8h_source.html#l00092">is_unsigned()</a>, <a class="el" href="core_2autogen_8h_source.html#l00308">ne</a>, <a class="el" href="core_2autogen_8h_source.html#l00310">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00284">ug</a>, <a class="el" href="core_2autogen_8h_source.html#l00286">uge</a>, <a class="el" href="core_2autogen_8h_source.html#l00292">ul</a>, and <a class="el" href="core_2autogen_8h_source.html#l00294">ule</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00271">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00269">f</a>, <a class="el" href="core_8h_source.html#l00092">is_unsigned()</a>, <a class="el" href="core_2autogen_8h_source.html#l00309">ne</a>, <a class="el" href="core_2autogen_8h_source.html#l00311">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00285">ug</a>, <a class="el" href="core_2autogen_8h_source.html#l00287">uge</a>, <a class="el" href="core_2autogen_8h_source.html#l00293">ul</a>, and <a class="el" href="core_2autogen_8h_source.html#l00295">ule</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00092">is_unsigned()</a>, and <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>.</p>
 
@@ -2264,7 +2270,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, and <a class="el" href="core_8h_source.html#l00217">mem_def()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00217">mem_def()</a>, and <a class="el" href="core_8h_source.html#l00232">op_addr_space()</a>.</p>
 
 </div>
 </div>
@@ -2329,7 +2335,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00109">109</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_8h_source.html#l00092">is_unsigned()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00051">isa_odd_idx()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00353">s</a>, <a class="el" href="core_2autogen_8h_source.html#l00225">sdiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00331">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00329">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00227">srem</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_8h_source.html#l00092">is_unsigned()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00051">isa_odd_idx()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">s</a>, <a class="el" href="core_2autogen_8h_source.html#l00226">sdiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00332">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00330">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00228">srem</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>.</p>
 
@@ -2366,7 +2372,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00146">146</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00385">align</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00384">size</a>, and <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00386">align</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00385">size</a>, and <a class="el" href="core_2autogen_8h_source.html#l00073">t</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00029">mim::plug::mach::leaves()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00107">mim::plug::mach::load_leaves()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>.</p>
 
@@ -2408,7 +2414,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2aggregate_8h_source.html#l00028">28</a> of file <a class="el" href="core_2aggregate_8h_source.html">aggregate.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, and <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>.</p>
+<p class="reference">References <a class="el" href="core_2aggregate_8h_source.html#l00010">is_scalar()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, and <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2aggregate_8h_source.html#l00028">leaves()</a>, <a class="el" href="arm_2target_8cpp_source.html#l00042">mim::plug::arm::Target::pieces()</a>, and <a class="el" href="x86_2target_8cpp_source.html#l00107">mim::plug::x86::Target::pieces()</a>.</p>
 
@@ -2476,7 +2482,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00212">mem_def()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00217">mem_def()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, and <a class="el" href="core_8h_source.html#l00227">mem_var()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00217">mem_def()</a>, <a class="el" href="core_8h_source.html#l00247">mem_var()</a>, <a class="el" href="core_8h_source.html#l00249">mem_var()</a>, <a class="el" href="core_8h_source.html#l00225">op_mem()</a>, and <a class="el" href="core_8h_source.html#l00235">with_mem()</a>.</p>
 
 </div>
 </div>
@@ -2511,7 +2517,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00217">217</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00212">mem_def()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, and <a class="el" href="core_8h_source.html#l00212">mem_def()</a>.</p>
 
 </div>
 </div>
@@ -2540,11 +2546,11 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p>Returns the memory argument of a function if it has one. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00225">225</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00247">247</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00247">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, <a class="el" href="core_8h_source.html#l00227">mem_var()</a>, and <a class="el" href="mach_2abi_8cpp_source.html#l00252">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00051">mim::plug::mach::constrain_fun()</a>, <a class="el" href="core_8h_source.html#l00247">mem_var()</a>, <a class="el" href="core_8h_source.html#l00249">mem_var()</a>, and <a class="el" href="mach_2abi_8cpp_source.html#l00273">mim::plug::mach::Abi::rewrite_mut_Lam()</a>.</p>
 
 </div>
 </div>
@@ -2577,9 +2583,9 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p>Returns the memory argument of a function in address space <code class="param">a</code> if it has one. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00227">227</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00249">249</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00225">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00247">mem_var()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::var()</a>.</p>
 
 </div>
 </div>
@@ -2678,7 +2684,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00188">188</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, and <a class="el" href="core_8h_source.html#l00188">mut_con()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, and <a class="el" href="core_8h_source.html#l00188">mut_con()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00191">mut_con()</a>, and <a class="el" href="core_8h_source.html#l00188">mut_con()</a>.</p>
 
@@ -2712,7 +2718,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00944">944</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00944">narrow_operand()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00353">s</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00944">narrow_operand()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00354">s</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00944">narrow_operand()</a>.</p>
 
@@ -2747,7 +2753,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="reference">References <a class="el" href="plugin_8h_source.html#l00305">mim::Annex::base()</a>, <a class="el" href="plugin_8h_source.html#l00268">mim::Annex::flags2sub()</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, and <a class="el" href="core_8h_source.html#l00045">nontrapping()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00045">nontrapping()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01137">normalize_div()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00045">nontrapping()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01137">normalize_div()</a>, and <a class="el" href="vec_2normalizers_8cpp_source.html#l00085">mim::plug::vec::normalize_pmzip()</a>.</p>
 
 </div>
 </div>
@@ -2777,7 +2783,7 @@ b, d - 1))</span> and <span class="tt"><a class="el" href="#a771bf30dbd94b170396
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00713">713</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00713">normalize_abs()</a>, and <a class="el" href="core_8h_source.html#l00022">nsw</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00713">normalize_abs()</a>, and <a class="el" href="core_8h_source.html#l00022">nsw</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00713">normalize_abs()</a>.</p>
 
@@ -2811,7 +2817,7 @@ template&lt;<a class="el" href="#a7021da1be8aefe08ea6836c10569ff5a">bit1</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00726">726</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="plugin_8h_source.html#l00305">mim::Annex::base()</a>, <a class="el" href="core_2autogen_8h_source.html#l00111">f</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, <a class="el" href="core_2autogen_8h_source.html#l00113">id</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00112">neg</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00726">normalize_bit1()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00114">t</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="plugin_8h_source.html#l00305">mim::Annex::base()</a>, <a class="el" href="core_2autogen_8h_source.html#l00112">f</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, <a class="el" href="core_2autogen_8h_source.html#l00114">id</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00113">neg</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00726">normalize_bit1()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00115">t</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00726">normalize_bit1()</a>.</p>
 
@@ -2845,7 +2851,7 @@ template&lt;<a class="el" href="#a969c3cdacb677d5f26584bcc7b3c36da">bit2</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00759">759</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00136">and_</a>, <a class="el" href="core_2autogen_8h_source.html#l00141">ciff</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00139">iff</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00179">make_truth_table()</a>, <a class="el" href="core_2autogen_8h_source.html#l00135">nand</a>, <a class="el" href="core_2autogen_8h_source.html#l00130">nciff</a>, <a class="el" href="core_2autogen_8h_source.html#l00112">neg</a>, <a class="el" href="core_2autogen_8h_source.html#l00131">nfst</a>, <a class="el" href="core_2autogen_8h_source.html#l00132">niff</a>, <a class="el" href="core_2autogen_8h_source.html#l00129">nor</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2autogen_8h_source.html#l00133">nsnd</a>, <a class="el" href="core_2autogen_8h_source.html#l00137">nxor</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00142">or_</a>, and <a class="el" href="core_2autogen_8h_source.html#l00134">xor_</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00137">and_</a>, <a class="el" href="core_2autogen_8h_source.html#l00142">ciff</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00140">iff</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00179">make_truth_table()</a>, <a class="el" href="core_2autogen_8h_source.html#l00136">nand</a>, <a class="el" href="core_2autogen_8h_source.html#l00131">nciff</a>, <a class="el" href="core_2autogen_8h_source.html#l00113">neg</a>, <a class="el" href="core_2autogen_8h_source.html#l00132">nfst</a>, <a class="el" href="core_2autogen_8h_source.html#l00133">niff</a>, <a class="el" href="core_2autogen_8h_source.html#l00130">nor</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2autogen_8h_source.html#l00134">nsnd</a>, <a class="el" href="core_2autogen_8h_source.html#l00138">nxor</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2autogen_8h_source.html#l00143">or_</a>, and <a class="el" href="core_2autogen_8h_source.html#l00135">xor_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>.</p>
 
@@ -2877,7 +2883,7 @@ template&lt;<a class="el" href="#a969c3cdacb677d5f26584bcc7b3c36da">bit2</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01266">1266</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01266">normalize_bitcast()</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">u</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01266">normalize_bitcast()</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00355">u</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01266">normalize_bitcast()</a>.</p>
 
@@ -2911,14 +2917,14 @@ template&lt;<a class="el" href="#a771bf30dbd94b17039604dde58959254">conv</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01189">1189</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>, <a class="el" href="core_8h_source.html#l00022">nsw</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="core_2autogen_8h_source.html#l00353">s</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">u</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00067">has_flag()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>, <a class="el" href="core_8h_source.html#l00022">nsw</a>, <a class="el" href="core_8h_source.html#l00023">nuw</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">s</a>, <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>, <a class="el" href="core_2autogen_8h_source.html#l00355">u</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01189">normalize_conv()</a>.</p>
 
 </div>
 </div>
-<a id="a187b665397b625fd768c9228db7e9518" name="a187b665397b625fd768c9228db7e9518"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a187b665397b625fd768c9228db7e9518">&#9670;&#160;</a></span>normalize_div()</h2>
+<a id="a8ae0fb6eab5f5b8f63528ab4b141ca60" name="a8ae0fb6eab5f5b8f63528ab4b141ca60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ae0fb6eab5f5b8f63528ab4b141ca60">&#9670;&#160;</a></span>normalize_div()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2933,7 +2939,7 @@ template&lt;<a class="el" href="#af5e15c494725bac5555065a3fd8ed680">div</a> id&g
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -2945,7 +2951,7 @@ template&lt;<a class="el" href="#af5e15c494725bac5555065a3fd8ed680">div</a> id&g
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01137">1137</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00045">nontrapping()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01137">normalize_div()</a>, <a class="el" href="def_8h_source.html#l00451">mim::Def::projs()</a>, <a class="el" href="core_2autogen_8h_source.html#l00227">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00228">urem</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00045">nontrapping()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01137">normalize_div()</a>, <a class="el" href="def_8h_source.html#l00451">mim::Def::projs()</a>, <a class="el" href="core_2autogen_8h_source.html#l00228">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00229">urem</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01137">normalize_div()</a>.</p>
 
@@ -2979,7 +2985,7 @@ template&lt;<a class="el" href="#aa64a2bc3921956a93bd2e7ad45d4f57a">divnz</a> id
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01161">1161</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00136">and_</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01161">normalize_divnz()</a>, <a class="el" href="core_2autogen_8h_source.html#l00242">sdiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00244">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">sub</a>, <a class="el" href="core_8h_source.html#l00043">trapping()</a>, <a class="el" href="core_2autogen_8h_source.html#l00243">udiv</a>, and <a class="el" href="core_2autogen_8h_source.html#l00245">urem</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00137">and_</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01161">normalize_divnz()</a>, <a class="el" href="core_2autogen_8h_source.html#l00243">sdiv</a>, <a class="el" href="core_2autogen_8h_source.html#l00245">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">sub</a>, <a class="el" href="core_8h_source.html#l00043">trapping()</a>, <a class="el" href="core_2autogen_8h_source.html#l00244">udiv</a>, and <a class="el" href="core_2autogen_8h_source.html#l00246">urem</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01161">normalize_divnz()</a>.</p>
 
@@ -3013,7 +3019,7 @@ template&lt;<a class="el" href="#acb2d0de17e1b9d6dfdc2767c4e941a77">extrema</a> 
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00705">705</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00705">normalize_extrema()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00705">normalize_extrema()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00705">normalize_extrema()</a>.</p>
 
@@ -3047,7 +3053,7 @@ template&lt;<a class="el" href="#a4daafbe4ba8a64428cb6a41876473766">icmp</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00672">672</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00270">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00268">f</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00308">ne</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00672">normalize_icmp()</a>, <a class="el" href="core_2autogen_8h_source.html#l00296">sg</a>, <a class="el" href="core_2autogen_8h_source.html#l00298">sge</a>, <a class="el" href="core_2autogen_8h_source.html#l00280">sl</a>, <a class="el" href="core_2autogen_8h_source.html#l00282">sle</a>, <a class="el" href="core_2autogen_8h_source.html#l00331">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00329">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00310">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00284">ug</a>, <a class="el" href="core_2autogen_8h_source.html#l00286">uge</a>, <a class="el" href="core_2autogen_8h_source.html#l00292">ul</a>, <a class="el" href="core_2autogen_8h_source.html#l00294">ule</a>, and <a class="el" href="core_2autogen_8h_source.html#l00327">umax</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00271">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00269">f</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00309">ne</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00672">normalize_icmp()</a>, <a class="el" href="core_2autogen_8h_source.html#l00297">sg</a>, <a class="el" href="core_2autogen_8h_source.html#l00299">sge</a>, <a class="el" href="core_2autogen_8h_source.html#l00281">sl</a>, <a class="el" href="core_2autogen_8h_source.html#l00283">sle</a>, <a class="el" href="core_2autogen_8h_source.html#l00332">smax</a>, <a class="el" href="core_2autogen_8h_source.html#l00330">smin</a>, <a class="el" href="core_2autogen_8h_source.html#l00311">t</a>, <a class="el" href="core_2autogen_8h_source.html#l00285">ug</a>, <a class="el" href="core_2autogen_8h_source.html#l00287">uge</a>, <a class="el" href="core_2autogen_8h_source.html#l00293">ul</a>, <a class="el" href="core_2autogen_8h_source.html#l00295">ule</a>, and <a class="el" href="core_2autogen_8h_source.html#l00328">umax</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00672">normalize_icmp()</a>.</p>
 
@@ -3111,7 +3117,7 @@ template&lt;<a class="el" href="#a4daafbe4ba8a64428cb6a41876473766">icmp</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01256">1256</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01256">normalize_idx2nat()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01256">normalize_idx2nat()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01256">normalize_idx2nat()</a>.</p>
 
@@ -3143,7 +3149,7 @@ template&lt;<a class="el" href="#a4daafbe4ba8a64428cb6a41876473766">icmp</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01244">1244</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01244">normalize_mulrem()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01244">normalize_mulrem()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01244">normalize_mulrem()</a>.</p>
 
@@ -3177,7 +3183,7 @@ template&lt;<a class="el" href="#a457b559afe0db0d86347f478cde86292">nat</a> id&g
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00549">549</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00039">add</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00042">div</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00041">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00549">normalize_nat()</a>, <a class="el" href="core_2autogen_8h_source.html#l00043">rem</a>, and <a class="el" href="core_2autogen_8h_source.html#l00040">sub</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00040">add</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00043">div</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00042">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00549">normalize_nat()</a>, <a class="el" href="core_2autogen_8h_source.html#l00044">rem</a>, and <a class="el" href="core_2autogen_8h_source.html#l00041">sub</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00549">normalize_nat()</a>.</p>
 
@@ -3211,7 +3217,7 @@ template&lt;<a class="el" href="#a863502c1ba8f651768110a6b86866ff2">ncmp</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00636">636</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00060">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00058">f</a>, <a class="el" href="core_2autogen_8h_source.html#l00066">g</a>, <a class="el" href="core_2autogen_8h_source.html#l00068">ge</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2autogen_8h_source.html#l00064">le</a>, <a class="el" href="core_2autogen_8h_source.html#l00070">ne</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00636">normalize_ncmp()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00072">t</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="core_2autogen_8h_source.html#l00061">e</a>, <a class="el" href="core_2autogen_8h_source.html#l00059">f</a>, <a class="el" href="core_2autogen_8h_source.html#l00067">g</a>, <a class="el" href="core_2autogen_8h_source.html#l00069">ge</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2autogen_8h_source.html#l00065">le</a>, <a class="el" href="core_2autogen_8h_source.html#l00071">ne</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00636">normalize_ncmp()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00073">t</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00636">normalize_ncmp()</a>.</p>
 
@@ -3245,7 +3251,7 @@ template&lt;<a class="el" href="#ad69b7c761e08fe1271ec353c16f6c76d">pe</a> id&gt
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01341">1341</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00399">hlt</a>, <a class="el" href="core_2autogen_8h_source.html#l00401">is_closed</a>, <a class="el" href="core_2autogen_8h_source.html#l00402">is_rec</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01341">normalize_pe()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00400">hlt</a>, <a class="el" href="core_2autogen_8h_source.html#l00402">is_closed</a>, <a class="el" href="core_2autogen_8h_source.html#l00403">is_rec</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01341">normalize_pe()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01341">normalize_pe()</a>.</p>
 
@@ -3279,7 +3285,7 @@ template&lt;<a class="el" href="#a399c149b6f35bfd66091d0106dfb6565">sat</a> id&g
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01110">1110</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00196">add</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00198">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>, and <a class="el" href="core_8h_source.html#l00039">wrapping()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00197">add</a>, <a class="el" href="def_8cpp_source.html#l00567">mim::Def::commute()</a>, <a class="el" href="axm_8h_source.html#l00176">mim::is_commutative()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00199">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>, and <a class="el" href="core_8h_source.html#l00039">wrapping()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>.</p>
 
@@ -3313,7 +3319,7 @@ template&lt;<a class="el" href="#a18952107e0788070dcebbee2ee5e5d87">shr</a> id&g
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00873">873</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00158">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00873">normalize_shr()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00243">udiv</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00159">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00873">normalize_shr()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00244">udiv</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00873">normalize_shr()</a>.</p>
 
@@ -3347,7 +3353,7 @@ template&lt;<a class="el" href="#a362ac9a3c2bc610158da6094737c4800">trait</a> id
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01301">1301</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00385">align</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_2autogen_8h_source.html#l00041">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01292">ptr_size()</a>, <a class="el" href="core_2autogen_8h_source.html#l00384">size</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Idx::size2bitwidth()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00386">align</a>, <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="math_8h_source.html#l00055">mim::plug::math::isa_f()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="core_2autogen_8h_source.html#l00042">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01292">ptr_size()</a>, <a class="el" href="core_2autogen_8h_source.html#l00385">size</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Idx::size2bitwidth()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>.</p>
 
@@ -3381,7 +3387,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01069">1069</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00172">add</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00933">fuse_sat_sub()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>, <a class="el" href="core_8h_source.html#l00022">nsw</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">shl</a>, <a class="el" href="core_2autogen_8h_source.html#l00244">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">sub</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00245">urem</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">add</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00914">fuse_sat_add()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00933">fuse_sat_sub()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">mul</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>, <a class="el" href="core_8h_source.html#l00022">nsw</a>, <a class="el" href="core_2autogen_8h_source.html#l00176">shl</a>, <a class="el" href="core_2autogen_8h_source.html#l00245">srem</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">sub</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>, and <a class="el" href="core_2autogen_8h_source.html#l00246">urem</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>.</p>
 
@@ -3421,7 +3427,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00163">163</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
 
 </div>
 </div>
@@ -3489,7 +3495,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="ll_8h_source.html#l00284">mim::plug::ll::Emitter::convert_sret()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00345">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00230">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="seo_8cpp_source.html#l00369">mim::plug::mem::phase::mk_op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="rescale_8cpp_source.html#l00039">mim::plug::mach::offset()</a>, <a class="el" href="core_8h_source.html#l00163">op()</a>, <a class="el" href="core_8h_source.html#l00170">op()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00165">op()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="rescale_8cpp_source.html#l00021">mim::plug::mach::scale()</a>, <a class="el" href="core_8h_source.html#l00238">strip_mem_ty()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00016">mim::plug::mach::trait()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00073">conv_fits()</a>, <a class="el" href="core_8h_source.html#l00061">conv_mode()</a>, <a class="el" href="ll_8h_source.html#l00292">mim::plug::ll::Emitter::convert_sret()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00349">mim::plug::mach::Target::eightbytes()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, <a class="el" href="core_8h_source.html#l00252">has_mem_ty()</a>, <a class="el" href="core_8h_source.html#l00109">isa_odd_idx_op()</a>, <a class="el" href="core_8h_source.html#l00146">layout()</a>, <a class="el" href="seo_8cpp_source.html#l00369">mim::plug::mem::phase::mk_op()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00759">normalize_bit2()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, <a class="el" href="rescale_8cpp_source.html#l00039">mim::plug::mach::offset()</a>, <a class="el" href="core_8h_source.html#l00163">op()</a>, <a class="el" href="core_8h_source.html#l00170">op()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00165">op()</a>, <a class="el" href="lower__variant_8cpp_source.html#l00159">mim::plug::core::phase::LowerVariant::rewrite_imm_Match()</a>, <a class="el" href="rescale_8cpp_source.html#l00021">mim::plug::mach::scale()</a>, <a class="el" href="core_8h_source.html#l00260">strip_mem_ty()</a>, <a class="el" href="mach_2aggregate_8h_source.html#l00016">mim::plug::mach::trait()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
 
 </div>
 </div>
@@ -3529,7 +3535,73 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00165">165</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_8h_source.html#l00021">none</a>, and <a class="el" href="core_8h_source.html#l00133">op()</a>.</p>
+
+</div>
+</div>
+<a id="a72243fd740dc41ca4d7fd6034abfc422" name="a72243fd740dc41ca4d7fd6034abfc422"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72243fd740dc41ca4d7fd6034abfc422">&#9670;&#160;</a></span>op_addr_space()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::core::op_addr_space </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The address space of the memory <code class="param">app</code> acts on. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00232">232</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00197">isa_mem()</a>, <a class="el" href="core_8h_source.html#l00232">op_addr_space()</a>, and <a class="el" href="core_8h_source.html#l00225">op_mem()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00232">op_addr_space()</a>, <a class="el" href="legalize_8cpp_source.html#l00942">mim::plug::mach::Legalize::rewrite_imm_App()</a>, and <a class="el" href="libcall_8cpp_source.html#l00193">mim::plug::mach::LibCall::rewrite_imm_App()</a>.</p>
+
+</div>
+</div>
+<a id="a3ade43e336cabb67bfd3b42d754c70fc" name="a3ade43e336cabb67bfd3b42d754c70fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ade43e336cabb67bfd3b42d754c70fc">&#9670;&#160;</a></span>op_mem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::core::op_mem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The memory <code class="param">app</code> acts on: the <a class="el" href="#a8938e009dbeb34a5b0c03063f0fe5109" title="Returns def if it is a core.M a, or else its first projection that is.">mem_def()</a> of the last argument along its curried spine that has one. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00225">225</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, and <a class="el" href="core_8h_source.html#l00225">op_mem()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00232">op_addr_space()</a>, <a class="el" href="core_8h_source.html#l00225">op_mem()</a>, <a class="el" href="legalize_8cpp_source.html#l00942">mim::plug::mach::Legalize::rewrite_imm_App()</a>, and <a class="el" href="libcall_8cpp_source.html#l00193">mim::plug::mach::LibCall::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -3556,11 +3628,11 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00257">257</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00279">279</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00140">mim::Axm::as()</a>, <a class="el" href="core_8h_source.html#l00257">pointee()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00140">mim::Axm::as()</a>, <a class="el" href="core_8h_source.html#l00279">pointee()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00257">pointee()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00279">pointee()</a>.</p>
 
 </div>
 </div>
@@ -3591,7 +3663,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01292">1292</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8h_source.html#l00107">mim::World::driver()</a>, <a class="el" href="driver_8h_source.html#l00220">mim::Driver::isa_target()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01292">ptr_size()</a>, and <a class="el" href="classmim_1_1Target.html#ab027d731494f27e4bf821078c1682480">mim::Target::ptr_size()</a>.</p>
+<p class="reference">References <a class="el" href="world_8h_source.html#l00109">mim::World::driver()</a>, <a class="el" href="driver_8h_source.html#l00220">mim::Driver::isa_target()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01292">ptr_size()</a>, and <a class="el" href="classmim_1_1Target.html#ab027d731494f27e4bf821078c1682480">mim::Target::ptr_size()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01301">normalize_trait()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01292">ptr_size()</a>.</p>
 
@@ -3670,7 +3742,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l00958">958</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00062">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00958">slit()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="def_8cpp_source.html#l00698">mim::Idx::isa_lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00063">l</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l00958">slit()</a>, and <a class="el" href="def_8h_source.html#l01129">mim::Def::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l00971">fuse_sat_conv()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l00958">slit()</a>.</p>
 
@@ -3701,11 +3773,11 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>Removes recusively all occurences of mem from a type (sigma). </p>
 
-<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00238">238</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00260">260</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00238">strip_mem_ty()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00118">mim::Axm::isa()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, <a class="el" href="core_8h_source.html#l00260">strip_mem_ty()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00238">strip_mem_ty()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00260">strip_mem_ty()</a>.</p>
 
 </div>
 </div>
@@ -3777,7 +3849,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_2normalizers_8cpp_source.html#l01026">1026</a> of file <a class="el" href="core_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00157">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00172">add</a>, <a class="el" href="world_8h_source.html#l00633">mim::World::bot()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="world_8cpp_source.html#l01016">mim::World::lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">mul</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">shl</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">sub</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>.</p>
+<p class="reference">References <a class="el" href="core_2autogen_8h_source.html#l00158">a</a>, <a class="el" href="core_2autogen_8h_source.html#l00173">add</a>, <a class="el" href="world_8h_source.html#l00635">mim::World::bot()</a>, <a class="el" href="def_8cpp_source.html#l00691">mim::Idx::isa()</a>, <a class="el" href="def_8h_source.html#l00987">mim::Lit::isa()</a>, <a class="el" href="world_8cpp_source.html#l01029">mim::World::lit()</a>, <a class="el" href="core_2autogen_8h_source.html#l00175">mul</a>, <a class="el" href="core_2autogen_8h_source.html#l00176">shl</a>, <a class="el" href="core_2autogen_8h_source.html#l00174">sub</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>, <a class="el" href="core_2normalizers_8cpp_source.html#l01069">normalize_wrap()</a>, and <a class="el" href="core_2normalizers_8cpp_source.html#l01026">trivial()</a>.</p>
 
@@ -3812,7 +3884,44 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="def_8h_source.html#l01050">mim::Idx::bitwidth2size()</a>, <a class="el" href="def_8h_source.html#l01051">mim::Idx::size2bitwidth()</a>, and <a class="el" href="core_8h_source.html#l00048">widen_idx()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00051">isa_odd_idx()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, and <a class="el" href="core_8h_source.html#l00048">widen_idx()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00051">isa_odd_idx()</a>, and <a class="el" href="core_8h_source.html#l00048">widen_idx()</a>.</p>
+
+</div>
+</div>
+<a id="ae553842139c9ee35e130e222dcc2ef5b" name="ae553842139c9ee35e130e222dcc2ef5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae553842139c9ee35e130e222dcc2ef5b">&#9670;&#160;</a></span>with_mem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1Def.html">Def</a> * mim::plug::core::with_mem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1App.html">App</a> *</td>          <td class="paramname"><span class="paramname"><em>app</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code class="param">app</code> acting on the memory <code class="param">to</code> where its <a class="el" href="#a3ade43e336cabb67bfd3b42d754c70fc" title="The memory app acts on: the mem_def() of the last argument along its curried spine that has one.">op_mem()</a> was. </p>
+
+<p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00235">235</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
+
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00280">mim::App::callee()</a>, <a class="el" href="core_8h_source.html#l00212">mem_def()</a>, <a class="el" href="core_8h_source.html#l00235">with_mem()</a>, and <a class="el" href="def_8h_source.html#l01115">mim::Def::world()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="core_8h_source.html#l00235">with_mem()</a>.</p>
 
 </div>
 </div>
@@ -3845,7 +3954,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00294">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00281">mim::App::decurry()</a>, <a class="el" href="core_8h_source.html#l00133">op()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rescale_8cpp_source.html#l00010">mim::plug::mach::isa_add()</a>, <a class="el" href="seo_8cpp_source.html#l00414">mim::plug::mem::phase::isa_step()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rescale_8cpp_source.html#l00010">mim::plug::mach::isa_add()</a>, <a class="el" href="seo_8cpp_source.html#l00414">mim::plug::mem::phase::isa_step()</a>, <a class="el" href="contiguous_8h_source.html#l00029">mim::plug::vec::split_offset()</a>, and <a class="el" href="core_8h_source.html#l00064">wrap_mode()</a>.</p>
 
 </div>
 </div>
@@ -3878,7 +3987,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="reference">References <a class="el" href="plugin_8h_source.html#l00305">mim::Annex::base()</a>, <a class="el" href="plugin_8h_source.html#l00268">mim::Annex::flags2sub()</a>, <a class="el" href="plugin_8h_source.html#l00293">mim::Annex::id()</a>, and <a class="el" href="core_8h_source.html#l00039">wrapping()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, and <a class="el" href="core_8h_source.html#l00039">wrapping()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01110">normalize_sat()</a>, and <a class="el" href="core_8h_source.html#l00039">wrapping()</a>.</p>
 
 </div>
 </div>
@@ -3913,9 +4022,9 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p class="definition">Definition at line <a class="el" href="core_8h_source.html#l00056">56</a> of file <a class="el" href="core_8h_source.html">core.h</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2autogen_8h_source.html#l00354">u</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00021">none</a>, <a class="el" href="core_2autogen_8h_source.html#l00355">u</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>, <a class="el" href="legalize__idx_8cpp_source.html#l00130">mim::plug::core::phase::LegalizeIdx::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00838">mim::plug::mach::Legalize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00618">mim::plug::mach::Legalize::rewrite_imm_Extract()</a>, <a class="el" href="legalize_8cpp_source.html#l00695">mim::plug::mach::Legalize::rewrite_imm_Insert()</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lower__index_8cpp_source.html#l00253">mim::plug::affine::phase::LowerIndex::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00942">mim::plug::mach::Legalize::rewrite_imm_App()</a>, <a class="el" href="legalize_8cpp_source.html#l00668">mim::plug::mach::Legalize::rewrite_imm_Extract()</a>, <a class="el" href="legalize_8cpp_source.html#l00745">mim::plug::mach::Legalize::rewrite_imm_Insert()</a>, and <a class="el" href="core_8h_source.html#l00056">zext()</a>.</p>
 
 </div>
 </div>
@@ -3942,7 +4051,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a7021da1be8aefe08ea6836c10569ff5a">core.bit1</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00118">118</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00119">119</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -3968,7 +4077,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a969c3cdacb677d5f26584bcc7b3c36da">core.bit2</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00147">147</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00148">148</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -3994,7 +4103,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a771bf30dbd94b17039604dde58959254">core.conv</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00358">358</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00359">359</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4020,7 +4129,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#af5e15c494725bac5555065a3fd8ed680">core.div</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00232">232</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00233">233</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4046,7 +4155,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#aa64a2bc3921956a93bd2e7ad45d4f57a">core.divnz</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00249">249</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00250">250</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4072,7 +4181,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#acb2d0de17e1b9d6dfdc2767c4e941a77">core.extrema</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00335">335</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00336">336</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4122,7 +4231,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a4daafbe4ba8a64428cb6a41876473766">core.icmp</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00314">314</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00315">315</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4148,7 +4257,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a0ebc702bef42bb44f53f5feb1c92c2cb">core.mode</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00096">96</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00097">97</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4174,7 +4283,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a457b559afe0db0d86347f478cde86292">core.nat</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00047">47</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00048">48</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4200,7 +4309,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a863502c1ba8f651768110a6b86866ff2">core.ncmp</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00076">76</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00077">77</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4226,7 +4335,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#ad69b7c761e08fe1271ec353c16f6c76d">core.pe</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00406">406</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00407">407</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4250,7 +4359,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00013">13</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00014">14</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4276,7 +4385,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a399c149b6f35bfd66091d0106dfb6565">core.sat</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00203">203</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00204">204</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4302,7 +4411,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a18952107e0788070dcebbee2ee5e5d87">core.shr</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00162">162</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00163">163</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4328,7 +4437,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#afe9dc903608352a0accd3d00e71f9863">core.sign</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00218">218</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00219">219</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4354,7 +4463,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a362ac9a3c2bc610158da6094737c4800">core.trait</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00389">389</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00390">390</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>
@@ -4380,7 +4489,7 @@ template&lt;<a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">wrap</a> id&
 
 <p>The subtags of <span class="tt"><a class="el" href="#a7e513e530b899b293ab704e0a1d0fc95">core.wrap</a></span>, by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00179">179</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="core_2autogen_8h_source.html#l00180">180</a> of file <a class="el" href="core_2autogen_8h_source.html">autogen.h</a>.</p>
 
 </div>
 </div>

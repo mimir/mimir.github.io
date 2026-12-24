@@ -13,6 +13,7 @@ var classmim_1_1RWPhase =
     [ "lattice", "classmim_1_1RWPhase.html#ae4f4200bf0845a3f7110813c1f19d4a0", null ],
     [ "lookup", "classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348", null ],
     [ "mentions", "classmim_1_1RWPhase.html#ab20fd6698cad275eac67db852feb79e4", null ],
+    [ "mentions", "classmim_1_1RWPhase.html#a5317d6f1307c665d42f8687d55308341", null ],
     [ "new_world", "classmim_1_1RWPhase.html#a0f7249ac3c85d2f2b1d7c72455c61b19", null ],
     [ "old_world", "classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3", null ],
     [ "retype", "classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536", null ],

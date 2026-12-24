@@ -4,6 +4,7 @@ var classmim_1_1plug_1_1mach_1_1Legalize =
     [ "coerce_leaf", "classmim_1_1plug_1_1mach_1_1Legalize.html#ae5ba2abd85c571b1335d2e52fa724e99", null ],
     [ "rewrite_imm_App", "classmim_1_1plug_1_1mach_1_1Legalize.html#a8b5cde6f152fce6064b58bc9ec6d0180", null ],
     [ "rewrite_imm_Arr", "classmim_1_1plug_1_1mach_1_1Legalize.html#a1492eee2af1151558f7b2d961da82ef2", null ],
+    [ "rewrite_imm_Bot", "classmim_1_1plug_1_1mach_1_1Legalize.html#a0dd0ac9d246b173087423619dd2c8b1f", null ],
     [ "rewrite_imm_Extract", "classmim_1_1plug_1_1mach_1_1Legalize.html#a5cfcdda4f8ccdaf88e5f9d6672cbc02d", null ],
     [ "rewrite_imm_Insert", "classmim_1_1plug_1_1mach_1_1Legalize.html#a1d20ab02c613d4086ffddab7bb362f50", null ],
     [ "rewrite_imm_Lit", "classmim_1_1plug_1_1mach_1_1Legalize.html#a40d98eea676c9dc2fb1bf9c65a52adbc", null ],

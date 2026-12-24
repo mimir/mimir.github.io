@@ -328,46 +328,7 @@ var namespacemim_1_1plug =
       [ "register_normalizers", "namespacemim_1_1plug_1_1tuple.html#a4a5ac0ade39e76f6e910b0b5af8284bd", null ],
       [ "Plugin_Id", "namespacemim_1_1plug_1_1tuple.html#a12e1d6408db489bf216da5d9ec52aaae", null ]
     ] ],
-    [ "vec", "namespacemim_1_1plug_1_1vec.html", [
-      [ "bits", "namespacemim_1_1plug_1_1vec.html#a08159651448c7c77ca36d54bc1de147a", null ],
-      [ "cat", "namespacemim_1_1plug_1_1vec.html#a9ec2ba8c4b2e71f55f6ae5cab6ac35fe", null ],
-      [ "diff", "namespacemim_1_1plug_1_1vec.html#a68695f6b46e539a5d6e8b4c66a3a3350", null ],
-      [ "first", "namespacemim_1_1plug_1_1vec.html#a395b2dfc6543e733444b1a6d90ac64ef", null ],
-      [ "fold", "namespacemim_1_1plug_1_1vec.html#a7265da4efe9c001c899eacb3ab0bc61f", [
-        [ "l", "namespacemim_1_1plug_1_1vec.html#a7265da4efe9c001c899eacb3ab0bc61fa2db95e8e1a9267b7a1188556b2013b33", null ],
-        [ "r", "namespacemim_1_1plug_1_1vec.html#a7265da4efe9c001c899eacb3ab0bc61fa4b43b0aee35624cd95b910189b3dc231", null ]
-      ] ],
-      [ "is_unique", "namespacemim_1_1plug_1_1vec.html#a72ce87cd5aec0cd47ea3bfec36eaec01", null ],
-      [ "last", "namespacemim_1_1plug_1_1vec.html#ab6b32c7cca802b4d697753a729188ede", null ],
-      [ "len", "namespacemim_1_1plug_1_1vec.html#a0abbdca054f05f16e260718f0dfbf346", null ],
-      [ "mzip", "namespacemim_1_1plug_1_1vec.html#a65ea64c48c051fd391c42e6cbc489940", null ],
-      [ "scan", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520a", [
-        [ "for_all", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520aa0a6701462dd440321b2b782395bfcb68", null ],
-        [ "exists", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520aae087923eb5dd1310f5f25ddd5ae5b580", null ]
-      ] ],
-      [ "select", "namespacemim_1_1plug_1_1vec.html#a504f740e62abfa2d87a52362d61a44e9", null ],
-      [ "unbits", "namespacemim_1_1plug_1_1vec.html#ad277490263efb5595920b982273c19b9", null ],
-      [ "zip", "namespacemim_1_1plug_1_1vec.html#af67d424263b232a4ea3967db4496616f", null ],
-      [ "fits", "namespacemim_1_1plug_1_1vec.html#abc33846ef7ad7939b63ac0ac788fd6c8", null ],
-      [ "fn", "namespacemim_1_1plug_1_1vec.html#a3d3aac26caecf64d3b796ed8e8682a2b", null ],
-      [ "holds", "namespacemim_1_1plug_1_1vec.html#aea4a6e65180f98ef4ba1da5fa50655fe", null ],
-      [ "normalize_bits", "namespacemim_1_1plug_1_1vec.html#a27ec4442672f4feb1f792e7101ca8028", null ],
-      [ "normalize_cat", "namespacemim_1_1plug_1_1vec.html#a33960430a521324a04b3eae57f4c837d", null ],
-      [ "normalize_diff", "namespacemim_1_1plug_1_1vec.html#abbc9a471c743f28e6bd53866ad31be1b", null ],
-      [ "normalize_fold", "namespacemim_1_1plug_1_1vec.html#ad0011878a139b10d25a61654e5186877", null ],
-      [ "normalize_is_unique", "namespacemim_1_1plug_1_1vec.html#a26c5e42e01f5b275543be50458d27469", null ],
-      [ "normalize_scan", "namespacemim_1_1plug_1_1vec.html#a009bb0ca6ee61eaae893c94c8e145e13", null ],
-      [ "normalize_select", "namespacemim_1_1plug_1_1vec.html#a5eb5f6b6790d55cb15a20e2c2369fc1f", null ],
-      [ "normalize_unbits", "namespacemim_1_1plug_1_1vec.html#a5bbdd34a45bae507187fe2c84edb4d5a", null ],
-      [ "normalize_zip", "namespacemim_1_1plug_1_1vec.html#ae2df07a23e69b8802ebe4ec5df3ae747", null ],
-      [ "num_vecs", "namespacemim_1_1plug_1_1vec.html#aa3deda6b62e45a535694fe4340fdef9c", null ],
-      [ "register_normalizers", "namespacemim_1_1plug_1_1vec.html#a0f5ea338a78435939ef48ab0e1111e1b", null ],
-      [ "shape", "namespacemim_1_1plug_1_1vec.html#aa73cfac6d136c6f4bfb171f0b0cb057c", null ],
-      [ "unroll", "namespacemim_1_1plug_1_1vec.html#ad3a17c6eaab82574094c4c48b405ecfe", null ],
-      [ "fold_subs", "namespacemim_1_1plug_1_1vec.html#a7b8a61cebd90915cbb48b5d1e8a3fc09", null ],
-      [ "Plugin_Id", "namespacemim_1_1plug_1_1vec.html#ad3b6bd69dddb4ad52e620122c43f9965", null ],
-      [ "scan_subs", "namespacemim_1_1plug_1_1vec.html#a7e18e9aaac9b683edf9772f048b8169a", null ]
-    ] ],
+    [ "vec", "namespacemim_1_1plug_1_1vec.html", "namespacemim_1_1plug_1_1vec" ],
     [ "x86", "namespacemim_1_1plug_1_1x86.html", "namespacemim_1_1plug_1_1x86" ],
     [ "x86_isel", "namespacemim_1_1plug_1_1x86__isel.html", "namespacemim_1_1plug_1_1x86__isel" ]
 ];

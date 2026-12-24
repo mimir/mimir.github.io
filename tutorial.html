@@ -443,8 +443,8 @@ LLVM</h1>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">let</span> rebinding is what keeps state-threading code readable. Don't name such a value <span class="tt">mem</span>: it would shadow the module, and <span class="tt">mem.load</span> would not resolve.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern fun roundtrip (m: mem.M 0, v: I32): [mem.M 0, I32] =</div>
 <div class="line">    let (m, ptr) = mem.alloc (I32, 0) m;</div>
-<div class="line">    let m        = mem.store (m, ptr, v);</div>
-<div class="line">    let (m, val) = mem.load (m, ptr);</div>
+<div class="line">    let m        = mem.store m (ptr, v);</div>
+<div class="line">    let (m, val) = mem.load m ptr;</div>
 <div class="line">    return (m, val);</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p>Tick <em>optimize</em> in the playground to see this one as LLVM IR.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">extern fun fact (n: I32): I32 =</div>

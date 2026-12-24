@@ -8,6 +8,7 @@ var namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Tables_dup =
     [ "costs", "namespacemim_1_1plug_1_1mach.html#a9da1ecbc747f79a70babb75351c2ef9d", null ],
     [ "facts", "namespacemim_1_1plug_1_1mach.html#a93ca19743f5d7d1e53ee7243bddf77fe", null ],
     [ "fixed", "namespacemim_1_1plug_1_1mach.html#a0e562e4df0263e6b2b0f692cd2a35c80", null ],
+    [ "gathers", "namespacemim_1_1plug_1_1mach.html#a07549f72c81259caec132ea0771bee72", null ],
     [ "kinds", "namespacemim_1_1plug_1_1mach.html#a89d5346b8e68ff9e5288b9909747e3fe", null ],
     [ "opcodes", "namespacemim_1_1plug_1_1mach.html#a5f6fe0af653b3d45d80a0a527fc4a0c9", null ],
     [ "reg_file", "namespacemim_1_1plug_1_1mach.html#ae1c0c101add1ee8434ffec5e21e05da7", null ],
@@ -15,5 +16,6 @@ var namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Tables_dup =
     [ "share_readers", "namespacemim_1_1plug_1_1mach.html#a22d0c9746228a297ccda833cd5919134", null ],
     [ "shares", "namespacemim_1_1plug_1_1mach.html#a9f17510b4cc0ccfa4c31ccd72b4c22d6", null ],
     [ "untie", "namespacemim_1_1plug_1_1mach.html#a3b20d8d6bc88b7b8a0731fb53b56ca49", null ],
-    [ "vec_bits", "namespacemim_1_1plug_1_1mach.html#a788a9171c6683767411274e0b81b4d48", null ]
+    [ "vec_bits", "namespacemim_1_1plug_1_1mach.html#a788a9171c6683767411274e0b81b4d48", null ],
+    [ "vops", "namespacemim_1_1plug_1_1mach.html#a1166e17bc6e1fcf5a0df4b79488dcd08", null ]
 ];

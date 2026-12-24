@@ -1,6 +1,20 @@
 var namespacemim =
 [
     [ "ast", "namespacemim_1_1ast.html", "namespacemim_1_1ast" ],
+    [ "infer", "namespacemim_1_1infer.html", [
+      [ "arg", "namespacemim_1_1infer.html#a243e411a2a84b30477190b4c2d22e4be", null ],
+      [ "arg", "namespacemim_1_1infer.html#ae1263fb415b6177301551294cb2de59f", null ],
+      [ "arity", "namespacemim_1_1infer.html#af21e1c47b8765778f1f30de8bfa2a23b", null ],
+      [ "codom", "namespacemim_1_1infer.html#a5455c8d2d5c3f0820ec317b8cbcde05c", null ],
+      [ "component", "namespacemim_1_1infer.html#abf6c4804cd5b6601257ad8d2f9ebd1d3", null ],
+      [ "dom", "namespacemim_1_1infer.html#a4ae8984c46ecaeb1321a5cf17cf97fda", null ],
+      [ "elem", "namespacemim_1_1infer.html#a9e113a79b5de044e2269b6ca58f6628b", null ],
+      [ "elems", "namespacemim_1_1infer.html#a64dacea4ded8f6a0b6aca18191f978bc", null ],
+      [ "idx", "namespacemim_1_1infer.html#a821537c82a9c1b2c45be3d03cca7084c", null ],
+      [ "proj", "namespacemim_1_1infer.html#a8bc81a26bdc383bb1fa03ac1fd81a9d5", null ],
+      [ "tuple", "namespacemim_1_1infer.html#aebb8b8e0d151bdfbb0994e97bf4060af", null ],
+      [ "type", "namespacemim_1_1infer.html#ad39e0c057a8ef1ebfabb30ca0b79675f", null ]
+    ] ],
     [ "manifest", "namespacemim_1_1manifest.html", "namespacemim_1_1manifest" ],
     [ "plug", "namespacemim_1_1plug.html", "namespacemim_1_1plug" ],
     [ "ADCE", "classmim_1_1ADCE.html", "classmim_1_1ADCE" ],
@@ -31,6 +45,7 @@ var namespacemim =
     [ "GIDLt", "structmim_1_1GIDLt.html", "structmim_1_1GIDLt" ],
     [ "Hole", "classmim_1_1Hole.html", "classmim_1_1Hole" ],
     [ "Idx", "classmim_1_1Idx.html", "classmim_1_1Idx" ],
+    [ "Implicits", "structmim_1_1Implicits.html", "structmim_1_1Implicits" ],
     [ "Importer", "classmim_1_1Importer.html", "classmim_1_1Importer" ],
     [ "Inj", "classmim_1_1Inj.html", "classmim_1_1Inj" ],
     [ "Insert", "classmim_1_1Insert.html", "classmim_1_1Insert" ],

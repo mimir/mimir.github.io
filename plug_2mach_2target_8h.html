@@ -249,6 +249,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aa31624bb99a8b6ceea13f9e658f886e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">type</code> <span class="tt">«n; <a class="el" href="classmim_1_1Idx.html" title="A built-in constant of type Nat -&gt; *.">Idx</a> s»</span> of such lanes and at least 128 bits, which is a vector of integers if it fits a register?  <br /></td></tr>
 <tr class="memitem:a144f49d6193511fc958df685e5e6b5d2" id="r_a144f49d6193511fc958df685e5e6b5d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a144f49d6193511fc958df685e5e6b5d2">mim::plug::mach::is_lit</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
 <tr class="memdesc:a144f49d6193511fc958df685e5e6b5d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">def</code> a literal operand: a <span class="tt"><a class="el" href="classmim_1_1Lit.html">Lit</a></span>, or a vector of floats or integers whose lanes are all <span class="tt"><a class="el" href="classmim_1_1Lit.html">Lit</a></span>s, maybe viewed?  <br /></td></tr>
+<tr class="memitem:ada732688f97fb117a407a8c197661a1a" id="r_ada732688f97fb117a407a8c197661a1a"><td class="memItemLeft">std::optional&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#ada732688f97fb117a407a8c197661a1a">mim::plug::mach::isa_lane_bits</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
+<tr class="memdesc:ada732688f97fb117a407a8c197661a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of <code class="param">type</code> if it may be a lane of a vector of floats or integers.  <br /></td></tr>
 <tr class="memitem:a8cf5f96950ed7f0840213b1b932633b3" id="r_a8cf5f96950ed7f0840213b1b932633b3"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a8cf5f96950ed7f0840213b1b932633b3">mim::plug::mach::lane_bits</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type)</td></tr>
 <tr class="memdesc:a8cf5f96950ed7f0840213b1b932633b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of a lane of <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1math.html#af1f07a0819cebb7016ae8622b50296d3">math.F</a> pe</span> or of <span class="tt">«n; T»</span> of floats or integers.  <br /></td></tr>
 <tr class="memitem:a951f49f0a254dfe630eb4939462b189e" id="r_a951f49f0a254dfe630eb4939462b189e"><td class="memItemLeft">fe::Vector&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a951f49f0a254dfe630eb4939462b189e">mim::plug::mach::lit_words</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
@@ -290,7 +292,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>What an instruction on the chain prescribes about the registers of its operands; registers are hardware encodings. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00170">170</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00174">174</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -346,7 +348,7 @@ The operand whose register the (only) result takes. </td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes, or neither (memory or a dead parameter). </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00195">195</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00199">199</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -384,7 +386,7 @@ The stack slots it takes, to whose number its first one is aligned. </td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>The bytes from <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585">offset</a></span> of an aggregate as a <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a3b7fc4be8ec78aa25f6594387cf271be">type</a></span> in a register of class <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#aa85bd7aa2e47123b4f1f60c96d6c46b3">cls</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00336">336</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2target_8h_source.html#l00340">340</a> of file <a class="el" href="plug_2mach_2target_8h_source.html">target.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">

@@ -32,14 +32,14 @@ var mach_2autogen_8h =
       [ "mim::plug::mach::facts::c_ret_regs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da036d8d8635dda1acb0c7292986ec4836", null ],
       [ "mim::plug::mach::facts::scratch", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da989dd0740007f144b21dd5d7d8ddabac", null ],
       [ "mim::plug::mach::facts::vec_bits", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da086702832a954becb9fd66b132ca08b5", null ],
+      [ "mim::plug::mach::facts::gathers", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da34f59694e72926ac16709b4d5c552230", null ],
       [ "mim::plug::mach::facts::scales", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da8e7bb02b763a2e07d30b4ab24beb7fa1", null ],
-      [ "mim::plug::mach::facts::sat", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da53e8254b3222a33f42b5a6b3d156056c", null ],
       [ "mim::plug::mach::facts::traps_div", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868daf47a06bb1ec81ed696b8f738bd383b59", null ],
       [ "mim::plug::mach::facts::has_extrema", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da49dd8c45c2362b82d7d7db6a93e4dc98", null ],
       [ "mim::plug::mach::facts::has_preds", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da05887e86e9840514b35cb2feb32c8604", null ],
       [ "mim::plug::mach::facts::has_ivecs", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da2ccadddfa872b629f1e94c87709bbca5", null ],
       [ "mim::plug::mach::facts::big_by_reference", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da17eae2c4232ba44854b2ead1bbd193d5", null ],
-      [ "mim::plug::mach::facts::sret_first_arg", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da6195657b15c56efce9dcd0cb90964004", null ],
+      [ "mim::plug::mach::facts::sret_reg", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868dabdcaa6ae0e8a29d78f34e67d9d9303b1", null ],
       [ "mim::plug::mach::facts::untie", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da4c33ad0970091cd38cbb0be25ece4aaa", null ],
       [ "mim::plug::mach::facts::shares_flags", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da509eba0d6024ebaf7ae803d92873c86f", null ],
       [ "mim::plug::mach::facts::imm_ops", "namespacemim_1_1plug_1_1mach.html#a82c950d84180a6962f1d2f26fc71868da0e8368f8a1fb95f672c40aae2165cd6c", null ],
@@ -54,6 +54,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::fok", "namespacemim_1_1plug_1_1mach.html#a993aa77e6b8722f5b99e2dd79738c234", null ],
     [ "mim::plug::mach::fpe", "namespacemim_1_1plug_1_1mach.html#a691165eed75f4e0296ed5e583e5c87ea", null ],
     [ "mim::plug::mach::funary", "namespacemim_1_1plug_1_1mach.html#a4a584b0ded45f7e6e18a21da92e96d2b", null ],
+    [ "mim::plug::mach::gather", "namespacemim_1_1plug_1_1mach.html#a9edb11670733793b7bd5f65b69918cb9", null ],
     [ "mim::plug::mach::get_res", "namespacemim_1_1plug_1_1mach.html#acbfbe612ca84d03db3e2596a50044272", null ],
     [ "mim::plug::mach::has_vec", "namespacemim_1_1plug_1_1mach.html#ae3c5c63842754535c0881b30ca250971", null ],
     [ "mim::plug::mach::in", "namespacemim_1_1plug_1_1mach.html#aeab711c100226464b45802cde838760f", null ],
@@ -65,6 +66,8 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::lit", "namespacemim_1_1plug_1_1mach.html#a0d97ff3dd0a7221eccf3d9a81d69a073", null ],
     [ "mim::plug::mach::live", "namespacemim_1_1plug_1_1mach.html#a2ff32e9ac27eb8c78a1f2115527b49e8", null ],
     [ "mim::plug::mach::load", "namespacemim_1_1plug_1_1mach.html#ab3d823f0da8427e6e7881d1eed11e340", null ],
+    [ "mim::plug::mach::mload", "namespacemim_1_1plug_1_1mach.html#a35af2da8546fbd40f2cecc8511f992bf", null ],
+    [ "mim::plug::mach::mstore", "namespacemim_1_1plug_1_1mach.html#ae96278f2dd9d4e41c6920a2168df8573", null ],
     [ "mim::plug::mach::mulh", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53b", [
       [ "mim::plug::mach::mulh::u", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba7b774effe4a349c6dd82ad4f4f21d34c", null ],
       [ "mim::plug::mach::mulh::s", "namespacemim_1_1plug_1_1mach.html#a912feff4f217f675bf1d1e9d1652c53ba03c7c0ace395d80182db07ae2c30f034", null ]
@@ -72,6 +75,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::nnan", "namespacemim_1_1plug_1_1mach.html#a30cce13d472c394f4f28a4bc49039edb", null ],
     [ "mim::plug::mach::pbits", "namespacemim_1_1plug_1_1mach.html#a6a9f9f9a03785792ffcc91de4fdf3161", null ],
     [ "mim::plug::mach::pbsize", "namespacemim_1_1plug_1_1mach.html#acaa3cde71596506d597a1e3ce3b709c1", null ],
+    [ "mim::plug::mach::pcmp", "namespacemim_1_1plug_1_1mach.html#a080a104dae1e6f76df1fbc46ce1849a1", null ],
     [ "mim::plug::mach::peephole", "namespacemim_1_1plug_1_1mach.html#a1737bc8793276a9f95ec9da8a1bf3c32", null ],
     [ "mim::plug::mach::pmap", "namespacemim_1_1plug_1_1mach.html#a159f5eba4b5ddcebb5a071a5e7cc9b45", null ],
     [ "mim::plug::mach::pnarrow", "namespacemim_1_1plug_1_1mach.html#aaaa71b1f4de4330d416c0d816ce0e40b", null ],
@@ -81,7 +85,6 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::put", "namespacemim_1_1plug_1_1mach.html#a607fde5b88e92495aa77da221f8f44fd", null ],
     [ "mim::plug::mach::put_res", "namespacemim_1_1plug_1_1mach.html#afd12bcdc81681a28f9555e57128267e5", null ],
     [ "mim::plug::mach::pwiden", "namespacemim_1_1plug_1_1mach.html#a0dc7af92865531bf7ce3e892e95ebdde", null ],
-    [ "mim::plug::mach::pzip", "namespacemim_1_1plug_1_1mach.html#a9d630ad9d614f63d85a755a2a51ea47d", null ],
     [ "mim::plug::mach::regalloc", "namespacemim_1_1plug_1_1mach.html#a05d31170f4372c9b82da0b3b1d9fc3d8", null ],
     [ "mim::plug::mach::reload", "namespacemim_1_1plug_1_1mach.html#a3f1cd14537ad5d5741c792f5d67c57f0", null ],
     [ "mim::plug::mach::rescale", "namespacemim_1_1plug_1_1mach.html#af2bc351af71f55394d8f56474276d6e5", null ],
@@ -89,6 +92,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::scale_2", "namespacemim_1_1plug_1_1mach.html#ac841bbd3e3ad06076a27b8c4b2910462", null ],
     [ "mim::plug::mach::scale_4", "namespacemim_1_1plug_1_1mach.html#a7df8b19f980d90dcc71002a4e0161660", null ],
     [ "mim::plug::mach::scale_8", "namespacemim_1_1plug_1_1mach.html#af9e257e9e18c32c8c670e65097df8139", null ],
+    [ "mim::plug::mach::scatter", "namespacemim_1_1plug_1_1mach.html#aaf1b0844a643b2f8b24eed0bb62a6796", null ],
     [ "mim::plug::mach::sched", "namespacemim_1_1plug_1_1mach.html#aa3349dceaf96e41f15c3bc2081197209", null ],
     [ "mim::plug::mach::schedule", "namespacemim_1_1plug_1_1mach.html#a1714132c9e5ff087b9153d3acef41eb8", null ],
     [ "mim::plug::mach::share", "namespacemim_1_1plug_1_1mach.html#a21a9d83ad7e370f4092bdb8ee759f3fa", [
@@ -100,6 +104,7 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::Spill", "namespacemim_1_1plug_1_1mach.html#ac0b03dd8363f5df9cd6cb3c0d16a62d7", null ],
     [ "mim::plug::mach::spill", "namespacemim_1_1plug_1_1mach.html#a5700d9ad1b517c55acaa1ada444e63fd", null ],
     [ "mim::plug::mach::spilling", "namespacemim_1_1plug_1_1mach.html#a520791e8e4a6c1d3611ceb683340fbf5", null ],
+    [ "mim::plug::mach::Sret", "namespacemim_1_1plug_1_1mach.html#a0def8d7d0d8047c4338e3af41c61a002", null ],
     [ "mim::plug::mach::Stk", "namespacemim_1_1plug_1_1mach.html#a488d7a43ab83d322f1ccd3f432aa4fe2", null ],
     [ "mim::plug::mach::store", "namespacemim_1_1plug_1_1mach.html#a8dcdb585a93938fd72f7f399b850bd6c", null ],
     [ "mim::plug::mach::untie", "namespacemim_1_1plug_1_1mach.html#a926b44b2a349fbacf6c8e4ecb2972cdc", [
@@ -117,11 +122,15 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::viarith", "namespacemim_1_1plug_1_1mach.html#ac8f0d219f830466c4b375a0cf7dcf038", null ],
     [ "mim::plug::mach::view", "namespacemim_1_1plug_1_1mach.html#a2b62e70f5980c76bd9693e3f4cc11d7d", null ],
     [ "mim::plug::mach::viext", "namespacemim_1_1plug_1_1mach.html#ac48117807b5f083a72a05609d7f42a17", null ],
-    [ "mim::plug::mach::vilogic", "namespacemim_1_1plug_1_1mach.html#ae99659dcc9f70d37faac4439afdab0fa", null ],
-    [ "mim::plug::mach::visat", "namespacemim_1_1plug_1_1mach.html#a1ae09c0e349f2c9b24eb6b84cfffefb8", null ],
     [ "mim::plug::mach::vsar", "namespacemim_1_1plug_1_1mach.html#a81b3604edf40d5309165bee2a77ef0ce", null ],
     [ "mim::plug::mach::vshl", "namespacemim_1_1plug_1_1mach.html#a72cd748aad63062b962d2516da1eb7ab", null ],
     [ "mim::plug::mach::vshr", "namespacemim_1_1plug_1_1mach.html#ad51488dea33d44662605fc115a69e0f9", null ],
+    [ "mim::plug::mach::vwiden", "namespacemim_1_1plug_1_1mach.html#a3ec09890044a7ee5af0fbe5c306769d8", [
+      [ "mim::plug::mach::vwiden::ul", "namespacemim_1_1plug_1_1mach.html#a3ec09890044a7ee5af0fbe5c306769d8a738a656e8e8ec272ca17cd51e12f558b", null ],
+      [ "mim::plug::mach::vwiden::uh", "namespacemim_1_1plug_1_1mach.html#a3ec09890044a7ee5af0fbe5c306769d8ab20b42abce21dcd370986f1b3c2dfa5b", null ],
+      [ "mim::plug::mach::vwiden::sl", "namespacemim_1_1plug_1_1mach.html#a3ec09890044a7ee5af0fbe5c306769d8a54a2bf8c09ace67d3513aaa1aa7aa0f3", null ],
+      [ "mim::plug::mach::vwiden::sh", "namespacemim_1_1plug_1_1mach.html#a3ec09890044a7ee5af0fbe5c306769d8a77cbc257e66302866cf6191754c0c8e3", null ]
+    ] ],
     [ "mim::plug::mach::zext", "namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1", null ],
     [ "mim::plug::mach::normalize_contracts", "namespacemim_1_1plug_1_1mach.html#ab9944dcffa13d294c450c2a033c007a1", null ],
     [ "mim::plug::mach::normalize_has_vec", "namespacemim_1_1plug_1_1mach.html#ad2cbbadda497e698fa0cde07b30d0495", null ],
@@ -135,5 +144,6 @@ var mach_2autogen_8h =
     [ "mim::plug::mach::mulh_subs", "namespacemim_1_1plug_1_1mach.html#ab67a79ddaa6c3fbab3cf127747e339b0", null ],
     [ "mim::plug::mach::Plugin_Id", "namespacemim_1_1plug_1_1mach.html#aeac73afb474ace21aad6855b2fb23b16", null ],
     [ "mim::plug::mach::share_subs", "namespacemim_1_1plug_1_1mach.html#a7beb565c4af3b3bf66396f188a7b1fc3", null ],
-    [ "mim::plug::mach::untie_subs", "namespacemim_1_1plug_1_1mach.html#aa5fe98b210e0b30f3e762f405c4a7ba6", null ]
+    [ "mim::plug::mach::untie_subs", "namespacemim_1_1plug_1_1mach.html#aa5fe98b210e0b30f3e762f405c4a7ba6", null ],
+    [ "mim::plug::mach::vwiden_subs", "namespacemim_1_1plug_1_1mach.html#aafa3376fce6152a269b4c89d685bf39a", null ]
 ];

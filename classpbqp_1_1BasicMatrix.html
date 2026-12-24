@@ -211,11 +211,6 @@ requires (std::same_as&lt;T, const <a class="el" href="classpbqp_1_1Cost.html">C
 <tr class="memdesc:a8bb965bd0a156800c0a6d50354175674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether rows are contiguous, which also holds for a transposed single row or column.  <br /></td></tr>
 <tr class="memitem:a7f3d52bdf3c73bd55f56da70fa7d035a" id="r_a7f3d52bdf3c73bd55f56da70fa7d035a"><td class="memItemLeft">constexpr <a class="el" href="#ac6f3804ae5231feb35c957b3ee88e8c2">BasicMatrix</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f3d52bdf3c73bd55f56da70fa7d035a">transposed</a> () const</td></tr>
 <tr class="memitem:a785c3f39672a879ad019f7c9a652b6df" id="r_a785c3f39672a879ad019f7c9a652b6df"><td class="memItemLeft">constexpr const <a class="el" href="#ac6f3804ae5231feb35c957b3ee88e8c2">BasicMatrix</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a785c3f39672a879ad019f7c9a652b6df">operator+=</a> (<a class="el" href="#ac6f3804ae5231feb35c957b3ee88e8c2">BasicMatrix</a>&lt; const <a class="el" href="classpbqp_1_1Cost.html">Cost</a> &gt; rhs) const</td></tr>
-<tr class="memitem:adc17d0885ad679c70eabfe3ab50ba3a9" id="r_adc17d0885ad679c70eabfe3ab50ba3a9"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#adc17d0885ad679c70eabfe3ab50ba3a9">copy_from</a> (<a class="el" href="#ac6f3804ae5231feb35c957b3ee88e8c2">BasicMatrix</a>&lt; const <a class="el" href="classpbqp_1_1Cost.html">Cost</a> &gt; src) const</td></tr>
-<tr class="memitem:ad4b478438e52ca5cb5df2357fe911b18" id="r_ad4b478438e52ca5cb5df2357fe911b18"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ad4b478438e52ca5cb5df2357fe911b18">erase_rows</a> (fe::View&lt; size_t &gt; rows) &amp;</td></tr>
-<tr class="memdesc:ad4b478438e52ca5cb5df2357fe911b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases the rows in <span class="tt"><a class="el" href="#a806c1c49cb2d70819f4b8c08be31781c">rows</a></span>, which must be sorted and distinct.  <br /></td></tr>
-<tr class="memitem:abc8947f776b8411732498fdbee91c942" id="r_abc8947f776b8411732498fdbee91c942"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#abc8947f776b8411732498fdbee91c942">erase_cols</a> (fe::View&lt; size_t &gt; cols) &amp;</td></tr>
-<tr class="memdesc:abc8947f776b8411732498fdbee91c942"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases the columns in <span class="tt"><a class="el" href="#ae5a3e217bac2c93aa50bd3569ea53a7c">cols</a></span>, which must be sorted and distinct.  <br /></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Storage</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Iteration covers the storage in memory order, which is row-major only if <a class="el" href="#a8bb965bd0a156800c0a6d50354175674" title="Whether rows are contiguous, which also holds for a transposed single row or column.">row_major()</a>. </p>
 </div></td></tr>
@@ -229,7 +224,7 @@ requires (std::same_as&lt;T, const <a class="el" href="classpbqp_1_1Cost.html">C
 requires std::same_as&lt;std::remove_cv_t&lt;T&gt;, <a class="el" href="classpbqp_1_1Cost.html">Cost</a>&gt;<br />
 class pbqp::BasicMatrix&lt; T &gt;</div><p>A view of a cost matrix over row-major storage owned elsewhere; <a class="el" href="#a7f3d52bdf3c73bd55f56da70fa7d035a">transposed()</a> views the same storage column-major. </p>
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00073">73</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00072">72</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac6f3804ae5231feb35c957b3ee88e8c2" name="ac6f3804ae5231feb35c957b3ee88e8c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac6f3804ae5231feb35c957b3ee88e8c2">&#9670;&#160;</a></span>BasicMatrix() <span class="overload">[1/3]</span></h2>
@@ -255,8 +250,6 @@ template&lt;class T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p class="reference">Referenced by <a class="el" href="graph_8h_source.html#l00127">pbqp::BasicMatrix&lt; Cost &gt;::erase_rows()</a>.</p>
 
 </div>
 </div>
@@ -294,7 +287,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00076">76</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00075">75</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -326,7 +319,7 @@ requires (std::same_as&lt;T, const <a class="el" href="classpbqp_1_1Cost.html">C
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00080">80</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00079">79</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -356,7 +349,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00100">100</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00099">99</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -385,38 +378,9 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00089">89</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00088">88</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pbqp_2dot_8cpp_source.html#l00023">pbqp::write_dot()</a>, and <a class="el" href="json_8cpp_source.html#l00447">pbqp::write_json()</a>.</p>
-
-</div>
-</div>
-<a id="adc17d0885ad679c70eabfe3ab50ba3a9" name="adc17d0885ad679c70eabfe3ab50ba3a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc17d0885ad679c70eabfe3ab50ba3a9">&#9670;&#160;</a></span>copy_from()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classpbqp_1_1BasicMatrix.html">pbqp::BasicMatrix</a>&lt; T &gt;::copy_from </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac6f3804ae5231feb35c957b3ee88e8c2">BasicMatrix</a>&lt; const <a class="el" href="classpbqp_1_1Cost.html">Cost</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>src</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00117">117</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pbqp_2dot_8cpp_source.html#l00023">pbqp::write_dot()</a>, and <a class="el" href="json_8cpp_source.html#l00423">pbqp::write_json()</a>.</p>
 
 </div>
 </div>
@@ -445,9 +409,9 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00099">99</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00098">98</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="json_8cpp_source.html#l00447">pbqp::write_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="json_8cpp_source.html#l00423">pbqp::write_json()</a>.</p>
 
 </div>
 </div>
@@ -476,70 +440,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00101">101</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
-
-</div>
-</div>
-<a id="abc8947f776b8411732498fdbee91c942" name="abc8947f776b8411732498fdbee91c942"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc8947f776b8411732498fdbee91c942">&#9670;&#160;</a></span>erase_cols()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classpbqp_1_1BasicMatrix.html">pbqp::BasicMatrix</a>&lt; T &gt;::erase_cols </td>
-          <td>(</td>
-          <td class="paramtype">fe::View&lt; size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>cols</em></span></td><td>)</td>
-          <td> &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Erases the columns in <span class="tt"><a class="el" href="#ae5a3e217bac2c93aa50bd3569ea53a7c">cols</a></span>, which must be sorted and distinct. </p>
-
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00150">150</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
-
-</div>
-</div>
-<a id="ad4b478438e52ca5cb5df2357fe911b18" name="ad4b478438e52ca5cb5df2357fe911b18"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4b478438e52ca5cb5df2357fe911b18">&#9670;&#160;</a></span>erase_rows()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classpbqp_1_1BasicMatrix.html">pbqp::BasicMatrix</a>&lt; T &gt;::erase_rows </td>
-          <td>(</td>
-          <td class="paramtype">fe::View&lt; size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>rows</em></span></td><td>)</td>
-          <td> &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Erases the rows in <span class="tt"><a class="el" href="#a806c1c49cb2d70819f4b8c08be31781c">rows</a></span>, which must be sorted and distinct. </p>
-<p>The <span class="tt">&amp;</span> ensures erasing an rvalue cannot compact the storage yet drop the shrunken dimensions. </p>
-
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00127">127</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00100">100</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -568,7 +469,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00108">108</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00107">107</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -601,7 +502,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00083">83</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00082">82</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -630,7 +531,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00102">102</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00101">101</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -661,7 +562,7 @@ template&lt;class T&gt; </div>
 
 <p>Whether rows are contiguous, which also holds for a transposed single row or column. </p>
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00093">93</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00092">92</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>
@@ -690,9 +591,9 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00088">88</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00087">87</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pbqp_2dot_8cpp_source.html#l00023">pbqp::write_dot()</a>, and <a class="el" href="json_8cpp_source.html#l00447">pbqp::write_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pbqp_2dot_8cpp_source.html#l00023">pbqp::write_dot()</a>, and <a class="el" href="json_8cpp_source.html#l00423">pbqp::write_json()</a>.</p>
 
 </div>
 </div>
@@ -721,9 +622,9 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00090">90</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00089">89</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="json_8cpp_source.html#l00447">pbqp::write_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="json_8cpp_source.html#l00423">pbqp::write_json()</a>.</p>
 
 </div>
 </div>
@@ -752,7 +653,7 @@ template&lt;class T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00094">94</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="graph_8h_source.html#l00093">93</a> of file <a class="el" href="graph_8h_source.html">graph.h</a>.</p>
 
 </div>
 </div>

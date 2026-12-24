@@ -9,5 +9,6 @@ var searchData=
   ['bind_6',['Bind',['../namespacemim_1_1ast.html#structmim_1_1ast_1_1Bind',1,'mim::ast']]],
   ['block_7',['Block',['../classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block',1,'mim::plug::mach::Liveness']]],
   ['blockrewriter_8',['BlockRewriter',['../classmim_1_1plug_1_1mach_1_1BlockRewriter.html',1,'mim::plug::mach']]],
-  ['branch_9',['Branch',['../classmim_1_1Branch.html',1,'mim']]]
+  ['branch_9',['Branch',['../classmim_1_1Branch.html',1,'mim']]],
+  ['branchlanes_10',['BranchLanes',['../classmim_1_1plug_1_1ll_1_1BranchLanes.html',1,'mim::plug::ll::BranchLanes'],['../classmim_1_1plug_1_1vec_1_1BranchLanes.html',1,'mim::plug::vec::BranchLanes']]]
 ];

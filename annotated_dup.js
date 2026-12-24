@@ -29,6 +29,7 @@ var annotated_dup =
         [ "HoleExpr", "classmim_1_1ast_1_1HoleExpr.html", "classmim_1_1ast_1_1HoleExpr" ],
         [ "IdDecl", "classmim_1_1ast_1_1IdDecl.html", "classmim_1_1ast_1_1IdDecl" ],
         [ "IdPtrn", "classmim_1_1ast_1_1IdPtrn.html", "classmim_1_1ast_1_1IdPtrn" ],
+        [ "Implicits", "classmim_1_1ast_1_1Implicits.html", "classmim_1_1ast_1_1Implicits" ],
         [ "InfixExpr", "classmim_1_1ast_1_1InfixExpr.html", "classmim_1_1ast_1_1InfixExpr" ],
         [ "LamDecl", "classmim_1_1ast_1_1LamDecl.html", "classmim_1_1ast_1_1LamDecl" ],
         [ "LamExpr", "classmim_1_1ast_1_1LamExpr.html", "classmim_1_1ast_1_1LamExpr" ],
@@ -140,6 +141,7 @@ var annotated_dup =
             [ "Abi", "classmim_1_1plug_1_1ll_1_1phase_1_1Abi.html", "classmim_1_1plug_1_1ll_1_1phase_1_1Abi" ]
           ] ],
           [ "BB", "structmim_1_1plug_1_1ll_1_1BB.html", "structmim_1_1plug_1_1ll_1_1BB" ],
+          [ "BranchLanes", "classmim_1_1plug_1_1ll_1_1BranchLanes.html", "classmim_1_1plug_1_1ll_1_1BranchLanes" ],
           [ "DropHints", "classmim_1_1plug_1_1ll_1_1DropHints.html", "classmim_1_1plug_1_1ll_1_1DropHints" ],
           [ "Emit", "classmim_1_1plug_1_1ll_1_1Emit.html", "classmim_1_1plug_1_1ll_1_1Emit" ],
           [ "Emitter", "classmim_1_1plug_1_1ll_1_1Emitter.html", "classmim_1_1plug_1_1ll_1_1Emitter" ],
@@ -205,7 +207,8 @@ var annotated_dup =
           [ "Subst", "classmim_1_1plug_1_1mach_1_1Subst.html", "classmim_1_1plug_1_1mach_1_1Subst" ],
           [ "Tables", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Tables", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Tables_dup" ],
           [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
-          [ "Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Untie_dup" ]
+          [ "Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Untie_dup" ],
+          [ "VOp", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1VOp_dup" ]
         ] ],
         [ "mem", "namespacemim_1_1plug_1_1mem.html", [
           [ "phase", "namespacemim_1_1plug_1_1mem_1_1phase.html", [
@@ -249,6 +252,11 @@ var annotated_dup =
           [ "TensorType", "structmim_1_1plug_1_1tensor_1_1TensorType.html", "structmim_1_1plug_1_1tensor_1_1TensorType" ],
           [ "PureRead", "namespacemim_1_1plug_1_1tensor.html#structmim_1_1plug_1_1tensor_1_1PureRead", "namespacemim_1_1plug_1_1tensor_structmim_1_1plug_1_1tensor_1_1PureRead_dup" ]
         ] ],
+        [ "vec", "namespacemim_1_1plug_1_1vec.html", [
+          [ "BranchLanes", "classmim_1_1plug_1_1vec_1_1BranchLanes.html", "classmim_1_1plug_1_1vec_1_1BranchLanes" ],
+          [ "Lanes", "classmim_1_1plug_1_1vec_1_1Lanes.html", "classmim_1_1plug_1_1vec_1_1Lanes" ],
+          [ "PMZip", "structmim_1_1plug_1_1vec_1_1PMZip.html", "structmim_1_1plug_1_1vec_1_1PMZip" ]
+        ] ],
         [ "x86", "namespacemim_1_1plug_1_1x86.html", [
           [ "Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", "classmim_1_1plug_1_1x86_1_1Emit" ],
           [ "FrameLoc", "structmim_1_1plug_1_1x86_1_1FrameLoc.html", "structmim_1_1plug_1_1x86_1_1FrameLoc" ],
@@ -288,6 +296,7 @@ var annotated_dup =
       [ "GIDLt", "structmim_1_1GIDLt.html", "structmim_1_1GIDLt" ],
       [ "Hole", "classmim_1_1Hole.html", "classmim_1_1Hole" ],
       [ "Idx", "classmim_1_1Idx.html", "classmim_1_1Idx" ],
+      [ "Implicits", "structmim_1_1Implicits.html", "structmim_1_1Implicits" ],
       [ "Importer", "classmim_1_1Importer.html", "classmim_1_1Importer" ],
       [ "Inj", "classmim_1_1Inj.html", "classmim_1_1Inj" ],
       [ "Insert", "classmim_1_1Insert.html", "classmim_1_1Insert" ],

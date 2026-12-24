@@ -473,8 +473,8 @@ Patterns and Telescopes</h2>
 </div><!-- fragment --></div><div class="mim-code"></div><p>This binds <span class="tt">a</span>, <span class="tt">b</span>, and <span class="tt">c</span> to the tuple elements and <span class="tt">abc</span> to the whole tuple.</p>
 <p><span class="tt">let</span> and <span class="tt">ret</span> allow rebinding of an existing name, which is especially useful for state-threading style code:</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">let (m, ptr) = mem.alloc (I32, 0) m;</div>
-<div class="line">let m        = mem.store (m, ptr, 23I32);</div>
-<div class="line">let (m, val) = mem.load (m, ptr);</div>
+<div class="line">let m        = mem.store m (ptr, 23I32);</div>
+<div class="line">let (m, val) = mem.load m ptr;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="expr"></a>
 Expressions</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
@@ -548,7 +548,7 @@ Rewrite Rules</h3>
 <li><span class="tt">rl p: l when g =&gt; r</span> is a rule expression; <span class="tt">p</span> binds its meta variables, which may not occur in <span class="tt">T</span> or <span class="tt">U</span>. It extends as far right as it can.</li>
 <li><span class="tt">f ▷ x</span> fires the rule <span class="tt">f</span> at <span class="tt">x</span>; an implicit family parameter of <span class="tt">f</span> is inferred from the type of <span class="tt">x</span>, as in <span class="tt">rule eq {s: Nat} (a: Idx s): (a, a) =&gt; tt</span>. It matches <span class="tt">x</span> against the left-hand side, which determines the meta variables; if that succeeds and the guard holds, it becomes the right-hand side. Otherwise it stays put, so it may fire later.</li>
 <li>Application is written by juxtaposition.</li>
-<li><span class="tt">{...}</span> declares implicit domains: an application inserts a <span class="tt">Hole</span> for each, and <span class="tt">e @ e</span> passes one explicitly.</li>
+<li><span class="tt">{...}</span> declares implicit domains: an application infers an argument for each, and <span class="tt">e @ e</span> passes one explicitly. Where the callee is an <span class="tt">axm</span> or a <span class="tt">lam</span> whose declaration determines the implicit argument by the types of the explicit ones, it is read off these types; otherwise, or with <span class="tt">--no-fast-infer</span>, the application inserts a <span class="tt">Hole</span> that unification solves.</li>
 <li><span class="tt">e @ e</span> passes an explicit implicit argument.</li>
 <li><span class="tt">ret p = callee $ arg; body</span> binds the result of a continuation-style call and continues with <span class="tt">body</span>.</li>
 </ul>

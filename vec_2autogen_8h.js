@@ -12,7 +12,10 @@ var vec_2autogen_8h =
     [ "mim::plug::vec::is_unique", "namespacemim_1_1plug_1_1vec.html#a72ce87cd5aec0cd47ea3bfec36eaec01", null ],
     [ "mim::plug::vec::last", "namespacemim_1_1plug_1_1vec.html#ab6b32c7cca802b4d697753a729188ede", null ],
     [ "mim::plug::vec::len", "namespacemim_1_1plug_1_1vec.html#a0abbdca054f05f16e260718f0dfbf346", null ],
+    [ "mim::plug::vec::Lift", "namespacemim_1_1plug_1_1vec.html#aa1818db154eab078bc6e9db73b77c775", null ],
     [ "mim::plug::vec::mzip", "namespacemim_1_1plug_1_1vec.html#a65ea64c48c051fd391c42e6cbc489940", null ],
+    [ "mim::plug::vec::pmzip", "namespacemim_1_1plug_1_1vec.html#ab52abfe053d7cdcfb1f1a2b80d6cd493", null ],
+    [ "mim::plug::vec::pzip", "namespacemim_1_1plug_1_1vec.html#a4cc2d32461497799224ef61c16f83023", null ],
     [ "mim::plug::vec::scan", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520a", [
       [ "mim::plug::vec::scan::for_all", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520aa0a6701462dd440321b2b782395bfcb68", null ],
       [ "mim::plug::vec::scan::exists", "namespacemim_1_1plug_1_1vec.html#a5d18a28cdf516604feeea30c230d520aae087923eb5dd1310f5f25ddd5ae5b580", null ]
@@ -25,6 +28,8 @@ var vec_2autogen_8h =
     [ "mim::plug::vec::normalize_diff", "namespacemim_1_1plug_1_1vec.html#abbc9a471c743f28e6bd53866ad31be1b", null ],
     [ "mim::plug::vec::normalize_fold", "namespacemim_1_1plug_1_1vec.html#ad0011878a139b10d25a61654e5186877", null ],
     [ "mim::plug::vec::normalize_is_unique", "namespacemim_1_1plug_1_1vec.html#a26c5e42e01f5b275543be50458d27469", null ],
+    [ "mim::plug::vec::normalize_Lift", "namespacemim_1_1plug_1_1vec.html#a5f7836db0a50a1987852599ff1486145", null ],
+    [ "mim::plug::vec::normalize_pmzip", "namespacemim_1_1plug_1_1vec.html#a6e96555861cbc2067d35091cac3f24ed", null ],
     [ "mim::plug::vec::normalize_scan", "namespacemim_1_1plug_1_1vec.html#a009bb0ca6ee61eaae893c94c8e145e13", null ],
     [ "mim::plug::vec::normalize_select", "namespacemim_1_1plug_1_1vec.html#a5eb5f6b6790d55cb15a20e2c2369fc1f", null ],
     [ "mim::plug::vec::normalize_unbits", "namespacemim_1_1plug_1_1vec.html#a5bbdd34a45bae507187fe2c84edb4d5a", null ],

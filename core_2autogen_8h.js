@@ -181,7 +181,7 @@ var core_2autogen_8h =
     [ "mim::plug::core::normalize_bit2", "namespacemim_1_1plug_1_1core.html#a5781804ba7f77e602e4f1239bf877a5b", null ],
     [ "mim::plug::core::normalize_bitcast", "namespacemim_1_1plug_1_1core.html#ac12b763d789e7ec8c789060f55a71d6d", null ],
     [ "mim::plug::core::normalize_conv", "namespacemim_1_1plug_1_1core.html#ac4c51ff69aaf38fb73b37a28d8794dfa", null ],
-    [ "mim::plug::core::normalize_div", "namespacemim_1_1plug_1_1core.html#a187b665397b625fd768c9228db7e9518", null ],
+    [ "mim::plug::core::normalize_div", "namespacemim_1_1plug_1_1core.html#a8ae0fb6eab5f5b8f63528ab4b141ca60", null ],
     [ "mim::plug::core::normalize_divnz", "namespacemim_1_1plug_1_1core.html#a64544b60722e3f28dd71382fa9225028", null ],
     [ "mim::plug::core::normalize_extrema", "namespacemim_1_1plug_1_1core.html#a3965efe43a42e535a3dde409b3f582ef", null ],
     [ "mim::plug::core::normalize_icmp", "namespacemim_1_1plug_1_1core.html#a4881a78f9df82cf012cb47de44377105", null ],

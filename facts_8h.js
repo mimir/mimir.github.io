@@ -23,17 +23,21 @@ var facts_8h =
       [ "reserved", "namespacemim_1_1plug_1_1mach.html#a802d0f25b9f10f3487dde4eea4bd9922", null ],
       [ "ret_regs", "namespacemim_1_1plug_1_1mach.html#a0f985db35a9d1bf9c0da5459987726ca", null ],
       [ "saved_bits", "namespacemim_1_1plug_1_1mach.html#a40f12250338e210cc2184ba3c8a904f4", null ],
-      [ "scratch", "namespacemim_1_1plug_1_1mach.html#ac7627a6bceaa164f5178568b39cb6907", null ]
+      [ "scratch", "namespacemim_1_1plug_1_1mach.html#ac7627a6bceaa164f5178568b39cb6907", null ],
+      [ "sret_reg", "namespacemim_1_1plug_1_1mach.html#a64ebe9189c63ecad4f25b04badd40a0c", null ]
     ] ],
     [ "mim::plug::mach::Caps", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps", [
       [ "big_by_reference", "namespacemim_1_1plug_1_1mach.html#afad980209167418768f420e315491545", null ],
       [ "has_extrema", "namespacemim_1_1plug_1_1mach.html#a448c5f2831e7d994d9648230cc245954", null ],
       [ "has_ivecs", "namespacemim_1_1plug_1_1mach.html#a63ff7dd8bcc2ffb6f31eb38fae3be034", null ],
       [ "has_preds", "namespacemim_1_1plug_1_1mach.html#a37dabd17d77b48ba309a78a26cf9bdc9", null ],
-      [ "sat", "namespacemim_1_1plug_1_1mach.html#a2afce3e24ace4dfe6afe2241b7c0f738", null ],
       [ "scales", "namespacemim_1_1plug_1_1mach.html#af16ea538e9170faffb2e502d5f018e69", null ],
-      [ "sret_first_arg", "namespacemim_1_1plug_1_1mach.html#a38999bf89a1373c0cc26d459d9284a97", null ],
       [ "traps_div", "namespacemim_1_1plug_1_1mach.html#adfde4db7a9914de7fec6b5731e84ec99", null ]
+    ] ],
+    [ "mim::plug::mach::VOp", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp", [
+      [ "lanes", "namespacemim_1_1plug_1_1mach.html#a231eb1dc80c4d6e9a0eddea0216abd72", null ],
+      [ "op", "namespacemim_1_1plug_1_1mach.html#af8bb71ff5788c7a4c888f14187665580", null ],
+      [ "vec_bits", "namespacemim_1_1plug_1_1mach.html#a8a440a2479de1e157e98518538e5a56f", null ]
     ] ],
     [ "mim::plug::mach::Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", [
       [ "base", "namespacemim_1_1plug_1_1mach.html#ae57b4f0436a790d83e034a78bb61dc13", null ],
@@ -58,6 +62,7 @@ var facts_8h =
       [ "costs", "namespacemim_1_1plug_1_1mach.html#a9da1ecbc747f79a70babb75351c2ef9d", null ],
       [ "facts", "namespacemim_1_1plug_1_1mach.html#a93ca19743f5d7d1e53ee7243bddf77fe", null ],
       [ "fixed", "namespacemim_1_1plug_1_1mach.html#a0e562e4df0263e6b2b0f692cd2a35c80", null ],
+      [ "gathers", "namespacemim_1_1plug_1_1mach.html#a07549f72c81259caec132ea0771bee72", null ],
       [ "kinds", "namespacemim_1_1plug_1_1mach.html#a89d5346b8e68ff9e5288b9909747e3fe", null ],
       [ "opcodes", "namespacemim_1_1plug_1_1mach.html#a5f6fe0af653b3d45d80a0a527fc4a0c9", null ],
       [ "reg_file", "namespacemim_1_1plug_1_1mach.html#ae1c0c101add1ee8434ffec5e21e05da7", null ],
@@ -65,7 +70,8 @@ var facts_8h =
       [ "share_readers", "namespacemim_1_1plug_1_1mach.html#a22d0c9746228a297ccda833cd5919134", null ],
       [ "shares", "namespacemim_1_1plug_1_1mach.html#a9f17510b4cc0ccfa4c31ccd72b4c22d6", null ],
       [ "untie", "namespacemim_1_1plug_1_1mach.html#a3b20d8d6bc88b7b8a0731fb53b56ca49", null ],
-      [ "vec_bits", "namespacemim_1_1plug_1_1mach.html#a788a9171c6683767411274e0b81b4d48", null ]
+      [ "vec_bits", "namespacemim_1_1plug_1_1mach.html#a788a9171c6683767411274e0b81b4d48", null ],
+      [ "vops", "namespacemim_1_1plug_1_1mach.html#a1166e17bc6e1fcf5a0df4b79488dcd08", null ]
     ] ],
     [ "mim::plug::mach::Copies", "namespacemim_1_1plug_1_1mach.html#a20cf66e8fad5c86b15f0bde831ee2fc3", null ],
     [ "mim::plug::mach::Format", "namespacemim_1_1plug_1_1mach.html#ad8204fb8dbccca403157b418851aff3a", null ],

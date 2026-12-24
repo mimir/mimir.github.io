@@ -37,7 +37,7 @@ var searchData=
   ['flags_5fsetter_34',['flags_setter',['../classmim_1_1plug_1_1mach_1_1Target.html#a68f4856f7ce6cbc532968dfdee3ad1fc',1,'mim::plug::mach::Target']]],
   ['flatten_35',['flatten',['../classmim_1_1Prod.html#a120a98a0ede95340288fe73e75570d9c',1,'mim::Prod']]],
   ['fmath_5fflags_36',['fmath_flags',['../namespacemim_1_1plug_1_1ll.html#ac1b299962452670eed200d4f6fdfbd99',1,'mim::plug::ll']]],
-  ['fn_37',['fn',['../classmim_1_1World.html#ae84c1c5a59316f1bd70195da15a6b01c',1,'mim::World::fn(const Def *dom, const Def *codom, bool implicit=false)'],['../classmim_1_1World.html#a040bc0e34cdb97cbbfa8c7e6a9c73f5b',1,'mim::World::fn(Defs dom, const Def *codom, bool implicit=false)'],['../classmim_1_1World.html#a774a729bdf71bb0dbcb398b09d295c4e',1,'mim::World::fn(const Def *dom, Defs codom, bool implicit=false)'],['../classmim_1_1World.html#af7d5522b078684cf479d8c037903b921',1,'mim::World::fn(Defs dom, Defs codom, bool implicit=false)'],['../namespacemim_1_1plug_1_1vec.html#a3d3aac26caecf64d3b796ed8e8682a2b',1,'mim::plug::vec::fn()']]],
+  ['fn_37',['fn',['../classmim_1_1World.html#ae84c1c5a59316f1bd70195da15a6b01c',1,'mim::World::fn(const Def *dom, const Def *codom, bool implicit=false)'],['../classmim_1_1World.html#a040bc0e34cdb97cbbfa8c7e6a9c73f5b',1,'mim::World::fn(Defs dom, const Def *codom, bool implicit=false)'],['../classmim_1_1World.html#a774a729bdf71bb0dbcb398b09d295c4e',1,'mim::World::fn(const Def *dom, Defs codom, bool implicit=false)'],['../classmim_1_1World.html#af7d5522b078684cf479d8c037903b921',1,'mim::World::fn(Defs dom, Defs codom, bool implicit=false)'],['../namespacemim_1_1plug_1_1vec.html#a16f03738b28f11af743cb5f52a06b8e2',1,'mim::plug::vec::fn()']]],
   ['fold_38',['fold',['../classmim_1_1Shape.html#ab53dbf293c89db9757ae6035e6f8e5b4',1,'mim::Shape::fold() const'],['../classmim_1_1Shape.html#a313311963e39f6b96e212dc38a73bbb8',1,'mim::Shape::fold(Shape shape) const']]],
   ['fold_5fext_39',['fold_ext',['../namespacemim_1_1plug_1_1mach.html#a6f0ae197733980165f2f07510b3ffab8',1,'mim::plug::mach']]],
   ['folded_5fidx_40',['folded_idx',['../namespacemim_1_1plug_1_1btensor.html#ad5489055e37845955c0ce3bf34d07dee',1,'mim::plug::btensor']]],
@@ -61,8 +61,9 @@ var searchData=
   ['funs_58',['Funs',['../classmim_1_1plug_1_1mach_1_1Funs.html#a930565180caf7b0527069ddac349d614',1,'mim::plug::mach::Funs']]],
   ['funs_59',['funs',['../classmim_1_1plug_1_1mach_1_1Funs.html#ab4ea7d71125b5085e782276f5b4834b9',1,'mim::plug::mach::Funs::funs()'],['../classmim_1_1plug_1_1mach_1_1FunBase.html#a07389700bd7af341b1bdf3d6a07b372b',1,'mim::plug::mach::FunBase::funs()']]],
   ['fuse_60',['fuse',['../classmim_1_1World.html#a724cc0059d2985fe81ee79337835b838',1,'mim::World']]],
-  ['fuse_5fsat_5fadd_61',['fuse_sat_add',['../namespacemim_1_1plug_1_1core.html#a3b3aaefc2c02364fb279d51ee4c35aa4',1,'mim::plug::core']]],
-  ['fuse_5fsat_5fconv_62',['fuse_sat_conv',['../namespacemim_1_1plug_1_1core.html#a79de4272f48627bcab7ced6b79b61a16',1,'mim::plug::core']]],
-  ['fuse_5fsat_5fsub_63',['fuse_sat_sub',['../namespacemim_1_1plug_1_1core.html#a80b1ab3eb614a31b7a906699680b5c96',1,'mim::plug::core']]],
-  ['fvanalysis_64',['FVAnalysis',['../classmim_1_1plug_1_1clos_1_1FVAnalysis.html#af703e8a843ec9a5d1fabd370cfe4cc62',1,'mim::plug::clos::FVAnalysis']]]
+  ['fuse_5fcc_61',['fuse_cc',['../namespacemim_1_1plug_1_1x86.html#a55a92d691873bd59619f1be37f0c9d5d',1,'mim::plug::x86']]],
+  ['fuse_5fsat_5fadd_62',['fuse_sat_add',['../namespacemim_1_1plug_1_1core.html#a3b3aaefc2c02364fb279d51ee4c35aa4',1,'mim::plug::core']]],
+  ['fuse_5fsat_5fconv_63',['fuse_sat_conv',['../namespacemim_1_1plug_1_1core.html#a79de4272f48627bcab7ced6b79b61a16',1,'mim::plug::core']]],
+  ['fuse_5fsat_5fsub_64',['fuse_sat_sub',['../namespacemim_1_1plug_1_1core.html#a80b1ab3eb614a31b7a906699680b5c96',1,'mim::plug::core']]],
+  ['fvanalysis_65',['FVAnalysis',['../classmim_1_1plug_1_1clos_1_1FVAnalysis.html#af703e8a843ec9a5d1fabd370cfe4cc62',1,'mim::plug::clos::FVAnalysis']]]
 ];

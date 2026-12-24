@@ -10,5 +10,6 @@ var searchData=
   ['eval_7',['eval',['../namespacemim_1_1plug_1_1autodiff.html#ac51316aed17bb737f395b2054c16e4f6',1,'mim::plug::autodiff']]],
   ['exp_8',['exp',['../namespacemim_1_1plug_1_1math.html#ac085b53e60d4fdc05fd2e75f6b4bb3ed',1,'mim::plug::math']]],
   ['expose_9',['expose',['../namespacemim_1_1plug_1_1clos.html#aacdcd258d970fced5a2a1c46089a4537',1,'mim::plug::clos']]],
-  ['extrema_10',['extrema',['../namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77',1,'mim::plug::core::extrema'],['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2',1,'mim::plug::math::extrema']]]
+  ['extensions_10',['extensions',['../namespacemim_1_1plug_1_1arm__isel.html#ab3aae1e5525672bea9a998b93129ccbc',1,'mim::plug::arm_isel::extensions'],['../namespacemim_1_1plug_1_1x86__isel.html#a1a67c4e286fa6012701bd99bbd5eb8dd',1,'mim::plug::x86_isel::extensions']]],
+  ['extrema_11',['extrema',['../namespacemim_1_1plug_1_1core.html#acb2d0de17e1b9d6dfdc2767c4e941a77',1,'mim::plug::core::extrema'],['../namespacemim_1_1plug_1_1math.html#a911bcef98756bec2d40f0262d1f3aef2',1,'mim::plug::math::extrema']]]
 ];

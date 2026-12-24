@@ -28,8 +28,8 @@ var mem_2autogen_8h =
     [ "mim::plug::mem::Str", "namespacemim_1_1plug_1_1mem.html#a7ac5e8b148755950906fd5bc2de71240", null ],
     [ "mim::plug::mem::strlen", "namespacemim_1_1plug_1_1mem.html#a35936a708a314362adc73ad5ab632016", null ],
     [ "mim::plug::mem::normalize_lea", "namespacemim_1_1plug_1_1mem.html#a4025842143683194dc1312705c823188", null ],
-    [ "mim::plug::mem::normalize_load", "namespacemim_1_1plug_1_1mem.html#ab7d429561433728501ac217ac869ce35", null ],
-    [ "mim::plug::mem::normalize_store", "namespacemim_1_1plug_1_1mem.html#aa8ed5880b99a30ba645dac251aced480", null ],
+    [ "mim::plug::mem::normalize_load", "namespacemim_1_1plug_1_1mem.html#ad7be06e379f7768925c92f7a424b936b", null ],
+    [ "mim::plug::mem::normalize_store", "namespacemim_1_1plug_1_1mem.html#ae53292003606c818bf838ebaa99c3cd6", null ],
     [ "mim::plug::mem::register_normalizers", "namespacemim_1_1plug_1_1mem.html#a04961411480726ed252bc02a62e51aa6", null ],
     [ "mim::plug::mem::Plugin_Id", "namespacemim_1_1plug_1_1mem.html#aa07d1f14255050ea3f0949fcb341c83f", null ]
 ];

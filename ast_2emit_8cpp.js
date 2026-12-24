@@ -7,6 +7,7 @@ var ast_2emit_8cpp =
     ] ],
     [ "mim::ast::assign", "namespacemim_1_1ast.html#a41aa06d76be9688fda224ca56982610a", null ],
     [ "mim::ast::check_nom_scope", "namespacemim_1_1ast.html#a7f73673f36257750aabe79243693ae1e", null ],
+    [ "mim::ast::emit_app", "namespacemim_1_1ast.html#adeff409c51db937d06a34b326181dc52", null ],
     [ "mim::ast::emit_ctor", "namespacemim_1_1ast.html#a811d9e1c00aa7a88cb0b5b7398856535", null ],
     [ "mim::ast::emit_var", "namespacemim_1_1ast.html#a54b0669593d64574a33b773fcac7ae37", null ],
     [ "mim::ast::encode_f", "namespacemim_1_1ast.html#a4d5e6bb359fe6aff819c36df26777e77", null ],

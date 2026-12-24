@@ -21,7 +21,7 @@ var namespacepbqp =
     [ "operator<<", "namespacepbqp.html#a2c53f1d4cd75110eea1e65103804d218", null ],
     [ "read_json", "namespacepbqp.html#afa8ae380485586adbf59f3366b0b99e3", null ],
     [ "solve", "namespacepbqp.html#a5816dd4745f4e43e7f80ca3604363469", null ],
-    [ "solve_exhaustive", "namespacepbqp.html#ab1e1c3084a33069c5b4d90822bd16e7a", null ],
+    [ "solve_exhaustive", "namespacepbqp.html#af9385a86f874295fb6ce1cf136dffe9e", null ],
     [ "write_dot", "namespacepbqp.html#a64166371d46e791156e50cee73839218", null ],
     [ "write_json", "namespacepbqp.html#a3158e6281ffc8d2e6577f4885a784cbe", null ]
 ];
