@@ -6,7 +6,6 @@ var classmim_1_1ast_1_1TuplePtrn =
     [ "delim_l", "classmim_1_1ast_1_1TuplePtrn.html#addb36d5269eaf42187157fa96edd7fb9", null ],
     [ "delim_r", "classmim_1_1ast_1_1TuplePtrn.html#a45e9dbd1449e0e581ccc9a6ecef06f02", null ],
     [ "emit_body", "classmim_1_1ast_1_1TuplePtrn.html#af54f4797cbc1678819f2cbe5eec0af6c", null ],
-    [ "emit_decl", "classmim_1_1ast_1_1TuplePtrn.html#a49478562797c22c2e95ba7a505dc03ce", null ],
     [ "emit_type", "classmim_1_1ast_1_1TuplePtrn.html#a476e1d760d91776c97d8a87c5d0322c5", null ],
     [ "emit_value", "classmim_1_1ast_1_1TuplePtrn.html#ada7b5fbb5fb0407e0c933b26a47fad83", null ],
     [ "field", "classmim_1_1ast_1_1TuplePtrn.html#abac46b48b4280051ae7d005a0ca50312", null ],

@@ -1,7 +1,6 @@
 var def_8h =
 [
     [ "mim::DefKey", "structmim_1_1DefKey.html", "structmim_1_1DefKey" ],
-    [ "mim::Setters&lt; P, D &gt;", "classmim_1_1Setters.html", "classmim_1_1Setters" ],
     [ "mim::DotConfig", "namespacemim.html#structmim_1_1DotConfig", [
       [ "dark", "namespacemim.html#a8dce87987956b9c3e2f54dd1a796cbdf", null ],
       [ "follow_types", "namespacemim.html#a281d4e910e9913b8ce626aa19bc1de9c", null ],
@@ -22,13 +21,11 @@ var def_8h =
     [ "mim::Idx", "classmim_1_1Idx.html", "classmim_1_1Idx" ],
     [ "mim::Proxy", "classmim_1_1Proxy.html", "classmim_1_1Proxy" ],
     [ "mim::Projector", "conceptmim_1_1Projector.html", null ],
-    [ "CODE", "def_8h.html#a09be21dc8dccf998855802ae9c08c4a1", null ],
     [ "CODE", "def_8h.html#a97acf1d67c547cd402fd2b421c9c9264", null ],
     [ "CODE", "def_8h.html#a179dcd0feb4769f66a745653a3d9f9b0", null ],
     [ "CODE", "def_8h.html#ae11043c18f943e34ebc2d917fb1fa63a", null ],
     [ "CODE", "def_8h.html#a87f559632082486a774f25d565c9b958", null ],
-    [ "CODE", "def_8h.html#aca0b5e167184c98a7a3bb95151503074", null ],
-    [ "MIM_IMM_NODE", "def_8h.html#af0a95e5c9d32690a7eb14da172069d3a", null ],
+    [ "CODE", "def_8h.html#af7dbc7e87d13c6d2f41f1e88f2ffc5a1", null ],
     [ "MIM_MUT_NODE", "def_8h.html#ac485d4c057e9c957fac25dad4150738a", null ],
     [ "MIM_NODE", "def_8h.html#a7c5218acd8e061bca1a5b5193343b1c3", null ],
     [ "MIM_PROJ", "def_8h.html#af607f4cede9847484ec49abf7d351932", null ],

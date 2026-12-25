@@ -127,11 +127,9 @@ var classmim_1_1ast_1_1Tok =
     [ "lit_u", "classmim_1_1ast_1_1Tok.html#a5fc8fa7dc7d876e2c205a65bd4134810", null ],
     [ "loc", "classmim_1_1ast_1_1Tok.html#a69bf7ff4e4c8d152132845616e68abcd", null ],
     [ "operator bool", "classmim_1_1ast_1_1Tok.html#a0ac474f4010d025bad44428bd6e6306d", null ],
-    [ "str", "classmim_1_1ast_1_1Tok.html#ae63dbe233e7481c8554fb23152a6f1d7", null ],
     [ "sym", "classmim_1_1ast_1_1Tok.html#a1614f4001b6ff119534d0d434a80f608", null ],
     [ "tag", "classmim_1_1ast_1_1Tok.html#af0076dd981d75556cb7bae9e19d71ecf", null ],
     [ "tag2str", "classmim_1_1ast_1_1Tok.html#adfdd06396522bc87762953a716ed2b80", null ],
-    [ "operator<<", "classmim_1_1ast_1_1Tok.html#a437f0dfd350d6fc0175fd6e676b345a0", null ],
     [ "operator<<", "classmim_1_1ast_1_1Tok.html#a084d84652b01bf2b4605a0d7927653b0", null ],
     [ "operator<<", "classmim_1_1ast_1_1Tok.html#ad73f4a377b34f4cd77becb91117cbdb1", null ]
 ];

@@ -5,14 +5,15 @@ var world_8h =
       [ "key", "classmim_1_1World.html#ab3cf23206d16cfb2aaadaabb1c32dd92", null ],
       [ "loc", "classmim_1_1World.html#abdb537c1c783aa4c2b68ed2ad9ec6dc3", null ]
     ] ],
-    [ "mim::World::State", "structmim_1_1World_1_1State.html", "structmim_1_1World_1_1State" ],
-    [ "mim::World::State::POD", "structmim_1_1World_1_1State.html#structmim_1_1World_1_1State_1_1POD", [
-      [ "curr_gid", "structmim_1_1World_1_1State.html#a8ccafc53565de548c4f754d6564430b8", null ],
-      [ "curr_loc", "structmim_1_1World_1_1State.html#a38293918bcb7fac76a63ddcfb3c13c5a", null ],
-      [ "curr_sub", "structmim_1_1World_1_1State.html#af54ab6a3209bb04cd7b736a8ac6bbde1", null ],
-      [ "frozen", "structmim_1_1World_1_1State.html#a3fbd87f24478b2e87fb87e19e6206a13", null ],
-      [ "lenient", "structmim_1_1World_1_1State.html#a84e6059624f0d1b241fd51c2ff0bcf89", null ],
-      [ "name", "structmim_1_1World_1_1State.html#a83f874916de86e36b3e8272523dae7b6", null ]
+    [ "mim::World::State", "classmim_1_1World.html#structmim_1_1World_1_1State", [
+      [ "breakpoints", "classmim_1_1World.html#a997cc9617373311cf06fae3478b71bd6", null ],
+      [ "curr_gid", "classmim_1_1World.html#a63b59c8683a27c36dbf16a946f2ceb69", null ],
+      [ "curr_loc", "classmim_1_1World.html#a16d7ab477d21bceea32c54eeb3dd8034", null ],
+      [ "curr_sub", "classmim_1_1World.html#a59083fcd164dba34d16c7f586759bac4", null ],
+      [ "frozen", "classmim_1_1World.html#a04557d78fbbc6168cc517f9765773ce4", null ],
+      [ "lenient", "classmim_1_1World.html#ac0f28f3b6431211ac4457a07d7c9b79b", null ],
+      [ "name", "classmim_1_1World.html#a6152b72718b22af45f6fe10986b14faa", null ],
+      [ "watchpoints", "classmim_1_1World.html#a8dbf5811b2c327caf7f9aaa2e7534f6b", null ]
     ] ],
     [ "mim::World::Externals", "classmim_1_1World_1_1Externals.html", "classmim_1_1World_1_1Externals" ],
     [ "mim::World::Annexes", "classmim_1_1World_1_1Annexes.html", "classmim_1_1World_1_1Annexes" ],

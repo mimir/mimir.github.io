@@ -14,7 +14,6 @@ var tuple_8h =
     [ "mim::Select", "classmim_1_1Select.html", "classmim_1_1Select" ],
     [ "mim::Branch", "classmim_1_1Branch.html", "classmim_1_1Branch" ],
     [ "mim::Dispatch", "classmim_1_1Dispatch.html", "classmim_1_1Dispatch" ],
-    [ "mim::is_unit", "namespacemim.html#a2efd858db7ed2bd9c205337f6129daa8", null ],
     [ "mim::tuple2str", "namespacemim.html#a491928b70e9d5a3cc4bb053cd49bf49e", null ],
     [ "mim::tuple_of_types", "namespacemim.html#a8edd5d2569579fbdac7077d606a2e2b5", null ]
 ];

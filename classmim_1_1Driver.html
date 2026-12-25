@@ -198,13 +198,14 @@ Inheritance diagram for mim::Driver:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:Names_5Fstructmim_5F1_5F1Driver_5F1_5F1Names" id="r_Names_5Fstructmim_5F1_5F1Driver_5F1_5F1Names"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="#structmim_1_1Driver_1_1Names">Names</a></td></tr>
 <tr class="memitem:Paths" id="r_Paths"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Driver_1_1Paths.html">Paths</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An ordered list of directories.  <a href="classmim_1_1Driver_1_1Paths.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Imports" id="r_Imports"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Driver_1_1Imports.html">Imports</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:afd31b2a4af990157498e23f33d3544b7" id="r_afd31b2a4af990157498e23f33d3544b7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afd31b2a4af990157498e23f33d3544b7">claim_name</a> (Sym sym, <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a> gid) const</td></tr>
+<tr class="memdesc:afd31b2a4af990157498e23f33d3544b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers that <code class="param">gid</code> renders as the plain <code class="param">sym</code>; <span class="tt">false</span> unless a <a class="el" href="classmim_1_1Diag.html" title="Renders a diagnostic with plain Def::syms and - if two Defs share one - once more with Def::unique_na...">Diag</a> is being rendered.  <br /></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Construction</div></td></tr>
 <tr class="memitem:a2603c3be2ca42597fdb3b3a16fca4330" id="r_a2603c3be2ca42597fdb3b3a16fca4330"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2603c3be2ca42597fdb3b3a16fca4330">Driver</a> (std::string name={})</td></tr>
 <tr class="memitem:aab01142c53929ece60b610a25bf0809f" id="r_aab01142c53929ece60b610a25bf0809f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aab01142c53929ece60b610a25bf0809f">Driver</a> (const Driver &amp;)=delete</td></tr>
@@ -228,12 +229,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a990a7c1cf0cd974e57b42ec3205ace74" id="r_a990a7c1cf0cd974e57b42ec3205ace74"><td class="memItemLeft">const <a class="el" href="classmim_1_1World.html">World</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a990a7c1cf0cd974e57b42ec3205ace74">library</a> () const</td></tr>
 <tr class="memitem:abb3b495f9f7f4ab80df7bf12ac338999" id="r_abb3b495f9f7f4ab80df7bf12ac338999"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abb3b495f9f7f4ab80df7bf12ac338999">move_to_library</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;world)</td></tr>
 <tr class="memdesc:abb3b495f9f7f4ab80df7bf12ac338999"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves everything of <code class="param">world</code> into <a class="el" href="#aa8d76f003295fc6ed4ea146be0314c88" title="nullptr before move_to_library().">library()</a> and imports only its externals back.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Diagnostic Naming</div></td></tr>
-<tr><td colspan="2" class="ititle"><div class="groupText"><p>Scratch state for <a class="el" href="classmim_1_1PlainNames.html" title="Renders Defs with their plain Def::sym instead of Def::unique_name while alive.">PlainNames</a>: which plain <a class="el" href="classmim_1_1Def.html#acd076ce85473d3ea5dee55259338951c">Def::sym</a> each gid claimed while one message is formatted.</p>
-<p>It lives here - not in a global - so that concurrent <a class="el" href="classmim_1_1Driver.html" title="Some &quot;global&quot; variables needed all over the place.">Driver</a>s never share it. </p>
-</div></td></tr>
-<tr class="memitem:a97a7d0745c0466134d1c8f93c880af85" id="r_a97a7d0745c0466134d1c8f93c880af85"><td class="memItemLeft"><a class="el" href="#structmim_1_1Driver_1_1Names">Names</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a97a7d0745c0466134d1c8f93c880af85">names</a> () const</td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Search Paths</div></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Search Paths</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>A <em>plain directory</em> is probed as-is; a <em>prefix root</em> stands for an install tree and derives <span class="tt">&lt;root&gt;/&lt;libdir&gt;/mim</span> (plugins), <span class="tt">&lt;root&gt;/&lt;datadir&gt;/mim</span> (imports), and <span class="tt">&lt;root&gt;/&lt;libdir&gt;/mim/rt</span> (runtimes).</p>
 <p>Each lookup starts with the empty path, which probes the current working directory without an absolute path. Within a list, paths added first are searched first; user paths precede the derived ones. </p>
 </div></td></tr>
@@ -246,23 +242,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a79dfb782a931255f203bd44873d229e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where <a class="el" href="classmim_1_1ast_1_1Parser.html" title="Parses Mim code as AST.">ast::Parser</a> looks for <span class="tt">&lt;name&gt;.<a class="el" href="namespacemim.html">mim</a></span>; plugin directories are included, as a plugin ships both halves.  <br /></td></tr>
 <tr class="memitem:a9df26aec8d1f56990f363ef28723f648" id="r_a9df26aec8d1f56990f363ef28723f648"><td class="memItemLeft">fe::Vector&lt; fs::path &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9df26aec8d1f56990f363ef28723f648">rt_paths</a> () const</td></tr>
 <tr class="memdesc:a9df26aec8d1f56990f363ef28723f648"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a backend looks for its runtime modules.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Imports</div></td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Imports</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Tracks the distinct import or plugin directives that <a class="el" href="classmim_1_1World.html#ae302b97de79c9c2516e265df6fa5104f" title="Dump to os.">World::dump</a> should emit again later. </p>
 </div></td></tr>
 <tr class="memitem:a1d6b289f7ef74bd4ffee8fb2d7d84589" id="r_a1d6b289f7ef74bd4ffee8fb2d7d84589"><td class="memItemLeft">const <a class="el" href="classmim_1_1Driver_1_1Imports.html">Imports</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1d6b289f7ef74bd4ffee8fb2d7d84589">imports</a> () const</td></tr>
 <tr class="memitem:aa939fca89bce0a05dcb49489a1ad155b" id="r_aa939fca89bce0a05dcb49489a1ad155b"><td class="memItemLeft"><a class="el" href="classmim_1_1Driver_1_1Imports.html">Imports</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa939fca89bce0a05dcb49489a1ad155b">imports</a> ()</td></tr>
-<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Plugins</div></td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Manage Plugins</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>All these lookups yield <span class="tt">nullptr</span> if the key has not been found. </p>
 </div></td></tr>
 <tr class="memitem:ae98e9444e90210ce6ab197daec6c56fb" id="r_ae98e9444e90210ce6ab197daec6c56fb"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ae98e9444e90210ce6ab197daec6c56fb">phase</a> (<a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> flags)</td></tr>
-<tr class="memitem:ad255a2786ccfe3ca27450b36940d6bc5" id="r_ad255a2786ccfe3ca27450b36940d6bc5"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad255a2786ccfe3ca27450b36940d6bc5">phases</a> () const</td></tr>
 <tr class="memitem:a9da4ca3384f62706a603bacad94e98e6" id="r_a9da4ca3384f62706a603bacad94e98e6"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a9da4ca3384f62706a603bacad94e98e6">normalizer</a> (<a class="el" href="namespacemim.html#afa62b50401e1f2fc043e9bc6f4049576">flags_t</a> flags) const</td></tr>
-<tr class="memitem:a66bee8d7f5f315deb200c65bf3ea0bff" id="r_a66bee8d7f5f315deb200c65bf3ea0bff"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a66bee8d7f5f315deb200c65bf3ea0bff">normalizer</a> (<a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a> d, <a class="el" href="namespacemim.html#af146040eb75a1a97b5ffd16792e2218e">tag_t</a> t, <a class="el" href="namespacemim.html#acd2a4cf53df783e7ec24fb12df5a057d">sub_t</a> s) const</td></tr>
 <tr class="memitem:a119fa8dbad70d73a273e31739ae5260f" id="r_a119fa8dbad70d73a273e31739ae5260f"><td class="memItemLeft">const <a class="el" href="classmim_1_1Target.html">Target</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a119fa8dbad70d73a273e31739ae5260f">isa_target</a> () const</td></tr>
 <tr class="memdesc:a119fa8dbad70d73a273e31739ae5260f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">Target</a> of the one loaded native backend, if exactly one is loaded.  <br /></td></tr>
 <tr class="memitem:a67a1ba4dde29a9705b0f2f441f974bb6" id="r_a67a1ba4dde29a9705b0f2f441f974bb6"><td class="memItemLeft">const <a class="el" href="classmim_1_1Target.html">Target</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a67a1ba4dde29a9705b0f2f441f974bb6">target</a> (Loc loc={})</td></tr>
 <tr class="memdesc:a67a1ba4dde29a9705b0f2f441f974bb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">Target</a> of the one loaded native backend; errors at <code class="param">loc</code> if there is none or more than one.  <br /></td></tr>
-<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Plugin/Phase Arguments</div></td></tr>
+<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Plugin/Phase Arguments</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Freeform command-line arguments addressed to a plugin/phase (<span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;plugin&gt;:&lt;arg&gt;</span>).</p>
 <p>A <a class="el" href="classmim_1_1Phase.html" title="A Phase performs one self-contained task over the whole World.">Phase</a> reads its own arguments via <a class="el" href="classmim_1_1Phase.html#a690dc96e8c7340a92966a03c16915c42" title="Command-line arguments passed to this Phase&#39;s plugin via -X &lt;plugin&gt;:&lt;arg&gt;.">Phase::args()</a>. </p>
 </div></td></tr>
@@ -275,6 +269,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5f7e5ef39e1ffaf2f857528fdee91e1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim.html#structmim_1_1PluginArg" title="One -X &lt;plugin&gt;:&lt;arg&gt; a Plugin understands; see Arguments.">PluginArg</a>s each loaded <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> declares, in load order; only for listing them, see <a class="el" href="namespacemim.html#structmim_1_1PluginArg" title="One -X &lt;plugin&gt;:&lt;arg&gt; a Plugin understands; see Arguments.">PluginArg</a>.  <br /></td></tr>
 <tr class="memitem:a00f6fb77429b6f7b353e95d42b2a1bd2" id="r_a00f6fb77429b6f7b353e95d42b2a1bd2"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a00f6fb77429b6f7b353e95d42b2a1bd2">known_envs</a> () const</td></tr>
 <tr class="memdesc:a00f6fb77429b6f7b353e95d42b2a1bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="namespacemim.html#structmim_1_1PluginEnv" title="One environment variable a Plugin reads; see Environment Variables.">PluginEnv</a>s each loaded <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> declares, in load order; only for listing them, see <a class="el" href="namespacemim.html#structmim_1_1PluginEnv" title="One environment variable a Plugin reads; see Environment Variables.">PluginEnv</a>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a887edb02e46f2bac207c8fa6fa79aa1a" id="r_a887edb02e46f2bac207c8fa6fa79aa1a"><td class="memItemLeft">class&#160;</td><td class="memItemRight"><a class="el" href="#a887edb02e46f2bac207c8fa6fa79aa1a">Diag</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
 Load Plugin</h2></td></tr>
@@ -299,46 +297,8 @@ Load Plugin</h2></td></tr>
 <div class="textblock"><p>Some "global" variables needed all over the place. </p>
 <p>Well, there are not really global - that's the point of this class. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00065">65</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
-</div><hr/><h2 id="header-inline_5Fclasses" class="groupheader">Class Documentation</h2>
-<a name="structmim_1_1Driver_1_1Names" id="structmim_1_1Driver_1_1Names"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#structmim_1_1Driver_1_1Names">&#9670;&#160;</a></span>mim::Driver::Names</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">struct mim::Driver::Names</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00103">103</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
-</div><table class="fieldtable">
-<tr><th colspan="3">Class Members</th></tr>
-<tr><td class="fieldtype">
-<a id="aa0e3fe9aba97f39b60f8a9eb20428f2d" name="aa0e3fe9aba97f39b60f8a9eb20428f2d"></a>bool</td>
-<td class="fieldname">
-clashed = false</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ac5bf487026a200547023dbf745350695" name="ac5bf487026a200547023dbf745350695"></a>size_t</td>
-<td class="fieldname">
-depth = 0</td>
-<td class="fielddoc">
-</td></tr>
-<tr><td class="fieldtype">
-<a id="ac5c46c8bc4fb4329b117a58e91d4e48a" name="ac5c46c8bc4fb4329b117a58e91d4e48a"></a>SymMap&lt; <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a> &gt;</td>
-<td class="fieldname">
-sym2gid</td>
-<td class="fielddoc">
-</td></tr>
-</table>
-
-</div>
-</div>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00047">47</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2603c3be2ca42597fdb3b3a16fca4330" name="a2603c3be2ca42597fdb3b3a16fca4330"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2603c3be2ca42597fdb3b3a16fca4330">&#9670;&#160;</a></span>Driver() <span class="overload">[1/3]</span></h2>
 
@@ -354,11 +314,11 @@ sym2gid</td>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00059">59</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00058">58</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8h_source.html#l00136">add_plugin_path()</a>, <a class="el" href="driver_8h_source.html#l00138">add_prefix_path()</a>, <a class="el" href="tok_8h_source.html#l00053">CODE</a>, <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>, <a class="el" href="config_8h_source.html#l00012">MIM_INSTALL_PREFIX</a>, <a class="el" href="tok_8h_source.html#l00076">MIM_KEY</a>, <a class="el" href="tok_8h_source.html#l00233">MIM_SUBST</a>, and <a class="el" href="plugin_8h_source.html#l00154">MIM_VERSION</a>.</p>
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00108">add_plugin_path()</a>, <a class="el" href="driver_8h_source.html#l00110">add_prefix_path()</a>, <a class="el" href="tok_8h_source.html#l00053">CODE</a>, <a class="el" href="driver_8h_source.html#l00236">Diag</a>, <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>, <a class="el" href="config_8h_source.html#l00012">MIM_INSTALL_PREFIX</a>, <a class="el" href="tok_8h_source.html#l00074">MIM_KEY</a>, <a class="el" href="driver_8cpp_source.html#l00020">mim_lib_anchor()</a>, <a class="el" href="tok_8h_source.html#l00231">MIM_SUBST</a>, and <a class="el" href="plugin_8h_source.html#l00140">MIM_VERSION</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#aab01142c53929ece60b610a25bf0809f">Driver()</a>, <a class="el" href="#af9b87b0d6995a419184f6bab396a816f">Driver()</a>, <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>, and <a class="el" href="#a916332ec561f680e7b66004a1de23325">operator=()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="#aab01142c53929ece60b610a25bf0809f">Driver()</a>, <a class="el" href="#af9b87b0d6995a419184f6bab396a816f">Driver()</a>, <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>, and <a class="el" href="#a916332ec561f680e7b66004a1de23325">operator=()</a>.</p>
 
 </div>
 </div>
@@ -385,7 +345,7 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>.</p>
 
 </div>
 </div>
@@ -412,7 +372,7 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>.</p>
 
 </div>
 </div>
@@ -444,9 +404,9 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00229">229</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00190">190</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -473,9 +433,9 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00137">137</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00109">109</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -502,9 +462,9 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00136">136</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00108">108</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>, and <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>, and <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -531,9 +491,9 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00138">138</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00110">110</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>, and <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>, and <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -566,7 +526,7 @@ sym2gid</td>
 
 <p>Makes a <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> linked into this binary available to <a class="el" href="#a461b4aadac7ad1f1faff58a93c4997e7">Driver::load</a> under <code class="param">name</code>; see <span class="tt"><a class="el" href="Mim_8cmake.html">cmake/Mim.cmake</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00134">134</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00129">129</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
 </div>
 </div>
@@ -591,9 +551,9 @@ sym2gid</td>
 
 <p>The number passed as <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;plugin&gt;:&lt;key&gt;=&lt;n&gt;</span>, if any; warns about and ignores a non-number. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00228">228</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00223">223</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00068">mim::arg_value()</a>, <a class="el" href="driver_8cpp_source.html#l00223">args()</a>, and <a class="el" href="driver_8h_source.html#l00080">log()</a>.</p>
+<p class="reference">References <a class="el" href="plugin_8h_source.html#l00065">mim::arg_value()</a>, <a class="el" href="driver_8cpp_source.html#l00218">args()</a>, and <a class="el" href="driver_8h_source.html#l00062">log()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00863">mim::plug::mach::arg_k()</a>.</p>
 
@@ -616,11 +576,36 @@ sym2gid</td>
 
 <p>Yields an empty fe::Vector if <code class="param">plugin</code> has none. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00223">223</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00218">218</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00223">args()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00218">args()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00228">arg_nat()</a>, <a class="el" href="driver_8cpp_source.html#l00223">args()</a>, and <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00223">arg_nat()</a>, <a class="el" href="driver_8cpp_source.html#l00218">args()</a>, and <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>.</p>
+
+</div>
+</div>
+<a id="afd31b2a4af990157498e23f33d3544b7" name="afd31b2a4af990157498e23f33d3544b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd31b2a4af990157498e23f33d3544b7">&#9670;&#160;</a></span>claim_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool mim::Driver::claim_name </td>
+          <td>(</td>
+          <td class="paramtype">Sym</td>          <td class="paramname"><span class="paramname"><em>sym</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>          <td class="paramname"><span class="paramname"><em>gid</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers that <code class="param">gid</code> renders as the plain <code class="param">sym</code>; <span class="tt">false</span> unless a <a class="el" href="classmim_1_1Diag.html" title="Renders a diagnostic with plain Def::syms and - if two Defs share one - once more with Def::unique_na...">Diag</a> is being rendered. </p>
+
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00235">235</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
 </div>
 </div>
@@ -647,9 +632,9 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00078">78</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00060">60</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00205">mim::World::flags()</a>, <a class="el" href="driver_8cpp_source.html#l00136">load()</a>, <a class="el" href="ast_8cpp_source.html#l00324">mim::ast::load_plugins()</a>, <a class="el" href="main_8cpp_source.html#l00160">main()</a>, <a class="el" href="driver_8h_source.html#l00217">normalizer()</a>, <a class="el" href="driver_8h_source.html#l00215">phase()</a>, <a class="el" href="phase_8cpp_source.html#l00051">mim::Phase::run()</a>, <a class="el" href="phase_8cpp_source.html#l00450">mim::PhaseMan::start()</a>, and <a class="el" href="phase_8cpp_source.html#l00274">mim::RWPhase::start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="world_8cpp_source.html#l00199">mim::World::flags()</a>, <a class="el" href="driver_8cpp_source.html#l00131">load()</a>, <a class="el" href="ast_8cpp_source.html#l00284">mim::ast::load_plugins()</a>, <a class="el" href="main_8cpp_source.html#l00165">main()</a>, <a class="el" href="driver_8h_source.html#l00179">normalizer()</a>, <a class="el" href="driver_8h_source.html#l00178">phase()</a>, <a class="el" href="phase_8cpp_source.html#l00038">mim::Phase::run()</a>, <a class="el" href="phase_8cpp_source.html#l00420">mim::PhaseMan::start()</a>, and <a class="el" href="phase_8cpp_source.html#l00243">mim::RWPhase::start()</a>.</p>
 
 </div>
 </div>
@@ -676,7 +661,7 @@ sym2gid</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00079">79</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00061">61</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -711,9 +696,9 @@ template&lt;class F&gt; </div>
 
 <p>The same, but bails on a null pointer: a statically linked <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> has no shared object to fall back to. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00206">206</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00169">169</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00215">get_fun_ptr()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00210">get_fun_ptr()</a>.</p>
 
 </div>
 </div>
@@ -738,9 +723,9 @@ template&lt;class F&gt; </div>
 
 <p>The symbol <code class="param">name</code> of <code class="param">plugin</code>, from its <a class="el" href="namespacemim.html#structmim_1_1PluginSym" title="One symbol a Plugin offers to other Plugins; see Driver::get_fun_ptr.">PluginSym</a>% table or else from its shared object. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00215">215</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00210">210</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8h_source.html#l00206">get_fun_ptr()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8h_source.html#l00169">get_fun_ptr()</a>.</p>
 
 </div>
 </div>
@@ -761,11 +746,11 @@ template&lt;class F&gt; </div>
 
 <p>Where <a class="el" href="classmim_1_1ast_1_1Parser.html" title="Parses Mim code as AST.">ast::Parser</a> looks for <span class="tt">&lt;name&gt;.<a class="el" href="namespacemim.html">mim</a></span>; plugin directories are included, as a plugin ships both halves. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00096">96</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00094">94</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="config_8h_source.html#l00014">MIM_DATADIR</a>, and <a class="el" href="config_8h_source.html#l00013">MIM_LIBDIR</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -792,7 +777,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00179">179</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00142">142</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -819,7 +804,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00178">178</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00141">141</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="parser_8cpp_source.html#l00031">mim::ast::Parser::import()</a>.</p>
 
@@ -848,9 +833,9 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00194">194</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00157">157</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00136">load()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00131">load()</a>.</p>
 
 </div>
 </div>
@@ -879,9 +864,9 @@ template&lt;class F&gt; </div>
 
 <p>The <a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">Target</a> of the one loaded native backend, if exactly one is loaded. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00220">220</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00181">181</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01292">mim::plug::core::ptr_size()</a>, and <a class="el" href="driver_8cpp_source.html#l00206">target()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="core_2normalizers_8cpp_source.html#l01292">mim::plug::core::ptr_size()</a>, and <a class="el" href="driver_8cpp_source.html#l00201">target()</a>.</p>
 
 </div>
 </div>
@@ -910,7 +895,7 @@ template&lt;class F&gt; </div>
 
 <p>Interned once here: every <a class="el" href="classmim_1_1ast_1_1Lexer.html">ast::Lexer</a> borrows them. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00086">86</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00068">68</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -939,7 +924,7 @@ template&lt;class F&gt; </div>
 
 <p>The <a class="el" href="namespacemim.html#structmim_1_1PluginArg" title="One -X &lt;plugin&gt;:&lt;arg&gt; a Plugin understands; see Arguments.">PluginArg</a>s each loaded <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> declares, in load order; only for listing them, see <a class="el" href="namespacemim.html#structmim_1_1PluginArg" title="One -X &lt;plugin&gt;:&lt;arg&gt; a Plugin understands; see Arguments.">PluginArg</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00236">236</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00197">197</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -968,7 +953,7 @@ template&lt;class F&gt; </div>
 
 <p>The <a class="el" href="namespacemim.html#structmim_1_1PluginEnv" title="One environment variable a Plugin reads; see Environment Variables.">PluginEnv</a>s each loaded <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> declares, in load order; only for listing them, see <a class="el" href="namespacemim.html#structmim_1_1PluginEnv" title="One environment variable a Plugin reads; see Environment Variables.">PluginEnv</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00239">239</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00200">200</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -997,7 +982,7 @@ template&lt;class F&gt; </div>
 
 <p><span class="tt">nullptr</span> before <a class="el" href="#abb3b495f9f7f4ab80df7bf12ac338999" title="Moves everything of world into library() and imports only its externals back.">move_to_library()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00091">91</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00073">73</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -1024,7 +1009,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00092">92</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00074">74</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -1047,9 +1032,9 @@ template&lt;class F&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00136">136</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00131">131</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8h_source.html#l00078">flags()</a>, <a class="el" href="driver_8h_source.html#l00194">is_loaded()</a>, <a class="el" href="driver_8h_source.html#l00080">log()</a>, <a class="el" href="namespacemim.html#a77f34c28f8418e4828b4684cbc025e52">mim::mim_get_plugin()</a>, <a class="el" href="driver_8cpp_source.html#l00120">plugin_name()</a>, <a class="el" href="driver_8cpp_source.html#l00086">plugin_paths()</a>, and <a class="el" href="driver_8h_source.html#l00085">version()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00060">flags()</a>, <a class="el" href="driver_8h_source.html#l00157">is_loaded()</a>, <a class="el" href="driver_8h_source.html#l00062">log()</a>, <a class="el" href="namespacemim.html#a77f34c28f8418e4828b4684cbc025e52">mim::mim_get_plugin()</a>, <a class="el" href="driver_8cpp_source.html#l00115">plugin_name()</a>, <a class="el" href="driver_8cpp_source.html#l00084">plugin_paths()</a>, and <a class="el" href="driver_8h_source.html#l00067">version()</a>.</p>
 
 </div>
 </div>
@@ -1076,9 +1061,9 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00080">80</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00062">62</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00863">mim::plug::mach::arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00228">arg_nat()</a>, <a class="el" href="world_8cpp_source.html#l00117">mim::World::Annexes::attach()</a>, <a class="el" href="parser_8cpp_source.html#l00092">mim::ast::Parser::import()</a>, <a class="el" href="parser_8cpp_source.html#l00031">mim::ast::Parser::import()</a>, <a class="el" href="driver_8cpp_source.html#l00136">load()</a>, <a class="el" href="world_8cpp_source.html#l00204">mim::World::log()</a>, and <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00863">mim::plug::mach::arg_k()</a>, <a class="el" href="driver_8cpp_source.html#l00223">arg_nat()</a>, <a class="el" href="world_8cpp_source.html#l00112">mim::World::Annexes::attach()</a>, <a class="el" href="parser_8cpp_source.html#l00092">mim::ast::Parser::import()</a>, <a class="el" href="parser_8cpp_source.html#l00031">mim::ast::Parser::import()</a>, <a class="el" href="driver_8cpp_source.html#l00131">load()</a>, <a class="el" href="world_8cpp_source.html#l00198">mim::World::log()</a>, and <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -1105,7 +1090,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00081">81</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00063">63</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -1127,45 +1112,16 @@ template&lt;class F&gt; </div>
 <p>Moves everything of <code class="param">world</code> into <a class="el" href="#aa8d76f003295fc6ed4ea146be0314c88" title="nullptr before move_to_library().">library()</a> and imports only its externals back. </p>
 <p>From then on, <code class="param">world</code> imports an annex lazily when first looked up; </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="classmim_1_1World.html#ac8c02c318c07e32bf555c5bd8a45303c" title="Imports def of Driver::library into this World.">World::import</a>. Importing also resolves the <a class="el" href="classmim_1_1Hole.html" title="This node is a hole in the IR that is inferred by its context later on.">Hole</a>s elaboration solved. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00127">127</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00122">122</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00591">mim::Def::as_mut()</a>, <a class="el" href="world_8h_source.html#l00319">mim::World::import()</a>, <a class="el" href="world_8h_source.html#l00099">mim::World::inherit()</a>, and <a class="el" href="driver_8h_source.html#l00084">world()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00548">mim::Def::as_mut()</a>, <a class="el" href="world_8h_source.html#l00261">mim::World::import()</a>, <a class="el" href="world_8h_source.html#l00079">mim::World::inherit()</a>, and <a class="el" href="driver_8h_source.html#l00066">world()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="optimize_8cpp_source.html#l00008">mim::optimize()</a>.</p>
 
 </div>
 </div>
-<a id="a97a7d0745c0466134d1c8f93c880af85" name="a97a7d0745c0466134d1c8f93c880af85"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97a7d0745c0466134d1c8f93c880af85">&#9670;&#160;</a></span>names()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#structmim_1_1Driver_1_1Names">Names</a> &amp; mim::Driver::names </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00109">109</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00257">mim::PlainNames::claim()</a>.</p>
-
-</div>
-</div>
 <a id="a9da4ca3384f62706a603bacad94e98e6" name="a9da4ca3384f62706a603bacad94e98e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9da4ca3384f62706a603bacad94e98e6">&#9670;&#160;</a></span>normalizer() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9da4ca3384f62706a603bacad94e98e6">&#9670;&#160;</a></span>normalizer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1187,49 +1143,9 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00217">217</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00179">179</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8h_source.html#l00078">flags()</a>.</p>
-
-</div>
-</div>
-<a id="a66bee8d7f5f315deb200c65bf3ea0bff" name="a66bee8d7f5f315deb200c65bf3ea0bff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66bee8d7f5f315deb200c65bf3ea0bff">&#9670;&#160;</a></span>normalizer() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto mim::Driver::normalizer </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacemim.html#af146040eb75a1a97b5ffd16792e2218e">tag_t</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacemim.html#acd2a4cf53df783e7ec24fb12df5a057d">sub_t</a></td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00218">218</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
-
-<p class="reference">References <a class="el" href="plugin_8h_source.html#l00280">mim::Annex::flags()</a>, and <a class="el" href="driver_8h_source.html#l00218">normalizer()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="driver_8h_source.html#l00218">normalizer()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00060">flags()</a>.</p>
 
 </div>
 </div>
@@ -1256,7 +1172,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00059">Driver()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>.</p>
 
 </div>
 </div>
@@ -1283,40 +1199,9 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00215">215</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00178">178</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8h_source.html#l00078">flags()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00044">mim::Phase::recreate()</a>, and <a class="el" href="split__apply_8cpp_source.html#l00008">mim::plug::gpu::phase::run_stage()</a>.</p>
-
-</div>
-</div>
-<a id="ad255a2786ccfe3ca27450b36940d6bc5" name="ad255a2786ccfe3ca27450b36940d6bc5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad255a2786ccfe3ca27450b36940d6bc5">&#9670;&#160;</a></span>phases()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const auto &amp; mim::Driver::phases </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00216">216</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="optimize_8cpp_source.html#l00008">mim::optimize()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00060">flags()</a>.</p>
 
 </div>
 </div>
@@ -1346,7 +1231,7 @@ template&lt;class F&gt; </div>
 <p>Directory the <a class="el" href="structmim_1_1Plugin.html" title="Basic info and registration function pointer to be returned from a specific plugin.">Plugin</a> was loaded from, so that its <span class="tt">&lt;name&gt;.<a class="el" href="namespacemim.html">mim</a></span> half cannot come from elsewhere. </p>
 <p><span class="tt">nullptr</span> if nothing pins it. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00197">197</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00160">160</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -1375,9 +1260,9 @@ template&lt;class F&gt; </div>
 
 <p>Bare plugin name of a possibly path-qualified <code class="param">name:</code> <span class="tt">foo/libmim_bar.so</span> &rarr; <span class="tt">bar</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00120">120</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00115">115</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="parser_8cpp_source.html#l00031">mim::ast::Parser::import()</a>, <a class="el" href="parser_8cpp_source.html#l00113">mim::ast::Parser::import_plugins()</a>, and <a class="el" href="driver_8cpp_source.html#l00136">load()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="parser_8cpp_source.html#l00031">mim::ast::Parser::import()</a>, <a class="el" href="parser_8cpp_source.html#l00113">mim::ast::Parser::import_plugins()</a>, and <a class="el" href="driver_8cpp_source.html#l00131">load()</a>.</p>
 
 </div>
 </div>
@@ -1398,11 +1283,11 @@ template&lt;class F&gt; </div>
 
 <p>Where <a class="el" href="#a461b4aadac7ad1f1faff58a93c4997e7">Driver::load</a> looks for <span class="tt">libmim_&lt;name&gt;</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00086">86</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00084">84</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="config_8h_source.html#l00013">MIM_LIBDIR</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00136">load()</a>, and <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00131">load()</a>, <a class="el" href="main_8cpp_source.html#l00165">main()</a>, and <a class="el" href="driver_8cpp_source.html#l00108">rt_paths()</a>.</p>
 
 </div>
 </div>
@@ -1429,9 +1314,9 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00082">82</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00064">64</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00060">mim::Phase::profile_count()</a>, and <a class="el" href="phase_8cpp_source.html#l00051">mim::Phase::run()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="phase_8cpp_source.html#l00047">mim::Phase::profile_count()</a>, and <a class="el" href="phase_8cpp_source.html#l00038">mim::Phase::run()</a>.</p>
 
 </div>
 </div>
@@ -1458,7 +1343,7 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00083">83</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00065">65</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
 </div>
 </div>
@@ -1479,11 +1364,11 @@ template&lt;class F&gt; </div>
 
 <p>Where a backend looks for its runtime modules. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00110">110</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00108">108</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="config_8h_source.html#l00013">MIM_LIBDIR</a>.</p>
+<p class="reference">References <a class="el" href="driver_8cpp_source.html#l00084">plugin_paths()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -1504,11 +1389,11 @@ template&lt;class F&gt; </div>
 
 <p>The <a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">Target</a> of the one loaded native backend; errors at <code class="param">loc</code> if there is none or more than one. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00206">206</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8cpp_source.html#l00201">201</a> of file <a class="el" href="driver_8cpp_source.html">driver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="driver_8h_source.html#l00220">isa_target()</a>, and <a class="el" href="driver_8cpp_source.html#l00206">target()</a>.</p>
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00181">isa_target()</a>, and <a class="el" href="driver_8cpp_source.html#l00201">target()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00238">mim::plug::mach::Target::of()</a>, and <a class="el" href="driver_8cpp_source.html#l00206">target()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2target_8h_source.html#l00238">mim::plug::mach::Target::of()</a>, and <a class="el" href="driver_8cpp_source.html#l00201">target()</a>.</p>
 
 </div>
 </div>
@@ -1537,9 +1422,9 @@ template&lt;class F&gt; </div>
 
 <p>MimIR <a class="el" href="structmim_1_1Version.html">Version</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00085">85</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00067">67</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00136">load()</a>, and <a class="el" href="main_8cpp_source.html#l00160">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="driver_8cpp_source.html#l00131">load()</a>, and <a class="el" href="main_8cpp_source.html#l00165">main()</a>.</p>
 
 </div>
 </div>
@@ -1566,9 +1451,38 @@ template&lt;class F&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00084">84</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00066">66</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00160">main()</a>, and <a class="el" href="driver_8cpp_source.html#l00127">move_to_library()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00165">main()</a>, and <a class="el" href="driver_8cpp_source.html#l00122">move_to_library()</a>.</p>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a887edb02e46f2bac207c8fa6fa79aa1a" name="a887edb02e46f2bac207c8fa6fa79aa1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a887edb02e46f2bac207c8fa6fa79aa1a">&#9670;&#160;</a></span>Diag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class Diag</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="driver_8h_source.html#l00236">236</a> of file <a class="el" href="driver_8h_source.html">driver.h</a>.</p>
+
+<p class="reference">References <a class="el" href="driver_8h_source.html#l00236">Diag</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="driver_8h_source.html#l00236">Diag</a>, and <a class="el" href="driver_8cpp_source.html#l00058">Driver()</a>.</p>
 
 </div>
 </div>

@@ -1,13 +1,7 @@
 var driver_8h =
 [
-    [ "mim::PlainNames", "classmim_1_1PlainNames.html", "classmim_1_1PlainNames" ],
     [ "mim::Diag", "classmim_1_1Diag.html", "classmim_1_1Diag" ],
     [ "mim::Driver", "classmim_1_1Driver.html", "classmim_1_1Driver" ],
-    [ "mim::Driver::Names", "classmim_1_1Driver.html#structmim_1_1Driver_1_1Names", [
-      [ "clashed", "classmim_1_1Driver.html#aa0e3fe9aba97f39b60f8a9eb20428f2d", null ],
-      [ "depth", "classmim_1_1Driver.html#ac5bf487026a200547023dbf745350695", null ],
-      [ "sym2gid", "classmim_1_1Driver.html#ac5c46c8bc4fb4329b117a58e91d4e48a", null ]
-    ] ],
     [ "mim::Driver::Paths", "classmim_1_1Driver_1_1Paths.html", "classmim_1_1Driver_1_1Paths" ],
     [ "mim::Driver::Imports", "classmim_1_1Driver_1_1Imports.html", "classmim_1_1Driver_1_1Imports" ],
     [ "mim::Driver::Imports::Entry", "classmim_1_1Driver_1_1Imports.html#structmim_1_1Driver_1_1Imports_1_1Entry", [

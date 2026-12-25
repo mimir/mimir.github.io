@@ -48,7 +48,7 @@ var searchData=
   ['lit_5fi4_45',['lit_i4',['../classmim_1_1World.html#a518f47a28126c8c65bf298afa59ef5df',1,'mim::World::lit_i4()'],['../classmim_1_1World.html#af31c5b3cfcc3d3f325c96a22d764a710',1,'mim::World::lit_i4(u8 val)']]],
   ['lit_5fi64_46',['lit_i64',['../classmim_1_1World.html#a5c44466087eda53e4b2f11a62fd3dbd8',1,'mim::World::lit_i64()'],['../classmim_1_1World.html#ad16aac0c791ffbd5088e6da20689f528',1,'mim::World::lit_i64(u64 val)']]],
   ['lit_5fi8_47',['lit_i8',['../classmim_1_1World.html#a1ddaed1bf62dbf68616a68c98bd66f2e',1,'mim::World::lit_i8()'],['../classmim_1_1World.html#ab7046fb37ff3c4e79c35ed00dc17ff63',1,'mim::World::lit_i8(u8 val)']]],
-  ['lit_5fidx_48',['lit_idx',['../classmim_1_1World.html#a21b34c710ab0545a9b884f73703d30e5',1,'mim::World::lit_idx(nat_t size, nat_t val)'],['../classmim_1_1World.html#ace89720e85c1d263d04ad95dba610ab7',1,'mim::World::lit_idx(std::integral auto val)']]],
+  ['lit_5fidx_48',['lit_idx',['../classmim_1_1World.html#a21b34c710ab0545a9b884f73703d30e5',1,'mim::World']]],
   ['lit_5fidx_5f1_5f0_49',['lit_idx_1_0',['../classmim_1_1World.html#ab896f56911cc1704836c17ad621f2193',1,'mim::World']]],
   ['lit_5fidx_5fmod_50',['lit_idx_mod',['../classmim_1_1World.html#a659ed8e8d2e3800caf34c0e0ccedd7c9',1,'mim::World']]],
   ['lit_5fint_51',['lit_int',['../classmim_1_1World.html#acbd87059ead675b350ea70e11c29c579',1,'mim::World']]],

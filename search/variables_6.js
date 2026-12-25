@@ -26,7 +26,7 @@ var searchData=
   ['free_5fsubs_23',['free_subs',['../namespacemim_1_1plug_1_1gpu.html#a5aeceb4737b95bbc1b28c85ff36e601d',1,'mim::plug::gpu']]],
   ['fresh_24',['fresh',['../structmim_1_1ast_1_1AnnexInfo.html#a48446c60c76575b7b3e6e7bb5cc54162',1,'mim::ast::AnnexInfo']]],
   ['from_25',['from',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd',1,'mim::plug::mach::rules::Conversion']]],
-  ['frozen_26',['frozen',['../structmim_1_1World_1_1State.html#a3fbd87f24478b2e87fb87e19e6206a13',1,'mim::World::State::POD']]],
+  ['frozen_26',['frozen',['../classmim_1_1World.html#a04557d78fbbc6168cc517f9765773ce4',1,'mim::World::State']]],
   ['fsel_5fsubs_27',['fsel_subs',['../namespacemim_1_1plug_1_1x86.html#af4b684aa9802d0b0b70e0cafb8e869af',1,'mim::plug::x86']]],
   ['func_5fdecls_5f_28',['func_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa27e43c7bfe8e0e3284eadf1fd17060a',1,'mim::plug::ll::Emitter']]],
   ['func_5fimpls_5f_29',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]]

@@ -1,10 +1,7 @@
 var classmim_1_1RWPhase =
 [
-    [ "RWPhase", "classmim_1_1RWPhase.html#a8ef0c8aebc6eabaa582028156aaf081e", null ],
-    [ "RWPhase", "classmim_1_1RWPhase.html#a338b4217843a5a9514433f2c70edeb5c", null ],
+    [ "RWPhase", "classmim_1_1RWPhase.html#af424da943c820c7d805a84e5c64af93a", null ],
     [ "abstracted", "classmim_1_1RWPhase.html#a5c8a301f561501bbd22bfcfdb8b89542", null ],
-    [ "analysis", "classmim_1_1RWPhase.html#a760cecd514080c336c4ff7758f5da545", null ],
-    [ "analysis", "classmim_1_1RWPhase.html#adb7fa60ae641bb8e6a9cb439b2e8129b", null ],
     [ "analyze", "classmim_1_1RWPhase.html#a03163daff4b06d1ab84f40886ddab811", null ],
     [ "coerce", "classmim_1_1RWPhase.html#a605c0edc281889385c21fdebc2b0a6a9", null ],
     [ "coerce_leaf", "classmim_1_1RWPhase.html#a3461c94e81478ab207e8626d695fb0bd", null ],
@@ -16,13 +13,13 @@ var classmim_1_1RWPhase =
     [ "mentions", "classmim_1_1RWPhase.html#a5317d6f1307c665d42f8687d55308341", null ],
     [ "new_world", "classmim_1_1RWPhase.html#a0f7249ac3c85d2f2b1d7c72455c61b19", null ],
     [ "old_world", "classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3", null ],
+    [ "release", "classmim_1_1RWPhase.html#ac8a4593b539090d750100a7760d5a43a", null ],
     [ "retype", "classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536", null ],
     [ "rewrite_external", "classmim_1_1RWPhase.html#af324f7c09f5b26f88fbf3dad4e059b26", null ],
     [ "rewrite_filter_body", "classmim_1_1RWPhase.html#aa113638604f7f9a269b6369518aef8b0", null ],
     [ "rewrite_imm_App", "classmim_1_1RWPhase.html#afc3c5c4246d09777b5bd08204db355fe", null ],
     [ "rewrite_imm_Tuple", "classmim_1_1RWPhase.html#a3a12b887bba4de6d6d4685bbbc6f6397", null ],
-    [ "rewrite_stub", "classmim_1_1RWPhase.html#aa37a105582124262b847118f713c9a49", null ],
-    [ "rewrite_stub", "classmim_1_1RWPhase.html#a53b074ec43d29eb4e104ee5f1e4fa1ef", null ],
+    [ "rewrite_stub", "classmim_1_1RWPhase.html#a50d9a3c5d7f2b07b99e4f5f17f57e665", null ],
     [ "splittable", "classmim_1_1RWPhase.html#a53474e5bd14bc49fda8cf94a859375d5", null ],
     [ "start", "classmim_1_1RWPhase.html#a8f18849b836d888382aed5b2bcc249f8", null ],
     [ "world", "classmim_1_1RWPhase.html#ab2f627b52ee66162e8dcf2249f67ed3e", null ]

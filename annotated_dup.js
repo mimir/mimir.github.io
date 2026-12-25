@@ -49,11 +49,9 @@ var annotated_dup =
         [ "PrefixExpr", "classmim_1_1ast_1_1PrefixExpr.html", "classmim_1_1ast_1_1PrefixExpr" ],
         [ "PrimaryExpr", "classmim_1_1ast_1_1PrimaryExpr.html", "classmim_1_1ast_1_1PrimaryExpr" ],
         [ "Ptrn", "classmim_1_1ast_1_1Ptrn.html", "classmim_1_1ast_1_1Ptrn" ],
-        [ "R", "structmim_1_1ast_1_1R.html", "structmim_1_1ast_1_1R" ],
         [ "RecDecl", "classmim_1_1ast_1_1RecDecl.html", "classmim_1_1ast_1_1RecDecl" ],
         [ "RetExpr", "classmim_1_1ast_1_1RetExpr.html", "classmim_1_1ast_1_1RetExpr" ],
         [ "RuleExpr", "classmim_1_1ast_1_1RuleExpr.html", "classmim_1_1ast_1_1RuleExpr" ],
-        [ "S", "structmim_1_1ast_1_1S.html", "structmim_1_1ast_1_1S" ],
         [ "Scopes", "classmim_1_1ast_1_1Scopes.html", "classmim_1_1ast_1_1Scopes" ],
         [ "SeqExpr", "classmim_1_1ast_1_1SeqExpr.html", "classmim_1_1ast_1_1SeqExpr" ],
         [ "SigmaExpr", "classmim_1_1ast_1_1SigmaExpr.html", "classmim_1_1ast_1_1SigmaExpr" ],
@@ -322,7 +320,6 @@ var annotated_dup =
       [ "Phase", "classmim_1_1Phase.html", "classmim_1_1Phase" ],
       [ "PhaseMan", "classmim_1_1PhaseMan.html", "classmim_1_1PhaseMan" ],
       [ "Pi", "classmim_1_1Pi.html", "classmim_1_1Pi" ],
-      [ "PlainNames", "classmim_1_1PlainNames.html", "classmim_1_1PlainNames" ],
       [ "Plugin", "structmim_1_1Plugin.html", "structmim_1_1Plugin" ],
       [ "PluginArg", "namespacemim.html#structmim_1_1PluginArg", "namespacemim_structmim_1_1PluginArg_dup" ],
       [ "PluginEnv", "namespacemim.html#structmim_1_1PluginEnv", "namespacemim_structmim_1_1PluginEnv_dup" ],
@@ -339,7 +336,6 @@ var annotated_dup =
       [ "Scheduler", "classmim_1_1Scheduler.html", "classmim_1_1Scheduler" ],
       [ "Select", "classmim_1_1Select.html", "classmim_1_1Select" ],
       [ "Seq", "classmim_1_1Seq.html", "classmim_1_1Seq" ],
-      [ "Setters", "classmim_1_1Setters.html", "classmim_1_1Setters" ],
       [ "Shape", "classmim_1_1Shape.html", "classmim_1_1Shape" ],
       [ "Sieve", "classmim_1_1Sieve.html", "classmim_1_1Sieve" ],
       [ "Sigma", "classmim_1_1Sigma.html", "classmim_1_1Sigma" ],
@@ -353,7 +349,6 @@ var annotated_dup =
       [ "Tuple", "classmim_1_1Tuple.html", "classmim_1_1Tuple" ],
       [ "Type", "classmim_1_1Type.html", "classmim_1_1Type" ],
       [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
-      [ "UseEq", "structmim_1_1UseEq.html", "structmim_1_1UseEq" ],
       [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],
       [ "UseMap", "classmim_1_1UseMap.html", "classmim_1_1UseMap" ],
       [ "Var", "classmim_1_1Var.html", "classmim_1_1Var" ],
@@ -372,6 +367,5 @@ var annotated_dup =
       [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
       [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ]
     ] ],
-    [ "Named", "classNamed.html", "classNamed" ],
     [ "P", "classP.html", null ]
 ];

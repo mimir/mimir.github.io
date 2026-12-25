@@ -12,6 +12,6 @@ var searchData=
   ['break_5fon_5falpha_9',['break_on_alpha',['../structmim_1_1Flags.html#aecd8da1c3713216fee4463e6b7c76fe8',1,'mim::Flags']]],
   ['break_5fon_5ferror_10',['break_on_error',['../structmim_1_1Flags.html#a815524784f39e99f0d5929c8ef950552',1,'mim::Flags']]],
   ['break_5fon_5fwarn_11',['break_on_warn',['../structmim_1_1Flags.html#accee3d68c6800853cbb887679212d540',1,'mim::Flags']]],
-  ['breakpoints_12',['breakpoints',['../structmim_1_1World_1_1State.html#a997cc9617373311cf06fae3478b71bd6',1,'mim::World::State']]],
+  ['breakpoints_12',['breakpoints',['../classmim_1_1World.html#a997cc9617373311cf06fae3478b71bd6',1,'mim::World::State']]],
   ['build_13',['build',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a3cfbd52a7f21993d3fd596f60d668994',1,'mim::plug::mach::rules::Rewrite::build'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a17a8aca7c94897ca7201a075a13a0a6c',1,'mim::plug::mach::rules::Conversion::build']]]
 ];

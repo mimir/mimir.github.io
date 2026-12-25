@@ -1,7 +1,6 @@
 var classmim_1_1ast_1_1IdPtrn =
 [
     [ "IdPtrn", "classmim_1_1ast_1_1IdPtrn.html#a74f21a410e055d957120ea983c2122c8", null ],
-    [ "annex_sub", "classmim_1_1ast_1_1IdPtrn.html#aa7da6c7a96d7a3a2ca69a68f497f4711", null ],
     [ "bind", "classmim_1_1ast_1_1IdPtrn.html#a3538c118d63a583986041d48c8fd5822", null ],
     [ "dbg", "classmim_1_1ast_1_1IdPtrn.html#ab6c354da0454c31577aea472d4ce5955", null ],
     [ "emit_type", "classmim_1_1ast_1_1IdPtrn.html#a20f6660a3c4c4124d586c2bd9b208dca", null ],

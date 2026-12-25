@@ -13,6 +13,5 @@ var classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval =
     [ "derive_", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#ae0e849b074a62c108c2b202cbd096bf4", null ],
     [ "pullback", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#adcf477b911405d8efaf89c0ec377bb0c", null ],
     [ "rewrite_imm_App", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#a3c94711eb741f39bbc8e86116b0e859d", null ],
-    [ "RWPhase", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#a338b4217843a5a9514433f2c70edeb5c", null ],
-    [ "RWPhase", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#a8ef0c8aebc6eabaa582028156aaf081e", null ]
+    [ "RWPhase", "classmim_1_1plug_1_1autodiff_1_1phase_1_1Eval.html#af424da943c820c7d805a84e5c64af93a", null ]
 ];

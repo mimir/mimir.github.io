@@ -7,6 +7,5 @@ var classmim_1_1EtaConv =
     [ "rewrite_filter_body", "classmim_1_1EtaConv.html#a1a1e5736ed60912df33feef4e064541f", null ],
     [ "rewrite_imm_App", "classmim_1_1EtaConv.html#a7440b90979268d3f34910c607fa6b356", null ],
     [ "rewrite_imm_Var", "classmim_1_1EtaConv.html#a52c76b81d40952b2540a29c4a1fb9440", null ],
-    [ "RWPhase", "classmim_1_1EtaConv.html#a338b4217843a5a9514433f2c70edeb5c", null ],
-    [ "RWPhase", "classmim_1_1EtaConv.html#a8ef0c8aebc6eabaa582028156aaf081e", null ]
+    [ "RWPhase", "classmim_1_1EtaConv.html#af424da943c820c7d805a84e5c64af93a", null ]
 ];

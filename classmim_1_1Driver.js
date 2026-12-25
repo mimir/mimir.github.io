@@ -1,10 +1,5 @@
 var classmim_1_1Driver =
 [
-    [ "Names", "classmim_1_1Driver.html#structmim_1_1Driver_1_1Names", [
-      [ "clashed", "classmim_1_1Driver.html#aa0e3fe9aba97f39b60f8a9eb20428f2d", null ],
-      [ "depth", "classmim_1_1Driver.html#ac5bf487026a200547023dbf745350695", null ],
-      [ "sym2gid", "classmim_1_1Driver.html#ac5c46c8bc4fb4329b117a58e91d4e48a", null ]
-    ] ],
     [ "Paths", "classmim_1_1Driver_1_1Paths.html", "classmim_1_1Driver_1_1Paths" ],
     [ "Imports", "classmim_1_1Driver_1_1Imports.html", "classmim_1_1Driver_1_1Imports" ],
     [ "Driver", "classmim_1_1Driver.html#a2603c3be2ca42597fdb3b3a16fca4330", null ],
@@ -17,6 +12,7 @@ var classmim_1_1Driver =
     [ "add_static_plugin", "classmim_1_1Driver.html#aa9fc0bfeca894b1562759eb80c7ae510", null ],
     [ "arg_nat", "classmim_1_1Driver.html#af5581e87373d490073bc74622c07f2f7", null ],
     [ "args", "classmim_1_1Driver.html#a3ec5d07e06087e09e560a4c32f0dc7e2", null ],
+    [ "claim_name", "classmim_1_1Driver.html#afd31b2a4af990157498e23f33d3544b7", null ],
     [ "flags", "classmim_1_1Driver.html#ab9bfcad7e7aa1cbbd7a8678dd5864e3c", null ],
     [ "flags", "classmim_1_1Driver.html#a78b10fb4e8109c0ebe30d86b7cac7d28", null ],
     [ "get_fun_ptr", "classmim_1_1Driver.html#a25f86fd34e99f1bb3d6c16e3e245c24d", null ],
@@ -35,12 +31,9 @@ var classmim_1_1Driver =
     [ "log", "classmim_1_1Driver.html#ad986bcc29d263ac15dd192571454b9b9", null ],
     [ "log", "classmim_1_1Driver.html#aef4e29a363eb7440c7fa8231f2435deb", null ],
     [ "move_to_library", "classmim_1_1Driver.html#abb3b495f9f7f4ab80df7bf12ac338999", null ],
-    [ "names", "classmim_1_1Driver.html#a97a7d0745c0466134d1c8f93c880af85", null ],
     [ "normalizer", "classmim_1_1Driver.html#a9da4ca3384f62706a603bacad94e98e6", null ],
-    [ "normalizer", "classmim_1_1Driver.html#a66bee8d7f5f315deb200c65bf3ea0bff", null ],
     [ "operator=", "classmim_1_1Driver.html#a916332ec561f680e7b66004a1de23325", null ],
     [ "phase", "classmim_1_1Driver.html#ae98e9444e90210ce6ab197daec6c56fb", null ],
-    [ "phases", "classmim_1_1Driver.html#ad255a2786ccfe3ca27450b36940d6bc5", null ],
     [ "plugin_dir", "classmim_1_1Driver.html#a94da18730e496f4180590a2a6ff68f10", null ],
     [ "plugin_name", "classmim_1_1Driver.html#a2f9018915c1c33d61432b8f968d27f36", null ],
     [ "plugin_paths", "classmim_1_1Driver.html#ac598c78c88c5e6180c6461e915bb8da7", null ],
@@ -49,5 +42,6 @@ var classmim_1_1Driver =
     [ "rt_paths", "classmim_1_1Driver.html#a9df26aec8d1f56990f363ef28723f648", null ],
     [ "target", "classmim_1_1Driver.html#a67a1ba4dde29a9705b0f2f441f974bb6", null ],
     [ "version", "classmim_1_1Driver.html#a5e7d9604187e806e3a156717bcfba540", null ],
-    [ "world", "classmim_1_1Driver.html#a6bb261071b0b8c994cf8dd9c90e78351", null ]
+    [ "world", "classmim_1_1Driver.html#a6bb261071b0b8c994cf8dd9c90e78351", null ],
+    [ "Diag", "classmim_1_1Driver.html#a887edb02e46f2bac207c8fa6fa79aa1a", null ]
 ];

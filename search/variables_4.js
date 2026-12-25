@@ -10,14 +10,13 @@ var searchData=
   ['def_5f_7',['def_',['../classmim_1_1ast_1_1Decl.html#ae3ddbb0016f6130e84f3e7b423144cf2',1,'mim::ast::Decl']]],
   ['defs_8',['defs',['../structmim_1_1plug_1_1mach_1_1Opcode.html#aaa53f815da4451a4d9542cfc76314632',1,'mim::plug::mach::Opcode::defs'],['../classmim_1_1plug_1_1mach_1_1Liveness.html#a64464754d1e1e832bdc22226181793cf',1,'mim::plug::mach::Liveness::Block::defs'],['../structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html#abba8965421cfe50ba1f95f3048ffa870',1,'mim::World::Move::[struct].arena::defs']]],
   ['demands_9',['demands',['../namespacemim_1_1plug_1_1mach.html#ab54d0eba4c02a31dce51f42ce03cca73',1,'mim::plug::mach::Cover::demands'],['../namespacemim_1_1plug_1_1mach.html#a92f25f9d2df767c9ab8cfbf079478e50',1,'mim::plug::mach::Alt::demands']]],
-  ['depth_10',['depth',['../classmim_1_1Driver.html#ac5bf487026a200547023dbf745350695',1,'mim::Driver::Names']]],
-  ['descr_11',['descr',['../namespacemim.html#a0f1ec4662d46ddc5fe2de1c041729422',1,'mim::PluginArg::descr'],['../namespacemim.html#ac7b90f780e11bddea979ae71b81c2ace',1,'mim::PluginEnv::descr']]],
-  ['diff_5fsubs_12',['diff_subs',['../namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d',1,'mim::plug::autodiff']]],
-  ['div_5fsubs_13',['div_subs',['../namespacemim_1_1plug_1_1core.html#a23bf362ea4c153093bc0c7644023b7c2',1,'mim::plug::core']]],
-  ['divnz_5fsubs_14',['divnz_subs',['../namespacemim_1_1plug_1_1core.html#aadb31a0bd5344f7262f45f264c6d2654',1,'mim::plug::core']]],
-  ['dot_5fdark_15',['dot_dark',['../structmim_1_1Flags.html#a3cfd586317f773e6601e98808fa52619',1,'mim::Flags']]],
-  ['dptr_16',['dptr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a21c5c8ba64ece4db68caa03d3da010c5',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
-  ['dropped_5fedges_17',['dropped_edges',['../namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722',1,'pbqp::Statistics']]],
-  ['dst_18',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]],
-  ['dup_19',['dup',['../structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e',1,'mim::plug::mach::Layout']]]
+  ['descr_10',['descr',['../namespacemim.html#a0f1ec4662d46ddc5fe2de1c041729422',1,'mim::PluginArg::descr'],['../namespacemim.html#ac7b90f780e11bddea979ae71b81c2ace',1,'mim::PluginEnv::descr']]],
+  ['diff_5fsubs_11',['diff_subs',['../namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d',1,'mim::plug::autodiff']]],
+  ['div_5fsubs_12',['div_subs',['../namespacemim_1_1plug_1_1core.html#a23bf362ea4c153093bc0c7644023b7c2',1,'mim::plug::core']]],
+  ['divnz_5fsubs_13',['divnz_subs',['../namespacemim_1_1plug_1_1core.html#aadb31a0bd5344f7262f45f264c6d2654',1,'mim::plug::core']]],
+  ['dot_5fdark_14',['dot_dark',['../structmim_1_1Flags.html#a3cfd586317f773e6601e98808fa52619',1,'mim::Flags']]],
+  ['dptr_15',['dptr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a21c5c8ba64ece4db68caa03d3da010c5',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['dropped_5fedges_16',['dropped_edges',['../namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722',1,'pbqp::Statistics']]],
+  ['dst_17',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]],
+  ['dup_18',['dup',['../structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e',1,'mim::plug::mach::Layout']]]
 ];

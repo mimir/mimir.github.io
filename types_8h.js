@@ -20,7 +20,6 @@ var types_8h =
     [ "mim::s8", "namespacemim.html#ac4e6752bd834d28cb851c128dfa5b8c7", null ],
     [ "mim::sub_t", "namespacemim.html#acd2a4cf53df783e7ec24fb12df5a057d", null ],
     [ "mim::tag_t", "namespacemim.html#af146040eb75a1a97b5ffd16792e2218e", null ],
-    [ "mim::u1", "namespacemim.html#ac5dd027fef8a0cc98781eb4780fa1669", null ],
     [ "mim::u128", "namespacemim.html#ab9173995994f7c5d9becb34a18acdbde", null ],
     [ "mim::u16", "namespacemim.html#aff8d8623bee4fa802d053b352bc3518e", null ],
     [ "mim::u32", "namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0", null ],
@@ -37,8 +36,5 @@ var types_8h =
     [ "mim::operator\"\"_u16", "namespacemim.html#a757d0ae5667a57e8322b916c17de712b", null ],
     [ "mim::operator\"\"_u32", "namespacemim.html#a7a45d92b3919eee7b3655a354607e8ed", null ],
     [ "mim::operator\"\"_u64", "namespacemim.html#ab0305325717f16fe2bbfff566fb85d7a", null ],
-    [ "mim::operator\"\"_u8", "namespacemim.html#a8b924f338e447617fa20f2b1f95b7616", null ],
-    [ "mim::rem", "namespacemim.html#abdf57b48740472043af02225a151fc64", null ],
-    [ "mim::rem", "namespacemim.html#a4b886d6d719beecae433602545de678c", null ],
-    [ "mim::rem", "namespacemim.html#ac8e771be2e47e2503c4a1f2a241437fd", null ]
+    [ "mim::operator\"\"_u8", "namespacemim.html#a8b924f338e447617fa20f2b1f95b7616", null ]
 ];

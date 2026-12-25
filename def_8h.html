@@ -188,6 +188,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('def_8h.html','
 <div class="textblock"><code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;format&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
@@ -221,8 +222,6 @@ This graph shows which files directly or indirectly include this file:</div>
 Classes</h2></td></tr>
 <tr class="memitem:mim_3A_3ADefKey" id="r_mim_3A_3ADefKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmim_1_1DefKey.html">mim::DefKey</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grants fe::Patricia access to Def::gid_.  <a href="structmim_1_1DefKey.html#details">More...</a><br /></td></tr>
-<tr class="memitem:mim_3A_3ASetters_3C_20P_2C_20D_20_3E" id="r_mim_3A_3ASetters_3C_20P_2C_20D_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Setters.html">mim::Setters&lt; P, D &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CRTP-based mixin to declare setters for <a class="el" href="classmim_1_1Def.html#ababa287f8ec65ff8971c8b379a0afa2f">Def::loc</a> &amp; Def::name using a <em>covariant</em> return type.  <a href="classmim_1_1Setters.html#details">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3ADotConfig_5Fstructmim_5F1_5F1DotConfig" id="r_mim_3A_3ADotConfig_5Fstructmim_5F1_5F1DotConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html#structmim_1_1DotConfig">mim::DotConfig</a></td></tr>
 <tr class="memdesc:structmim_1_1DotConfig"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for <a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">Def::dot</a>, <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a>, and <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a>.  <a href="namespacemim.html#structmim_1_1DotConfig">More...</a><br /></td></tr>
 <tr class="memitem:mim_3A_3ADef" id="r_mim_3A_3ADef"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html">mim::Def</a></td></tr>
@@ -251,7 +250,6 @@ Concepts</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a7c5218acd8e061bca1a5b5193343b1c3" id="r_a7c5218acd8e061bca1a5b5193343b1c3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7c5218acd8e061bca1a5b5193343b1c3">MIM_NODE</a>(<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>)</td></tr>
-<tr class="memitem:af0a95e5c9d32690a7eb14da172069d3a" id="r_af0a95e5c9d32690a7eb14da172069d3a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af0a95e5c9d32690a7eb14da172069d3a">MIM_IMM_NODE</a>(<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>)</td></tr>
 <tr class="memitem:ac485d4c057e9c957fac25dad4150738a" id="r_ac485d4c057e9c957fac25dad4150738a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac485d4c057e9c957fac25dad4150738a">MIM_MUT_NODE</a>(<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>)</td></tr>
 <tr class="memitem:af607f4cede9847484ec49abf7d351932" id="r_af607f4cede9847484ec49abf7d351932"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af607f4cede9847484ec49abf7d351932">MIM_PROJ</a>(NAME,  CONST)</td></tr>
 <tr class="memdesc:af607f4cede9847484ec49abf7d351932"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used by Def::proj &amp; friends.  <br /></td></tr>
@@ -293,8 +291,7 @@ Enums that classify certain aspects of Defs.</h2></td></tr>
 <tr class="memitem:ae11043c18f943e34ebc2d917fb1fa63a" id="r_ae11043c18f943e34ebc2d917fb1fa63a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae11043c18f943e34ebc2d917fb1fa63a">CODE</a>(node,  _)</td></tr>
 <tr class="memitem:a179dcd0feb4769f66a745653a3d9f9b0" id="r_a179dcd0feb4769f66a745653a3d9f9b0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a179dcd0feb4769f66a745653a3d9f9b0">CODE</a>(node)</td></tr>
 <tr class="memitem:a97acf1d67c547cd402fd2b421c9c9264" id="r_a97acf1d67c547cd402fd2b421c9c9264"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a97acf1d67c547cd402fd2b421c9c9264">CODE</a>(node)</td></tr>
-<tr class="memitem:a09be21dc8dccf998855802ae9c08c4a1" id="r_a09be21dc8dccf998855802ae9c08c4a1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a09be21dc8dccf998855802ae9c08c4a1">CODE</a>(node)</td></tr>
-<tr class="memitem:aca0b5e167184c98a7a3bb95151503074" id="r_aca0b5e167184c98a7a3bb95151503074"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aca0b5e167184c98a7a3bb95151503074">CODE</a>(node,  judge)</td></tr>
+<tr class="memitem:af7dbc7e87d13c6d2f41f1e88f2ffc5a1" id="r_af7dbc7e87d13c6d2f41f1e88f2ffc5a1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af7dbc7e87d13c6d2f41f1e88f2ffc5a1">CODE</a>(node,  judge)</td></tr>
 <tr class="memitem:afb12dbffaaa27bca46f171517d96256d" id="r_afb12dbffaaa27bca46f171517d96256d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256d">mim::Node</a> : node_t { <br />
 &#160;&#160;<a class="el" href="namespacemim.html#afb12dbffaaa27bca46f171517d96256dae5e556ecf935270736f5e46e73db06e4">mim::Lit</a>
 , <br />
@@ -415,7 +412,7 @@ Enums that classify certain aspects of Defs.</h2></td></tr>
 <div class="textblock"><p>Options for <a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">Def::dot</a>, <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a>, and <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a>. </p>
 <dl class="section note"><dt>Note</dt><dd><a class="el" href="classmim_1_1Def.html#a682616cb73faafe983a645636bf4790f">Def::dot</a> and <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a> honor <a class="el" href="namespacemim.html#a472ea1eba4d59fb1743c2087de458c1b" title="Maximum recursion depth.">DotConfig::max</a>. <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a> only honors <a class="el" href="namespacemim.html#a8dce87987956b9c3e2f54dd1a796cbdf" title="Drop the white background and lighten the edges for a dark backdrop.">DotConfig::dark</a> and <a class="el" href="namespacemim.html#a64c933b41d9c8162537d22966b3ad303" title="Omit the per-node tooltip; it is by far the bulkiest part of the output.">DotConfig::no_tooltip</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00237">237</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00203">203</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -466,28 +463,8 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div>
 </div>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a09be21dc8dccf998855802ae9c08c4a1" name="a09be21dc8dccf998855802ae9c08c4a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09be21dc8dccf998855802ae9c08c4a1">&#9670;&#160;</a></span>CODE <span class="overload">[1/6]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CODE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">buildable[node_t(Node::node)] = <span class="keyword">true</span>;</div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
-
-</div>
-</div>
 <a id="a97acf1d67c547cd402fd2b421c9c9264" name="a97acf1d67c547cd402fd2b421c9c9264"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97acf1d67c547cd402fd2b421c9c9264">&#9670;&#160;</a></span>CODE <span class="overload">[2/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a97acf1d67c547cd402fd2b421c9c9264">&#9670;&#160;</a></span>CODE <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -502,12 +479,12 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Node::node:</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00106">106</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
 <a id="a179dcd0feb4769f66a745653a3d9f9b0" name="a179dcd0feb4769f66a745653a3d9f9b0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a179dcd0feb4769f66a745653a3d9f9b0">&#9670;&#160;</a></span>CODE <span class="overload">[3/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a179dcd0feb4769f66a745653a3d9f9b0">&#9670;&#160;</a></span>CODE <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -522,12 +499,12 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">node = node_t(Node::node),</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00106">106</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
 <a id="ae11043c18f943e34ebc2d917fb1fa63a" name="ae11043c18f943e34ebc2d917fb1fa63a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae11043c18f943e34ebc2d917fb1fa63a">&#9670;&#160;</a></span>CODE <span class="overload">[4/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae11043c18f943e34ebc2d917fb1fa63a">&#9670;&#160;</a></span>CODE <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -546,12 +523,12 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">+size_t(1)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00106">106</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
 <a id="a87f559632082486a774f25d565c9b958" name="a87f559632082486a774f25d565c9b958"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87f559632082486a774f25d565c9b958">&#9670;&#160;</a></span>CODE <span class="overload">[5/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f559632082486a774f25d565c9b958">&#9670;&#160;</a></span>CODE <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -570,12 +547,12 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">node,</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00106">106</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
-<a id="aca0b5e167184c98a7a3bb95151503074" name="aca0b5e167184c98a7a3bb95151503074"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca0b5e167184c98a7a3bb95151503074">&#9670;&#160;</a></span>CODE <span class="overload">[6/6]</span></h2>
+<a id="af7dbc7e87d13c6d2f41f1e88f2ffc5a1" name="af7dbc7e87d13c6d2f41f1e88f2ffc5a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7dbc7e87d13c6d2f41f1e88f2ffc5a1">&#9670;&#160;</a></span>CODE <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -594,44 +571,7 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">judge,</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00122">122</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
-
-</div>
-</div>
-<a id="af0a95e5c9d32690a7eb14da172069d3a" name="af0a95e5c9d32690a7eb14da172069d3a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0a95e5c9d32690a7eb14da172069d3a">&#9670;&#160;</a></span>MIM_IMM_NODE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MIM_IMM_NODE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em><a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Lit)                                                                                                         \</div>
-<div class="line">X(Axm)                                                                                                         \</div>
-<div class="line">X(Var)                                                                                                         \</div>
-<div class="line">X(Proxy)                                                                                                       \</div>
-<div class="line">X(Type)   <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Level) <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(LMax)    <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(LSucc)                                                                         \</div>
-<div class="line">X(Pi)     <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Lam)   <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(App)                                                                                      \</div>
-<div class="line">X(Sigma)  <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Tuple) <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Extract) <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Insert)                                                                        \</div>
-<div class="line">X(Arr)    <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Pack)                                                                                              \</div>
-<div class="line">X(Variant) <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Inj)  <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Match)                                                                                    \</div>
-<div class="line">X(Top)    <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Bot)                                                                                               \</div>
-<div class="line">X(Rho)    <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Rule)  <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Fire)                                                                                     \</div>
-<div class="line">X(Single) <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Wrap)                                                                                              \</div>
-<div class="line">X(Nat)                                                                                                         \</div>
-<div class="line">X(Idx)                                                                                                         \</div>
-<div class="line">X(Nom)    <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Name)  <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Struc)</div>
-<div class="ttc" id="arule__table_8h_html_a0689b092184606c790794ca2140d08e9"><div class="ttname"><a href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a></div><div class="ttdeci">#define X(w)</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00036">rule_table.h:36</a></div></div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00046">46</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="rewrite_8cpp_source.html#l00074">mim::Rewriter::rewrite_imm()</a>, and <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter::rewrite_imm_App()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00106">106</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
@@ -655,10 +595,11 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 <div class="line">X(Arr)   <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Pack)                                                                                               \</div>
 <div class="line">X(Variant)                                                                                                     \</div>
 <div class="line">X(Rho)   <a class="code hl_define" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a>(Rule)</div>
+<div class="ttc" id="arule__table_8h_html_a0689b092184606c790794ca2140d08e9"><div class="ttname"><a href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a></div><div class="ttdeci">#define X(w)</div><div class="ttdef"><b>Definition</b> <a href="rule__table_8h_source.html#l00036">rule_table.h:36</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00063">63</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00047">47</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00139">mim::is_mut_node()</a>, <a class="el" href="rewrite_8cpp_source.html#l00083">mim::Rewriter::rewrite_mut()</a>, <a class="el" href="phase_8h_source.html#l00287">mim::Analysis::rewrite_mut_Arr()</a>, and <a class="el" href="classmim_1_1Rewriter.html#a9e5b0c4f65787cd3e3c5ec9ac3d8b4a9">mim::Rewriter::rewrite_mut_Arr()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00123">mim::is_mut_node()</a>, <a class="el" href="rewrite_8cpp_source.html#l00067">mim::Rewriter::rewrite_mut()</a>, <a class="el" href="phase_8h_source.html#l00277">mim::Analysis::rewrite_mut_Arr()</a>, and <a class="el" href="classmim_1_1Rewriter.html#a9e5b0c4f65787cd3e3c5ec9ac3d8b4a9">mim::Rewriter::rewrite_mut_Arr()</a>.</p>
 
 </div>
 </div>
@@ -693,9 +634,9 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 <div class="line">X(Nat,    Judge::Form )                                                                                        \</div>
 <div class="line">X(Idx,    Judge::Intro)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00028">28</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00029">29</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00846">mim::Def::judge()</a>, and <a class="el" href="def_8cpp_source.html#l00486">mim::Def::node_name()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00779">mim::Def::judge()</a>, <a class="el" href="def_8cpp_source.html#l00449">mim::Def::node_name()</a>, <a class="el" href="rewrite_8cpp_source.html#l00062">mim::Rewriter::rewrite_imm()</a>, and <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -717,22 +658,22 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><span class="keywordtype">size_t</span> num_##NAME##s() CONST noexcept { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;num_projs(); }                  \</div>
-<div class="line"><span class="keywordtype">size_t</span> num_t##NAME##s() CONST noexcept { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;num_tprojs(); }                \</div>
-<div class="line"><span class="keyword">const</span> Def* NAME(nat_t a, nat_t i) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;proj(a, i); }        \</div>
-<div class="line"><span class="keyword">const</span> Def* <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">t</a>##NAME(nat_t i) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;tproj(i); }                \</div>
-<div class="line"><span class="keyword">template</span>&lt;<span class="keywordtype">size_t</span> A = std::dynamic_extent&gt;                                                             \</div>
-<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(Projector <span class="keyword">auto</span> f) CONST <span class="keyword">noexcept</span> {                                                      \</div>
-<div class="line">    return ((<span class="keyword">const</span> Def*)NAME())-&gt;projs&lt;A&gt;(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">f</a>);                                                        \</div>
-<div class="line">}                                                                                                    \</div>
-<div class="line"><span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">t</a>##NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(Projector <span class="keyword">auto</span> f) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;tprojs(f); }         \</div>
-<div class="line"><span class="keyword">template</span>&lt;<span class="keywordtype">size_t</span> A = std::dynamic_extent&gt;                                                             \</div>
-<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>() CONST noexcept {                                                                      \</div>
-<div class="line">    return ((<span class="keyword">const</span> Def*)NAME())-&gt;projs&lt;A&gt;();                                                         \</div>
-<div class="line">}                                                                                                    \</div>
-<div class="line"><span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">t</a>##NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>() CONST noexcept { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;tprojs(); }                          \</div>
-<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(nat_t a, Projector <span class="keyword">auto</span> f) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;projs(a, f); } \</div>
-<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(nat_t a) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;projs(a); }</div>
+<b>Value:</b><div class="fragment"><div class="line"><span class="keywordtype">size_t</span> num_##NAME##s() CONST noexcept { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;num_projs(); }           \</div>
+<div class="line"><span class="keywordtype">size_t</span> num_t##NAME##s() CONST noexcept { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;num_tprojs(); }         \</div>
+<div class="line"><span class="keyword">const</span> Def* NAME(nat_t a, nat_t i) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;proj(a, i); } \</div>
+<div class="line"><span class="keyword">const</span> Def* <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">t</a>##NAME(nat_t i) CONST <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> ((<span class="keyword">const</span> Def*)NAME())-&gt;tproj(i); }         \</div>
+<div class="line"><span class="keyword">template</span>&lt;<span class="keywordtype">size_t</span> A = std::dynamic_extent, Projector F = std::<span class="keywordtype">id</span>entity&gt;                         \</div>
+<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(F f = {}) CONST <span class="keyword">noexcept</span> {                                                       \</div>
+<div class="line">    return ((<span class="keyword">const</span> Def*)NAME())-&gt;projs&lt;A&gt;(<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">f</a>);                                                 \</div>
+<div class="line">}                                                                                             \</div>
+<div class="line"><span class="keyword">template</span>&lt;Projector F = std::<span class="keywordtype">id</span>entity&gt;                                                         \</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">t</a>##NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(F f = {}) CONST <span class="keyword">noexcept</span> {                                                    \</div>
+<div class="line">    return ((<span class="keyword">const</span> Def*)NAME())-&gt;tprojs(f);                                                   \</div>
+<div class="line">}                                                                                             \</div>
+<div class="line"><span class="keyword">template</span>&lt;Projector F = std::<span class="keywordtype">id</span>entity&gt;                                                         \</div>
+<div class="line"><span class="keyword">auto</span> NAME##<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">s</a>(nat_t a, F f = {}) CONST <span class="keyword">noexcept</span> {                                              \</div>
+<div class="line">    return ((<span class="keyword">const</span> Def*)NAME())-&gt;projs(a, f);                                                 \</div>
+<div class="line">}</div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1arm_html_a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html#a409ed8ce933ea7d8bbaf9b4beba152cca03c7c0ace395d80182db07ae2c30f034">mim::plug::arm::fits32::s</a></div><div class="ttdeci">@ s</div><div class="ttdef"><b>Definition</b> <a href="arm_2autogen_8h_source.html#l00125">autogen.h:125</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2a8fa14cdd754f91cc6554c9e71929cce7">mim::plug::core::ncmp::f</a></div><div class="ttdeci">@ f</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00059">autogen.h:59</a></div></div>
 <div class="ttc" id="anamespacemim_1_1plug_1_1core_html_a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e"><div class="ttname"><a href="namespacemim_1_1plug_1_1core.html#a863502c1ba8f651768110a6b86866ff2ae358efa489f58062f10dd7316b65649e">mim::plug::core::ncmp::t</a></div><div class="ttdeci">@ t</div><div class="ttdef"><b>Definition</b> <a href="core_2autogen_8h_source.html#l00073">autogen.h:73</a></div></div>
@@ -740,9 +681,9 @@ Render otherwise-transparent detached edges (Var→binder back-edges, type edges
 <p>Used by Def::proj &amp; friends. </p>
 <p>Use as mixin to wrap all kind of Def::proj and Def::projs variants. </p><dl class="section note"><dt>Note</dt><dd>The Projector overloads must stay constrained: an unconstrained one is an <em>exact</em> match for an integer argument and would hijack <span class="tt">NAME##s(nat_t)</span> wherever <span class="tt">size_t</span> is not <span class="tt">nat_t</span> - as on macOS arm64. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00189">189</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00162">162</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lam_8h_source.html#l00295">mim::App::arg()</a>, <a class="el" href="tuple_8h_source.html#l00464">mim::Branch::arg()</a>, <a class="el" href="tuple_8h_source.html#l00490">mim::Dispatch::arg()</a>, <a class="el" href="rule_8h_source.html#l00141">mim::Fire::arg()</a>, <a class="el" href="lam_8h_source.html#l00124">mim::Lam::codom()</a>, <a class="el" href="lam_8h_source.html#l00041">mim::Pi::codom()</a>, <a class="el" href="rule_8h_source.html#l00026">mim::Rho::codom()</a>, <a class="el" href="rule_8h_source.html#l00084">mim::Rule::codom()</a>, <a class="el" href="lam_8h_source.html#l00123">mim::Lam::dom()</a>, <a class="el" href="lam_8h_source.html#l00040">mim::Pi::dom()</a>, <a class="el" href="rule_8h_source.html#l00025">mim::Rho::dom()</a>, <a class="el" href="rule_8h_source.html#l00083">mim::Rule::dom()</a>, <a class="el" href="rule_8h_source.html#l00074">mim::Rule::meta()</a>, and <a class="el" href="def_8h_source.html#l00486">mim::Def::num_tvars()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lam_8h_source.html#l00282">mim::App::arg()</a>, <a class="el" href="tuple_8h_source.html#l00424">mim::Branch::arg()</a>, <a class="el" href="tuple_8h_source.html#l00448">mim::Dispatch::arg()</a>, <a class="el" href="rule_8h_source.html#l00136">mim::Fire::arg()</a>, <a class="el" href="lam_8h_source.html#l00121">mim::Lam::codom()</a>, <a class="el" href="lam_8h_source.html#l00039">mim::Pi::codom()</a>, <a class="el" href="rule_8h_source.html#l00026">mim::Rho::codom()</a>, <a class="el" href="rule_8h_source.html#l00083">mim::Rule::codom()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::dom()</a>, <a class="el" href="lam_8h_source.html#l00038">mim::Pi::dom()</a>, <a class="el" href="rule_8h_source.html#l00025">mim::Rho::dom()</a>, <a class="el" href="rule_8h_source.html#l00082">mim::Rule::dom()</a>, <a class="el" href="rule_8h_source.html#l00073">mim::Rule::meta()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::num_tvars()</a>.</p>
 
 </div>
 </div>

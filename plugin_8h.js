@@ -20,7 +20,7 @@ var plugin_8h =
     [ "MIM_PLUGIN_ENTRY_NAME", "plugin_8h.html#aaca199ef34b62db8a436e8f98ccfbbf4", null ],
     [ "MIM_PLUGIN_SYM", "plugin_8h.html#ae823dbd90013953aa434dd05f1433754", null ],
     [ "MIM_VERSION", "plugin_8h.html#a2f1c22749113d1954fe381a30a0d5bb2", null ],
-    [ "mim::Flags2Phases", "namespacemim.html#af732126e419c1fc8a783e1ad804a5e9b", null ],
+    [ "mim::Flags2Phases", "namespacemim.html#af6095a6bd4a551e31d562e43815eb9bd", null ],
     [ "mim::Normalizers", "namespacemim.html#a2f22db57ec53935eb9dfedebd9b9b0b2", null ],
     [ "mim::arg_bool", "namespacemim.html#ae219e373875516ae10fdaa6f229b65d8", null ],
     [ "mim::arg_flag", "namespacemim.html#a18b9a0651a4ea8b0c2658215fd8426e3", null ],

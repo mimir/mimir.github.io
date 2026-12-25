@@ -204,11 +204,11 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a199de7dc7775a7eb7d9cc11702d1da1a" id="r_a199de7dc7775a7eb7d9cc11702d1da1a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a199de7dc7775a7eb7d9cc11702d1da1a">CODE_MUT</a>(N)</td></tr>
-<tr class="memitem:abf17bc3bdf547027cc35451498d99653" id="r_abf17bc3bdf547027cc35451498d99653"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abf17bc3bdf547027cc35451498d99653">CODE_IMM</a>(N)</td></tr>
+<tr class="memitem:ac320d0984b8e4a8468d28121f55d57e6" id="r_ac320d0984b8e4a8468d28121f55d57e6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac320d0984b8e4a8468d28121f55d57e6">CODE_IMM</a>(N,  _)</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="abf17bc3bdf547027cc35451498d99653" name="abf17bc3bdf547027cc35451498d99653"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf17bc3bdf547027cc35451498d99653">&#9670;&#160;</a></span>CODE_IMM</h2>
+<a id="ac320d0984b8e4a8468d28121f55d57e6" name="ac320d0984b8e4a8468d28121f55d57e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac320d0984b8e4a8468d28121f55d57e6">&#9670;&#160;</a></span>CODE_IMM</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -216,14 +216,18 @@ Macros</h2></td></tr>
         <tr>
           <td class="memname">#define CODE_IMM</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>N</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>N</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Node::N: new_def = rewrite_imm_##N(old_def-&gt;as&lt;N&gt;()); <span class="keywordflow">break</span>;</div>
+<b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Node::N: <span class="keywordflow">return</span> map(old_def, rewrite_imm_##N(old_def-&gt;as&lt;N&gt;()));</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rewrite_8cpp_source.html#l00071">71</a> of file <a class="el" href="rewrite_8cpp_source.html">rewrite.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rewrite_8cpp_source.html#l00059">59</a> of file <a class="el" href="rewrite_8cpp_source.html">rewrite.cpp</a>.</p>
 
 </div>
 </div>
@@ -241,9 +245,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Node::N: new_def = rewrite_mut_##N(old_mut-&gt;as&lt;N&gt;()); <span class="keywordflow">break</span>;</div>
+<b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Node::N: <span class="keywordflow">return</span> rewrite_mut_##N(old_mut-&gt;as&lt;N&gt;());</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="rewrite_8cpp_source.html#l00070">70</a> of file <a class="el" href="rewrite_8cpp_source.html">rewrite.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rewrite_8cpp_source.html#l00058">58</a> of file <a class="el" href="rewrite_8cpp_source.html">rewrite.cpp</a>.</p>
 
 </div>
 </div>

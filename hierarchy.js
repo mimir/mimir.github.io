@@ -1,7 +1,6 @@
 var hierarchy =
 [
     [ "mim::World::Move::[struct].arena", "structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html", null ],
-    [ "mim::ast::AnnexInfo::[struct].id", "structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8id", null ],
     [ "mim::ast::AnnexInfo::[struct].sym", "structmim_1_1ast_1_1AnnexInfo.html#structmim_1_1ast_1_1AnnexInfo_1_1_0fstruct_0e_8sym", null ],
     [ "mim::plug::mach::Alias", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias", null ],
     [ "mim::plug::mach::Alt", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt", null ],
@@ -34,7 +33,6 @@ var hierarchy =
     [ "mim::plug::mem::EscapeAnalysis::Chain", "classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#structmim_1_1plug_1_1mem_1_1EscapeAnalysis_1_1Chain", null ],
     [ "mim::plug::mach::rules::Chains", "structmim_1_1plug_1_1mach_1_1rules_1_1Chains.html", null ],
     [ "mim::Check", "classmim_1_1Check.html", null ],
-    [ "mim::Nest::Node::Children", "structmim_1_1Nest_1_1Node_1_1Children.html", null ],
     [ "fe::CodeDiag", null, [
       [ "mim::Diag", "classmim_1_1Diag.html", null ]
     ] ],
@@ -102,7 +100,6 @@ var hierarchy =
     [ "mim::plug::mach::rules::Matcher", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Matcher", null ],
     [ "mim::ast::Mods", "structmim_1_1ast_1_1Mods.html", null ],
     [ "mim::plug::mem::phase::SEO::Mul", "structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Mul.html", null ],
-    [ "mim::Driver::Names", "classmim_1_1Driver.html#structmim_1_1Driver_1_1Names", null ],
     [ "mim::Nest", "classmim_1_1Nest.html", null ],
     [ "automaton::NFANode", "classautomaton_1_1NFANode.html", null ],
     [ "mim::Nest::Node", "classmim_1_1Nest_1_1Node.html", null ],
@@ -122,17 +119,14 @@ var hierarchy =
     [ "mim::plug::mach::Abi::Pass", "structmim_1_1plug_1_1mach_1_1Abi_1_1Pass.html", null ],
     [ "mim::Driver::Paths", "classmim_1_1Driver_1_1Paths.html", null ],
     [ "mim::plug::mach::Target::Piece", "classmim_1_1plug_1_1mach_1_1Target.html#structmim_1_1plug_1_1mach_1_1Target_1_1Piece", null ],
-    [ "mim::PlainNames", "classmim_1_1PlainNames.html", null ],
     [ "mim::Plugin", "structmim_1_1Plugin.html", null ],
     [ "mim::PluginArg", "namespacemim.html#structmim_1_1PluginArg", null ],
     [ "mim::PluginEnv", "namespacemim.html#structmim_1_1PluginEnv", null ],
     [ "mim::PluginSym", "namespacemim.html#structmim_1_1PluginSym", null ],
     [ "mim::plug::vec::PMZip", "structmim_1_1plug_1_1vec_1_1PMZip.html", null ],
-    [ "mim::World::State::POD", "structmim_1_1World_1_1State.html#structmim_1_1World_1_1State_1_1POD", null ],
     [ "mim::Rewriter::Pop", "classmim_1_1Rewriter_1_1Pop.html", null ],
     [ "mim::plug::clos::EXAnalysis::Projs", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs", null ],
     [ "mim::plug::tensor::PureRead", "namespacemim_1_1plug_1_1tensor.html#structmim_1_1plug_1_1tensor_1_1PureRead", null ],
-    [ "mim::ast::R&lt; T &gt;", "structmim_1_1ast_1_1R.html", null ],
     [ "automaton::RangeCompare", "structautomaton_1_1RangeCompare.html", null ],
     [ "mim::plug::btensor::MapRedPost::Ranks", "structmim_1_1plug_1_1btensor_1_1MapRedPost_1_1Ranks.html", null ],
     [ "mim::plug::mach::Liveness::Read", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read", null ],
@@ -229,48 +223,6 @@ var hierarchy =
     [ "mim::plug::btensor::Ring_field", "structmim_1_1plug_1_1btensor_1_1Ring__field.html", null ],
     [ "mim::plug::mach::rules::Root", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Root", null ],
     [ "fe::RuntimeCast", null, [
-      [ "mim::Def", "classmim_1_1Def.html", [
-        [ "mim::App", "classmim_1_1App.html", null ],
-        [ "mim::Axm", "classmim_1_1Axm.html", null ],
-        [ "mim::Ext", "classmim_1_1Ext.html", [
-          [ "mim::TExt< false >", "classmim_1_1TExt.html", null ],
-          [ "mim::TExt< true >", "classmim_1_1TExt.html", null ],
-          [ "mim::TExt< Up >", "classmim_1_1TExt.html", null ]
-        ] ],
-        [ "mim::Extract", "classmim_1_1Extract.html", null ],
-        [ "mim::Fire", "classmim_1_1Fire.html", null ],
-        [ "mim::Hole", "classmim_1_1Hole.html", null ],
-        [ "mim::Idx", "classmim_1_1Idx.html", null ],
-        [ "mim::Inj", "classmim_1_1Inj.html", null ],
-        [ "mim::Insert", "classmim_1_1Insert.html", null ],
-        [ "mim::LMax", "classmim_1_1LMax.html", null ],
-        [ "mim::LSucc", "classmim_1_1LSucc.html", null ],
-        [ "mim::Lam", "classmim_1_1Lam.html", null ],
-        [ "mim::Level", "classmim_1_1Level.html", null ],
-        [ "mim::Lit", "classmim_1_1Lit.html", null ],
-        [ "mim::Match", "classmim_1_1Match.html", null ],
-        [ "mim::Name", "classmim_1_1Name.html", null ],
-        [ "mim::Nat", "classmim_1_1Nat.html", null ],
-        [ "mim::Nom", "classmim_1_1Nom.html", null ],
-        [ "mim::Pi", "classmim_1_1Pi.html", null ],
-        [ "mim::Prod", "classmim_1_1Prod.html", [
-          [ "mim::Sigma", "classmim_1_1Sigma.html", null ],
-          [ "mim::Tuple", "classmim_1_1Tuple.html", null ]
-        ] ],
-        [ "mim::Proxy", "classmim_1_1Proxy.html", null ],
-        [ "mim::Rho", "classmim_1_1Rho.html", null ],
-        [ "mim::Rule", "classmim_1_1Rule.html", null ],
-        [ "mim::Seq", "classmim_1_1Seq.html", [
-          [ "mim::Arr", "classmim_1_1Arr.html", null ],
-          [ "mim::Pack", "classmim_1_1Pack.html", null ]
-        ] ],
-        [ "mim::Single", "classmim_1_1Single.html", null ],
-        [ "mim::Struc", "classmim_1_1Struc.html", null ],
-        [ "mim::Type", "classmim_1_1Type.html", null ],
-        [ "mim::Var", "classmim_1_1Var.html", null ],
-        [ "mim::Variant", "classmim_1_1Variant.html", null ],
-        [ "mim::Wrap", "classmim_1_1Wrap.html", null ]
-      ] ],
       [ "mim::Phase", "classmim_1_1Phase.html", [
         [ "mim::ClosedMutPhase< Def >", "classmim_1_1ClosedMutPhase.html", [
           [ "mim::NestPhase< P, M >", "classmim_1_1NestPhase.html", null ]
@@ -284,7 +236,6 @@ var hierarchy =
             [ "mim::plug::mach::Live", "classmim_1_1plug_1_1mach_1_1Live.html", null ]
           ] ]
         ] ],
-        [ "Named", "classNamed.html", null ],
         [ "mim::Analysis", "classmim_1_1Analysis.html", null ],
         [ "mim::ClosedMutPhase< M >", "classmim_1_1ClosedMutPhase.html", [
           [ "mim::NestPhase< Nest::Place::Late, Lam >", "classmim_1_1NestPhase.html", [
@@ -358,123 +309,60 @@ var hierarchy =
           [ "mim::ast::LamDecl::Dom", "classmim_1_1ast_1_1LamDecl_1_1Dom.html", null ]
         ] ],
         [ "mim::ast::VariantExpr::Ctor", "classmim_1_1ast_1_1VariantExpr_1_1Ctor.html", null ]
+      ] ],
+      [ "mim::detail::Setters", null, [
+        [ "mim::Def", "classmim_1_1Def.html", [
+          [ "mim::App", "classmim_1_1App.html", null ],
+          [ "mim::Axm", "classmim_1_1Axm.html", null ],
+          [ "mim::Ext", "classmim_1_1Ext.html", [
+            [ "mim::TExt< false >", "classmim_1_1TExt.html", null ],
+            [ "mim::TExt< true >", "classmim_1_1TExt.html", null ],
+            [ "mim::TExt< Up >", "classmim_1_1TExt.html", null ]
+          ] ],
+          [ "mim::Extract", "classmim_1_1Extract.html", null ],
+          [ "mim::Fire", "classmim_1_1Fire.html", null ],
+          [ "mim::Hole", "classmim_1_1Hole.html", null ],
+          [ "mim::Idx", "classmim_1_1Idx.html", null ],
+          [ "mim::Inj", "classmim_1_1Inj.html", null ],
+          [ "mim::Insert", "classmim_1_1Insert.html", null ],
+          [ "mim::LMax", "classmim_1_1LMax.html", null ],
+          [ "mim::LSucc", "classmim_1_1LSucc.html", null ],
+          [ "mim::Lam", "classmim_1_1Lam.html", null ],
+          [ "mim::Level", "classmim_1_1Level.html", null ],
+          [ "mim::Lit", "classmim_1_1Lit.html", null ],
+          [ "mim::Match", "classmim_1_1Match.html", null ],
+          [ "mim::Name", "classmim_1_1Name.html", null ],
+          [ "mim::Nat", "classmim_1_1Nat.html", null ],
+          [ "mim::Nom", "classmim_1_1Nom.html", null ],
+          [ "mim::Pi", "classmim_1_1Pi.html", null ],
+          [ "mim::Prod", "classmim_1_1Prod.html", [
+            [ "mim::Sigma", "classmim_1_1Sigma.html", null ],
+            [ "mim::Tuple", "classmim_1_1Tuple.html", null ]
+          ] ],
+          [ "mim::Proxy", "classmim_1_1Proxy.html", null ],
+          [ "mim::Rho", "classmim_1_1Rho.html", null ],
+          [ "mim::Rule", "classmim_1_1Rule.html", null ],
+          [ "mim::Seq", "classmim_1_1Seq.html", [
+            [ "mim::Arr", "classmim_1_1Arr.html", null ],
+            [ "mim::Pack", "classmim_1_1Pack.html", null ]
+          ] ],
+          [ "mim::Single", "classmim_1_1Single.html", null ],
+          [ "mim::Struc", "classmim_1_1Struc.html", null ],
+          [ "mim::Type", "classmim_1_1Type.html", null ],
+          [ "mim::Var", "classmim_1_1Var.html", null ],
+          [ "mim::Variant", "classmim_1_1Variant.html", null ],
+          [ "mim::Wrap", "classmim_1_1Wrap.html", null ]
+        ] ]
       ] ]
     ] ],
-    [ "mim::ast::S", "structmim_1_1ast_1_1S.html", null ],
     [ "mim::plug::btensor::Sched_field", "structmim_1_1plug_1_1btensor_1_1Sched__field.html", null ],
     [ "mim::Scheduler", "classmim_1_1Scheduler.html", null ],
     [ "mim::DS2CPS::Scope", "classmim_1_1DS2CPS_1_1Scope.html", null ],
     [ "mim::Rewriter::Scope", "classmim_1_1Rewriter.html#structmim_1_1Rewriter_1_1Scope", null ],
     [ "mim::ast::Scopes", "classmim_1_1ast_1_1Scopes.html", null ],
     [ "mim::plug::gpu::phase::LowerMapReduce::Session", "classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Session", null ],
-    [ "mim::Setters&lt; P, D &gt;", "classmim_1_1Setters.html", null ],
-    [ "mim::Setters&lt; App &gt;", "classmim_1_1Setters.html", [
-      [ "mim::App", "classmim_1_1App.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Arr &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Arr", "classmim_1_1Arr.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Axm &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Axm", "classmim_1_1Axm.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Extract &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Extract", "classmim_1_1Extract.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Fire &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Fire", "classmim_1_1Fire.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Hole &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Hole", "classmim_1_1Hole.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Idx &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Idx", "classmim_1_1Idx.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Inj &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Inj", "classmim_1_1Inj.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Insert &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Insert", "classmim_1_1Insert.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Lam &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Lam", "classmim_1_1Lam.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Level &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Level", "classmim_1_1Level.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Lit &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Lit", "classmim_1_1Lit.html", null ]
-    ] ],
-    [ "mim::Setters&lt; LMax &gt;", "classmim_1_1Setters.html", [
-      [ "mim::LMax", "classmim_1_1LMax.html", null ]
-    ] ],
-    [ "mim::Setters&lt; LSucc &gt;", "classmim_1_1Setters.html", [
-      [ "mim::LSucc", "classmim_1_1LSucc.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Match &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Match", "classmim_1_1Match.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Name &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Name", "classmim_1_1Name.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Nat &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Nat", "classmim_1_1Nat.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Nom &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Nom", "classmim_1_1Nom.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Pack &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Pack", "classmim_1_1Pack.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Pi &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Pi", "classmim_1_1Pi.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Prod &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Prod", "classmim_1_1Prod.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Proxy &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Proxy", "classmim_1_1Proxy.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Rho &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Rho", "classmim_1_1Rho.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Rule &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Rule", "classmim_1_1Rule.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Seq &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Seq", "classmim_1_1Seq.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Sigma &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Sigma", "classmim_1_1Sigma.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Single &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Single", "classmim_1_1Single.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Struc &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Struc", "classmim_1_1Struc.html", null ]
-    ] ],
-    [ "mim::Setters&lt; TExt&lt; Up &gt; &gt;", "classmim_1_1Setters.html", [
-      [ "mim::TExt< false >", "classmim_1_1TExt.html", null ],
-      [ "mim::TExt< true >", "classmim_1_1TExt.html", null ],
-      [ "mim::TExt< Up >", "classmim_1_1TExt.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Tuple &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Tuple", "classmim_1_1Tuple.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Type &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Type", "classmim_1_1Type.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Var &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Var", "classmim_1_1Var.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Variant &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Variant", "classmim_1_1Variant.html", null ]
-    ] ],
-    [ "mim::Setters&lt; Wrap &gt;", "classmim_1_1Setters.html", [
-      [ "mim::Wrap", "classmim_1_1Wrap.html", null ]
-    ] ],
     [ "mim::Shape", "classmim_1_1Shape.html", null ],
     [ "mim::plug::mach::Share", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Share", null ],
-    [ "mim::Nest::Node::SiblDeps", "structmim_1_1Nest_1_1Node_1_1SiblDeps.html", null ],
     [ "mim::Sieve", "classmim_1_1Sieve.html", null ],
     [ "mim::plug::tensor::phase::Slots", "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html", null ],
     [ "pbqp::Solution", "structpbqp_1_1Solution.html", null ],
@@ -482,7 +370,7 @@ var hierarchy =
     [ "mim::plug::arm::Src", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Src", null ],
     [ "mim::plug::mach::Src", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src", null ],
     [ "mim::plug::x86::Src", "namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src", null ],
-    [ "mim::World::State", "structmim_1_1World_1_1State.html", null ],
+    [ "mim::World::State", "classmim_1_1World.html#structmim_1_1World_1_1State", null ],
     [ "pbqp::Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", null ],
     [ "mim::plug::mem::phase::SEO::Step", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step", null ],
     [ "mim::plug::mach::Store", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store", null ],
@@ -504,13 +392,9 @@ var hierarchy =
     [ "mim::plug::tensor::TensorType", "structmim_1_1plug_1_1tensor_1_1TensorType.html", null ],
     [ "mim::ast::Tok", "classmim_1_1ast_1_1Tok.html", null ],
     [ "mim::manifest::Tok", "classmim_1_1manifest_1_1Tok.html", null ],
-    [ "std::unordered_map", null, [
-      [ "mim::ast::AST::Files", "structmim_1_1ast_1_1AST_1_1Files.html", null ]
-    ] ],
     [ "mim::plug::mach::Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", null ],
     [ "mim::plug::mach::rules::Use", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Use", null ],
     [ "mim::Use", "classmim_1_1Use.html", null ],
-    [ "mim::UseEq", "structmim_1_1UseEq.html", null ],
     [ "mim::UseHash", "structmim_1_1UseHash.html", null ],
     [ "mim::UseMap", "classmim_1_1UseMap.html", null ],
     [ "mim::Version", "structmim_1_1Version.html", null ],
@@ -544,6 +428,5 @@ var hierarchy =
     [ "const bool", "namespace_3globalScope_4.html#classconst_01bool", null ],
     [ "int", "namespace_3globalScope_4.html#classint", null ],
     [ "list&lt; DFANode &gt;", "namespace_3globalScope_4.html#classstd_1_1list_3_01DFANode_01_4", null ],
-    [ "list&lt; NFANode &gt;", "namespace_3globalScope_4.html#classstd_1_1list_3_01NFANode_01_4", null ],
-    [ "static constexpr bool", "namespace_3globalScope_4.html#classstatic_01constexpr_01bool", null ]
+    [ "list&lt; NFANode &gt;", "namespace_3globalScope_4.html#classstd_1_1list_3_01NFANode_01_4", null ]
 ];

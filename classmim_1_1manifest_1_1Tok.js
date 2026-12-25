@@ -11,8 +11,7 @@ var classmim_1_1manifest_1_1Tok =
       [ "T_comma", "classmim_1_1manifest_1_1Tok.html#acf96e5db36d6d9488030e4d9460ccb76ad8cf2c14f3943743fbaee862495fb5d2", null ]
     ] ],
     [ "Tok", "classmim_1_1manifest_1_1Tok.html#acb029cce4dd986297c6e093135eaf3e0", null ],
-    [ "Tok", "classmim_1_1manifest_1_1Tok.html#a6fa515be22035f56f6b6a448a781ca3b", null ],
-    [ "Tok", "classmim_1_1manifest_1_1Tok.html#a52e1a07b419541bbac88b018ae25f886", null ],
+    [ "Tok", "classmim_1_1manifest_1_1Tok.html#ab05072339dc2156228c971f3aedba253", null ],
     [ "isa", "classmim_1_1manifest_1_1Tok.html#a107c76e2dce0d5b98c3c798f95d88752", null ],
     [ "loc", "classmim_1_1manifest_1_1Tok.html#aa91945a329ca6dce316f6c47160ee40a", null ],
     [ "operator bool", "classmim_1_1manifest_1_1Tok.html#a2cb7a01d8f503bbf050fd73a6ac200f8", null ],

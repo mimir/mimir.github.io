@@ -1,7 +1,6 @@
 var classmim_1_1Analysis =
 [
-    [ "Analysis", "classmim_1_1Analysis.html#a4515f0f091b7c563a7fec2b5a5127b9a", null ],
-    [ "Analysis", "classmim_1_1Analysis.html#aee9e19bc9197491f6b62b274fbf2378c", null ],
+    [ "Analysis", "classmim_1_1Analysis.html#aa0266762a192bdc6773b886984990f2e", null ],
     [ "abstract_app", "classmim_1_1Analysis.html#addbdc193a9e94ac5550c85b9c2efe19b", null ],
     [ "finalize", "classmim_1_1Analysis.html#ad06b63e77f01f2780b54c98fdc7c5d5d", null ],
     [ "find_unknowns", "classmim_1_1Analysis.html#abc619f74fdb89d7d0cc7fc9f116ed8a9", null ],
@@ -20,6 +19,7 @@ var classmim_1_1Analysis =
     [ "make_dense", "classmim_1_1Analysis.html#a496981c42113362621010d00370e84e7", null ],
     [ "needs_targ", "classmim_1_1Analysis.html#a63c60376073501baa8d3232431a3d449", null ],
     [ "pin", "classmim_1_1Analysis.html#aea34c4c2e764fd0fe97b3ba63299f42d", null ],
+    [ "pin_tvars", "classmim_1_1Analysis.html#aae628473e9205d9b3f85c2837bae547f", null ],
     [ "prepare", "classmim_1_1Analysis.html#a066ffcf7433a84ba859331ea5b199f4f", null ],
     [ "proxy", "classmim_1_1Analysis.html#afe384033459827567a379a6083b249f7", null ],
     [ "reach", "classmim_1_1Analysis.html#acfab7e58d894e25fa409c0f4a283d697", null ],

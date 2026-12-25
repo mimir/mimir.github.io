@@ -7,7 +7,7 @@ var searchData=
   ['last_4',['last',['../namespacemim_1_1plug_1_1mach.html#a019e6178b4f23b43709677727ce28cbe',1,'mim::plug::mach::Share::last'],['../classmim_1_1plug_1_1mem_1_1EscapeAnalysis.html#a2f482983e067f3de59c78432ca13bfa5',1,'mim::plug::mem::EscapeAnalysis::Chain::last']]],
   ['latency_5',['latency',['../structmim_1_1plug_1_1mach_1_1Cost.html#a959dad471f71a58e9eb455fb7383670f',1,'mim::plug::mach::Cost']]],
   ['lean_5flabels_6',['lean_labels',['../namespacemim.html#acaa35768c4b7133803c062227060c512',1,'mim::DotConfig']]],
-  ['lenient_7',['lenient',['../structmim_1_1World_1_1State.html#a84e6059624f0d1b241fd51c2ff0bcf89',1,'mim::World::State::POD']]],
+  ['lenient_7',['lenient',['../classmim_1_1World.html#ac0f28f3b6431211ac4457a07d7c9b79b',1,'mim::World::State']]],
   ['list_8',['list',['../namespacemim_1_1manifest.html#a7b238893a9940d7029cb944dfa6b2152',1,'mim::manifest::List_Entry']]],
   ['lists_9',['lists',['../namespacemim_1_1manifest.html#a1109cbccbdcf393c12b847427e727cd1',1,'mim::manifest']]],
   ['lit_10',['lit',['../classmim_1_1plug_1_1mach_1_1Gen.html#a8ef50e1e2daece04e6823f832b113097',1,'mim::plug::mach::Gen::Annexes']]],

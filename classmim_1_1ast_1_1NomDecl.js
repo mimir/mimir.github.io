@@ -6,6 +6,5 @@ var classmim_1_1ast_1_1NomDecl =
     [ "emit_body", "classmim_1_1ast_1_1NomDecl.html#a6519e21cd1498af49bfbe45db8c06d30", null ],
     [ "emit_decl", "classmim_1_1ast_1_1NomDecl.html#acc86c96802d3aec16ff0deaa5faa9f07", null ],
     [ "emit_sugar", "classmim_1_1ast_1_1NomDecl.html#a1a8ec7c396e05defb32a19adbf78b022", null ],
-    [ "rep_vis", "classmim_1_1ast_1_1NomDecl.html#a7205b0a62fc0f439b16feadac7dd1865", null ],
-    [ "stream_", "classmim_1_1ast_1_1NomDecl.html#acdb0256b97e2b97a6c5336a37414645d", null ]
+    [ "rep_vis", "classmim_1_1ast_1_1NomDecl.html#a7205b0a62fc0f439b16feadac7dd1865", null ]
 ];
