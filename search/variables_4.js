@@ -15,8 +15,9 @@ var searchData=
   ['diff_5fsubs_12',['diff_subs',['../namespacemim_1_1plug_1_1autodiff.html#a874de771ae6a28ed4131600ec966c82d',1,'mim::plug::autodiff']]],
   ['div_5fsubs_13',['div_subs',['../namespacemim_1_1plug_1_1core.html#a23bf362ea4c153093bc0c7644023b7c2',1,'mim::plug::core']]],
   ['divnz_5fsubs_14',['divnz_subs',['../namespacemim_1_1plug_1_1core.html#aadb31a0bd5344f7262f45f264c6d2654',1,'mim::plug::core']]],
-  ['dptr_15',['dptr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a21c5c8ba64ece4db68caa03d3da010c5',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
-  ['dropped_5fedges_16',['dropped_edges',['../namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722',1,'pbqp::Statistics']]],
-  ['dst_17',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]],
-  ['dup_18',['dup',['../structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e',1,'mim::plug::mach::Layout']]]
+  ['dot_5fdark_15',['dot_dark',['../structmim_1_1Flags.html#a3cfd586317f773e6601e98808fa52619',1,'mim::Flags']]],
+  ['dptr_16',['dptr',['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a21c5c8ba64ece4db68caa03d3da010c5',1,'mim::plug::gpu::phase::LowerMapReduce::Call']]],
+  ['dropped_5fedges_17',['dropped_edges',['../namespacepbqp.html#a142c5d12ad79fd54e54bcef2ae2ab722',1,'pbqp::Statistics']]],
+  ['dst_18',['dst',['../classpbqp_1_1Graph.html#ae6defd4939d521bf8e009070f57ba6ba',1,'pbqp::Graph::Ends']]],
+  ['dup_19',['dup',['../structmim_1_1plug_1_1mach_1_1Layout.html#ad788bdf55df996dc9dd8865ade3c2f9e',1,'mim::plug::mach::Layout']]]
 ];

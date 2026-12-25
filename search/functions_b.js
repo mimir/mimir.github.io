@@ -33,7 +33,7 @@ var searchData=
   ['library_30',['library',['../classmim_1_1Driver.html#aa8d76f003295fc6ed4ea146be0314c88',1,'mim::Driver::library()'],['../classmim_1_1Driver.html#a990a7c1cf0cd974e57b42ec3205ace74',1,'mim::Driver::library() const']]],
   ['lift_31',['lift',['../classmim_1_1DS2CPS.html#a01ac1d421bb44c5b90cd4bb80fbf3255',1,'mim::DS2CPS']]],
   ['liftable_32',['liftable',['../classmim_1_1DS2CPS.html#ae078aafd37c2b95aa9a3fc8d3b03f725',1,'mim::DS2CPS']]],
-  ['line_33',['line',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a55e53892a0efe5baada2a3fef0b53a3e',1,'mim::plug::mach::Emitter']]],
+  ['line_33',['line',['../classmim_1_1dot_1_1Style.html#ad8197d6811e2cac33774359f90684267',1,'mim::dot::Style::line()'],['../classmim_1_1plug_1_1mach_1_1Emitter.html#a55e53892a0efe5baada2a3fef0b53a3e',1,'mim::plug::mach::Emitter::line()']]],
   ['link_34',['link',['../classpbqp_1_1Graph.html#adf8f27c39786eed8871ba4c2fb6a98fe',1,'pbqp::Graph']]],
   ['lit_35',['lit',['../classmim_1_1World.html#a0b759dd98fa73b40e33957e8a603a1db',1,'mim::World']]],
   ['lit_5fbool_36',['lit_bool',['../classmim_1_1World.html#ae1bd442c707312f78156eae967229c1d',1,'mim::World']]],

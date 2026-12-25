@@ -66,6 +66,9 @@ var annotated_dup =
         [ "ValDecl", "classmim_1_1ast_1_1ValDecl.html", "classmim_1_1ast_1_1ValDecl" ],
         [ "VariantExpr", "classmim_1_1ast_1_1VariantExpr.html", "classmim_1_1ast_1_1VariantExpr" ]
       ] ],
+      [ "dot", "namespacemim_1_1dot.html", [
+        [ "Style", "classmim_1_1dot_1_1Style.html", "classmim_1_1dot_1_1Style" ]
+      ] ],
       [ "manifest", "namespacemim_1_1manifest.html", [
         [ "Tok", "classmim_1_1manifest_1_1Tok.html", "classmim_1_1manifest_1_1Tok" ],
         [ "Lexer", "classmim_1_1manifest_1_1Lexer.html", "classmim_1_1manifest_1_1Lexer" ],
@@ -365,7 +368,6 @@ var annotated_dup =
       [ "BasicMatrix", "classpbqp_1_1BasicMatrix.html", "classpbqp_1_1BasicMatrix" ],
       [ "Cost", "classpbqp_1_1Cost.html", "classpbqp_1_1Cost" ],
       [ "Graph", "classpbqp_1_1Graph.html", "classpbqp_1_1Graph" ],
-      [ "Instance", "namespacepbqp.html#structpbqp_1_1Instance", "namespacepbqp_structpbqp_1_1Instance_dup" ],
       [ "Matrix", "classpbqp_1_1Matrix.html", "classpbqp_1_1Matrix" ],
       [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
       [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ]

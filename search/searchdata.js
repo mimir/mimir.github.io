@@ -3,14 +3,14 @@ var indexSectionsWithContent =
   0: "056[_abcdefghijklmnopqrstuvwxyz~—⊥⚖✨🐉💡💬📖📚📦🚀",
   1: "[abcdefghiklmnoprstuvwz",
   2: "adefmprs",
-  3: "abcdefghijlmnoprstuvwx",
+  3: "abcdefghilmnoprstuvwx",
   4: "abcdefghijklmnopqrstuvwz~",
-  5: "_abcdefghijklmnopqrstuvwxz",
+  5: "_abcdefghijklmnopqrstuvwxyz",
   6: "abcdefghiklmnoprstuvw",
   7: "abcdefghijklmnopqrstuvwxz",
   8: "abcdefghiklmnoprstuvwx",
   9: "acdfghlmnopsw",
-  10: "cgimpx",
+  10: "cgimx",
   11: "056abcdefghijklmnopqrstuvwxyz—⊥⚖✨🐉💡💬📖📚📦🚀",
   12: "aep"
 };

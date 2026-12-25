@@ -13,9 +13,10 @@ var searchData=
   ['dispatch_10',['Dispatch',['../classmim_1_1Dispatch.html',1,'mim']]],
   ['dispatchnormalize_11',['DispatchNormalize',['../classmim_1_1DispatchNormalize.html',1,'mim']]],
   ['dom_12',['Dom',['../classmim_1_1ast_1_1LamDecl_1_1Dom.html',1,'mim::ast::LamDecl::Dom'],['../classmim_1_1ast_1_1PiExpr_1_1Dom.html',1,'mim::ast::PiExpr::Dom']]],
-  ['dotconfig_13',['DotConfig',['../namespacemim.html#structmim_1_1DotConfig',1,'mim']]],
-  ['driver_14',['Driver',['../classmim_1_1Driver.html',1,'mim']]],
-  ['drophints_15',['DropHints',['../classmim_1_1plug_1_1ll_1_1DropHints.html',1,'mim::plug::ll']]],
-  ['ds2cps_16',['DS2CPS',['../classmim_1_1DS2CPS.html',1,'mim']]],
-  ['dummydecl_17',['DummyDecl',['../classmim_1_1ast_1_1DummyDecl.html',1,'mim::ast']]]
+  ['dot_13',['Dot',['../classmim_1_1plug_1_1mach_1_1ISel_1_1Dot.html',1,'mim::plug::mach::ISel']]],
+  ['dotconfig_14',['DotConfig',['../namespacemim.html#structmim_1_1DotConfig',1,'mim']]],
+  ['driver_15',['Driver',['../classmim_1_1Driver.html',1,'mim']]],
+  ['drophints_16',['DropHints',['../classmim_1_1plug_1_1ll_1_1DropHints.html',1,'mim::plug::ll']]],
+  ['ds2cps_17',['DS2CPS',['../classmim_1_1DS2CPS.html',1,'mim']]],
+  ['dummydecl_18',['DummyDecl',['../classmim_1_1ast_1_1DummyDecl.html',1,'mim::ast']]]
 ];

@@ -72,7 +72,5 @@ var searchData=
   ['wrap_5fsubs_69',['wrap_subs',['../namespacemim_1_1plug_1_1core.html#a9cff79d77ab6eb066cc8800dc0a4e864',1,'mim::plug::core']]],
   ['wrappers_70',['Runtime Wrappers',['../plugins.html#plugin_runtime',1,'']]],
   ['wrapping_71',['wrapping',['../namespacemim_1_1plug_1_1core.html#acfe50a92991efaa728fc58203bb1617c',1,'mim::plug::core']]],
-  ['write_72',['write',['../classmim_1_1Def.html#a8ee240b97c2e986a7188be1fbbc29d1f',1,'mim::Def::write(Dump) const'],['../classmim_1_1Def.html#ac01ae8367c715f7d6ab21d035e968f05',1,'mim::Def::write(Dump, const char *file) const'],['../classmim_1_1World.html#aada6df5fabc3554f7dab128f1f6b3deb',1,'mim::World::write(const char *file)'],['../classmim_1_1World.html#a6c0a289376552934ff442e317dc95acd',1,'mim::World::write()'],['../namespacemim_1_1plug_1_1buffer.html#a53f0ce58a73fe4f3425534a17c24d7d5',1,'mim::plug::buffer::write'],['../buffer.html#autotoc_md352',1,'write']]],
-  ['write_5fdot_73',['write_dot',['../namespacepbqp.html#a64166371d46e791156e50cee73839218',1,'pbqp']]],
-  ['write_5fjson_74',['write_json',['../namespacepbqp.html#a3158e6281ffc8d2e6577f4885a784cbe',1,'pbqp']]]
+  ['write_72',['write',['../classmim_1_1Def.html#a8ee240b97c2e986a7188be1fbbc29d1f',1,'mim::Def::write(Dump) const'],['../classmim_1_1Def.html#ac01ae8367c715f7d6ab21d035e968f05',1,'mim::Def::write(Dump, const char *file) const'],['../classmim_1_1World.html#aada6df5fabc3554f7dab128f1f6b3deb',1,'mim::World::write(const char *file)'],['../classmim_1_1World.html#a6c0a289376552934ff442e317dc95acd',1,'mim::World::write()'],['../namespacemim_1_1plug_1_1buffer.html#a53f0ce58a73fe4f3425534a17c24d7d5',1,'mim::plug::buffer::write'],['../buffer.html#autotoc_md352',1,'write']]]
 ];

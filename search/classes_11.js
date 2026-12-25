@@ -72,6 +72,7 @@ var searchData=
   ['step_69',['Step',['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step',1,'mim::plug::mem::phase::SEO']]],
   ['store_70',['Store',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store',1,'mim::plug::mach']]],
   ['struc_71',['Struc',['../classmim_1_1Struc.html',1,'mim']]],
-  ['subst_72',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
-  ['switch_73',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
+  ['style_72',['Style',['../classmim_1_1dot_1_1Style.html',1,'mim::dot']]],
+  ['subst_73',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
+  ['switch_74',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
 ];

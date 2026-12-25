@@ -7,6 +7,7 @@ var dir_4c100286d577d9b034a54bf80a8d92ed =
     [ "axm.h", "axm_8h.html", "axm_8h" ],
     [ "check.h", "check_8h.html", "check_8h" ],
     [ "def.h", "def_8h.html", "def_8h" ],
+    [ "dot.h", "dot_8h.html", "dot_8h" ],
     [ "driver.h", "driver_8h.html", "driver_8h" ],
     [ "flags.h", "flags_8h.html", "flags_8h" ],
     [ "infer.h", "infer_8h.html", "infer_8h" ],

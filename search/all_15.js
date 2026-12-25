@@ -7,5 +7,6 @@ var searchData=
   ['quantifiers_4',['Quantifiers',['../regex.html#autotoc_md663',1,'']]],
   ['queries_5',['Local Yes/No Queries',['../dev.html#autotoc_md53',1,'']]],
   ['quick_20start_6',['Quick Start',['../index.html#autotoc_md73',1,'🚀 Quick Start'],['../coding.html#building',1,'Contributor Quick Start']]],
-  ['quot_7',['quot',['../namespacemim_1_1plug_1_1arm__isel.html#a5387360e69f6a8adaf937f93cd2b23ba',1,'mim::plug::arm_isel']]]
+  ['quot_7',['quot',['../namespacemim_1_1plug_1_1arm__isel.html#a5387360e69f6a8adaf937f93cd2b23ba',1,'mim::plug::arm_isel']]],
+  ['quote_8',['quote',['../namespacemim_1_1dot.html#a262282527afe840e6ec7092130c4ed7e',1,'mim::dot::quote()'],['../namespacemim.html#a262282527afe840e6ec7092130c4ed7e',1,'mim::quote()']]]
 ];

@@ -5,8 +5,6 @@ var searchData=
   ['jmpbuf_2',['JmpBuf',['../namespacemim_1_1plug_1_1clos.html#a04c2988cac064dec5cae97a56b2a6ead',1,'mim::plug::clos::JmpBuf'],['../clos.html#autotoc_md363',1,'JmpBuf']]],
   ['jmpbufptr_3',['JmpBufPtr',['../namespacemim_1_1plug_1_1clos.html#acb63f5b9348434e63f6a5004261c5f7f',1,'mim::plug::clos::JmpBufPtr'],['../clos.html#autotoc_md364',1,'JmpBufPtr']]],
   ['join_5fargs_4',['join_args',['../classmim_1_1Analysis.html#ac7b9714b5d23401a36ca309220d63e87',1,'mim::Analysis']]],
-  ['json_2ecpp_5',['json.cpp',['../json_8cpp.html',1,'']]],
-  ['json_2eh_6',['json.h',['../json_8h.html',1,'']]],
-  ['judge_7',['Judge',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293',1,'mim']]],
-  ['judge_8',['judge',['../classmim_1_1Def.html#a61e045911e5d1597f8614552668258ff',1,'mim::Def']]]
+  ['judge_5',['Judge',['../namespacemim.html#adccbc1a0a55e33b72bc7e987075c2293',1,'mim']]],
+  ['judge_6',['judge',['../classmim_1_1Def.html#a61e045911e5d1597f8614552668258ff',1,'mim::Def']]]
 ];

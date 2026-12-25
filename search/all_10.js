@@ -108,7 +108,7 @@ var searchData=
   ['lift_105',['lift',['../classmim_1_1DS2CPS.html#a01ac1d421bb44c5b90cd4bb80fbf3255',1,'mim::DS2CPS']]],
   ['liftable_106',['liftable',['../classmim_1_1DS2CPS.html#ae078aafd37c2b95aa9a3fc8d3b03f725',1,'mim::DS2CPS']]],
   ['lifting_20direct_20style_20calls_107',['Lifting Direct-Style Calls',['../phases.html#phases_ds2cps',1,'']]],
-  ['line_108',['line',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a55e53892a0efe5baada2a3fef0b53a3e',1,'mim::plug::mach::Emitter']]],
+  ['line_108',['line',['../classmim_1_1dot_1_1Style.html#ad8197d6811e2cac33774359f90684267',1,'mim::dot::Style::line()'],['../classmim_1_1plug_1_1mach_1_1Emitter.html#a55e53892a0efe5baada2a3fef0b53a3e',1,'mim::plug::mach::Emitter::line()']]],
   ['line_20reference_109',['Command-Line Reference',['../cli.html',1,'']]],
   ['linearize_110',['linearize',['../namespacemim_1_1plug_1_1affine.html#aeb6f40c83b7ee1d391d18e09314c2e4f',1,'mim::plug::affine::linearize'],['../affine.html#autotoc_md222',1,'linearize']]],
   ['link_111',['link',['../classpbqp_1_1Graph.html#adf8f27c39786eed8871ba4c2fb6a98fe',1,'pbqp::Graph']]],

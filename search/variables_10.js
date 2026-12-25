@@ -35,5 +35,6 @@ var searchData=
   ['priority_32',['priority',['../namespacemim_1_1plug_1_1mach.html#aad005151d9dda41924aa693d1b08477e',1,'mim::plug::mach::Alias']]],
   ['producer_33',['producer',['../namespacemim_1_1plug_1_1mach.html#a33d83b447ae175d6d9c4221024252f92',1,'mim::plug::mach::Share::producer'],['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#ac655c00104719bdf94bf1d25a8c30c16',1,'mim::plug::gpu::phase::LowerMapReduce::Call::In::producer']]],
   ['profile_34',['profile',['../structmim_1_1Flags.html#afc1f0ccd205ffa9e1c9a760997c9ddfc',1,'mim::Flags']]],
-  ['ptr_35',['ptr',['../namespacemim.html#acf8bf5f6405d6823faa4699fe46240ce',1,'mim::PluginSym']]]
+  ['ptr_35',['ptr',['../namespacemim.html#acf8bf5f6405d6823faa4699fe46240ce',1,'mim::PluginSym']]],
+  ['purple_36',['Purple',['../namespacemim_1_1dot.html#a7e3f5aee18c1394ccf8f7ad6dfda08e9',1,'mim::dot']]]
 ];

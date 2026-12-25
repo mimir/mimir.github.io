@@ -1,10 +1,8 @@
 var namespacepbqp =
 [
-    [ "json", "namespacepbqp_1_1json.html", null ],
     [ "BasicMatrix", "classpbqp_1_1BasicMatrix.html", "classpbqp_1_1BasicMatrix" ],
     [ "Cost", "classpbqp_1_1Cost.html", "classpbqp_1_1Cost" ],
     [ "Graph", "classpbqp_1_1Graph.html", "classpbqp_1_1Graph" ],
-    [ "Instance", "namespacepbqp.html#structpbqp_1_1Instance", "namespacepbqp_structpbqp_1_1Instance_dup" ],
     [ "Matrix", "classpbqp_1_1Matrix.html", "classpbqp_1_1Matrix" ],
     [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
     [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ],
@@ -19,9 +17,6 @@ var namespacepbqp =
     [ "conflicts", "namespacepbqp.html#a739423283116065c24b773d84498cae9", null ],
     [ "evaluate", "namespacepbqp.html#a581fa36de2b05788a50f5522f6aa3432", null ],
     [ "operator<<", "namespacepbqp.html#a2c53f1d4cd75110eea1e65103804d218", null ],
-    [ "read_json", "namespacepbqp.html#afa8ae380485586adbf59f3366b0b99e3", null ],
     [ "solve", "namespacepbqp.html#a5816dd4745f4e43e7f80ca3604363469", null ],
-    [ "solve_exhaustive", "namespacepbqp.html#af9385a86f874295fb6ce1cf136dffe9e", null ],
-    [ "write_dot", "namespacepbqp.html#a64166371d46e791156e50cee73839218", null ],
-    [ "write_json", "namespacepbqp.html#a3158e6281ffc8d2e6577f4885a784cbe", null ]
+    [ "solve_exhaustive", "namespacepbqp.html#af9385a86f874295fb6ce1cf136dffe9e", null ]
 ];

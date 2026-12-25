@@ -18,7 +18,7 @@ var searchData=
   ['ins_15',['ins',['../structmim_1_1plug_1_1mach_1_1Opcode.html#a228a3da71627057a4da903aed185ccd7',1,'mim::plug::mach::Opcode::ins'],['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#a721bcc10f0e0db6bd5f2887ab36c7a15',1,'mim::plug::gpu::phase::LowerMapReduce::Call::ins']]],
   ['insert_5fsubs_16',['insert_subs',['../namespacemim_1_1plug_1_1ord.html#ad2e9b1ef6ec5099aa0b914357cc96c26',1,'mim::plug::ord']]],
   ['insn_17',['insn',['../classmim_1_1plug_1_1mach_1_1Liveness.html#a3b98e8ff8460fde162692ce43771daff',1,'mim::plug::mach::Liveness::Read']]],
-  ['insns_18',['insns',['../classmim_1_1plug_1_1mach_1_1Liveness.html#ab91d01e341322f0852f851f0bd81504b',1,'mim::plug::mach::Liveness::Block']]],
+  ['insns_18',['insns',['../classmim_1_1plug_1_1mach_1_1Liveness.html#ab91d01e341322f0852f851f0bd81504b',1,'mim::plug::mach::Liveness::Block::insns'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a877e968f2dcbeba6ddda8260e1052e22',1,'mim::plug::mach::rules::Rewrite::insns'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a601325cabeb2bae865ea276580644ef8',1,'mim::plug::mach::rules::Conversion::insns']]],
   ['is_19',['is',['../structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990',1,'mim::plug::tensor::phase::Slots']]],
   ['is_5fanx_20',['is_anx',['../structmim_1_1ast_1_1Mods.html#a2207ef7132b8fa55a32950da88c14265',1,'mim::ast::Mods']]],
   ['is_5fextern_21',['is_extern',['../structmim_1_1ast_1_1Mods.html#aa4abd95d916b211bb1257a2af0a93339',1,'mim::ast::Mods']]]

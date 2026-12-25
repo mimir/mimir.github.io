@@ -1,6 +1,7 @@
 var namespacemim =
 [
     [ "ast", "namespacemim_1_1ast.html", "namespacemim_1_1ast" ],
+    [ "dot", "namespacemim_1_1dot.html", "namespacemim_1_1dot" ],
     [ "infer", "namespacemim_1_1infer.html", [
       [ "arg", "namespacemim_1_1infer.html#a243e411a2a84b30477190b4c2d22e4be", null ],
       [ "arg", "namespacemim_1_1infer.html#ae1263fb415b6177301551294cb2de59f", null ],
@@ -228,6 +229,7 @@ var namespacemim =
     [ "eval0", "namespacemim.html#a315d27ac764c7886f4385abe47143dec", null ],
     [ "file_stem", "namespacemim.html#a9fa2465060534febbc42d2cd5a2c1d04", null ],
     [ "has_inferred_type", "namespacemim.html#a43abbf197daa252359e95aa365f51472", null ],
+    [ "html", "namespacemim.html#ab76de26453b6addea40c64e3b3809cff", null ],
     [ "is_associative", "namespacemim.html#abe80f437b1eb4a8af99d7a4e6fff1fe3", null ],
     [ "is_associative", "namespacemim.html#a18ea687fca3cafcb3ae2e8afacdb6a43", null ],
     [ "is_associative", "namespacemim.html#a789eca4a75e2540e6d34f59994f69704", null ],
@@ -273,6 +275,7 @@ var namespacemim =
     [ "optimize", "namespacemim.html#a60ee93398f76269a406c841b2bb2c306", null ],
     [ "paths_from_env", "namespacemim.html#a316e5594104be91f17fb87f75731f5c6", null ],
     [ "prec_assoc", "namespacemim.html#af537e552f07ed689e1d2df001cd1a35d", null ],
+    [ "quote", "namespacemim.html#a262282527afe840e6ec7092130c4ed7e", null ],
     [ "rem", "namespacemim.html#abdf57b48740472043af02225a151fc64", null ],
     [ "rem", "namespacemim.html#a4b886d6d719beecae433602545de678c", null ],
     [ "rem", "namespacemim.html#ac8e771be2e47e2503c4a1f2a241437fd", null ],

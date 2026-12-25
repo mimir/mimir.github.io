@@ -69,5 +69,6 @@ var searchData=
   ['hosts_66',['hosts',['../classmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce.html#aae021c142c4b0bc338bedeae691faf2e',1,'mim::plug::gpu::phase::LowerMapReduce::Session']]],
   ['how_67',['how',['../namespacemim_1_1plug_1_1mach.html#a5f5351d0de65d238d12d53d91bab19d9',1,'mim::plug::mach::Untie::how'],['../namespacemim_1_1plug_1_1mach.html#ac3e52928d7300e00fb7130884207b05e',1,'mim::plug::mach::Share::how']]],
   ['how_20defs_20are_20placed_20in_20them_68',['Arenas, and how &lt;span class=&quot;tt&quot;&gt;Def&lt;/span&gt;s are placed in them',['../why_cpp.html#autotoc_md171',1,'']]],
-  ['hs_69',['hs',['../namespacemim_1_1plug_1_1arm.html#a4263922844009d8e548a1878b3ffb836a789406d01073ca1782d86293dcfc0764',1,'mim::plug::arm']]]
+  ['hs_69',['hs',['../namespacemim_1_1plug_1_1arm.html#a4263922844009d8e548a1878b3ffb836a789406d01073ca1782d86293dcfc0764',1,'mim::plug::arm']]],
+  ['html_70',['html',['../namespacemim_1_1dot.html#ab76de26453b6addea40c64e3b3809cff',1,'mim::dot::html()'],['../namespacemim.html#ab76de26453b6addea40c64e3b3809cff',1,'mim::html()']]]
 ];

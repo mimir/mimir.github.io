@@ -6,11 +6,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MimIR: src/pbqp/json.cpp File Reference</title>
+<title>MimIR: mim::plug::mach::ISel::Dot Class Reference</title>
 <meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
-<meta property="og:title" content="src/pbqp/json.cpp File Reference"/>
+<meta property="og:title" content="mim::plug::mach::ISel::Dot Class Reference"/>
 <meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
 <meta property="og:image:width" content="1280"/>
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('json_8cpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1plug_1_1mach_1_1ISel_1_1Dot.html','','classmim_1_1plug_1_1mach_1_1ISel_1_1Dot-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -182,146 +182,98 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('json_8cpp.html
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">json.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">mim::plug::mach::ISel::Dot Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="json_8h_source.html">pbqp/json.h</a>&quot;</code><br />
-<code>#include &lt;cassert&gt;</code><br />
-<code>#include &lt;charconv&gt;</code><br />
-<code>#include &lt;cstdint&gt;</code><br />
-<code>#include &lt;limits&gt;</code><br />
-<code>#include &lt;optional&gt;</code><br />
-<code>#include &lt;print&gt;</code><br />
-<code>#include &lt;string_view&gt;</code><br />
-<code>#include &lt;utility&gt;</code><br />
-<code>#include &lt;fe/driver.h&gt;</code><br />
-<code>#include &lt;fe/format.h&gt;</code><br />
-<code>#include &lt;fe/lexer.h&gt;</code><br />
-<code>#include &lt;fe/parser.h&gt;</code><br />
-</div><div class="textblock"><div class="dynheader">
-Include dependency graph for json.cpp:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="json_8cpp__incl.svg" width="100%" height="499"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-</div>
-<p><a href="json_8cpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
-Namespaces</h2></td></tr>
-<tr class="memitem:pbqp" id="r_pbqp"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp.html">pbqp</a></td></tr>
-<tr class="memitem:pbqp_3A_3Ajson" id="r_pbqp_3A_3Ajson"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp_1_1json.html">pbqp::json</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ad9fe88c7b77624a53d42634a2bb0b3d2" id="r_ad9fe88c7b77624a53d42634a2bb0b3d2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad9fe88c7b77624a53d42634a2bb0b3d2">PBQP_JSON_VAL</a>(m)</td></tr>
-<tr class="memitem:ac932728dfdc5a6552641a1116da47b3d" id="r_ac932728dfdc5a6552641a1116da47b3d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac932728dfdc5a6552641a1116da47b3d">PBQP_JSON_TOK</a>(m)</td></tr>
-<tr class="memitem:aa0c11aaf0a66758b0fe70b5313e29531" id="r_aa0c11aaf0a66758b0fe70b5313e29531"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa0c11aaf0a66758b0fe70b5313e29531">CODE</a>(t,  _)</td></tr>
-<tr class="memitem:a5aed2ba59a7b632bf4db728218e9daef" id="r_a5aed2ba59a7b632bf4db728218e9daef"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5aed2ba59a7b632bf4db728218e9daef">CODE</a>(t,  str)</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:afa8ae380485586adbf59f3366b0b99e3" id="r_afa8ae380485586adbf59f3366b0b99e3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp.html#afa8ae380485586adbf59f3366b0b99e3">pbqp::read_json</a> (std::istream &amp;in, <a class="el" href="namespacepbqp.html#structpbqp_1_1Instance">Instance</a> &amp;instance, const std::filesystem::path &amp;path=&quot;&lt;input&gt;&quot;)</td></tr>
-<tr class="memdesc:afa8ae380485586adbf59f3366b0b99e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a PBQP instance into the empty <span class="tt">instance</span>:  <br /></td></tr>
-<tr class="memitem:a3158e6281ffc8d2e6577f4885a784cbe" id="r_a3158e6281ffc8d2e6577f4885a784cbe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp.html#a3158e6281ffc8d2e6577f4885a784cbe">pbqp::write_json</a> (std::ostream &amp;out, const <a class="el" href="classpbqp_1_1Graph.html">Graph</a> &amp;graph, fe::View&lt; size_t &gt; rn_priority={})</td></tr>
-<tr class="memdesc:a3158e6281ffc8d2e6577f4885a784cbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the format that <span class="tt"><a class="el" href="namespacepbqp.html#afa8ae380485586adbf59f3366b0b99e3" title="Read a PBQP instance into the empty instance:">read_json</a></span> reads.  <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a1387edee795dcb23f0e4f8679221f2fa" id="r_a1387edee795dcb23f0e4f8679221f2fa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1387edee795dcb23f0e4f8679221f2fa">Dot</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1ISel.html#a740ca3b4c2ac063f9255a73ff5b62e74">ISel</a> &amp;isel, std::ostream &amp;os, <a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a> nodes, const <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; <a class="el" href="namespacepbqp.html#acb116c9a0cd62d8a649169771af17f54">pbqp::NodeId</a> &gt; &amp;ids, const <a class="el" href="classpbqp_1_1Graph.html">pbqp::Graph</a> &amp;graph)</td></tr>
+<tr class="memitem:afd7ad4abf683d17260c01b9c82cc3a1f" id="r_afd7ad4abf683d17260c01b9c82cc3a1f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afd7ad4abf683d17260c01b9c82cc3a1f">run</a> ()</td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="aa0c11aaf0a66758b0fe70b5313e29531" name="aa0c11aaf0a66758b0fe70b5313e29531"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa0c11aaf0a66758b0fe70b5313e29531">&#9670;&#160;</a></span>CODE <span class="overload">[1/2]</span></h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock">
+<p class="definition">Definition at line <a class="el" href="isel_8cpp_source.html#l00252">252</a> of file <a class="el" href="isel_8cpp_source.html">isel.cpp</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a1387edee795dcb23f0e4f8679221f2fa" name="a1387edee795dcb23f0e4f8679221f2fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1387edee795dcb23f0e4f8679221f2fa">&#9670;&#160;</a></span>Dot()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">#define CODE</td>
+          <td class="memname">mim::plug::mach::ISel::Dot::Dot </td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1plug_1_1mach_1_1ISel.html#a740ca3b4c2ac063f9255a73ff5b62e74">ISel</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>isel</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">t,</div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="json_8cpp_source.html#l00043">43</a> of file <a class="el" href="json_8cpp_source.html">json.cpp</a>.</p>
-
-</div>
-</div>
-<a id="a5aed2ba59a7b632bf4db728218e9daef" name="a5aed2ba59a7b632bf4db728218e9daef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5aed2ba59a7b632bf4db728218e9daef">&#9670;&#160;</a></span>CODE <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CODE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>str</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a></td>          <td class="paramname"><span class="paramname"><em>nodes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; <a class="el" href="namespacepbqp.html#acb116c9a0cd62d8a649169771af17f54">pbqp::NodeId</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classpbqp_1_1Graph.html">pbqp::Graph</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>graph</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Tag::t: <span class="keywordflow">return</span> str;</div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="json_8cpp_source.html#l00043">43</a> of file <a class="el" href="json_8cpp_source.html">json.cpp</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="isel_8cpp_source.html#l00254">254</a> of file <a class="el" href="isel_8cpp_source.html">isel.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00061">mim::Phase::driver()</a>, and <a class="el" href="isel_8h_source.html#l00083">mim::plug::mach::ISel::ISel()</a>.</p>
 
 </div>
 </div>
-<a id="ac932728dfdc5a6552641a1116da47b3d" name="ac932728dfdc5a6552641a1116da47b3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac932728dfdc5a6552641a1116da47b3d">&#9670;&#160;</a></span>PBQP_JSON_TOK</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afd7ad4abf683d17260c01b9c82cc3a1f" name="afd7ad4abf683d17260c01b9c82cc3a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd7ad4abf683d17260c01b9c82cc3a1f">&#9670;&#160;</a></span>run()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">#define PBQP_JSON_TOK</td>
+          <td class="memname">void mim::plug::mach::ISel::Dot::run </td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">m(EoF,         <span class="stringliteral">&quot;&lt;end of file&gt;&quot;</span>)  \</div>
-<div class="line">m(D_brace_l,   <span class="stringliteral">&quot;{&quot;</span>)              \</div>
-<div class="line">m(D_brace_r,   <span class="stringliteral">&quot;}&quot;</span>)              \</div>
-<div class="line">m(D_bracket_l, <span class="stringliteral">&quot;[&quot;</span>)              \</div>
-<div class="line">m(D_bracket_r, <span class="stringliteral">&quot;]&quot;</span>)              \</div>
-<div class="line">m(T_colon,     <span class="stringliteral">&quot;:&quot;</span>)              \</div>
-<div class="line">m(T_comma,     <span class="stringliteral">&quot;,&quot;</span>)</div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="json_8cpp_source.html#l00028">28</a> of file <a class="el" href="json_8cpp_source.html">json.cpp</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="isel_8cpp_source.html#l00269">269</a> of file <a class="el" href="isel_8cpp_source.html">isel.cpp</a>.</p>
 
 </div>
 </div>
-<a id="ad9fe88c7b77624a53d42634a2bb0b3d2" name="ad9fe88c7b77624a53d42634a2bb0b3d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9fe88c7b77624a53d42634a2bb0b3d2">&#9670;&#160;</a></span>PBQP_JSON_VAL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define PBQP_JSON_VAL</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">m(V_str,       <span class="stringliteral">&quot;&lt;string&gt;&quot;</span>)   \</div>
-<div class="line">m(V_int,       <span class="stringliteral">&quot;&lt;integer&gt;&quot;</span>)  \</div>
-<div class="line">m(V_other,     <span class="stringliteral">&quot;&lt;scalar&gt;&quot;</span>)   \</div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="json_8cpp_source.html#l00023">23</a> of file <a class="el" href="json_8cpp_source.html">json.cpp</a>.</p>
-
-</div>
-</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/mim/plug/mach/<a class="el" href="isel_8cpp_source.html">isel.cpp</a></li>
+</ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
@@ -335,7 +287,7 @@ Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_1aadfda1bd9f5c3199caa83785991c40.html">pbqp</a></li><li class="navelem"><a href="json_8cpp.html">json.cpp</a></li>
+    <li class="navelem"><a href="namespacemim.html">mim</a></li><li class="navelem"><a href="namespacemim_1_1plug.html">plug</a></li><li class="navelem"><a href="namespacemim_1_1plug_1_1mach.html">mach</a></li><li class="navelem"><a href="classmim_1_1plug_1_1mach_1_1ISel.html">ISel</a></li><li class="navelem"><a href="classmim_1_1plug_1_1mach_1_1ISel_1_1Dot.html">Dot</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

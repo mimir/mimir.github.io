@@ -49,6 +49,7 @@ var hierarchy =
     [ "mim::plug::mach::Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", null ],
     [ "mim::plug::nvptx::DeviceEmitFlags", "namespacemim_1_1plug_1_1nvptx.html#structmim_1_1plug_1_1nvptx_1_1DeviceEmitFlags", null ],
     [ "automaton::DFANode", "classautomaton_1_1DFANode.html", null ],
+    [ "mim::plug::mach::ISel::Dot", "classmim_1_1plug_1_1mach_1_1ISel_1_1Dot.html", null ],
     [ "mim::DotConfig", "namespacemim.html#structmim_1_1DotConfig", null ],
     [ "fe::Driver", null, [
       [ "mim::Driver", "classmim_1_1Driver.html", null ]
@@ -79,7 +80,6 @@ var hierarchy =
     [ "mim::Implicits&lt; Id &gt;", "structmim_1_1Implicits.html", null ],
     [ "mim::Driver::Imports", "classmim_1_1Driver_1_1Imports.html", null ],
     [ "mim::plug::gpu::phase::LowerMapReduce::Call::In", "structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call_1_1In", null ],
-    [ "pbqp::Instance", "namespacepbqp.html#structpbqp_1_1Instance", null ],
     [ "mim::Axm::IsA&lt; Id, D &gt;", "classmim_1_1Axm_1_1IsA.html", null ],
     [ "mim::Axm::IsANode&lt; T &gt;", "classmim_1_1Axm.html#structmim_1_1Axm_1_1IsANode", null ],
     [ "mim::plug::ord::Key_field", "structmim_1_1plug_1_1ord_1_1Key__field.html", null ],
@@ -486,6 +486,7 @@ var hierarchy =
     [ "pbqp::Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", null ],
     [ "mim::plug::mem::phase::SEO::Step", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step", null ],
     [ "mim::plug::mach::Store", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store", null ],
+    [ "mim::dot::Style", "classmim_1_1dot_1_1Style.html", null ],
     [ "mim::Switch", "classmim_1_1Switch.html", [
       [ "mim::Dispatch", "classmim_1_1Dispatch.html", null ],
       [ "mim::Select", "classmim_1_1Select.html", [

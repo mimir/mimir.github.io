@@ -6,11 +6,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MimIR: include/pbqp/dot.h File Reference</title>
+<title>MimIR: include/mim/dot.h File Reference</title>
 <meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="MimIR"/>
-<meta property="og:title" content="include/pbqp/dot.h File Reference"/>
+<meta property="og:title" content="include/mim/dot.h File Reference"/>
 <meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
 <meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
 <meta property="og:image:width" content="1280"/>
@@ -185,13 +185,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dot_8h.html','
   <div class="headertitle"><div class="title">dot.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;ostream&gt;</code><br />
-<code>#include &lt;fe/span.h&gt;</code><br />
-<code>#include &quot;<a class="el" href="graph_8h_source.html">pbqp/graph.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;ostream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;fe/format.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for dot.h:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="dot_8h__incl.svg" width="100%" height="442"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="dot_8h__incl.svg" width="490" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -201,14 +203,33 @@ This graph shows which files directly or indirectly include this file:</div>
 </div>
 <p><a href="dot_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:mim_3A_3Adot_3A_3AStyle" id="r_mim_3A_3Adot_3A_3AStyle"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1dot_1_1Style.html">mim::dot::Style</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The palette on a light or on a dark backdrop, and the markup built from it.  <a href="classmim_1_1dot_1_1Style.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
-<tr class="memitem:pbqp" id="r_pbqp"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp.html">pbqp</a></td></tr>
+<tr class="memitem:mim" id="r_mim"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim.html">mim</a></td></tr>
+<tr class="memitem:mim_3A_3Adot" id="r_mim_3A_3Adot"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html">mim::dot</a></td></tr>
+<tr class="memdesc:namespacemim_1_1dot"><td class="mdescLeft">&#160;</td><td class="mdescRight">The common look of all Graphviz output: <a class="el" href="classmim_1_1World.html#a6bd62c6d2c2cc43c70af81daea2f4f7a" title="Dumps DOT to os, configured via cfg (see DotConfig).">World::dot</a>, <a class="el" href="classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd">Nest::dot</a>, and the PBQPs of the native backends. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a64166371d46e791156e50cee73839218" id="r_a64166371d46e791156e50cee73839218"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacepbqp.html#a64166371d46e791156e50cee73839218">pbqp::write_dot</a> (std::ostream &amp;out, const <a class="el" href="classpbqp_1_1Graph.html">Graph</a> &amp;graph, fe::View&lt; <a class="el" href="namespacepbqp.html#a047b2d59588a01078730d8e3fd7186d1">OptionId</a> &gt; choices={})</td></tr>
-<tr class="memdesc:a64166371d46e791156e50cee73839218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write <span class="tt">graph</span> in Graphviz DOT format with cost vectors and matrices as HTML-like labels.  <br /></td></tr>
+<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Escaping</div></td></tr>
+<tr class="memitem:ab76de26453b6addea40c64e3b3809cff" id="r_ab76de26453b6addea40c64e3b3809cff"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#ab76de26453b6addea40c64e3b3809cff">mim::dot::html</a> (std::string_view s, size_t max=std::numeric_limits&lt; size_t &gt;::max())</td></tr>
+<tr class="memitem:a262282527afe840e6ec7092130c4ed7e" id="r_a262282527afe840e6ec7092130c4ed7e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#a262282527afe840e6ec7092130c4ed7e">mim::dot::quote</a> (std::string_view s)</td></tr>
+<tr class="memdesc:a262282527afe840e6ec7092130c4ed7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escapes <code class="param">s</code> for a double-quoted string such as <span class="tt">tooltip</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr id="var-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Hues</div></td></tr>
+<tr class="memitem:ac12a487f3fb75d710350d91589e5265b" id="r_ac12a487f3fb75d710350d91589e5265b"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#ac12a487f3fb75d710350d91589e5265b">mim::dot::Red</a> = 0.00f</td></tr>
+<tr class="memitem:aca8c8110c913855a20d40d11455062bf" id="r_aca8c8110c913855a20d40d11455062bf"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#aca8c8110c913855a20d40d11455062bf">mim::dot::Orange</a> = 0.08f</td></tr>
+<tr class="memitem:a0fd4bdecf62da13598c1aa7e54a3131a" id="r_a0fd4bdecf62da13598c1aa7e54a3131a"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#a0fd4bdecf62da13598c1aa7e54a3131a">mim::dot::Yellow</a> = 0.13f</td></tr>
+<tr class="memitem:a37d69cc40a1883e2355a45e02153e433" id="r_a37d69cc40a1883e2355a45e02153e433"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#a37d69cc40a1883e2355a45e02153e433">mim::dot::Green</a> = 0.35f</td></tr>
+<tr class="memitem:a143775021af68555023198c1515f65c4" id="r_a143775021af68555023198c1515f65c4"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#a143775021af68555023198c1515f65c4">mim::dot::Blue</a> = 0.60f</td></tr>
+<tr class="memitem:a7e3f5aee18c1394ccf8f7ad6dfda08e9" id="r_a7e3f5aee18c1394ccf8f7ad6dfda08e9"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1dot.html#a7e3f5aee18c1394ccf8f7ad6dfda08e9">mim::dot::Purple</a> = 0.80f</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -223,7 +244,7 @@ Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_8226a41bd6879026eed113441b11ce8b.html">pbqp</a></li><li class="navelem"><a href="dot_8h.html">dot.h</a></li>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dot_8h.html">dot.h</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
