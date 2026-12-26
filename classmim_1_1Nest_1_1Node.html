@@ -212,7 +212,7 @@ Public Member Functions</h2></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Relatives</div></td></tr>
 <tr class="memitem:a3f51e7365b5bfea368383af3059a77cc" id="r_a3f51e7365b5bfea368383af3059a77cc"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a3f51e7365b5bfea368383af3059a77cc">children</a> () const</td></tr>
 <tr class="memitem:a6b98a69e8e389f698f95626089cee3f5" id="r_a6b98a69e8e389f698f95626089cee3f5"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a6b98a69e8e389f698f95626089cee3f5">sibl_deps</a> () const</td></tr>
-<tr class="memdesc:a6b98a69e8e389f698f95626089cee3f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The siblings that this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> or one below it uses.  <br /></td></tr>
+<tr class="memdesc:a6b98a69e8e389f698f95626089cee3f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The siblings - including this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> itself - that this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> or one below it uses.  <br /></td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">SCCs</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p><a href="https://en.wikipedia.org/wiki/Strongly_connected_component">SCCs</a> for all children dependencies.</p>
 <dl class="section note"><dt>Note</dt><dd>The <a class="el" href="classmim_1_1Nest.html#ac099472ee5301d183779c4c70d2b7ef3">Nest::root()</a> cannot be <a class="el" href="#ae7bc3d2bb2a18017ff6a9a18ca529f0c">is_mutually_recursive()</a> by definition. If you have a set of mutually recursive <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a>s as "root", include them all by using a <em>virtual root</em>. </dd></dl>
@@ -326,7 +326,7 @@ Friends</h2></td></tr>
 
 <p>Is this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> inside the loop that <code class="param">header</code> heads? <a class="el" href="classmim_1_1Nest.html#af2faece0446f04a1cb881ab0894aca88ad9359722ca1b596c94882e47ad970cb5">Nest::Place::Late</a> only. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00274">274</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00208">208</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
 
 </div>
 </div>
@@ -357,8 +357,6 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00028">28</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00280">mim::Nest::lca()</a>.</p>
-
 </div>
 </div>
 <a id="ae2e265b880bc9c14348f8eeb3c38eec1" name="ae2e265b880bc9c14348f8eeb3c38eec1"></a>
@@ -386,7 +384,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00060">60</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00058">is_recursive()</a>, <a class="el" href="nest_8h_source.html#l00029">is_root()</a>, and <a class="el" href="nest_8h_source.html#l00062">scc()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>, and <a class="el" href="nest_8h_source.html#l00058">is_recursive()</a>.</p>
 
 </div>
 </div>
@@ -415,7 +413,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00059">59</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00058">is_recursive()</a>, <a class="el" href="nest_8h_source.html#l00029">is_root()</a>, and <a class="el" href="nest_8h_source.html#l00062">scc()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00029">is_root()</a>, and <a class="el" href="nest_8h_source.html#l00062">scc()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00060">is_directly_recursive()</a>, and <a class="el" href="nest_8h_source.html#l00058">is_recursive()</a>.</p>
 
 </div>
 </div>
@@ -444,7 +444,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00058">58</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00060">is_directly_recursive()</a>, and <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00060">is_directly_recursive()</a>.</p>
 
 </div>
 </div>
@@ -473,7 +475,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00029">29</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00060">is_directly_recursive()</a>, <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>, <a class="el" href="nest_8h_source.html#l00031">mut()</a>, and <a class="el" href="nest_8h_source.html#l00062">scc()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>, <a class="el" href="nest_8h_source.html#l00031">mut()</a>, and <a class="el" href="nest_8h_source.html#l00062">scc()</a>.</p>
 
 </div>
 </div>
@@ -501,8 +503,6 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00035">35</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00280">mim::Nest::lca()</a>.</p>
 
 </div>
 </div>
@@ -620,7 +620,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00027">27</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00104">Nest</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00098">Nest</a>.</p>
 
 </div>
 </div>
@@ -680,7 +680,7 @@ Friends</h2></td></tr>
 
 <p class="reference">References <a class="el" href="nest_8h_source.html#l00029">is_root()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00060">is_directly_recursive()</a>, and <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00059">is_mutually_recursive()</a>.</p>
 
 </div>
 </div>
@@ -707,7 +707,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The siblings that this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> or one below it uses. </p>
+<p>The siblings - including this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> itself - that this <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> or one below it uses. </p>
 
 <p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00048">48</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
@@ -763,11 +763,11 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00104">104</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00098">98</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00104">Nest</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00098">Nest</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00104">Nest</a>, and <a class="el" href="nest_8h_source.html#l00027">nest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00098">Nest</a>, and <a class="el" href="nest_8h_source.html#l00027">nest()</a>.</p>
 
 </div>
 </div>

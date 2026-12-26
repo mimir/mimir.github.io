@@ -316,7 +316,7 @@ Testing</h2>
 <div class="line">    let _ = refly.struc.e (demo.minmax.min (x, y), demo.minmax.min (y, x));</div>
 <div class="line">    demo.minmax.max (y, x);</div>
 <div class="line"> </div>
-<div class="line">// CHECK: extern lam f ({{.*}}) as [[VAR:_[0-9]+]]: Nat =</div>
+<div class="line">// CHECK: extern lam f ([[VAR:_[0-9]+]]: «2; Nat»): Nat =</div>
 <div class="line">// CHECK-NEXT: demo.minmax.max [[VAR]];</div>
 </div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">refly.struc.e (a, b)</span> is a static assertion: it fails while the graph is built unless <span class="tt">a</span> and <span class="tt">b</span> end up as the same node. The assertions on literals check constant folding, and the ones inside <span class="tt">f</span> check the symbolic rules on the variables <span class="tt">x</span> and <span class="tt">y</span>. So the file compiling at all is the test; the <span class="tt">RUN:</span> line adds it to the lit suite and checks the output shown below.</p>
 <div class="fragment"><div class="line">cd lit &amp;&amp; ../scripts/probe.sh demo/minmax.mim</div>

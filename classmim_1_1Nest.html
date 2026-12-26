@@ -208,10 +208,8 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors</div></td></tr>
 <tr class="memitem:aa53ecd49e5bef1e9ae0535e8e87cb82d" id="r_aa53ecd49e5bef1e9ae0535e8e87cb82d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa53ecd49e5bef1e9ae0535e8e87cb82d">Nest</a> (<a class="el" href="classmim_1_1Def.html">Def</a> *root, <a class="el" href="#af2faece0446f04a1cb881ab0894aca88">Place</a>)</td></tr>
-<tr class="memitem:a65169e623495c91279ec08552753beaf" id="r_a65169e623495c91279ec08552753beaf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a65169e623495c91279ec08552753beaf">Nest</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;, fe::View&lt; <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; muts, bool transitive, <a class="el" href="#af2faece0446f04a1cb881ab0894aca88">Place</a>)</td></tr>
-<tr class="memdesc:a65169e623495c91279ec08552753beaf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em>Virtual root</em> with <code class="param">muts</code> as children; <code class="param">transitive</code> also adds the closed mutables they reach.  <br /></td></tr>
 <tr class="memitem:a691b2278aedde1f65186d8d91111b792" id="r_a691b2278aedde1f65186d8d91111b792"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a691b2278aedde1f65186d8d91111b792">Nest</a> (<a class="el" href="classmim_1_1World.html">World</a> &amp;, <a class="el" href="#af2faece0446f04a1cb881ab0894aca88">Place</a>)</td></tr>
-<tr class="memdesc:a691b2278aedde1f65186d8d91111b792"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em>Virtual root</em> with all <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5">World::externals</a> as children.  <br /></td></tr>
+<tr class="memdesc:a691b2278aedde1f65186d8d91111b792"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em>Virtual root</em> with all closed mutables that the <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5">World::externals</a> reach as children.  <br /></td></tr>
 <tr class="memitem:af81c6f1257eac51bf6060a64dba77073" id="r_af81c6f1257eac51bf6060a64dba77073"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af81c6f1257eac51bf6060a64dba77073">Nest</a> (const Nest &amp;)=delete</td></tr>
 <tr class="memitem:a135ef8fe82ebe23761ba300dfb367758" id="r_a135ef8fe82ebe23761ba300dfb367758"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a135ef8fe82ebe23761ba300dfb367758">Nest</a> (Nest &amp;&amp;)=delete</td></tr>
 <tr class="memitem:aa96dbe240f8e8d20708bee30489e1ca4" id="r_aa96dbe240f8e8d20708bee30489e1ca4"><td class="memItemLeft"><a class="el" href="#aa53ecd49e5bef1e9ae0535e8e87cb82d">Nest</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa96dbe240f8e8d20708bee30489e1ca4">operator=</a> (<a class="el" href="#aa53ecd49e5bef1e9ae0535e8e87cb82d">Nest</a>)=delete</td></tr>
@@ -231,7 +229,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a28861e992a39c7c6c4f168b78cb92c95" id="r_a28861e992a39c7c6c4f168b78cb92c95"><td class="memItemLeft">fe::Vector&lt; const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a28861e992a39c7c6c4f168b78cb92c95">pre_order</a> () const</td></tr>
 <tr class="memdesc:a28861e992a39c7c6c4f168b78cb92c95"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a>s top-down: a <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> before its children, siblings in <a class="el" href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43" title="The SCCs of the children() in topological order: an SCC comes before the ones it depends on.">Node::topo</a> order.  <br /></td></tr>
 <tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">dot</div></td></tr>
-<tr><td colspan="2" class="ititle"><div class="groupText"><p>Graphviz output: solid lines lead to the children in <a class="el" href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43" title="The SCCs of the children() in topological order: an SCC comes before the ones it depends on.">Node::topo</a> order, dashed arrows are <a class="el" href="classmim_1_1Nest_1_1Node.html#a6b98a69e8e389f698f95626089cee3f5" title="The siblings that this Node or one below it uses.">Node::sibl_deps</a>.</p>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Graphviz output: solid lines lead to the children in <a class="el" href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43" title="The SCCs of the children() in topological order: an SCC comes before the ones it depends on.">Node::topo</a> order, dashed arrows are <a class="el" href="classmim_1_1Nest_1_1Node.html#a6b98a69e8e389f698f95626089cee3f5" title="The siblings - including this Node itself - that this Node or one below it uses.">Node::sibl_deps</a>.</p>
 <p>The arrows within an SCC are red. A <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> says its loop depth, whether it is recursive, and the binders whose variables it uses. </p>
 </div></td></tr>
 <tr class="memitem:a17b2576561048e72873a99fa51fc55bd" id="r_a17b2576561048e72873a99fa51fc55bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a17b2576561048e72873a99fa51fc55bd">dot</a> (std::ostream &amp;os, <a class="el" href="namespacemim.html#structmim_1_1DotConfig">DotConfig</a> cfg={}) const</td></tr>
@@ -239,8 +237,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aa971059ff841ddd3a4de9c30a8a10401" id="r_aa971059ff841ddd3a4de9c30a8a10401"><td class="memItemLeft">static const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa971059ff841ddd3a4de9c30a8a10401">lca</a> (const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> *n, const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> *m)</td></tr>
-<tr class="memdesc:aa971059ff841ddd3a4de9c30a8a10401"><td class="mdescLeft">&#160;</td><td class="mdescRight">Least common ancestor of <code class="param">n</code> and <code class="param">m</code>.  <br /></td></tr>
+<tr class="memitem:ae2c8a0146bb5099d681100ec1cb0327b" id="r_ae2c8a0146bb5099d681100ec1cb0327b"><td class="memTemplParams" colspan="2">template&lt;class N&gt; </td></tr>
+<tr class="memitem:ae2c8a0146bb5099d681100ec1cb0327b template"><td class="memItemLeft">static N *&#160;</td><td class="memItemRight"><a class="el" href="#ae2c8a0146bb5099d681100ec1cb0327b">lca</a> (N *n, N *m)</td></tr>
+<tr class="memdesc:ae2c8a0146bb5099d681100ec1cb0327b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Least common ancestor of <code class="param">n</code> and <code class="param">m</code>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Builds a nesting tree for all mutables/binders. </p>
@@ -278,7 +277,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa53ecd49e5bef1e9ae0535e8e87cb82d" name="aa53ecd49e5bef1e9ae0535e8e87cb82d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa53ecd49e5bef1e9ae0535e8e87cb82d">&#9670;&#160;</a></span>Nest() <span class="overload">[1/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa53ecd49e5bef1e9ae0535e8e87cb82d">&#9670;&#160;</a></span>Nest() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -296,53 +295,16 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00011">11</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00009">9</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00121">place()</a>, and <a class="el" href="nest_8h_source.html#l00120">world()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8h_source.html#l00113">place()</a>, and <a class="el" href="nest_8h_source.html#l00112">world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="free__locals_8cpp_source.html#l00007">mim::plug::mem::phase::FreeLocals::analyze()</a>, <a class="el" href="hoist__slots_8cpp_source.html#l00010">mim::plug::mem::phase::HoistSlots::analyze()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00027">mim::plug::mach::Funs::Funs()</a>, <a class="el" href="#af81c6f1257eac51bf6060a64dba77073">Nest()</a>, <a class="el" href="#a135ef8fe82ebe23761ba300dfb367758">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00027">Nest()</a>, <a class="el" href="#aa96dbe240f8e8d20708bee30489e1ca4">operator=()</a>, <a class="el" href="lam__spec_8cpp_source.html#l00009">mim::LamSpec::rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00099">mim::plug::mem::phase::AddMem::rewrite_mut_Lam()</a>, and <a class="el" href="plug_2mach_2schedule_8cpp_source.html#l00117">mim::plug::mach::Schedule::start()</a>.</p>
-
-</div>
-</div>
-<a id="a65169e623495c91279ec08552753beaf" name="a65169e623495c91279ec08552753beaf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65169e623495c91279ec08552753beaf">&#9670;&#160;</a></span>Nest() <span class="overload">[2/5]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">mim::Nest::Nest </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classmim_1_1World.html">World</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">fe::View&lt; <a class="el" href="classmim_1_1Def.html">Def</a> * &gt;</td>          <td class="paramname"><span class="paramname"><em>muts</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transitive</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#af2faece0446f04a1cb881ab0894aca88">Place</a></td>          <td class="paramname"><span class="paramname"><em>place</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><em>Virtual root</em> with <code class="param">muts</code> as children; <code class="param">transitive</code> also adds the closed mutables they reach. </p>
-
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00018">18</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
-
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00130">muts()</a>, <a class="el" href="nest_8h_source.html#l00121">place()</a>, and <a class="el" href="nest_8h_source.html#l00120">world()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="free__locals_8cpp_source.html#l00007">mim::plug::mem::phase::FreeLocals::analyze()</a>, <a class="el" href="hoist__slots_8cpp_source.html#l00010">mim::plug::mem::phase::HoistSlots::analyze()</a>, <a class="el" href="plug_2mach_2phase_8h_source.html#l00027">mim::plug::mach::Funs::Funs()</a>, <a class="el" href="#af81c6f1257eac51bf6060a64dba77073">Nest()</a>, <a class="el" href="#a135ef8fe82ebe23761ba300dfb367758">Nest()</a>, <a class="el" href="#aa96dbe240f8e8d20708bee30489e1ca4">operator=()</a>, <a class="el" href="lam__spec_8cpp_source.html#l00009">mim::LamSpec::rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00099">mim::plug::mem::phase::AddMem::rewrite_mut_Lam()</a>, and <a class="el" href="plug_2mach_2schedule_8cpp_source.html#l00117">mim::plug::mach::Schedule::start()</a>.</p>
 
 </div>
 </div>
 <a id="a691b2278aedde1f65186d8d91111b792" name="a691b2278aedde1f65186d8d91111b792"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a691b2278aedde1f65186d8d91111b792">&#9670;&#160;</a></span>Nest() <span class="overload">[3/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a691b2278aedde1f65186d8d91111b792">&#9670;&#160;</a></span>Nest() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -360,16 +322,16 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p><em>Virtual root</em> with all <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5">World::externals</a> as children. </p>
+<p><em>Virtual root</em> with all closed mutables that the <a class="el" href="classmim_1_1World.html#ac5b0195c62710ec975a71944002a53b5">World::externals</a> reach as children. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00027">27</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00016">16</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>, <a class="el" href="nest_8h_source.html#l00121">place()</a>, and <a class="el" href="nest_8h_source.html#l00120">world()</a>.</p>
+<p class="reference">References <a class="el" href="world_8h_source.html#l00233">mim::World::externals()</a>, <a class="el" href="world_8h_source.html#l00170">mim::World::Externals::muts()</a>, <a class="el" href="nest_8h_source.html#l00113">place()</a>, and <a class="el" href="nest_8h_source.html#l00112">world()</a>.</p>
 
 </div>
 </div>
 <a id="af81c6f1257eac51bf6060a64dba77073" name="af81c6f1257eac51bf6060a64dba77073"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af81c6f1257eac51bf6060a64dba77073">&#9670;&#160;</a></span>Nest() <span class="overload">[4/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af81c6f1257eac51bf6060a64dba77073">&#9670;&#160;</a></span>Nest() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,12 +353,12 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00009">Nest()</a>.</p>
 
 </div>
 </div>
 <a id="a135ef8fe82ebe23761ba300dfb367758" name="a135ef8fe82ebe23761ba300dfb367758"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a135ef8fe82ebe23761ba300dfb367758">&#9670;&#160;</a></span>Nest() <span class="overload">[5/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a135ef8fe82ebe23761ba300dfb367758">&#9670;&#160;</a></span>Nest() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -418,7 +380,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00009">Nest()</a>.</p>
 
 </div>
 </div>
@@ -446,9 +408,11 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00124">124</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00116">116</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00266">mim::Def::has_free_vars_in()</a>, and <a class="el" href="nest_8h_source.html#l00123">vars()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00266">mim::Def::has_free_vars_in()</a>, and <a class="el" href="nest_8h_source.html#l00115">vars()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="use_8cpp_source.html#l00034">mim::UseMap::UseMap()</a>.</p>
 
 </div>
 </div>
@@ -496,7 +460,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="dot_8cpp_source.html#l00338">338</a> of file <a class="el" href="dot_8cpp_source.html">dot.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00208">mim::DotConfig::dark</a>, and <a class="el" href="nest_8h_source.html#l00122">root()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00208">mim::DotConfig::dark</a>, and <a class="el" href="nest_8h_source.html#l00114">root()</a>.</p>
 
 </div>
 </div>
@@ -526,7 +490,7 @@ Static Public Member Functions</h2></td></tr>
 <p>The innermost <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> binding a free <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a> of <code class="param">def</code>, or the <a class="el" href="#ac099472ee5301d183779c4c70d2b7ef3">root()</a> if there is none. </p>
 <p>For a mutable in this <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a>, that is its <a class="el" href="classmim_1_1Nest_1_1Node.html#af0dd6fc13e1e752eb7864b6c346fe985" title="Immediate nester/parent of this Node.">Node::inest</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00134">134</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00126">126</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 </div>
 </div>
@@ -553,42 +517,42 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00125">125</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00117">117</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 </div>
 </div>
-<a id="aa971059ff841ddd3a4de9c30a8a10401" name="aa971059ff841ddd3a4de9c30a8a10401"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa971059ff841ddd3a4de9c30a8a10401">&#9670;&#160;</a></span>lca()</h2>
+<a id="ae2c8a0146bb5099d681100ec1cb0327b" name="ae2c8a0146bb5099d681100ec1cb0327b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2c8a0146bb5099d681100ec1cb0327b">&#9670;&#160;</a></span>lca()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;class N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a> * mim::Nest::lca </td>
+          <td class="memname">N * mim::Nest::lca </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype">N *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span>&#160;)</td>
+          <td class="paramtype">N *</td>          <td class="paramname"><span class="paramname"><em>m</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Least common ancestor of <code class="param">n</code> and <code class="param">m</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00280">280</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
-
-<p class="reference">References <a class="el" href="nest_8h_source.html#l00028">mim::Nest::Node::inest()</a>, and <a class="el" href="nest_8h_source.html#l00035">mim::Nest::Node::level()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00133">133</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="schedule_8cpp_source.html#l00031">mim::Scheduler::late()</a>.</p>
 
@@ -617,9 +581,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00130">130</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00018">Nest()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00122">122</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 </div>
 </div>
@@ -646,7 +608,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00009">Nest()</a>.</p>
 
 </div>
 </div>
@@ -673,7 +635,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00131">131</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00123">123</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 </div>
 </div>
@@ -700,9 +662,9 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00121">121</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00113">113</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00018">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00027">Nest()</a>, and <a class="el" href="schedule_8cpp_source.html#l00009">mim::Scheduler::Scheduler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00009">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00016">Nest()</a>, and <a class="el" href="schedule_8cpp_source.html#l00009">mim::Scheduler::Scheduler()</a>.</p>
 
 </div>
 </div>
@@ -723,11 +685,11 @@ Static Public Member Functions</h2></td></tr>
 
 <p>The <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a>s top-down: a <a class="el" href="classmim_1_1Nest_1_1Node.html">Node</a> before its children, siblings in <a class="el" href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43" title="The SCCs of the children() in topological order: an SCC comes before the ones it depends on.">Node::topo</a> order. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00130">130</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8cpp_source.html#l00082">82</a> of file <a class="el" href="nest_8cpp_source.html">nest.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00130">pre_order()</a>.</p>
+<p class="reference">References <a class="el" href="nest_8cpp_source.html#l00082">pre_order()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00130">pre_order()</a>, and <a class="el" href="ll_8h_source.html#l00567">mim::plug::ll::Emitter::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00082">pre_order()</a>, and <a class="el" href="ll_8h_source.html#l00567">mim::plug::ll::Emitter::visit()</a>.</p>
 
 </div>
 </div>
@@ -754,7 +716,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00122">122</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00114">114</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="dot_8cpp_source.html#l00338">dot()</a>, <a class="el" href="schedule_8cpp_source.html#l00015">mim::Scheduler::early()</a>, <a class="el" href="ll_8h_source.html#l00242">mim::plug::ll::Emitter::emit_unsafe()</a>, and <a class="el" href="schedule_8cpp_source.html#l00031">mim::Scheduler::late()</a>.</p>
 
@@ -785,9 +747,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>All <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s occurring in this <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00123">123</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00115">115</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00124">contains()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8h_source.html#l00116">contains()</a>.</p>
 
 </div>
 </div>
@@ -814,9 +776,9 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00120">120</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nest_8h_source.html#l00112">112</a> of file <a class="el" href="nest_8h_source.html">nest.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00011">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00018">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00027">Nest()</a>, and <a class="el" href="schedule_8h_source.html#l00020">mim::Scheduler::world()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="nest_8cpp_source.html#l00009">Nest()</a>, <a class="el" href="nest_8cpp_source.html#l00016">Nest()</a>, and <a class="el" href="schedule_8h_source.html#l00020">mim::Scheduler::world()</a>.</p>
 
 </div>
 </div>

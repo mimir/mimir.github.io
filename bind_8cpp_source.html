@@ -317,9 +317,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bind_8cpp_sour
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">    /// Owns the Scope of an anonymous binder; a File&#39;s or ModDecl&#39;s Scope outlives Scopes and is borrowed.</span></div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">struct </span>Frame {</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_typedef" href="namespacemim_1_1ast.html#a093ff4664a025c66f9bfdfe42f971659">Scope</a> own       = {};</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_typedef" href="namespacemim_1_1ast.html#a093ff4664a025c66f9bfdfe42f971659">Scope</a>* borrowed = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        Scope* borrowed = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <a class="code hl_typedef" href="namespacemim_1_1ast.html#a093ff4664a025c66f9bfdfe42f971659">Scope</a>&amp; scope() { <span class="keywordflow">return</span> borrowed ? *borrowed : own; }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        Scope&amp; scope() { <span class="keywordflow">return</span> borrowed ? *borrowed : own; }</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    };</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    AST&amp; ast_;</div>

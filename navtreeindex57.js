@@ -1,7 +1,5 @@
 var NAVTREEINDEX57 =
 {
-"namespacemim_1_1plug_1_1x86__isel.html#ae44b55cd48135b52f08b6c7c8f11a68b":[2,0,5,4,27,89],
-"namespacemim_1_1plug_1_1x86__isel.html#ae51ef181ecada232da46fc1fcfe549a0":[2,0,5,4,27,16],
 "namespacemim_1_1plug_1_1x86__isel.html#aeb7efd16b2722b9bbfa22743e2f647d8":[2,0,5,4,27,28],
 "namespacemim_1_1plug_1_1x86__isel.html#aec56ff3d306d65e7099c87ebcd673847":[2,0,5,4,27,133],
 "namespacemim_1_1plug_1_1x86__isel.html#aed29373b37293c1b29c9163861432994":[2,0,5,4,27,73],
@@ -249,5 +247,7 @@ var NAVTREEINDEX57 =
 "run-logged_8cmake_source.html":[5,0,1,1],
 "scalarize_8cpp.html":[5,0,4,1,3,16,0,4],
 "scalarize_8cpp_source.html":[5,0,4,1,3,16,0,4],
-"scalarize_8h.html":[5,0,3,1,2,16,0,4]
+"scalarize_8h.html":[5,0,3,1,2,16,0,4],
+"scalarize_8h_source.html":[5,0,3,1,2,16,0,4],
+"sccp_8h.html":[5,0,3,1,1,9]
 };

@@ -6,7 +6,6 @@ var classmim_1_1Nest =
       [ "Late", "classmim_1_1Nest.html#af2faece0446f04a1cb881ab0894aca88ad9359722ca1b596c94882e47ad970cb5", null ]
     ] ],
     [ "Nest", "classmim_1_1Nest.html#aa53ecd49e5bef1e9ae0535e8e87cb82d", null ],
-    [ "Nest", "classmim_1_1Nest.html#a65169e623495c91279ec08552753beaf", null ],
     [ "Nest", "classmim_1_1Nest.html#a691b2278aedde1f65186d8d91111b792", null ],
     [ "Nest", "classmim_1_1Nest.html#af81c6f1257eac51bf6060a64dba77073", null ],
     [ "Nest", "classmim_1_1Nest.html#a135ef8fe82ebe23761ba300dfb367758", null ],
@@ -15,7 +14,7 @@ var classmim_1_1Nest =
     [ "dot", "classmim_1_1Nest.html#a17b2576561048e72873a99fa51fc55bd", null ],
     [ "inest", "classmim_1_1Nest.html#a00034c8878e4e587a3b2d756af08a225", null ],
     [ "is_recursive", "classmim_1_1Nest.html#a49652caf6c6f54036e31936e80161753", null ],
-    [ "lca", "classmim_1_1Nest.html#aa971059ff841ddd3a4de9c30a8a10401", null ],
+    [ "lca", "classmim_1_1Nest.html#ae2c8a0146bb5099d681100ec1cb0327b", null ],
     [ "muts", "classmim_1_1Nest.html#aaf12b333534fe887264a7abb4317a66b", null ],
     [ "operator=", "classmim_1_1Nest.html#aa96dbe240f8e8d20708bee30489e1ca4", null ],
     [ "operator[]", "classmim_1_1Nest.html#a5aa4df61ed488a9b7bcda3021274b9a2", null ],
