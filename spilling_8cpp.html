@@ -188,7 +188,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('spilling_8cpp.
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
 <code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;fe/worklist.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="driver_8h_source.html">mim/driver.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="core_8h_source.html">mim/plug/core/core.h</a>&gt;</code><br />
 <code>#include &quot;<a class="el" href="liveness_8h_source.html">mim/plug/mach/liveness.h</a>&quot;</code><br />
@@ -211,10 +213,10 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2cd818504527fd32fa56b527c413e71d" id="r_a2cd818504527fd32fa56b527c413e71d"><td class="memItemLeft">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#a2cd818504527fd32fa56b527c413e71d">mim::plug::mach::arg_k</a> (<a class="el" href="classmim_1_1Driver.html">Driver</a> &amp;, const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;)</td></tr>
-<tr class="memdesc:a2cd818504527fd32fa56b527c413e71d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">k</span> of <a class="el" href="namespacemim_1_1plug_1_1mach.html#aca3da1642a9a23676ab3208d19e95749" title="Spills and reloads until at most k values of each register class are live at every point of a schedul...">spill_fun()</a>: <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span>, if given.  <br /></td></tr>
-<tr class="memitem:aca3da1642a9a23676ab3208d19e95749" id="r_aca3da1642a9a23676ab3208d19e95749"><td class="memItemLeft"><a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#aca3da1642a9a23676ab3208d19e95749">mim::plug::mach::spill_fun</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;, <a class="el" href="classmim_1_1Lam.html">Lam</a> *fun, const <a class="el" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap</a>&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv">Conv</a> &gt; &amp;convs, std::optional&lt; size_t &gt; k, bool known=false)</td></tr>
-<tr class="memdesc:aca3da1642a9a23676ab3208d19e95749"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spills and reloads until at most <span class="tt">k</span> values of each register class are live at every point of a scheduled function.  <br /></td></tr>
+<tr class="memitem:add63fa5ad2df9404fed92a6bc0e1a070" id="r_add63fa5ad2df9404fed92a6bc0e1a070"><td class="memItemLeft">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#add63fa5ad2df9404fed92a6bc0e1a070">mim::plug::mach::arg_k</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;)</td></tr>
+<tr class="memdesc:add63fa5ad2df9404fed92a6bc0e1a070"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">k</span> of <a class="el" href="namespacemim_1_1plug_1_1mach.html#afbd6b4e50d016837212945cdf19e150c" title="Spills and reloads until at most k values of each register class are live at every point of a schedul...">spill_fun()</a>: <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span>, if given.  <br /></td></tr>
+<tr class="memitem:afbd6b4e50d016837212945cdf19e150c" id="r_afbd6b4e50d016837212945cdf19e150c"><td class="memItemLeft"><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html">Liveness</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afbd6b4e50d016837212945cdf19e150c">mim::plug::mach::spill_fun</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;, <a class="el" href="classmim_1_1Lam.html">Lam</a> *fun, const <a class="el" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap</a>&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html">Conv</a> &gt; &amp;convs, std::optional&lt; size_t &gt; k, bool known=false)</td></tr>
+<tr class="memdesc:afbd6b4e50d016837212945cdf19e150c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spills and reloads until at most <span class="tt">k</span> values of each register class are live at every point of a scheduled function.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

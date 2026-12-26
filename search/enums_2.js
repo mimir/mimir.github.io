@@ -15,7 +15,7 @@ var searchData=
   ['cmp_12',['cmp',['../namespacemim_1_1plug_1_1arm.html#ab9c000c9627b7515c069bbb7712995b7',1,'mim::plug::arm::cmp'],['../namespacemim_1_1plug_1_1math.html#a2df202540742d90a2e4cb05dcbbc2bff',1,'mim::plug::math::cmp'],['../namespacemim_1_1plug_1_1x86.html#a517294fe114519250e81488c4cec784a',1,'mim::plug::x86::cmp']]],
   ['cneg_13',['cneg',['../namespacemim_1_1plug_1_1arm.html#ae12bc95a4c2de0cf9b8e2d33a9688f64',1,'mim::plug::arm']]],
   ['code_14',['Code',['../namespacemim_1_1plug_1_1refly.html#abc852851eaed51930fae5f069816bff3',1,'mim::plug::refly']]],
-  ['commutes_15',['commutes',['../namespacemim_1_1plug_1_1arm__isel.html#afa57e47a640d52a6a001f65a4197c660',1,'mim::plug::arm_isel::commutes'],['../namespacemim_1_1plug_1_1x86__isel.html#ac4d77b3427e1846cb31a35e8692c86b6',1,'mim::plug::x86_isel::commutes']]],
+  ['commutes_15',['commutes',['../namespacemim_1_1plug_1_1mach__isel.html#a6a0e717a2aac382c915e40b60e7f37c0',1,'mim::plug::mach_isel']]],
   ['compares_16',['compares',['../namespacemim_1_1plug_1_1arm__isel.html#a323570f8c6c418d1b0e2527c344a4394',1,'mim::plug::arm_isel::compares'],['../namespacemim_1_1plug_1_1x86__isel.html#a9adffa53a6fd46878918c0eb64352888',1,'mim::plug::x86_isel::compares']]],
   ['concat_17',['concat',['../namespacemim_1_1plug_1_1btensor.html#a761ea003317093712d1090a28f4aa65c',1,'mim::plug::btensor::concat'],['../namespacemim_1_1plug_1_1tensor.html#a2e5f30fd9e6be62f144d251875c8ef3c',1,'mim::plug::tensor::concat']]],
   ['cond_18',['cond',['../namespacemim_1_1plug_1_1compile.html#a68721979acd4723524fcb8d6f5161609',1,'mim::plug::compile']]],

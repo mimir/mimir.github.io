@@ -1,6 +1,6 @@
 var classmim_1_1plug_1_1mach_1_1Legalize =
 [
-    [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html#aaa96f79c33365427ef7f8f0504cf9eea", null ],
+    [ "Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html#a9870c93ea534f53f1cd03e95d7abd393", null ],
     [ "coerce_leaf", "classmim_1_1plug_1_1mach_1_1Legalize.html#ae5ba2abd85c571b1335d2e52fa724e99", null ],
     [ "rewrite_imm_App", "classmim_1_1plug_1_1mach_1_1Legalize.html#a8b5cde6f152fce6064b58bc9ec6d0180", null ],
     [ "rewrite_imm_Arr", "classmim_1_1plug_1_1mach_1_1Legalize.html#a1492eee2af1151558f7b2d961da82ef2", null ],

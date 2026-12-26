@@ -1,7 +1,7 @@
 var searchData=
 [
   ['w_0',['w',['../structmim_1_1plug_1_1regex_1_1app__range.html#a2761d4060fc6d48c0bb624d69ad06286',1,'mim::plug::regex::app_range']]],
-  ['want_1',['want',['../classmim_1_1plug_1_1mach_1_1Gen.html#a737ce9b1236955b69452cfd4b9674a38',1,'mim::plug::mach::Gen::ImmOp::want'],['../structmim_1_1plug_1_1mach_1_1Demand.html#a6c7ccdfb904d6f957a4c397c3b9843b8',1,'mim::plug::mach::Demand::want']]],
+  ['want_1',['want',['../structmim_1_1plug_1_1mach_1_1Demand.html#a6c7ccdfb904d6f957a4c397c3b9843b8',1,'mim::plug::mach::Demand::want'],['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#a47624812e27f5c92fb80927dcb833525',1,'mim::plug::mach_isel::Gen::ImmOp::want']]],
   ['wants_2',['wants',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a66fac7b3c30e7851aeb27d6c4b1c8f1d',1,'mim::plug::mach::rules::Rewrite::wants'],['../structmim_1_1plug_1_1mach_1_1rules_1_1Table.html#a5a36e045f4ab5b8ebf80c73e615b9b60',1,'mim::plug::mach::rules::Table::wants'],['../namespacemim_1_1plug_1_1arm_1_1rules.html#adf991497562a4919e5ce4e365021f03f',1,'mim::plug::arm::rules::wants'],['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5cfbfa9b08848b36b841b2cec1917da6',1,'mim::plug::x86::rules::wants']]],
   ['watchpoints_3',['watchpoints',['../classmim_1_1World.html#a8dbf5811b2c327caf7f9aaa2e7534f6b',1,'mim::World::State']]],
   ['words_4',['words',['../namespacemim_1_1plug_1_1mach.html#afc7002c543bea7c9fb97feebb552b4a7',1,'mim::plug::mach::ArgLoc']]],

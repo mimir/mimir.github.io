@@ -14,7 +14,7 @@ var searchData=
   ['trunc1_11',['trunc1',['../namespacemim_1_1plug_1_1arm__isel.html#ab85719b9cb8058270cef087f3c7c5f94',1,'mim::plug::arm_isel::trunc1'],['../namespacemim_1_1plug_1_1x86__isel.html#a391ecd3afd21ba6bfe8e51a4a4acf2d5',1,'mim::plug::x86_isel::trunc1']]],
   ['truncv_12',['truncv',['../namespacemim_1_1plug_1_1x86__isel.html#acf17f7f26abc7e56d8a0ce27ea055f26',1,'mim::plug::x86_isel']]],
   ['tst_13',['tst',['../namespacemim_1_1plug_1_1arm.html#add5f1d088a983124ef0f5b1ba44714a0',1,'mim::plug::arm']]],
-  ['ty_14',['Ty',['../namespacemim_1_1plug_1_1mach_1_1rules.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach::rules::Ty'],['../namespacemim_1_1plug_1_1mach.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach::Ty'],['../namespacemim_1_1plug_1_1mach.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach::Ty']]],
+  ['ty_14',['Ty',['../namespacemim_1_1plug_1_1mach_1_1rules.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach::rules::Ty'],['../namespacemim_1_1plug_1_1mach.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach::Ty'],['../namespacemim_1_1plug_1_1mach__isel.html#adccb2915623608ac1d17a56f478491cf',1,'mim::plug::mach_isel::Ty']]],
   ['type_15',['type',['../namespacemim_1_1plug_1_1refly.html#a471deda3e3a4bd85dc1c9f48a31f58db',1,'mim::plug::refly']]],
   ['typecat_16',['typecat',['../namespacemim_1_1plug_1_1tuple.html#a6299d20edbf3aa4223d825d92c41a915',1,'mim::plug::tuple']]]
 ];

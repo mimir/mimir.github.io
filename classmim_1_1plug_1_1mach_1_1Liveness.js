@@ -1,19 +1,6 @@
 var classmim_1_1plug_1_1mach_1_1Liveness =
 [
-    [ "Block", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Block", [
-      [ "defs", "classmim_1_1plug_1_1mach_1_1Liveness.html#a64464754d1e1e832bdc22226181793cf", null ],
-      [ "insns", "classmim_1_1plug_1_1mach_1_1Liveness.html#ab91d01e341322f0852f851f0bd81504b", null ],
-      [ "lam", "classmim_1_1plug_1_1mach_1_1Liveness.html#a2d88581a76aa8abf12e6f13d6cc40c05", null ],
-      [ "live_in", "classmim_1_1plug_1_1mach_1_1Liveness.html#ac5b9d0c2c8f285aa1680242da1eb11f0", null ],
-      [ "live_out", "classmim_1_1plug_1_1mach_1_1Liveness.html#af145689eaa1bfebbbf3fa9ae113fdbd0", null ],
-      [ "max_live", "classmim_1_1plug_1_1mach_1_1Liveness.html#aad49c24eed829d710445e8a43b979cc5", null ],
-      [ "node", "classmim_1_1plug_1_1mach_1_1Liveness.html#a4b424b214645c134052b44188a155f50", null ],
-      [ "params", "classmim_1_1plug_1_1mach_1_1Liveness.html#a597324d7c63edff6bb46076f56095b28", null ],
-      [ "parent", "classmim_1_1plug_1_1mach_1_1Liveness.html#a666f0450b5bf3d8a009d4d65fef29b6f", null ],
-      [ "targets", "classmim_1_1plug_1_1mach_1_1Liveness.html#aa6733e8b17a88c4df63d17c263cb2cf0", null ],
-      [ "term_uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a98626876b9eeff9628c3fcfe2dbb3dfe", null ],
-      [ "uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9116a16c5bfdb843e9c9b01c64b4fa51", null ]
-    ] ],
+    [ "Block", "structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html", "structmim_1_1plug_1_1mach_1_1Liveness_1_1Block" ],
     [ "Read", "classmim_1_1plug_1_1mach_1_1Liveness.html#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read", [
       [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a599195c8f3007ba0931f1183a5ca4089", null ],
       [ "insn", "classmim_1_1plug_1_1mach_1_1Liveness.html#a3b98e8ff8460fde162692ce43771daff", null ]
@@ -24,15 +11,15 @@ var classmim_1_1plug_1_1mach_1_1Liveness =
     [ "block", "classmim_1_1plug_1_1mach_1_1Liveness.html#a28ed3e10fb684ee3385707c6b7cc7485", null ],
     [ "blocks", "classmim_1_1plug_1_1mach_1_1Liveness.html#a20dee2582d213b9fa57b67aea2774eaf", null ],
     [ "defs", "classmim_1_1plug_1_1mach_1_1Liveness.html#a5f76e2044a3fa778616d0aec7bb90dc2", null ],
+    [ "fun", "classmim_1_1plug_1_1mach_1_1Liveness.html#a26ed98527464975b14850ed36dff1797", null ],
+    [ "has", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9c0f40b12cb248c3341e3e29389519d1", null ],
     [ "index", "classmim_1_1plug_1_1mach_1_1Liveness.html#a4940a7461a5a68dcc5ba0262740420da", null ],
-    [ "is_read", "classmim_1_1plug_1_1mach_1_1Liveness.html#ad6c447e3de6defee7c88d625ef414335", null ],
+    [ "is_read", "classmim_1_1plug_1_1mach_1_1Liveness.html#a768e63dc1e5718161acce656657707a9", null ],
     [ "local", "classmim_1_1plug_1_1mach_1_1Liveness.html#aaec2829cc3ed5a51d5a0d0886e40b304", null ],
-    [ "nest", "classmim_1_1plug_1_1mach_1_1Liveness.html#aed97468fc95bfd4c181e603de92f7949", null ],
-    [ "params", "classmim_1_1plug_1_1mach_1_1Liveness.html#a07c3d8c61aa7966154c8e2a1ec6a20ed", null ],
+    [ "num_values", "classmim_1_1plug_1_1mach_1_1Liveness.html#aa947f46c8c48a6140ff5ba06aae30217", null ],
     [ "readers", "classmim_1_1plug_1_1mach_1_1Liveness.html#a17779f73c8ef06a68c6a8e3f4fea6710", null ],
     [ "sorted", "classmim_1_1plug_1_1mach_1_1Liveness.html#a27740dc5a5f16db7f14cf5cc70de9b3f", null ],
     [ "target", "classmim_1_1plug_1_1mach_1_1Liveness.html#aecda9ce00b50818338a249e633add88c", null ],
-    [ "term_uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#a8f643ac900b13b1f3cf81f759c76dd18", null ],
     [ "uses", "classmim_1_1plug_1_1mach_1_1Liveness.html#aa8ea97f01721ebec1edd3117ae09fe88", null ],
     [ "npos", "classmim_1_1plug_1_1mach_1_1Liveness.html#a6e984985766bdfc3b27d2f776fd0d3a5", null ]
 ];

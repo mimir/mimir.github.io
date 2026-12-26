@@ -2,7 +2,7 @@ var searchData=
 [
   ['gather_0',['gather',['../classmim_1_1Sieve.html#a416e8b9f24579f6b02b4e2be766cdbcb',1,'mim::Sieve']]],
   ['gathers_1',['gathers',['../classmim_1_1plug_1_1mach_1_1Target.html#a88095962e7fc9c6d7295696a52df80d6',1,'mim::plug::mach::Target']]],
-  ['gen_2',['Gen',['../classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e',1,'mim::plug::arm_isel::Gen::Gen()'],['../classmim_1_1plug_1_1mach_1_1Gen.html#acc00675b1ed6bb1b499d5fa2b0fb6831',1,'mim::plug::mach::Gen::Gen()'],['../classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2ad68b159f572196552c0c6946ce9928',1,'mim::plug::x86_isel::Gen::Gen()']]],
+  ['gen_2',['Gen',['../classmim_1_1plug_1_1arm__isel_1_1Gen.html#a51cfd0c0bf6b9f8699b1e55a56408c9e',1,'mim::plug::arm_isel::Gen::Gen()'],['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#acc570e0d96d414a992da0022a329ab28',1,'mim::plug::mach_isel::Gen::Gen()'],['../classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2ad68b159f572196552c0c6946ce9928',1,'mim::plug::x86_isel::Gen::Gen()']]],
   ['get_3',['get',['../classmim_1_1Axm.html#a88ccd024f599d251f5136254bbdca884',1,'mim::Axm::get()'],['../classmim_1_1Lit.html#a803287a2ae4c917b44be99ca53bc8d7d',1,'mim::Lit::get()']]],
   ['get_5fextra_5fflags_4',['get_extra_flags',['../classmim_1_1plug_1_1nvptx_1_1DeviceEmitter.html#a7f077d03393bc7a0c6e8956829df5516',1,'mim::plug::nvptx::DeviceEmitter']]],
   ['get_5ffun_5fptr_5',['get_fun_ptr',['../classmim_1_1Driver.html#aca49523948aa7ad5392fdc0b884bad6d',1,'mim::Driver::get_fun_ptr(std::string_view plugin, const char *name)'],['../classmim_1_1Driver.html#a25f86fd34e99f1bb3d6c16e3e245c24d',1,'mim::Driver::get_fun_ptr(std::string_view plugin, const char *name)']]],

@@ -47,6 +47,7 @@ var namespacemim_1_1plug =
     [ "gpu", "namespacemim_1_1plug_1_1gpu.html", "namespacemim_1_1plug_1_1gpu" ],
     [ "ll", "namespacemim_1_1plug_1_1ll.html", "namespacemim_1_1plug_1_1ll" ],
     [ "mach", "namespacemim_1_1plug_1_1mach.html", "namespacemim_1_1plug_1_1mach" ],
+    [ "mach_isel", "namespacemim_1_1plug_1_1mach__isel.html", "namespacemim_1_1plug_1_1mach__isel" ],
     [ "math", "namespacemim_1_1plug_1_1math.html", [
       [ "VMode", "namespacemim_1_1plug_1_1math.html#a940e481c253b52c293f203e453d8057a", null ],
       [ "abs", "namespacemim_1_1plug_1_1math.html#ae4fde7bf259ac6ab1d332f39c8e85004", null ],

@@ -11,7 +11,7 @@ var searchData=
   ['alt_8',['Alt',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alt',1,'mim::plug::mach']]],
   ['analysis_9',['Analysis',['../classmim_1_1Analysis.html',1,'mim']]],
   ['annex_10',['Annex',['../structmim_1_1Annex.html',1,'mim']]],
-  ['annexes_11',['Annexes',['../classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1Annexes',1,'mim::plug::mach::Gen::Annexes'],['../classmim_1_1World_1_1Annexes.html',1,'mim::World::Annexes']]],
+  ['annexes_11',['Annexes',['../classmim_1_1World_1_1Annexes.html',1,'mim::World']]],
   ['annexinfo_12',['AnnexInfo',['../structmim_1_1ast_1_1AnnexInfo.html',1,'mim::ast']]],
   ['app_13',['App',['../classmim_1_1App.html',1,'mim']]],
   ['app_5frange_14',['app_range',['../structmim_1_1plug_1_1regex_1_1app__range.html',1,'mim::plug::regex']]],

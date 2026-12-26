@@ -6,6 +6,7 @@ var classmim_1_1plug_1_1mach_1_1BlockRewriter =
     [ "live", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a4bae7d5a80a2aa556b19d9f88463651e", null ],
     [ "renew", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#af228ac2a30d3209e3c890f781fd43b2e", null ],
     [ "renew", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#ab5bcc62b68165b072198f6f1ee4901ab", null ],
+    [ "renew_blocks", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a70b339df0886b8bd33612e53147d677a", null ],
     [ "rewrite", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#adde599992d0a9042673f23366a282e1d", null ],
     [ "rewrite_blocks", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a1dd26a0e2ecc087d6d3c507f7d666ff4", null ],
     [ "rewrite_projs", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#af94cc7605e7286ce1b0c2551ae484057", null ],

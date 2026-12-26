@@ -16,7 +16,6 @@ var classpbqp_1_1Graph =
     [ "node_costs", "classpbqp_1_1Graph.html#a4a7b1079bcc5bf18210b2983f418869d", null ],
     [ "nodes", "classpbqp_1_1Graph.html#a5d66debdb57e0d375a1de499eed2f271", null ],
     [ "num_edges", "classpbqp_1_1Graph.html#a4742168db3241951670d761cc6e99d68", null ],
-    [ "num_matrices", "classpbqp_1_1Graph.html#a36b55d3b5cf4680a15e707f82ed0a6a2", null ],
     [ "num_nodes", "classpbqp_1_1Graph.html#a3fef443fa8d9c14c80a0b49d6fa7fca4", null ],
     [ "num_options", "classpbqp_1_1Graph.html#a24210e222807f6bd5d218334cd43bd39", null ],
     [ "npos", "classpbqp_1_1Graph.html#a0e84de39e79c86c382f1214e29932f86", null ]

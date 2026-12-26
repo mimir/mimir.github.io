@@ -81,7 +81,6 @@ var annotated_dup =
           ] ]
         ] ],
         [ "arm", "namespacemim_1_1plug_1_1arm.html", [
-          [ "Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", "classmim_1_1plug_1_1arm_1_1Emit" ],
           [ "FrameLoc", "structmim_1_1plug_1_1arm_1_1FrameLoc.html", "structmim_1_1plug_1_1arm_1_1FrameLoc" ],
           [ "Imm", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Imm", "namespacemim_1_1plug_1_1arm_structmim_1_1plug_1_1arm_1_1Imm_dup" ],
           [ "Reg", "structmim_1_1plug_1_1arm_1_1Reg.html", "structmim_1_1plug_1_1arm_1_1Reg" ],
@@ -170,19 +169,19 @@ var annotated_dup =
           [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],
-          [ "Conv", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Conv", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Conv_dup" ],
-          [ "Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", "structmim_1_1plug_1_1mach_1_1Cost" ],
+          [ "Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
+          [ "Cost", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cost", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cost_dup" ],
           [ "Cover", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cover", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Cover_dup" ],
           [ "Demand", "structmim_1_1plug_1_1mach_1_1Demand.html", "structmim_1_1plug_1_1mach_1_1Demand" ],
+          [ "EmitBy", "classmim_1_1plug_1_1mach_1_1EmitBy.html", "classmim_1_1plug_1_1mach_1_1EmitBy" ],
           [ "Emitter", "classmim_1_1plug_1_1mach_1_1Emitter.html", "classmim_1_1plug_1_1mach_1_1Emitter" ],
-          [ "Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Facts_dup" ],
+          [ "Facts", "structmim_1_1plug_1_1mach_1_1Facts.html", "structmim_1_1plug_1_1mach_1_1Facts" ],
           [ "Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
           [ "FrameLoc", "structmim_1_1plug_1_1mach_1_1FrameLoc.html", "structmim_1_1plug_1_1mach_1_1FrameLoc" ],
           [ "FunBase", "classmim_1_1plug_1_1mach_1_1FunBase.html", "classmim_1_1plug_1_1mach_1_1FunBase" ],
           [ "FunPhase", "classmim_1_1plug_1_1mach_1_1FunPhase.html", "classmim_1_1plug_1_1mach_1_1FunPhase" ],
           [ "Funs", "classmim_1_1plug_1_1mach_1_1Funs.html", "classmim_1_1plug_1_1mach_1_1Funs" ],
           [ "FunWalk", "classmim_1_1plug_1_1mach_1_1FunWalk.html", "classmim_1_1plug_1_1mach_1_1FunWalk" ],
-          [ "Gen", "classmim_1_1plug_1_1mach_1_1Gen.html", "classmim_1_1plug_1_1mach_1_1Gen" ],
           [ "Imm", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Imm_dup" ],
           [ "ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", "classmim_1_1plug_1_1mach_1_1ISel" ],
           [ "Kind", "structmim_1_1plug_1_1mach_1_1Kind.html", "structmim_1_1plug_1_1mach_1_1Kind" ],
@@ -210,6 +209,9 @@ var annotated_dup =
           [ "Target", "classmim_1_1plug_1_1mach_1_1Target.html", "classmim_1_1plug_1_1mach_1_1Target" ],
           [ "Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Untie_dup" ],
           [ "VOp", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1VOp", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1VOp_dup" ]
+        ] ],
+        [ "mach_isel", "namespacemim_1_1plug_1_1mach__isel.html", [
+          [ "Gen", "classmim_1_1plug_1_1mach__isel_1_1Gen.html", "classmim_1_1plug_1_1mach__isel_1_1Gen" ]
         ] ],
         [ "mem", "namespacemim_1_1plug_1_1mem.html", [
           [ "phase", "namespacemim_1_1plug_1_1mem_1_1phase.html", [
@@ -259,7 +261,6 @@ var annotated_dup =
           [ "PMZip", "structmim_1_1plug_1_1vec_1_1PMZip.html", "structmim_1_1plug_1_1vec_1_1PMZip" ]
         ] ],
         [ "x86", "namespacemim_1_1plug_1_1x86.html", [
-          [ "Emit", "classmim_1_1plug_1_1x86_1_1Emit.html", "classmim_1_1plug_1_1x86_1_1Emit" ],
           [ "FrameLoc", "structmim_1_1plug_1_1x86_1_1FrameLoc.html", "structmim_1_1plug_1_1x86_1_1FrameLoc" ],
           [ "Reg", "structmim_1_1plug_1_1x86_1_1Reg.html", "structmim_1_1plug_1_1x86_1_1Reg" ],
           [ "Src", "namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src", "namespacemim_1_1plug_1_1x86_structmim_1_1plug_1_1x86_1_1Src_dup" ],
@@ -364,8 +365,7 @@ var annotated_dup =
       [ "Cost", "classpbqp_1_1Cost.html", "classpbqp_1_1Cost" ],
       [ "Graph", "classpbqp_1_1Graph.html", "classpbqp_1_1Graph" ],
       [ "Matrix", "classpbqp_1_1Matrix.html", "classpbqp_1_1Matrix" ],
-      [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
-      [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ]
+      [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ]
     ] ],
     [ "P", "classP.html", null ]
 ];

@@ -1,0 +1,848 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: mim::plug::mach_isel Namespace Reference</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="mim::plug::mach_isel Namespace Reference"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  loader: {
+    load: ['[tex]/ams']
+  },
+  tex: {
+    macros: {},
+    packages: ['base','configmacros','ams']
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.7-dev</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacemim_1_1plug_1_1mach__isel.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">mim::plug::mach_isel Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="mach_isel.html" title="The mach_isel Plugin">The mach_isel Plugin</a>  
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Gen" id="r_Gen"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html">Gen</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the closed rules among the annexes of a backend's isel plugin as the C++ matchers and builders of a <a class="el" href="structmim_1_1plug_1_1mach_1_1rules_1_1Table.html" title="The generated tables of one backend, as its isel_rules.h defines them.">mach::rules::Table</a> in <span class="tt"><a class="el" href="namespacemim_1_1plug.html">mim::plug</a>::&lt;<a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html#ae464beb4d3c47411c75d9446920b48b7">backend</a>&gt;::<a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html" title="The closed rewrite rules of a backend&#39;s isel plugin as C++; its gen writes them to the backend&#39;s isel...">rules</a></span>, to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;<a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html#a06b2a75a614b626b60344df0a75a2c32">isel</a>&gt;:o=&lt;file&gt;</span> or stdout.  <a href="classmim_1_1plug_1_1mach__isel_1_1Gen.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a50f834c10821de6019234bb223f3e1ae" id="r_a50f834c10821de6019234bb223f3e1ae"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a50f834c10821de6019234bb223f3e1ae">Ref</a> </td></tr>
+<tr class="memdesc:a50f834c10821de6019234bb223f3e1ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the lhs refers to one of its inner nodes.  <a href="#a50f834c10821de6019234bb223f3e1ae">More...</a><br /></td></tr>
+<tr class="memitem:adccb2915623608ac1d17a56f478491cf" id="r_adccb2915623608ac1d17a56f478491cf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#adccb2915623608ac1d17a56f478491cf">Ty</a> </td></tr>
+<tr class="memdesc:adccb2915623608ac1d17a56f478491cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The non-terminal a rule yields by the type of its rhs: a register of either class, an address without/with an index, <span class="tt">[I64, I2]</span>, or a register that holds its value zero-extended.  <a href="#adccb2915623608ac1d17a56f478491cf">More...</a><br /></td></tr>
+<tr class="memitem:a96eec8a9da9b8fe672f12af0de3d448b" id="r_a96eec8a9da9b8fe672f12af0de3d448b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a96eec8a9da9b8fe672f12af0de3d448b">Want</a> </td></tr>
+<tr class="memdesc:a96eec8a9da9b8fe672f12af0de3d448b"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a rule wants of the term a meta variable matches; a Param is bound but no operand.  <a href="#a96eec8a9da9b8fe672f12af0de3d448b">More...</a><br /></td></tr>
+<tr id="enum-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.commutes&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a6a0e717a2aac382c915e40b60e7f37c0" id="r_a6a0e717a2aac382c915e40b60e7f37c0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6a0e717a2aac382c915e40b60e7f37c0">commutes</a> : u32 </td></tr>
+<tr id="enum-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.sizes&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:ade1ad8488e41ef1ed2b5b90a985b9d2c" id="r_ade1ad8488e41ef1ed2b5b90a985b9d2c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ade1ad8488e41ef1ed2b5b90a985b9d2c">sizes</a> : u32 </td></tr>
+<tr id="enum-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.fills&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a67585c3e1fda9d1c184cbbf112eda839" id="r_a67585c3e1fda9d1c184cbbf112eda839"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a67585c3e1fda9d1c184cbbf112eda839">fills</a> : u32 </td></tr>
+<tr id="enum-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.farith&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a2cffa7df0d52358ca03bfb4b8d8c6e91" id="r_a2cffa7df0d52358ca03bfb4b8d8c6e91"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2cffa7df0d52358ca03bfb4b8d8c6e91">farith</a> : u32 </td></tr>
+<tr id="enum-members-4" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.vfarith&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a5bdda65d433ddca8b6bfebee38950b59" id="r_a5bdda65d433ddca8b6bfebee38950b59"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a5bdda65d433ddca8b6bfebee38950b59">vfarith</a> : u32 </td></tr>
+<tr id="enum-members-5" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.farith_nnan&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a924019cd4f06ed0d8bf7f875eac90372" id="r_a924019cd4f06ed0d8bf7f875eac90372"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a924019cd4f06ed0d8bf7f875eac90372">farith_nnan</a> : u32 </td></tr>
+<tr id="enum-members-6" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.vfarith_nnan&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aafcde7520fd4c091f9de3accbec944bf" id="r_aafcde7520fd4c091f9de3accbec944bf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aafcde7520fd4c091f9de3accbec944bf">vfarith_nnan</a> : u32 </td></tr>
+<tr id="enum-members-7" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.funary&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a4c9a25fe56e58903b917fe5528d870f4" id="r_a4c9a25fe56e58903b917fe5528d870f4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4c9a25fe56e58903b917fe5528d870f4">funary</a> : u32 </td></tr>
+<tr id="enum-members-8" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.vfunary&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a593b1fabc94d2a93137ba34bab21a86c" id="r_a593b1fabc94d2a93137ba34bab21a86c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a593b1fabc94d2a93137ba34bab21a86c">vfunary</a> : u32 </td></tr>
+<tr id="enum-members-9" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.ffma&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a4e2652c6679d75668bc706f585d10cf6" id="r_a4e2652c6679d75668bc706f585d10cf6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4e2652c6679d75668bc706f585d10cf6">ffma</a> : u32 </td></tr>
+<tr id="enum-members-10" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.vffma&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:adec08ab647308889a347c26b1863c51f" id="r_adec08ab647308889a347c26b1863c51f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#adec08ab647308889a347c26b1863c51f">vffma</a> : u32 </td></tr>
+<tr id="enum-members-11" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.vffma_r&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aa12fba33c6b32b8c75569eb26c43ec59" id="r_aa12fba33c6b32b8c75569eb26c43ec59"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa12fba33c6b32b8c75569eb26c43ec59">vffma_r</a> : u32 </td></tr>
+<tr id="enum-members-12" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.viarith&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:a1380ac2c46b3a8a3133b9943e7ee4ceb" id="r_a1380ac2c46b3a8a3133b9943e7ee4ceb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1380ac2c46b3a8a3133b9943e7ee4ceb">viarith</a> : u32 </td></tr>
+<tr id="enum-members-13" class="groupHeader"><td colspan="2"><div class="groupHeader">&lt;tt&gt;mach_isel.viext&lt;/tt&gt;</div></td></tr>
+<tr class="memitem:aae89f0eb65a27ee626eed6fa8f8ef92c" id="r_aae89f0eb65a27ee626eed6fa8f8ef92c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aae89f0eb65a27ee626eed6fa8f8ef92c">viext</a> : u32 </td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:aa25fca8196f3281e6a6e3fb6a919a2cd" id="r_aa25fca8196f3281e6a6e3fb6a919a2cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa25fca8196f3281e6a6e3fb6a919a2cd">mim_mach_isel_gen</a> (<a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html">Gen</a> &amp;gen)</td></tr>
+<tr class="memdesc:aa25fca8196f3281e6a6e3fb6a919a2cd"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html#a443dbf483f180bf1aa407aa3d295b1ee" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach_isel</span>; <a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.  <br /></td></tr>
+<tr class="memitem:af23300bc586cdd273de65f71f945affe" id="r_af23300bc586cdd273de65f71f945affe"><td class="memItemLeft">constexpr <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b">mach::rules::Want</a>&#160;</td><td class="memItemRight"><a class="el" href="#af23300bc586cdd273de65f71f945affe">want</a> (<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mark</a> m)</td></tr>
+<tr class="memdesc:af23300bc586cdd273de65f71f945affe"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the marker or guard <code class="param">m</code> wants of the operand it applies to.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a800095b529d68d158cd9ab9846317fc1" id="r_a800095b529d68d158cd9ab9846317fc1"><td class="memItemLeft">static constexpr <a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a800095b529d68d158cd9ab9846317fc1">Plugin_Id</a> = 0x38210904a50634000000000000000000_u128</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+&lt;tt&gt;mach_isel.mark&lt;/tt&gt;</h2></td></tr>
+<tr class="memitem:a2391fe34fb3971ff32b61ea5d01bdbe3" id="r_a2391fe34fb3971ff32b61ea5d01bdbe3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mark</a> : u32 { <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3aa9c69f2215acca631d4656a30b52db93">imm</a> = 0x0
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3aef28f869b241b00b879922832b14da10">lit</a> = 0x1
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3a11baf238dc467d799df1b112fd412c47">reg_imm</a> = 0x2
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3a33ce38b56ea388ee0125b7c165059103">reg_mask</a> = 0x3
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3a8467d1d14dd26476e2cccecfcd85a9fe">reg_sh</a> = 0x4
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3a7b1a5a4dd8df61dc8e4ea38fa24f4490">log2</a> = 0x5
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3ae6c760b3216a51c656c5861d72d5bf62">zx</a> = 0x6
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3a3ef9a0d7fab5d2bcabf0978c0a35244e">addr</a> = 0x7
+, <br />
+&#160;&#160;<a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3ad911a99b29da8f775787b05c41a9e3ab">scaled</a> = 0x8
+<br />
+ }</td></tr>
+<tr class="memitem:ad196ce9d275e722dcd7a3d757b43da5c" id="r_ad196ce9d275e722dcd7a3d757b43da5c"><td class="memItemLeft">constexpr std::array&lt; std::string_view, 9 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad196ce9d275e722dcd7a3d757b43da5c">mark_subs</a> = {&quot;imm&quot;, &quot;lit&quot;, &quot;reg_imm&quot;, &quot;reg_mask&quot;, &quot;reg_sh&quot;, &quot;log2&quot;, &quot;zx&quot;, &quot;addr&quot;, &quot;scaled&quot;}</td></tr>
+<tr class="memdesc:ad196ce9d275e722dcd7a3d757b43da5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtags of <span class="tt"><a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mach_isel.mark</a></span>, by index.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="mach_isel.html" title="The mach_isel Plugin">The mach_isel Plugin</a> </p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a6a0e717a2aac382c915e40b60e7f37c0" name="a6a0e717a2aac382c915e40b60e7f37c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a0e717a2aac382c915e40b60e7f37c0">&#9670;&#160;</a></span>commutes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6a0e717a2aac382c915e40b60e7f37c0">mim::plug::mach_isel::commutes</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00037">37</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2cffa7df0d52358ca03bfb4b8d8c6e91" name="a2cffa7df0d52358ca03bfb4b8d8c6e91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cffa7df0d52358ca03bfb4b8d8c6e91">&#9670;&#160;</a></span>farith</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2cffa7df0d52358ca03bfb4b8d8c6e91">mim::plug::mach_isel::farith</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00058">58</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a924019cd4f06ed0d8bf7f875eac90372" name="a924019cd4f06ed0d8bf7f875eac90372"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a924019cd4f06ed0d8bf7f875eac90372">&#9670;&#160;</a></span>farith_nnan</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a924019cd4f06ed0d8bf7f875eac90372">mim::plug::mach_isel::farith_nnan</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00072">72</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a4e2652c6679d75668bc706f585d10cf6" name="a4e2652c6679d75668bc706f585d10cf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e2652c6679d75668bc706f585d10cf6">&#9670;&#160;</a></span>ffma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4e2652c6679d75668bc706f585d10cf6">mim::plug::mach_isel::ffma</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00100">100</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a67585c3e1fda9d1c184cbbf112eda839" name="a67585c3e1fda9d1c184cbbf112eda839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67585c3e1fda9d1c184cbbf112eda839">&#9670;&#160;</a></span>fills</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a67585c3e1fda9d1c184cbbf112eda839">mim::plug::mach_isel::fills</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00051">51</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a4c9a25fe56e58903b917fe5528d870f4" name="a4c9a25fe56e58903b917fe5528d870f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c9a25fe56e58903b917fe5528d870f4">&#9670;&#160;</a></span>funary</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4c9a25fe56e58903b917fe5528d870f4">mim::plug::mach_isel::funary</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00086">86</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a2391fe34fb3971ff32b61ea5d01bdbe3" name="a2391fe34fb3971ff32b61ea5d01bdbe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2391fe34fb3971ff32b61ea5d01bdbe3">&#9670;&#160;</a></span>mark</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mim::plug::mach_isel::mark</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3aa9c69f2215acca631d4656a30b52db93" name="a2391fe34fb3971ff32b61ea5d01bdbe3aa9c69f2215acca631d4656a30b52db93"></a>imm&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3aef28f869b241b00b879922832b14da10" name="a2391fe34fb3971ff32b61ea5d01bdbe3aef28f869b241b00b879922832b14da10"></a>lit&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3a11baf238dc467d799df1b112fd412c47" name="a2391fe34fb3971ff32b61ea5d01bdbe3a11baf238dc467d799df1b112fd412c47"></a>reg_imm&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3a33ce38b56ea388ee0125b7c165059103" name="a2391fe34fb3971ff32b61ea5d01bdbe3a33ce38b56ea388ee0125b7c165059103"></a>reg_mask&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3a8467d1d14dd26476e2cccecfcd85a9fe" name="a2391fe34fb3971ff32b61ea5d01bdbe3a8467d1d14dd26476e2cccecfcd85a9fe"></a>reg_sh&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3a7b1a5a4dd8df61dc8e4ea38fa24f4490" name="a2391fe34fb3971ff32b61ea5d01bdbe3a7b1a5a4dd8df61dc8e4ea38fa24f4490"></a>log2&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3ae6c760b3216a51c656c5861d72d5bf62" name="a2391fe34fb3971ff32b61ea5d01bdbe3ae6c760b3216a51c656c5861d72d5bf62"></a>zx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3a3ef9a0d7fab5d2bcabf0978c0a35244e" name="a2391fe34fb3971ff32b61ea5d01bdbe3a3ef9a0d7fab5d2bcabf0978c0a35244e"></a>addr&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2391fe34fb3971ff32b61ea5d01bdbe3ad911a99b29da8f775787b05c41a9e3ab" name="a2391fe34fb3971ff32b61ea5d01bdbe3ad911a99b29da8f775787b05c41a9e3ab"></a>scaled&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00018">18</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a50f834c10821de6019234bb223f3e1ae" name="a50f834c10821de6019234bb223f3e1ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50f834c10821de6019234bb223f3e1ae">&#9670;&#160;</a></span>Ref</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a50f834c10821de6019234bb223f3e1ae">mim::plug::mach::rules::Ref</a> : <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How the lhs refers to one of its inner nodes. </p>
+
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00079">79</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+
+</div>
+</div>
+<a id="ade1ad8488e41ef1ed2b5b90a985b9d2c" name="ade1ad8488e41ef1ed2b5b90a985b9d2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade1ad8488e41ef1ed2b5b90a985b9d2c">&#9670;&#160;</a></span>sizes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ade1ad8488e41ef1ed2b5b90a985b9d2c">mim::plug::mach_isel::sizes</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00044">44</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="adccb2915623608ac1d17a56f478491cf" name="adccb2915623608ac1d17a56f478491cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adccb2915623608ac1d17a56f478491cf">&#9670;&#160;</a></span>Ty</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#adccb2915623608ac1d17a56f478491cf">mim::plug::mach::rules::Ty</a> : <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The non-terminal a rule yields by the type of its rhs: a register of either class, an address without/with an index, <span class="tt">[I64, I2]</span>, or a register that holds its value zero-extended. </p>
+<p><a class="el" href="classmim_1_1Lit.html">Lit</a> is no rule's type but that of a literal operand. </p>
+
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00045">45</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+
+</div>
+</div>
+<a id="a5bdda65d433ddca8b6bfebee38950b59" name="a5bdda65d433ddca8b6bfebee38950b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bdda65d433ddca8b6bfebee38950b59">&#9670;&#160;</a></span>vfarith</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a5bdda65d433ddca8b6bfebee38950b59">mim::plug::mach_isel::vfarith</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00065">65</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aafcde7520fd4c091f9de3accbec944bf" name="aafcde7520fd4c091f9de3accbec944bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafcde7520fd4c091f9de3accbec944bf">&#9670;&#160;</a></span>vfarith_nnan</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aafcde7520fd4c091f9de3accbec944bf">mim::plug::mach_isel::vfarith_nnan</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00079">79</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="adec08ab647308889a347c26b1863c51f" name="adec08ab647308889a347c26b1863c51f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adec08ab647308889a347c26b1863c51f">&#9670;&#160;</a></span>vffma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#adec08ab647308889a347c26b1863c51f">mim::plug::mach_isel::vffma</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00107">107</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aa12fba33c6b32b8c75569eb26c43ec59" name="aa12fba33c6b32b8c75569eb26c43ec59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa12fba33c6b32b8c75569eb26c43ec59">&#9670;&#160;</a></span>vffma_r</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa12fba33c6b32b8c75569eb26c43ec59">mim::plug::mach_isel::vffma_r</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00114">114</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a593b1fabc94d2a93137ba34bab21a86c" name="a593b1fabc94d2a93137ba34bab21a86c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593b1fabc94d2a93137ba34bab21a86c">&#9670;&#160;</a></span>vfunary</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a593b1fabc94d2a93137ba34bab21a86c">mim::plug::mach_isel::vfunary</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00093">93</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a1380ac2c46b3a8a3133b9943e7ee4ceb" name="a1380ac2c46b3a8a3133b9943e7ee4ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1380ac2c46b3a8a3133b9943e7ee4ceb">&#9670;&#160;</a></span>viarith</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1380ac2c46b3a8a3133b9943e7ee4ceb">mim::plug::mach_isel::viarith</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00121">121</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="aae89f0eb65a27ee626eed6fa8f8ef92c" name="aae89f0eb65a27ee626eed6fa8f8ef92c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae89f0eb65a27ee626eed6fa8f8ef92c">&#9670;&#160;</a></span>viext</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aae89f0eb65a27ee626eed6fa8f8ef92c">mim::plug::mach_isel::viext</a> : <a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0">u32</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00128">128</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a96eec8a9da9b8fe672f12af0de3d448b" name="a96eec8a9da9b8fe672f12af0de3d448b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96eec8a9da9b8fe672f12af0de3d448b">&#9670;&#160;</a></span>Want</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b">mim::plug::mach::rules::Want</a> : <a class="el" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What a rule wants of the term a meta variable matches; a Param is bound but no operand. </p>
+<p>A <a class="el" href="classmim_1_1Lit.html">Lit</a> is a Param that must be a literal. <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html" title="A physical register of a register class.">Reg</a> is a general-purpose register, FReg a floating-point one, and Base/Index an address without/with an index. <a class="el" href="namespacemim_1_1plug_1_1mach.html#a664b6db241d188235fa04e242a6b19cd">Addr</a> is either address form, and Scaled an index with its scale. Zx is a general-purpose register that holds its value zero-extended, which <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#afd5d3139113cdd9fb8647a08b9946dd1">mach.zext</a></span> reads without an instruction. <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm" title="An immediate or a condition code.">Imm</a> is a literal that fits the backend's immediates, Sh a literal shift count, which the machine masks. Log2 is a literal power of two, which the rhs takes as its base-2 logarithm. Mask is a literal that the backend's logical instructions encode. RegImm, RegSh, and RegMask are a <a class="el" href="structmim_1_1plug_1_1mach_1_1Reg.html" title="A physical register of a register class.">Reg</a>, or an <a class="el" href="namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm" title="An immediate or a condition code.">Imm</a>, a Sh, and a Mask for a literal that is one. Pool is a literal that the backend reads from its constant pool, and FRegPool an FReg or a Pool. </p>
+
+<p class="definition">Definition at line <a class="el" href="rule__table_8h_source.html#l00035">35</a> of file <a class="el" href="rule__table_8h_source.html">rule_table.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aa25fca8196f3281e6a6e3fb6a919a2cd" name="aa25fca8196f3281e6a6e3fb6a919a2cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa25fca8196f3281e6a6e3fb6a919a2cd">&#9670;&#160;</a></span>mim_mach_isel_gen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::mach_isel::mim_mach_isel_gen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html">Gen</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gen</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html#a443dbf483f180bf1aa407aa3d295b1ee" title="Actual entry.">Gen::start</a>, compiled once into <span class="tt">libmim_mach_isel</span>; <a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">Gen</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2gen_8cpp_source.html#l01858">1858</a> of file <a class="el" href="mach__isel_2gen_8cpp_source.html">gen.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af23300bc586cdd273de65f71f945affe" name="af23300bc586cdd273de65f71f945affe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af23300bc586cdd273de65f71f945affe">&#9670;&#160;</a></span>want()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b">mach::rules::Want</a> mim::plug::mach_isel::want </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mark</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What the marker or guard <code class="param">m</code> wants of the operand it applies to. </p>
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2gen_8h_source.html#l00029">29</a> of file <a class="el" href="mach__isel_2gen_8h_source.html">gen.h</a>.</p>
+
+<p class="reference">References <a class="el" href="mach__isel_2autogen_8h_source.html#l00026">addr</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00019">imm</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00020">lit</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00024">log2</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00021">reg_imm</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00022">reg_mask</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00023">reg_sh</a>, <a class="el" href="mach__isel_2autogen_8h_source.html#l00027">scaled</a>, <a class="el" href="mach__isel_2gen_8h_source.html#l00029">want()</a>, and <a class="el" href="mach__isel_2autogen_8h_source.html#l00025">zx</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="mach__isel_2gen_8h_source.html#l00029">want()</a>, and <a class="el" href="mach__isel_2gen_8h_source.html#l00166">mim::plug::mach_isel::Gen::widens()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ad196ce9d275e722dcd7a3d757b43da5c" name="ad196ce9d275e722dcd7a3d757b43da5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad196ce9d275e722dcd7a3d757b43da5c">&#9670;&#160;</a></span>mark_subs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;std::string_view, 9&gt; mim::plug::mach_isel::mark_subs = {&quot;imm&quot;, &quot;lit&quot;, &quot;reg_imm&quot;, &quot;reg_mask&quot;, &quot;reg_sh&quot;, &quot;log2&quot;, &quot;zx&quot;, &quot;addr&quot;, &quot;scaled&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The subtags of <span class="tt"><a class="el" href="#a2391fe34fb3971ff32b61ea5d01bdbe3">mach_isel.mark</a></span>, by index. </p>
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00031">31</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+<a id="a800095b529d68d158cd9ab9846317fc1" name="a800095b529d68d158cd9ab9846317fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a800095b529d68d158cd9ab9846317fc1">&#9670;&#160;</a></span>Plugin_Id</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemim.html#a845655ef27efdc92d4c196110448cd20">plugin_t</a> mim::plug::mach_isel::Plugin_Id = 0x38210904a50634000000000000000000_u128</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="mach__isel_2autogen_8h_source.html#l00014">14</a> of file <a class="el" href="mach__isel_2autogen_8h_source.html">autogen.h</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacemim.html">mim</a></li><li class="navelem"><a href="namespacemim_1_1plug.html">plug</a></li><li class="navelem"><a href="namespacemim_1_1plug_1_1mach__isel.html">mach_isel</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

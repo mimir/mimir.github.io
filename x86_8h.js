@@ -9,5 +9,6 @@ var x86_8h =
     [ "mim::plug::x86::mem_tied", "namespacemim_1_1plug_1_1x86.html#ab6796056ef121a4b4b576deaf03b1823", null ],
     [ "mim::plug::x86::op", "namespacemim_1_1plug_1_1x86.html#a9f6c7b191dea915f4838b307456ca717", null ],
     [ "mim::plug::x86::reg_width", "namespacemim_1_1plug_1_1x86.html#a5c4f768ca74f348b366032e9d92fe224", null ],
+    [ "mim::plug::x86::rm1_form", "namespacemim_1_1plug_1_1x86.html#ad0dc3b974cd43593dfd96048e27b8545", null ],
     [ "mim::plug::x86::vex_twin", "namespacemim_1_1plug_1_1x86.html#a351e895053ae04d70990f584513466e5", null ]
 ];

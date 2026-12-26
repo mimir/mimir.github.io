@@ -31,11 +31,10 @@ var searchData=
   ['src_28',['Src',['../namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Src',1,'mim::plug::arm::Src'],['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Src',1,'mim::plug::mach::Src'],['../namespacemim_1_1plug_1_1x86.html#structmim_1_1plug_1_1x86_1_1Src',1,'mim::plug::x86::Src']]],
   ['state_29',['State',['../classmim_1_1World.html#structmim_1_1World_1_1State',1,'mim::World']]],
   ['staticargopt_30',['StaticArgOpt',['../classmim_1_1StaticArgOpt.html',1,'mim']]],
-  ['statistics_31',['Statistics',['../namespacepbqp.html#structpbqp_1_1Statistics',1,'pbqp']]],
-  ['step_32',['Step',['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step',1,'mim::plug::mem::phase::SEO']]],
-  ['store_33',['Store',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store',1,'mim::plug::mach']]],
-  ['struc_34',['Struc',['../classmim_1_1Struc.html',1,'mim']]],
-  ['style_35',['Style',['../classmim_1_1dot_1_1Style.html',1,'mim::dot']]],
-  ['subst_36',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
-  ['switch_37',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
+  ['step_31',['Step',['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#structmim_1_1plug_1_1mem_1_1phase_1_1SEO_1_1Step',1,'mim::plug::mem::phase::SEO']]],
+  ['store_32',['Store',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Store',1,'mim::plug::mach']]],
+  ['struc_33',['Struc',['../classmim_1_1Struc.html',1,'mim']]],
+  ['style_34',['Style',['../classmim_1_1dot_1_1Style.html',1,'mim::dot']]],
+  ['subst_35',['Subst',['../classmim_1_1plug_1_1mach_1_1Subst.html',1,'mim::plug::mach']]],
+  ['switch_36',['Switch',['../classmim_1_1Switch.html',1,'mim']]]
 ];

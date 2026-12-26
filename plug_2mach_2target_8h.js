@@ -19,7 +19,6 @@ var plug_2mach_2target_8h =
       [ "offset", "classmim_1_1plug_1_1mach_1_1Target.html#a3a73041e6739d02c55d0408831fad585", null ],
       [ "type", "classmim_1_1plug_1_1mach_1_1Target.html#a3b7fc4be8ec78aa25f6594387cf271be", null ]
     ] ],
-    [ "mim::plug::mach::ParamLocs", "namespacemim_1_1plug_1_1mach.html#ae2e018f3fd449d22a10a3d955c9eb24b", null ],
     [ "mim::plug::mach::copies", "namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946", null ],
     [ "mim::plug::mach::has_vec_width", "namespacemim_1_1plug_1_1mach.html#a3b635ab22273bf76e92b0bce2c828a08", null ],
     [ "mim::plug::mach::is_flanes", "namespacemim_1_1plug_1_1mach.html#a49166be26f859e1aa8ddc026faeddb98", null ],
@@ -37,7 +36,7 @@ var plug_2mach_2target_8h =
     [ "mim::plug::mach::lit_words", "namespacemim_1_1plug_1_1mach.html#a951f49f0a254dfe630eb4939462b189e", null ],
     [ "mim::plug::mach::num_lanes", "namespacemim_1_1plug_1_1mach.html#a5703294ec206d2b7a2218048443449a2", null ],
     [ "mim::plug::mach::num_slots", "namespacemim_1_1plug_1_1mach.html#a90887068eaaa72b34782e3d8ec96a852", null ],
-    [ "mim::plug::mach::sized_by_op", "namespacemim_1_1plug_1_1mach.html#a946a1f857eb8365d3b3d37df82de5ec0", null ],
+    [ "mim::plug::mach::sized_by_op", "namespacemim_1_1plug_1_1mach.html#acc3192a1f08c4f2a0e2b08236b8d9aaa", null ],
     [ "mim::plug::mach::unfuse", "namespacemim_1_1plug_1_1mach.html#ac0e105424e8f5e095a11fc76e0449d05", null ],
     [ "mim::plug::mach::vec_width", "namespacemim_1_1plug_1_1mach.html#a735fe855044e9e8e97fcea33f979473d", null ],
     [ "mim::plug::mach::width", "namespacemim_1_1plug_1_1mach.html#a3188b66f95600e3acd35edd7a9ef09a4", null ]

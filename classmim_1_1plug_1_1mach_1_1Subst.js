@@ -1,7 +1,6 @@
 var classmim_1_1plug_1_1mach_1_1Subst =
 [
     [ "BlockRewriter", "classmim_1_1plug_1_1mach_1_1Subst.html#a0fcd5c259fb9e56fcd3b9c420b69793f", null ],
-    [ "drop_version", "classmim_1_1plug_1_1mach_1_1Subst.html#a808cb941775f0f7cf27bedc7475d5b42", null ],
     [ "mem", "classmim_1_1plug_1_1mach_1_1Subst.html#a74857f9fc0da819b08271efa7661752e", null ],
     [ "rebuild", "classmim_1_1plug_1_1mach_1_1Subst.html#a130b0f421ca4c98295daa3cb329cc212", null ],
     [ "rewrite", "classmim_1_1plug_1_1mach_1_1Subst.html#a2890e5261d6df3d2e269e9a43374011e", null ],

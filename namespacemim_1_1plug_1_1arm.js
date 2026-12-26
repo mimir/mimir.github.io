@@ -1128,7 +1128,6 @@ var namespacemim_1_1plug_1_1arm =
       [ "table", "namespacemim_1_1plug_1_1arm_1_1rules.html#a69f9c9b1e597fc1fcc376fa81de34222", null ],
       [ "wants", "namespacemim_1_1plug_1_1arm_1_1rules.html#adf991497562a4919e5ce4e365021f03f", null ]
     ] ],
-    [ "Emit", "classmim_1_1plug_1_1arm_1_1Emit.html", "classmim_1_1plug_1_1arm_1_1Emit" ],
     [ "FrameLoc", "structmim_1_1plug_1_1arm_1_1FrameLoc.html", "structmim_1_1plug_1_1arm_1_1FrameLoc" ],
     [ "Imm", "namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Imm", "namespacemim_1_1plug_1_1arm_structmim_1_1plug_1_1arm_1_1Imm_dup" ],
     [ "Reg", "structmim_1_1plug_1_1arm_1_1Reg.html", "structmim_1_1plug_1_1arm_1_1Reg" ],
@@ -1394,7 +1393,6 @@ var namespacemim_1_1plug_1_1arm =
     [ "vzip1", "namespacemim_1_1plug_1_1arm.html#af11962f3f96c850c57203881040baf43", null ],
     [ "xor_", "namespacemim_1_1plug_1_1arm.html#a1326868ff0659e3b999340185d37edb9", null ],
     [ "zero", "namespacemim_1_1plug_1_1arm.html#a300368c15b9a38b1b45611c10b40f225", null ],
-    [ "cc_to", "namespacemim_1_1plug_1_1arm.html#a1f698e6295f1fecbeb4b53760195c2ab", null ],
     [ "encoding", "namespacemim_1_1plug_1_1arm.html#a3c9596d422bd4ef69675446ed10c93b2", null ],
     [ "fits_disp", "namespacemim_1_1plug_1_1arm.html#a65c42c7ea790cbf3ee92c26a8e65a5dc", null ],
     [ "fits_imm", "namespacemim_1_1plug_1_1arm.html#a1dd02e3349b97fd07c4ee688f5c4d7e4", null ],
@@ -1408,6 +1406,7 @@ var namespacemim_1_1plug_1_1arm =
     [ "normalize_sext", "namespacemim_1_1plug_1_1arm.html#aaca8b681ac105ab4b2ebf0e71fa39273", null ],
     [ "normalize_trunc", "namespacemim_1_1plug_1_1arm.html#a9aafe3e66666154e9fbf4c01ae7acb11", null ],
     [ "normalize_zero", "namespacemim_1_1plug_1_1arm.html#a302ad34be308d91f69d293df71540fcf", null ],
+    [ "reg_emit", "namespacemim_1_1plug_1_1arm.html#ade7c4dfd6eb7481fc8bb206c552f780c", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1arm.html#a4862cf6027ebde88eb447ef75bc39955", null ],
     [ "vfcmp_form", "namespacemim_1_1plug_1_1arm.html#ae6afbec50204c97f468c4baf54702092", null ],
     [ "vicmp_form", "namespacemim_1_1plug_1_1arm.html#a4c3c4592cea52de5b6a06bc579ee18fb", null ],

@@ -504,9 +504,8 @@ Build-Only Plugins</h1>
 <div class="line">    SOURCES</div>
 <div class="line">        x86_isel.cpp</div>
 <div class="line">        gen.cpp</div>
-<div class="line">        normalizers.cpp</div>
 <div class="line">)</div>
-</div><!-- fragment --><p>Such a plugin is built and documented like any other, but it is not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; the documentation marks it with 🔨. The instruction-selection rules of the native backends are build-only plugins: they generate the tables that <span class="tt">x86</span> and <span class="tt">arm</span> compile in, and the compiler itself never loads them.</p>
+</div><!-- fragment --><p>Such a plugin is built and documented like any other, but it is not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; the documentation marks it with 🔨. The instruction-selection rules of the native backends, <span class="tt">x86_isel</span> and <span class="tt">arm_isel</span>, and <span class="tt">mach_isel</span>, on which both build, are build-only plugins: they generate the tables that <span class="tt">x86</span> and <span class="tt">arm</span> compile in, and the compiler itself never loads them.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
 Extract an Existing In-Tree Plugin</h1>
 <p>To move an existing in-tree plugin into <span class="tt">extra/foobar</span>, use:</p>

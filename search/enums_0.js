@@ -14,7 +14,7 @@ var searchData=
   ['add3_11',['add3',['../namespacemim_1_1plug_1_1x86.html#afe49783f70cd559ca0eba1eead2b8ab4',1,'mim::plug::x86']]],
   ['add_5fmem_12',['add_mem',['../namespacemim_1_1plug_1_1mem.html#a03d897703445fc894d68da3c691ba4b8',1,'mim::plug::mem']]],
   ['addr_13',['Addr',['../namespacemim_1_1plug_1_1mach.html#a664b6db241d188235fa04e242a6b19cd',1,'mim::plug::mach']]],
-  ['addr_14',['addr',['../namespacemim_1_1plug_1_1mach.html#a2a59358e6e4216c24aa83feb1945b3fd',1,'mim::plug::mach::addr'],['../namespacemim_1_1plug_1_1x86__isel.html#acf3f097d12bb31d627b0bd18e10b69db',1,'mim::plug::x86_isel::addr']]],
+  ['addr_14',['addr',['../namespacemim_1_1plug_1_1mach.html#a2a59358e6e4216c24aa83feb1945b3fd',1,'mim::plug::mach']]],
   ['addr_5fspace_5fconst_15',['addr_space_const',['../namespacemim_1_1plug_1_1gpu.html#ab5841b87bb45beb54ff6bf6b3bcd2fbb',1,'mim::plug::gpu']]],
   ['addr_5fspace_5fglobal_16',['addr_space_global',['../namespacemim_1_1plug_1_1gpu.html#a5d753d16633dc7d6c409c55cf967bdbe',1,'mim::plug::gpu']]],
   ['addr_5fspace_5flocal_17',['addr_space_local',['../namespacemim_1_1plug_1_1gpu.html#aeed4f0d9a6026eff22897a452e49dcf0',1,'mim::plug::gpu']]],

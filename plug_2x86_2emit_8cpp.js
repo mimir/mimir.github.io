@@ -8,5 +8,6 @@ var plug_2x86_2emit_8cpp =
       [ "reg", "namespacemim_1_1plug_1_1x86.html#a923bbf047d924eeb0e89bb0fc5eb483b", null ]
     ] ],
     [ "mim::plug::x86::Operand", "namespacemim_1_1plug_1_1x86.html#af2530f2780b45894bc0a3137e7cd8c09", null ],
+    [ "mim::plug::x86::reg_emit", "namespacemim_1_1plug_1_1x86.html#a5bbb9f97711c4747a2693047154a15a1", null ],
     [ "mim::plug::x86::width", "namespacemim_1_1plug_1_1x86.html#a3188b66f95600e3acd35edd7a9ef09a4", null ]
 ];

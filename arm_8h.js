@@ -1,6 +1,5 @@
 var arm_8h =
 [
-    [ "mim::plug::arm::cc_to", "namespacemim_1_1plug_1_1arm.html#a1f698e6295f1fecbeb4b53760195c2ab", null ],
     [ "mim::plug::arm::encoding", "namespacemim_1_1plug_1_1arm.html#a3c9596d422bd4ef69675446ed10c93b2", null ],
     [ "mim::plug::arm::fits_disp", "namespacemim_1_1plug_1_1arm.html#a65c42c7ea790cbf3ee92c26a8e65a5dc", null ],
     [ "mim::plug::arm::fits_imm", "namespacemim_1_1plug_1_1arm.html#a1dd02e3349b97fd07c4ee688f5c4d7e4", null ],

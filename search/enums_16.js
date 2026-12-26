@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['want_0',['Want',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::rules::Want'],['../namespacemim_1_1plug_1_1mach.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::Want'],['../namespacemim_1_1plug_1_1mach.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::Want'],['../namespacemim_1_1plug_1_1x86__isel.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::x86_isel::Want']]],
+  ['want_0',['Want',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::rules::Want'],['../namespacemim_1_1plug_1_1mach.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach::Want'],['../namespacemim_1_1plug_1_1mach__isel.html#a96eec8a9da9b8fe672f12af0de3d448b',1,'mim::plug::mach_isel::Want']]],
   ['warn_1',['warn',['../namespacemim_1_1plug_1_1refly.html#a7b7a7e70a99be522f61b4feeb438b4e2',1,'mim::plug::refly']]],
   ['wid2hi_2',['wid2hi',['../namespacemim_1_1plug_1_1arm__isel.html#acf8a32db2e81bf22c976c32fa30655cf',1,'mim::plug::arm_isel::wid2hi'],['../namespacemim_1_1plug_1_1x86__isel.html#a68d0a91563fc2b2bb6a388b7bb7406b5',1,'mim::plug::x86_isel::wid2hi']]],
   ['wid2lo_3',['wid2lo',['../namespacemim_1_1plug_1_1arm__isel.html#ad5d79b8d329a26cad493aea1b2b66b23',1,'mim::plug::arm_isel::wid2lo'],['../namespacemim_1_1plug_1_1x86__isel.html#ae26dedb2ae2249a5cdc8da12f740a9bc',1,'mim::plug::x86_isel::wid2lo']]],

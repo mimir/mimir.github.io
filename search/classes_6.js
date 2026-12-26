@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['facts_0',['Facts',['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts',1,'mim::plug::mach']]],
+  ['facts_0',['Facts',['../structmim_1_1plug_1_1mach_1_1Facts.html',1,'mim::plug::mach']]],
   ['file_1',['File',['../classmim_1_1ast_1_1File.html',1,'mim::ast']]],
   ['fire_2',['Fire',['../classmim_1_1Fire.html',1,'mim']]],
   ['fixed_3',['Fixed',['../structmim_1_1plug_1_1mach_1_1Fixed.html',1,'mim::plug::mach']]],

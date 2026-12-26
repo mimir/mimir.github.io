@@ -11,5 +11,6 @@ var plug_2arm_2emit_8cpp =
       [ "val", "namespacemim_1_1plug_1_1arm.html#af58d809bc196555e40a5957d695721e2", null ]
     ] ],
     [ "mim::plug::arm::Operand", "namespacemim_1_1plug_1_1arm.html#af2530f2780b45894bc0a3137e7cd8c09", null ],
+    [ "mim::plug::arm::reg_emit", "namespacemim_1_1plug_1_1arm.html#ade7c4dfd6eb7481fc8bb206c552f780c", null ],
     [ "mim::plug::arm::width", "namespacemim_1_1plug_1_1arm.html#a3188b66f95600e3acd35edd7a9ef09a4", null ]
 ];

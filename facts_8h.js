@@ -1,15 +1,6 @@
 var facts_8h =
 [
-    [ "mim::plug::mach::Facts", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Facts", [
-      [ "base", "namespacemim_1_1plug_1_1mach.html#aa4947b7ac8c83f876a62babf3522d3f6", null ],
-      [ "commutes", "namespacemim_1_1plug_1_1mach.html#a00d2c4916ee6fe3813d3c93d561dfb5e", null ],
-      [ "keeps_flags", "namespacemim_1_1plug_1_1mach.html#a702d306af0eeb322d48fb1fdf50609f6", null ],
-      [ "num_ops", "namespacemim_1_1plug_1_1mach.html#a3bc49113e8d26a3b7a5651d7d57e8c83", null ],
-      [ "num_res", "namespacemim_1_1plug_1_1mach.html#a16c7f1b0dc963cfe89fe404cc9e40dcb", null ],
-      [ "sized_by_op", "namespacemim_1_1plug_1_1mach.html#aad48dead148fd812318692e9f2e7f5d2", null ],
-      [ "tied", "namespacemim_1_1plug_1_1mach.html#aa533e4f0505e0ec53f9056a361ec961e", null ],
-      [ "unary", "namespacemim_1_1plug_1_1mach.html#a81b436de60404b8a7dc75f076f30eb5b", null ]
-    ] ],
+    [ "mim::plug::mach::Facts", "structmim_1_1plug_1_1mach_1_1Facts.html", "structmim_1_1plug_1_1mach_1_1Facts" ],
     [ "mim::plug::mach::Fixed", "structmim_1_1plug_1_1mach_1_1Fixed.html", "structmim_1_1plug_1_1mach_1_1Fixed" ],
     [ "mim::plug::mach::RegList", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1RegList", [
       [ "regs", "namespacemim_1_1plug_1_1mach.html#a7c8182b840e3f6fd7a63321c26cc36b1", null ],
@@ -28,9 +19,6 @@ var facts_8h =
     ] ],
     [ "mim::plug::mach::Caps", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps", [
       [ "big_by_reference", "namespacemim_1_1plug_1_1mach.html#afad980209167418768f420e315491545", null ],
-      [ "has_extrema", "namespacemim_1_1plug_1_1mach.html#a448c5f2831e7d994d9648230cc245954", null ],
-      [ "has_ivecs", "namespacemim_1_1plug_1_1mach.html#a63ff7dd8bcc2ffb6f31eb38fae3be034", null ],
-      [ "has_preds", "namespacemim_1_1plug_1_1mach.html#a37dabd17d77b48ba309a78a26cf9bdc9", null ],
       [ "scales", "namespacemim_1_1plug_1_1mach.html#af16ea538e9170faffb2e502d5f018e69", null ],
       [ "traps_div", "namespacemim_1_1plug_1_1mach.html#adfde4db7a9914de7fec6b5731e84ec99", null ]
     ] ],
@@ -78,7 +66,8 @@ var facts_8h =
     [ "mim::plug::mach::column", "namespacemim_1_1plug_1_1mach.html#aedb0a02725e9ce72cadfe1bb43eb07ae", null ],
     [ "mim::plug::mach::copy_column", "namespacemim_1_1plug_1_1mach.html#add92e581fc01a6ddd5430eab9646d015", null ],
     [ "mim::plug::mach::is_vinsn", "namespacemim_1_1plug_1_1mach.html#a6ef63c0ffea811b0e2fe3f34e0b1d7c3", null ],
-    [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#ae2a83c8cd53c4ea8e6c7914f777a206f", null ],
+    [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#a55d63f0df9b7f50c118f0519b65b58ce", null ],
     [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#afb057dbd1e0091d46b9582a5014de540", null ],
-    [ "mim::plug::mach::pick_form", "namespacemim_1_1plug_1_1mach.html#ac0c7a8021d3a284289f88b3a2f4ebb6e", null ]
+    [ "mim::plug::mach::pick_form", "namespacemim_1_1plug_1_1mach.html#ac0c7a8021d3a284289f88b3a2f4ebb6e", null ],
+    [ "mim::plug::mach::reg_width_bits", "namespacemim_1_1plug_1_1mach.html#a1ce687f028aaaa78f9bc0218833e949a", null ]
 ];

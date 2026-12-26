@@ -5,7 +5,6 @@ var namespacepbqp =
     [ "Graph", "classpbqp_1_1Graph.html", "classpbqp_1_1Graph" ],
     [ "Matrix", "classpbqp_1_1Matrix.html", "classpbqp_1_1Matrix" ],
     [ "Solution", "structpbqp_1_1Solution.html", "structpbqp_1_1Solution" ],
-    [ "Statistics", "namespacepbqp.html#structpbqp_1_1Statistics", "namespacepbqp_structpbqp_1_1Statistics_dup" ],
     [ "Choices", "namespacepbqp.html#a16ba793e93380acdaae0a61da5af0eba", null ],
     [ "Costs", "namespacepbqp.html#a84e598ccc32f68b844e2eecc2003bfe4", null ],
     [ "EdgeId", "namespacepbqp.html#ac4babaee4ee39391b4be052fbb875f3b", null ],

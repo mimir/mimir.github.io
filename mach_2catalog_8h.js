@@ -1,6 +1,10 @@
 var mach_2catalog_8h =
 [
-    [ "mim::plug::mach::Cost", "structmim_1_1plug_1_1mach_1_1Cost.html", "structmim_1_1plug_1_1mach_1_1Cost" ],
+    [ "mim::plug::mach::Cost", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Cost", [
+      [ "latency", "namespacemim_1_1plug_1_1mach.html#a959dad471f71a58e9eb455fb7383670f", null ],
+      [ "rthroughput", "namespacemim_1_1plug_1_1mach.html#a32401bbf1461e74e38418c1b0516cf7c", null ],
+      [ "uops", "namespacemim_1_1plug_1_1mach.html#aaec22153588ffec8823ccbcc0a4a984d", null ]
+    ] ],
     [ "mim::plug::mach::Opcode", "structmim_1_1plug_1_1mach_1_1Opcode.html", "structmim_1_1plug_1_1mach_1_1Opcode" ],
     [ "mim::plug::mach::Alias", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Alias", [
       [ "asm_string", "namespacemim_1_1plug_1_1mach.html#a077066a361fa3af6a383d5b93347faa3", null ],
@@ -18,7 +22,6 @@ var mach_2catalog_8h =
       [ "mim::plug::mach::OpcodeFlags::SideEffects", "namespacemim_1_1plug_1_1mach.html#a8c29cf5256464de3915246991843f787a9404b7c96ab78937307bfcfc029f252b", null ],
       [ "mim::plug::mach::OpcodeFlags::CodeGenOnly", "namespacemim_1_1plug_1_1mach.html#a8c29cf5256464de3915246991843f787a5a8482bb3004d989efe6ca7ab693ecc8", null ]
     ] ],
-    [ "mim::plug::mach::fill", "namespacemim_1_1plug_1_1mach.html#a81308ac446f1bfe9b1b9e6b5e0f30d96", null ],
     [ "mim::plug::mach::fill", "namespacemim_1_1plug_1_1mach.html#a9943a0205c1f8a7425f87d0425e09066", null ],
     [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#abd1620db654dec5fb45115e4551542e9", null ],
     [ "mim::plug::mach::lookup", "namespacemim_1_1plug_1_1mach.html#ab86046fcf3d7572507513c898a329642", null ],

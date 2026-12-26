@@ -4,7 +4,7 @@ var searchData=
   ['idptrn_1',['IdPtrn',['../classmim_1_1ast_1_1IdPtrn.html',1,'mim::ast']]],
   ['idx_2',['Idx',['../classmim_1_1Idx.html',1,'mim']]],
   ['imm_3',['Imm',['../namespacemim_1_1plug_1_1arm.html#structmim_1_1plug_1_1arm_1_1Imm',1,'mim::plug::arm::Imm'],['../namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Imm',1,'mim::plug::mach::Imm']]],
-  ['immop_4',['ImmOp',['../classmim_1_1plug_1_1mach_1_1Gen.html#structmim_1_1plug_1_1mach_1_1Gen_1_1ImmOp',1,'mim::plug::mach::Gen']]],
+  ['immop_4',['ImmOp',['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#structmim_1_1plug_1_1mach__isel_1_1Gen_1_1ImmOp',1,'mim::plug::mach_isel::Gen']]],
   ['implicits_5',['Implicits',['../classmim_1_1ast_1_1Implicits.html',1,'mim::ast::Implicits'],['../structmim_1_1Implicits.html',1,'mim::Implicits&lt; Id &gt;']]],
   ['importer_6',['Importer',['../classmim_1_1Importer.html',1,'mim']]],
   ['imports_7',['Imports',['../classmim_1_1Driver_1_1Imports.html',1,'mim::Driver']]],
