@@ -392,7 +392,6 @@ var hierarchy =
     [ "mim::plug::mach::Untie", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Untie", null ],
     [ "mim::plug::mach::rules::Use", "namespacemim_1_1plug_1_1mach_1_1rules.html#structmim_1_1plug_1_1mach_1_1rules_1_1Use", null ],
     [ "mim::Use", "classmim_1_1Use.html", null ],
-    [ "mim::UseHash", "structmim_1_1UseHash.html", null ],
     [ "mim::UseMap", "classmim_1_1UseMap.html", null ],
     [ "mim::Version", "structmim_1_1Version.html", null ],
     [ "fe::VLA", null, [

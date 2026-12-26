@@ -5,5 +5,5 @@ var searchData=
   ['u32_2',['u32',['../namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397ec0',1,'mim']]],
   ['u64_3',['u64',['../namespacemim.html#ad8bae182cdb06699fc07a348105f193c',1,'mim']]],
   ['u8_4',['u8',['../namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7',1,'mim']]],
-  ['uses_5',['Uses',['../namespacemim.html#afa99b4309858ec37bdf5611c669cf666',1,'mim']]]
+  ['uses_5',['Uses',['../namespacemim.html#a65a6c978fc6739c9bd786e6bb1bf8ff4',1,'mim']]]
 ];

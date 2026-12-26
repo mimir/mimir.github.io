@@ -73,7 +73,6 @@ var namespacemim_1_1plug_1_1tensor =
     [ "unary", "namespacemim_1_1plug_1_1tensor.html#a98b1482376e49ba2ea371b16b4e7d48a", null ],
     [ "unary_impl", "namespacemim_1_1plug_1_1tensor.html#a0ef3a0d8e4fe431e2b175a81d475010f", null ],
     [ "vec_width", "namespacemim_1_1plug_1_1tensor.html#a3ca69623cd59159a6e8c2885316286d2", null ],
-    [ "count_consumers", "namespacemim_1_1plug_1_1tensor.html#a3c0df2efe3b69a9722d83fed404e81cc", null ],
     [ "is_copy_comb", "namespacemim_1_1plug_1_1tensor.html#a8c8dd822f6ed249bfef725636586c463", null ],
     [ "is_identity_map", "namespacemim_1_1plug_1_1tensor.html#aabb62e3ea3c7b862bb8f8a9b79e03f5d", null ],
     [ "is_identity_post", "namespacemim_1_1plug_1_1tensor.html#a2c5af7154fdcb4cd3e3a75223d588fd1", null ],

@@ -331,8 +331,6 @@ Functions</h2></td></tr>
 <tr class="memdesc:a6d2bb12ebdf9116e3f642734fdf64d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The permutation of a <span class="tt"><a class="el" href="#a58aa7423d78a26ac19db92ad1b658b76">transpose</a></span> app, if it is literal.  <br /></td></tr>
 <tr class="memitem:a49bf3f416a9091d355186223c5988711" id="r_a49bf3f416a9091d355186223c5988711"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a49bf3f416a9091d355186223c5988711">isa_transpose_2d</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def)</td></tr>
 <tr class="memdesc:a49bf3f416a9091d355186223c5988711"><td class="mdescLeft">&#160;</td><td class="mdescRight">The input of a 2-D transpose <span class="tt"><a class="el" href="#a58aa7423d78a26ac19db92ad1b658b76">transpose</a> (1, 0)</span>, or <span class="tt">nullptr</span>.  <br /></td></tr>
-<tr class="memitem:a3c0df2efe3b69a9722d83fed404e81cc" id="r_a3c0df2efe3b69a9722d83fed404e81cc"><td class="memItemLeft"><a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3c0df2efe3b69a9722d83fed404e81cc">count_consumers</a> (const <a class="el" href="classmim_1_1World.html">World</a> &amp;world, std::predicate&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; auto pred)</td></tr>
-<tr class="memdesc:a3c0df2efe3b69a9722d83fed404e81cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the consumers of every def of <code class="param">world</code> matched by <code class="param">pred</code>.  <br /></td></tr>
 <tr class="memitem:aad696d2ad9f28535e9e3590565118f9f" id="r_aad696d2ad9f28535e9e3590565118f9f"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aad696d2ad9f28535e9e3590565118f9f">reg_phases</a> (<a class="el" href="namespacemim.html#af6095a6bd4a551e31d562e43815eb9bd">Flags2Phases</a> &amp;phases)</td></tr>
 <tr class="memitem:a99f9f77a6b5be9770487e1f643c975d3" id="r_a99f9f77a6b5be9770487e1f643c975d3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a99f9f77a6b5be9770487e1f643c975d3">register_normalizers</a> (<a class="el" href="namespacemim.html#a2f22db57ec53935eb9dfedebd9b9b0b2">Normalizers</a> &amp;normalizers)</td></tr>
 </table><table class="memberdecls">
@@ -438,7 +436,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>A pure re-indexed read: the source tensor, the access map into it (over the read's output coordinates), and the source's element type/rank/shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00086">86</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00084">84</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -2118,36 +2116,6 @@ T = nullptr</td>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a3c0df2efe3b69a9722d83fed404e81cc" name="a3c0df2efe3b69a9722d83fed404e81cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c0df2efe3b69a9722d83fed404e81cc">&#9670;&#160;</a></span>count_consumers()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacemim.html#a879f9e518002de13d65d757536033f0e">DefMap</a>&lt; <a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a> &gt; mim::plug::tensor::count_consumers </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classmim_1_1World.html">World</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::predicate&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; auto</td>          <td class="paramname"><span class="paramname"><em>pred</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Counts the consumers of every def of <code class="param">world</code> matched by <code class="param">pred</code>. </p>
-<p>Tuples and packs are transparent argument wrappers, so a wrapped def is charged to the enclosing non-tuple consumer - a shared argument tuple charges each of its users, and a def used twice in one argument list counts twice. A phase whose world does not track uses needs this up front. </p>
-
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00156">156</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
-
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00156">count_consumers()</a>, <a class="el" href="world_8h_source.html#l00233">mim::World::externals()</a>, and <a class="el" href="world_8h_source.html#l00170">mim::World::Externals::muts()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00156">count_consumers()</a>, <a class="el" href="fuse_8cpp_source.html#l00597">mim::plug::tensor::phase::Fuse::start()</a>, and <a class="el" href="reassoc_8cpp_source.html#l00207">mim::plug::tensor::phase::Reassoc::start()</a>.</p>
-
-</div>
-</div>
 <a id="a8c8dd822f6ed249bfef725636586c463" name="a8c8dd822f6ed249bfef725636586c463"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8c8dd822f6ed249bfef725636586c463">&#9670;&#160;</a></span>is_copy_comb()</h2>
 
@@ -2173,11 +2141,11 @@ T = nullptr</td>
 
 <p>Recognizes the (rebuilt) <span class="tt">tensor_copy</span> combiner <span class="tt">(acc, ys) ↦ ys#0</span>: the result is exactly the single input element, so a <a class="el" href="#aaab9d7bccf828b1e9eb0fd0b2b9acfe4">map_reduce</a> built on it is a pure re-indexed read of that input. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00072">72</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00070">70</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00548">mim::Def::as_mut()</a>, <a class="el" href="tensor_8h_source.html#l00072">is_copy_comb()</a>, <a class="el" href="lam_8cpp_source.html#l00050">mim::Lam::isa_ret_arg()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00548">mim::Def::as_mut()</a>, <a class="el" href="tensor_8h_source.html#l00070">is_copy_comb()</a>, <a class="el" href="lam_8cpp_source.html#l00050">mim::Lam::isa_ret_arg()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00072">is_copy_comb()</a>, and <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00070">is_copy_comb()</a>, and <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>.</p>
 
 </div>
 </div>
@@ -2206,11 +2174,11 @@ T = nullptr</td>
 
 <p>Is <code class="param">map</code> the identity access map <span class="tt">λ x. x</span>? </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00065">65</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00063">63</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00065">is_identity_map()</a>, and <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00063">is_identity_map()</a>, and <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00065">is_identity_map()</a>, and <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00063">is_identity_map()</a>, and <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>.</p>
 
 </div>
 </div>
@@ -2240,11 +2208,11 @@ T = nullptr</td>
 <p>Is <span class="tt">post</span> the (rebuilt) CPS identity <span class="tt"><a class="el" href="#abe303548d9afdc7e0f6de2edb50a0943">tensor.id</a></span>, i.e. </p>
 <p>a lam <span class="tt">(x, extras) ↦ x</span> that returns its first argument (and hence has no epilogue inputs)? </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00079">79</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00077">77</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00548">mim::Def::as_mut()</a>, <a class="el" href="tensor_8h_source.html#l00079">is_identity_post()</a>, <a class="el" href="lam_8cpp_source.html#l00050">mim::Lam::isa_ret_arg()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00548">mim::Def::as_mut()</a>, <a class="el" href="tensor_8h_source.html#l00077">is_identity_post()</a>, <a class="el" href="lam_8cpp_source.html#l00050">mim::Lam::isa_ret_arg()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00079">is_identity_post()</a>, and <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00077">is_identity_post()</a>, and <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>.</p>
 
 </div>
 </div>
@@ -2274,11 +2242,11 @@ T = nullptr</td>
 <p>If <span class="tt">value</span> is a pure re-indexed read — a copy-combiner <a class="el" href="#aaab9d7bccf828b1e9eb0fd0b2b9acfe4">map_reduce</a> without reduction loops that writes its full loop domain through the identity output map (reshape/transpose/slice/flip/repeat lower to these) — returns its single access map and source. </p>
 <p><span class="tt"><a class="el" href="#a1546538731d174e1c03480707201967e">fuse_tensor</a></span>'s read-through absorbs exactly these into the consuming op's access maps. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00098">98</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00096">96</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00072">is_copy_comb()</a>, <a class="el" href="tensor_8h_source.html#l00065">is_identity_map()</a>, <a class="el" href="tensor_8h_source.html#l00079">is_identity_post()</a>, <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00070">is_copy_comb()</a>, <a class="el" href="tensor_8h_source.html#l00063">is_identity_map()</a>, <a class="el" href="tensor_8h_source.html#l00077">is_identity_post()</a>, <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, and <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">normalize_fastest_axis()</a>, <a class="el" href="fuse_8cpp_source.html#l00123">mim::plug::tensor::phase::read_through()</a>, and <a class="el" href="fuse_8cpp_source.html#l00603">mim::plug::tensor::phase::Fuse::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">normalize_fastest_axis()</a>, <a class="el" href="fuse_8cpp_source.html#l00123">mim::plug::tensor::phase::read_through()</a>, and <a class="el" href="fuse_8cpp_source.html#l00600">mim::plug::tensor::phase::Fuse::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -2307,11 +2275,11 @@ T = nullptr</td>
 
 <p>The input of a 2-D transpose <span class="tt"><a class="el" href="#a58aa7423d78a26ac19db92ad1b658b76">transpose</a> (1, 0)</span>, or <span class="tt">nullptr</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00140">140</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00138">138</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00140">isa_transpose_2d()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00138">isa_transpose_2d()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00140">isa_transpose_2d()</a>, and <a class="el" href="reassoc_8cpp_source.html#l00207">mim::plug::tensor::phase::Reassoc::start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00138">isa_transpose_2d()</a>.</p>
 
 </div>
 </div>
@@ -2340,11 +2308,11 @@ T = nullptr</td>
 
 <p><code class="param">perm</code> as literals, if it is literal. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00129">129</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00127">127</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00129">lit_perm()</a>, and <a class="el" href="tensor_8h_source.html#l00118">lit_projs()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00127">lit_perm()</a>, and <a class="el" href="tensor_8h_source.html#l00116">lit_projs()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00129">lit_perm()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00135">transpose_perm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00127">lit_perm()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00133">transpose_perm()</a>.</p>
 
 </div>
 </div>
@@ -2377,11 +2345,11 @@ T = nullptr</td>
 
 <p>The literal values of <code class="param">def's</code> <code class="param">n</code> projections, or nothing if one of them is not a literal. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00118">118</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00116">116</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00118">lit_projs()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00116">lit_projs()</a>, and <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00129">lit_perm()</a>, <a class="el" href="tensor_8h_source.html#l00118">lit_projs()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">normalize_set()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00127">lit_perm()</a>, <a class="el" href="tensor_8h_source.html#l00116">lit_projs()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">normalize_set()</a>.</p>
 
 </div>
 </div>
@@ -2507,7 +2475,7 @@ T = nullptr</td>
 
 <p class="definition">Definition at line <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">189</a> of file <a class="el" href="tensor_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8cpp_source.html#l00589">mim::Def::arity()</a>, <a class="el" href="lam_8h_source.html#l00037">mim::Pi::codom()</a>, <a class="el" href="lam_8h_source.html#l00036">mim::Pi::dom()</a>, <a class="el" href="tensor_8h_source.html#l00098">is_pure_read()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">normalize_fastest_axis()</a>.</p>
+<p class="reference">References <a class="el" href="def_8cpp_source.html#l00589">mim::Def::arity()</a>, <a class="el" href="lam_8h_source.html#l00037">mim::Pi::codom()</a>, <a class="el" href="lam_8h_source.html#l00036">mim::Pi::dom()</a>, <a class="el" href="tensor_8h_source.html#l00096">is_pure_read()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">normalize_fastest_axis()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00189">normalize_fastest_axis()</a>.</p>
 
@@ -2571,7 +2539,7 @@ T = nullptr</td>
 
 <p class="definition">Definition at line <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">56</a> of file <a class="el" href="tensor_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00118">lit_projs()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_8h_source.html#l00052">op_get()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00116">lit_projs()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_8h_source.html#l00050">op_get()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>.</p>
 
@@ -2795,7 +2763,7 @@ T = nullptr</td>
 
 <p class="definition">Definition at line <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">72</a> of file <a class="el" href="tensor_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00118">lit_projs()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">normalize_set()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="tensor_8h_source.html#l00116">lit_projs()</a>, and <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">normalize_set()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00072">normalize_set()</a>.</p>
 
@@ -2859,7 +2827,7 @@ T = nullptr</td>
 
 <p class="definition">Definition at line <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">129</a> of file <a class="el" href="tensor_2normalizers_8cpp_source.html">normalizers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="tensor_8h_source.html#l00129">lit_perm()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00135">transpose_perm()</a>.</p>
+<p class="reference">References <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="tensor_8h_source.html#l00127">lit_perm()</a>, <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00133">transpose_perm()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>.</p>
 
@@ -2924,11 +2892,11 @@ T = nullptr</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00046">46</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00044">44</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00034">mim::plug::tensor::TensorType::isa()</a>, <a class="el" href="tensor_8h_source.html#l00046">op_from_array()</a>, and <a class="el" href="def_8h_source.html#l01036">mim::Def::world()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00032">mim::plug::tensor::TensorType::isa()</a>, <a class="el" href="tensor_8h_source.html#l00044">op_from_array()</a>, and <a class="el" href="def_8h_source.html#l01036">mim::Def::world()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00046">op_from_array()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00044">op_from_array()</a>.</p>
 
 </div>
 </div>
@@ -2959,11 +2927,11 @@ T = nullptr</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00052">52</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00050">50</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00034">mim::plug::tensor::TensorType::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00052">op_get()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00032">mim::plug::tensor::TensorType::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00050">op_get()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_8h_source.html#l00052">op_get()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00056">normalize_get()</a>, and <a class="el" href="tensor_8h_source.html#l00050">op_get()</a>.</p>
 
 </div>
 </div>
@@ -2999,11 +2967,11 @@ T = nullptr</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00058">58</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00056">56</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00034">mim::plug::tensor::TensorType::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00058">op_set()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00032">mim::plug::tensor::TensorType::isa()</a>, and <a class="el" href="tensor_8h_source.html#l00056">op_set()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00058">op_set()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00056">op_set()</a>.</p>
 
 </div>
 </div>
@@ -3082,11 +3050,11 @@ T = nullptr</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00024">24</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00022">22</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00024">tensor_key()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00022">tensor_key()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00034">mim::plug::tensor::TensorType::isa()</a>, <a class="el" href="lower__to__mem_8cpp_source.html#l00166">mim::plug::tensor::phase::LowerToMem::start()</a>, and <a class="el" href="tensor_8h_source.html#l00024">tensor_key()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00032">mim::plug::tensor::TensorType::isa()</a>, <a class="el" href="lower__to__mem_8cpp_source.html#l00166">mim::plug::tensor::phase::LowerToMem::start()</a>, and <a class="el" href="tensor_8h_source.html#l00022">tensor_key()</a>.</p>
 
 </div>
 </div>
@@ -3115,11 +3083,11 @@ T = nullptr</td>
 
 <p>The permutation of a <span class="tt"><a class="el" href="#a58aa7423d78a26ac19db92ad1b658b76">transpose</a></span> app, if it is literal. </p>
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00135">135</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00133">133</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00268">mim::App::decurry()</a>, <a class="el" href="tensor_8h_source.html#l00129">lit_perm()</a>, and <a class="el" href="tensor_8h_source.html#l00135">transpose_perm()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00268">mim::App::decurry()</a>, <a class="el" href="tensor_8h_source.html#l00127">lit_perm()</a>, and <a class="el" href="tensor_8h_source.html#l00133">transpose_perm()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00135">transpose_perm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_2normalizers_8cpp_source.html#l00129">normalize_transpose()</a>, and <a class="el" href="tensor_8h_source.html#l00133">transpose_perm()</a>.</p>
 
 </div>
 </div>
@@ -3155,11 +3123,11 @@ T = nullptr</td>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00019">19</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tensor_8h_source.html#l00017">17</a> of file <a class="el" href="tensor_8h_source.html">tensor.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tensor_8h_source.html#l00019">type_tensor()</a>.</p>
+<p class="reference">References <a class="el" href="tensor_8h_source.html#l00017">type_tensor()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00019">type_tensor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="tensor_8h_source.html#l00017">type_tensor()</a>.</p>
 
 </div>
 </div>

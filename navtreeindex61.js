@@ -1,5 +1,8 @@
 var NAVTREEINDEX61 =
 {
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990":[4,0,1,3,18,0,6,1],
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a94ee9afb668a879fc2c2aa1721cf4575":[2,0,5,4,23,0,6,4],
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a94ee9afb668a879fc2c2aa1721cf4575":[4,0,1,3,18,0,6,4],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#aa8c5c952160b4286771b3bf3cc331171":[2,0,5,4,23,0,6,2],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#aa8c5c952160b4286771b3bf3cc331171":[4,0,1,3,18,0,6,2],
 "structmim_1_1plug_1_1vec_1_1PMZip.html":[2,0,5,4,25,2],

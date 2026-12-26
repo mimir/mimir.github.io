@@ -1,5 +1,8 @@
 var NAVTREEINDEX60 =
 {
+"structmim_1_1plug_1_1mach_1_1Facts.html":[4,0,1,3,11,18],
+"structmim_1_1plug_1_1mach_1_1Facts.html#a00d2c4916ee6fe3813d3c93d561dfb5e":[2,0,5,4,13,18,2],
+"structmim_1_1plug_1_1mach_1_1Facts.html#a00d2c4916ee6fe3813d3c93d561dfb5e":[4,0,1,3,11,18,2],
 "structmim_1_1plug_1_1mach_1_1Facts.html#a16c7f1b0dc963cfe89fe404cc9e40dcb":[2,0,5,4,13,18,5],
 "structmim_1_1plug_1_1mach_1_1Facts.html#a16c7f1b0dc963cfe89fe404cc9e40dcb":[4,0,1,3,11,18,5],
 "structmim_1_1plug_1_1mach_1_1Facts.html#a33cb21bdd31c849bcf1d0d6ef72085d5":[2,0,5,4,13,18,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX60 =
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a1813b9263233722195c2ef903c7fee54":[4,0,1,3,18,0,6,0],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a3237d561d84ab09507fcde863be1ad80":[2,0,5,4,23,0,6,3],
 "structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a3237d561d84ab09507fcde863be1ad80":[4,0,1,3,18,0,6,3],
-"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990":[2,0,5,4,23,0,6,1],
-"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990":[4,0,1,3,18,0,6,1],
-"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a94ee9afb668a879fc2c2aa1721cf4575":[2,0,5,4,23,0,6,4],
-"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a94ee9afb668a879fc2c2aa1721cf4575":[4,0,1,3,18,0,6,4]
+"structmim_1_1plug_1_1tensor_1_1phase_1_1Slots.html#a4d4e93f82a951229aead5dd566ff2990":[2,0,5,4,23,0,6,1]
 };

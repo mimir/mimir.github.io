@@ -350,7 +350,6 @@ var annotated_dup =
       [ "Tuple", "classmim_1_1Tuple.html", "classmim_1_1Tuple" ],
       [ "Type", "classmim_1_1Type.html", "classmim_1_1Type" ],
       [ "Use", "classmim_1_1Use.html", "classmim_1_1Use" ],
-      [ "UseHash", "structmim_1_1UseHash.html", "structmim_1_1UseHash" ],
       [ "UseMap", "classmim_1_1UseMap.html", "classmim_1_1UseMap" ],
       [ "Var", "classmim_1_1Var.html", "classmim_1_1Var" ],
       [ "Variant", "classmim_1_1Variant.html", "classmim_1_1Variant" ],

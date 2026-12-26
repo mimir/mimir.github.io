@@ -1,5 +1,13 @@
 var NAVTREEINDEX20 =
 {
+"classmim_1_1plug_1_1mach_1_1Emitter.html#aee560ca0d944008a4cf3073986a0b55d":[2,0,5,4,13,17,4],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#aee560ca0d944008a4cf3073986a0b55d":[4,0,1,3,11,17,4],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#af0071d03ac8ae86c75e5691ecef1021f":[2,0,5,4,13,17,2],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#af0071d03ac8ae86c75e5691ecef1021f":[4,0,1,3,11,17,2],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#af84e2a9efd5bde9445e8986f281cad53":[2,0,5,4,13,17,1],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#af84e2a9efd5bde9445e8986f281cad53":[4,0,1,3,11,17,1],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#afbafdd68ae0416f0ba30e492cf9f2346":[2,0,5,4,13,17,31],
+"classmim_1_1plug_1_1mach_1_1Emitter.html#afbafdd68ae0416f0ba30e492cf9f2346":[4,0,1,3,11,17,31],
 "classmim_1_1plug_1_1mach_1_1FunBase.html":[2,0,5,4,13,21],
 "classmim_1_1plug_1_1mach_1_1FunBase.html":[4,0,1,3,11,21],
 "classmim_1_1plug_1_1mach_1_1FunBase.html#a07389700bd7af341b1bdf3d6a07b372b":[2,0,5,4,13,21,1],
@@ -241,13 +249,5 @@ var NAVTREEINDEX20 =
 "classmim_1_1plug_1_1mach_1_1Target.html#a160389f11de3ab9d940c43acd7dfa1be":[4,0,1,3,11,49,84],
 "classmim_1_1plug_1_1mach_1_1Target.html#a175f87b06ed32dcf0f240074840a026d":[2,0,5,4,13,49,56],
 "classmim_1_1plug_1_1mach_1_1Target.html#a175f87b06ed32dcf0f240074840a026d":[4,0,1,3,11,49,56],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b521805658cfc725ab76a01aef2992b":[2,0,5,4,13,49,41],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b521805658cfc725ab76a01aef2992b":[4,0,1,3,11,49,41],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b85d3c293268428810e36cfb9997f4f":[2,0,5,4,13,49,22],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b85d3c293268428810e36cfb9997f4f":[4,0,1,3,11,49,22],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b8d7410fe7e2c87789b9bef81ecfc58":[2,0,5,4,13,49,4],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1b8d7410fe7e2c87789b9bef81ecfc58":[4,0,1,3,11,49,4],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1dff51874b1c533ee043c9a1b0abab98":[2,0,5,4,13,49,85],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1dff51874b1c533ee043c9a1b0abab98":[4,0,1,3,11,49,85],
-"classmim_1_1plug_1_1mach_1_1Target.html#a1e8990437e38db392120d14f8a15a4f4":[2,0,5,4,13,49,60]
+"classmim_1_1plug_1_1mach_1_1Target.html#a1b521805658cfc725ab76a01aef2992b":[2,0,5,4,13,49,41]
 };
