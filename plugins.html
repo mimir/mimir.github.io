@@ -200,7 +200,7 @@ Walkthrough: the demo Plugin</h1>
 <li><span class="tt">lit/demo/minmax.mim</span> — the test</li>
 </ul>
 <p>To follow along with a plugin of your own, create one with <span class="tt">./scripts/new_plugin.py &lt;name&gt; --extra</span>: it starts as a renamed copy of these files in <span class="tt">extra/&lt;name&gt;/</span>; see <a class="el" href="#plugin_new" title="Create a Plugin">Create a Plugin</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
 Declaring Axioms</h2>
 <p><b><span class="tt">CMakeLists.txt</span></b>:</p>
 <div class="fragment"><div class="line">add_mim_plugin(demo</div>
@@ -233,7 +233,7 @@ Declaring Axioms</h2>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="demo_2autogen_8h.html">mim/plug/demo/autogen.h</a>&quot;</span></div>
 <div class="ttc" id="ademo_2autogen_8h_html"><div class="ttname"><a href="demo_2autogen_8h.html">autogen.h</a></div></div>
 </div><!-- fragment --><p>It is a header, not a translation unit of its own: <span class="tt"><a class="el" href="demo_8cpp.html">demo.cpp</a></span> and <span class="tt">normalizers.cpp</span> <span class="tt">#include</span> it, and it in turn <span class="tt">#include</span>s the generated header it wraps. See <a class="el" href="#plugin_h" title="Generated Header">Generated Header</a> below for why it is just this two-line indirection.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
 The Entry Point</h2>
 <p><b><span class="tt"><a class="el" href="demo_8cpp.html">demo.cpp</a></span></b>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="demo_8h.html">mim/plug/demo/demo.h</a>&quot;</span></div>
@@ -252,7 +252,7 @@ The Entry Point</h2>
 <div class="ttc" id="aplugin_8h_html"><div class="ttname"><a href="plugin_8h.html">plugin.h</a></div></div>
 <div class="ttc" id="aplugin_8h_html_aea38a65eb5bcdbc6a7d10bb54cda7283"><div class="ttname"><a href="plugin_8h.html#aea38a65eb5bcdbc6a7d10bb54cda7283">MIM_PLUGIN_ENTRY</a></div><div class="ttdeci">#define MIM_PLUGIN_ENTRY(p)</div><div class="ttdoc">Defines a Plugin&#39;s entry point; the body fills in the plugin handed to it, as in MIM_PLUGIN_ENTRY(dem...</div><div class="ttdef"><b>Definition</b> <a href="plugin_8h_source.html#l00187">plugin.h:187</a></div></div>
 </div><!-- fragment --><p><span class="tt"><a class="el" href="plugin_8h.html#aea38a65eb5bcdbc6a7d10bb54cda7283" title="Defines a Plugin&#39;s entry point; the body fills in the plugin handed to it, as in MIM_PLUGIN_ENTRY(dem...">MIM_PLUGIN_ENTRY</a></span> defines the single entry point <a class="el" href="classmim_1_1Driver.html" title="mim::Driver"><span class="tt">Driver</span></a> looks up when a <span class="tt">plugin demo;</span> directive or <span class="tt">-p demo</span> loads the plugin - via <span class="tt">dlopen</span>/<span class="tt">dlsym</span>, or from a table of the plugins linked in when <span class="tt">MIM_STATIC_PLUGINS</span> is set. It takes the plugin's name because a static build gives each plugin its own symbol; a shared one always yields <span class="tt">mim_get_plugin</span>. It returns a <a class="el" href="structmim_1_1Plugin.html" title="mim::Plugin"><span class="tt">mim::Plugin</span></a> record: the plugin's name, the <span class="tt"><a class="el" href="plugin_8h.html#a2f1c22749113d1954fe381a30a0d5bb2">MIM_VERSION</a></span> it was built against (checked against the loading <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> binary), the <span class="tt">register_normalizers</span> function that <span class="tt">normalizers.cpp</span> defined via <span class="tt"><a class="el" href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></span>, an optional phase-registration callback, the <a class="el" href="namespacemim.html#structmim_1_1PluginArg" title="mim::PluginArg"><span class="tt">-X</span> arguments</a> and <a class="el" href="namespacemim.html#structmim_1_1PluginEnv" title="mim::PluginEnv">environment variables</a> it reads, and the <a class="el" href="namespacemim.html#structmim_1_1PluginSym" title="mim::PluginSym">symbols</a> it offers to other plugins. It is a POD, so every field must be spelled out - <span class="tt">{}</span> for the ones a Plugin does not use. The <a class="el" href="cli.html" title="Command-Line Reference">CLI reference</a> generates a table per plugin from those two lists - <a class="el" href="cli.html#clipluginargs" title="Arguments">arguments</a> and <a class="el" href="cli.html#clipluginenv" title="Environment Variables">environment variables</a> - and links it with the plugin's page.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
 The Normalizer</h2>
 <p><b><span class="tt">normalizers.cpp</span></b>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
@@ -298,7 +298,7 @@ The Normalizer</h2>
 <li><a class="el" href="classmim_1_1World.html#ac49e089f686b5294788c9d71e59b5f98" title="mim::World::raw_app"><span class="tt">World::raw_app</span></a> builds the application with the reordered arguments.</li>
 </ul>
 <p>Normalizers usually obtain the owning <a class="el" href="classmim_1_1World.html" title="mim::World"><span class="tt">World</span></a> from one of their arguments — here <span class="tt">type-&gt;world()</span> — and build the replacement directly in that world, without ever materializing the <a class="el" href="classmim_1_1App.html" title="mim::App"><span class="tt">App</span></a> node it replaces. If a normalizer cannot do anything meaningful, it should return <span class="tt">{}</span>/<span class="tt">nullptr</span>: <a class="el" href="classmim_1_1World.html#a41d6416de4c8ec665cb15c3ca7db77e6" title="mim::World::app"><span class="tt">World::app</span></a> treats a null return as "give up" and falls back to constructing the real <span class="tt">App</span> node from the original arguments instead. The macro <span class="tt"><a class="el" href="demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419">MIM_demo_NORMALIZER_IMPL</a></span> stems from the generated header (see <a class="el" href="#plugin_codegen" title="Generated Interfaces">below</a>) and expands into a full definition of <span class="tt">register_normalizers</span>, wiring <span class="tt">normalize_minmax</span> up under the mangled id of each subtag.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
 Testing</h2>
 <p><b><span class="tt">lit/demo/minmax.mim</span></b>:</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">// RUN: %mim %s -o - | %FileCheck %s</div>
@@ -322,7 +322,7 @@ Testing</h2>
 <div class="fragment"><div class="line">cd lit &amp;&amp; ../scripts/probe.sh demo/minmax.mim</div>
 </div><!-- fragment --><p>Comment out <span class="tt">if (a == b) return a;</span> and rebuild to watch it fail:</p>
 <div class="fragment"><div class="line">lit/demo/minmax.mim:11:13-11:53: error: &#39;_981&#39; and &#39;x&#39; not structural-equivalent</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
 The Result</h2>
 <div class="fragment"><div class="line">build/bin/mim lit/demo/minmax.mim -o -</div>
 </div><!-- fragment --><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
@@ -411,7 +411,7 @@ Generated Header</h2>
 </div><!-- fragment --><p>For each annex tag it emits an <span class="tt">enum class &lt;tag&gt;</span> of its subtags and aliases (here <span class="tt">minmax</span> with <span class="tt">min</span> and <span class="tt">max</span>) and, for a tag with subtags, the array <span class="tt">&lt;tag&gt;_subs</span> of their names by index, a forward declaration of the tag's normalizer matching <a class="el" href="namespacemim.html#ab992e926dce870b1e086b34589849a92" title="mim::NormalizeFn"><span class="tt">mim::NormalizeFn</span></a>'s <span class="tt">(type, callee, arg) -&gt; const Def*</span> signature, and — once per plugin — a <span class="tt">register_normalizers</span> declaration plus the <span class="tt">MIM_&lt;plugin&gt;_NORMALIZER_IMPL</span> macro that defines it, wiring every axiom's normalizer into the <span class="tt">Normalizers</span> map under its mangled <span class="tt">Annex::base&lt;Tag&gt;()</span> id. For an axiom with implicit arguments that the types of its explicit ones determine, it also specializes <span class="tt"><a class="el" href="structmim_1_1Implicits.html" title="How World::call finds the implicit arguments of the axiom family Id; a plugin&#39;s autogen....">mim::Implicits</a></span>, which spares <span class="tt">World::call</span> the unification. The <span class="tt">Annex::Base</span>/<span class="tt">Annex::Num</span> template specializations outside the plugin's namespace are implementation plumbing and are hidden from Doxygen via <span class="tt">#ifndef DOXYGEN</span>.</p>
 <p>This generated header is never checked in and never included directly. Instead, each plugin checks in a thin wrapper at <span class="tt">include/mim/plug/&lt;plugin&gt;/&lt;plugin&gt;.h</span> that plugin sources <span class="tt">#include</span> — <a class="el" href="#demo_h" title="demo_h"><span class="tt">demo.h</span></a>, shown above, is exactly that wrapper.</p>
 <p>Larger plugins (e.g. <a class="el" href="core.html" title="The core Plugin">core</a>, <a class="el" href="mem.html" title="The mem Plugin">mem</a>, <a class="el" href="tensor.html" title="The tensor Plugin">tensor</a>) follow the same wrapper pattern but add hand-written declarations around the <span class="tt">#include</span>, so plugin authors can extend the generated boilerplate without editing generated code. <span class="tt">add_mim_plugin</span>'s <span class="tt">INSTALL</span> option installs <span class="tt">autogen.h</span> itself (not the wrapper) into <span class="tt">&lt;prefix&gt;/include/mim/plug/&lt;plugin&gt;/</span> for out-of-tree consumers.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
 Generated Python Module</h2>
 <p>The switch <span class="tt">--output-py</span> emits the same information as an <span class="tt">IntEnum</span>, for tooling written in Python:</p>
 <div class="fragment"><div class="line"><span class="keyword">from</span> enum <span class="keyword">import</span> IntEnum</div>
@@ -426,7 +426,7 @@ Generated Python Module</h2>
 <div class="line">demo.minmax = _demo_minmax</div>
 <div class="line"> </div>
 </div><!-- fragment --><p>A tag with subtags gets its own <span class="tt">_&lt;plugin&gt;_&lt;tag&gt;(IntEnum)</span> class (later aliased as <span class="tt">&lt;plugin&gt;.&lt;tag&gt;</span>) instead of a plain member. This is the <span class="tt"><a class="el" href="namespacemim_1_1plug.html">mim.plug</a>.&lt;plugin&gt;</span> module the Python bindings re-export; see <a class="el" href="python.html#pyplugins" title="Loading Plugins">Loading Plugins</a> in the <a class="el" href="python.html" title="Python Bindings">Python Bindings</a> guide for <span class="tt">world.annex(...)</span>/<span class="tt">world.call(...)</span> from Python.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
 Generated Markdown Page</h2>
 <p>The switch <span class="tt">--output-md</span> works differently from <span class="tt">-h</span>/<span class="tt">-py</span>: rather than being derived from the bound AST, it is streamed straight out of the lexer while it scans <span class="tt">&lt;plugin&gt;.<a class="el" href="namespacemim.html">mim</a></span>. Text inside <span class="tt">///</span> doc comments (ordinary Markdown, including Doxygen commands like <span class="tt">[TOC]</span> and <span class="tt">@see</span>) is copied through verbatim; every stretch of actual <a class="el" href="namespaceMim.html">Mim</a> syntax between comments is wrapped in a fenced <span class="tt"> ``</span> <span class="tt"> code block.
 The result for </span>demo.mim<span class="tt"> is written to </span><a class="el" href="demo_8md.html">docs/plug/demo.md</a>` in the build tree:</p>
@@ -448,13 +448,13 @@ The result for </span>demo.mim<span class="tt"> is written to </span><a class="e
 <div class="line">axm minmax.(min, max): [Nat, Nat] → Nat, normalize_minmax;</div>
 <div class="line">```</div>
 </div><!-- fragment --><p><span class="tt">docs/Doxyfile.in</span>'s <span class="tt">INPUT</span> includes that build-tree <span class="tt">docs/plug</span> directory, so Doxygen picks up every plugin's generated <span class="tt">.md</span> file directly as a documentation page, anchored at whatever <span class="tt">{#...}</span> id the plugin's leading doc comment declares (<span class="tt">{#demo}</span> here — the same anchor used by <span class="tt">@ref demo</span> elsewhere in the docs). <a class="anchor" id="plugin_groups"></a><span class="tt">add_mim_plugin</span>'s <span class="tt">GROUP</span> files the plugin under <em>Basics</em>, <em>Domains</em>, <em>Pipeline and Lowering</em>, <em>Backends</em>, <em>Examples</em>, or (by default) <em>Other</em> in the sidebar and in the <a class="el" href="plugin_overview.html" title="Plugin Overview">Plugin Overview</a>. The overview summarizes each plugin with the first line of prose below the title of its <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> documentation, so keep that line a one-sentence summary. Writing good <span class="tt">///</span> doc comments in a plugin's <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> file is therefore both the axiom documentation and the plugin's Doxygen page — there is no separate place to describe a plugin's annexes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
 Plugin Registry</h1>
 <p>The <a href="https://mimir.github.io/plugins">MimIR Plugin Registry</a> is the central hub for discovering, sharing, and maintaining third-party MimIR plugins. The registry lists available plugins and provides guidance on how to discover and use them. If you've created a plugin you'd like to share with the community, please consider submitting it to the registry.</p>
 <h1 class="doxsection"><a class="anchor" id="plugin_new"></a>
 Create a Plugin</h1>
 <p>Every new plugin starts as a renamed copy of <a class="el" href="demo.html" title="The demo Plugin">demo</a>: replace its <span class="tt">minmax</span> axioms, normalizer, and test with your own, and add a <span class="tt">GROUP</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
 In-Tree</h2>
 <p>Create a new in-tree plugin <span class="tt">foobar</span> based on the <a class="el" href="demo.html" title="The demo Plugin">demo</a> plugin:</p>
 <div class="fragment"><div class="line">./scripts/new_plugin.py foobar</div>
@@ -468,7 +468,7 @@ In-Tree</h2>
 <li><span class="tt">include/mim/plug/&lt;plugin&gt;/&lt;plugin&gt;.h</span></li>
 <li><span class="tt">lit/&lt;plugin&gt;/minmax.<a class="el" href="namespacemim.html">mim</a></span></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
 Third-Party</h2>
 <p>To create a self-contained third-party plugin repository in <span class="tt">extra/</span>, use:</p>
 <div class="fragment"><div class="line">./scripts/new_plugin.py foobar --extra</div>
@@ -506,7 +506,7 @@ Build-Only Plugins</h1>
 <div class="line">        gen.cpp</div>
 <div class="line">)</div>
 </div><!-- fragment --><p>Such a plugin is built and documented like any other, but it is not installed and not linked into a <span class="tt">MIM_STATIC_PLUGINS</span> binary; the documentation marks it with 🔨. The instruction-selection rules of the native backends, <span class="tt">x86_isel</span> and <span class="tt">arm_isel</span>, and <span class="tt">mach_isel</span>, on which both build, are build-only plugins: they generate the tables that <span class="tt">x86</span> and <span class="tt">arm</span> compile in, and the compiler itself never loads them.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
 Extract an Existing In-Tree Plugin</h1>
 <p>To move an existing in-tree plugin into <span class="tt">extra/foobar</span>, use:</p>
 <div class="fragment"><div class="line">./scripts/extract_plugin.py foobar</div>
@@ -523,7 +523,7 @@ Extract an Existing In-Tree Plugin</h1>
 <li>Generates GitHub Actions workflows that automatically build and test the extracted plugin against the main MimIR repository</li>
 </ul>
 <p>The extracted plugin is staged with <span class="tt">git add</span> but not committed, allowing you to review the changes before committing.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
 Standalone Third-Party Builds</h1>
 <p>After installing MimIR, a third-party plugin only needs to find the <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> package. For example, a plugin called <span class="tt">foo</span> can be set up like this:</p>
 <div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.25 FATAL_ERROR)</div>

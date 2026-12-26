@@ -4,6 +4,7 @@ var dir_48ac836d35dfc7283652fe223055f975 =
     [ "aggregate.h", "mach_2aggregate_8h.html", "mach_2aggregate_8h" ],
     [ "asm.h", "asm_8h.html", "asm_8h" ],
     [ "catalog.h", "mach_2catalog_8h.html", "mach_2catalog_8h" ],
+    [ "cfg.h", "cfg_8h.html", "cfg_8h" ],
     [ "close.h", "close_8h.html", "close_8h" ],
     [ "emit.h", "emit_8h.html", "emit_8h" ],
     [ "facts.h", "facts_8h.html", "facts_8h" ],

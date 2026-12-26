@@ -10,7 +10,7 @@ var searchData=
   ['import_5fpath_5fkey_7',['Import_Path_Key',['../namespacemim.html#ae65012ead16051e561ec94b6b356c01b',1,'mim']]],
   ['import_5fpaths_8',['import_paths',['../namespacemim.html#a8742189ea15aaa68da5c52f7a10e2c6d',1,'mim::Manifest']]],
   ['in_5ftys_9',['in_tys',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a09ac203b8a946d2910b8678bf9c637ac',1,'mim::plug::btensor::MapRedPost']]],
-  ['index_10',['index',['../structmim_1_1plug_1_1mach_1_1Fixed.html#a09543c4b1414c11668ff0ea3dce6869b',1,'mim::plug::mach::Fixed::index'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a48969573f36a4f981a8bd841ebc29ebc',1,'mim::plug::mach::rules::Use::index'],['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#a09ceb887c22ac812686a48f15cc10324',1,'mim::plug::mach_isel::Gen::ImmOp::index']]],
+  ['index_10',['index',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c',1,'mim::plug::mach::CFG::Block::index'],['../structmim_1_1plug_1_1mach_1_1Fixed.html#a09543c4b1414c11668ff0ea3dce6869b',1,'mim::plug::mach::Fixed::index'],['../namespacemim_1_1plug_1_1mach_1_1rules.html#a48969573f36a4f981a8bd841ebc29ebc',1,'mim::plug::mach::rules::Use::index'],['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#a09ceb887c22ac812686a48f15cc10324',1,'mim::plug::mach_isel::Gen::ImmOp::index']]],
   ['inf_11',['Inf',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a60c58ede95a224d9c157aa8a5ac27a0e',1,'mim::plug::mach::rules']]],
   ['init_12',['init',['../structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a87de7fd48e28678ad24ff5012c0f4ad3',1,'mim::plug::btensor::MapRedPost']]],
   ['init_5fsubs_13',['init_subs',['../namespacemim_1_1plug_1_1ord.html#af26279badf658b58efdd7ec6375eb461',1,'mim::plug::ord']]],

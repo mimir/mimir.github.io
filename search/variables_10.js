@@ -1,7 +1,7 @@
 var searchData=
 [
   ['params_0',['params',['../structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html#a597324d7c63edff6bb46076f56095b28',1,'mim::plug::mach::Liveness::Block::params'],['../structmim_1_1plug_1_1mach_1_1Conv.html#aa771eab15d3eedd304dd4255fedf590d',1,'mim::plug::mach::Conv::params']]],
-  ['parent_1',['parent',['../structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html#a666f0450b5bf3d8a009d4d65fef29b6f',1,'mim::plug::mach::Liveness::Block']]],
+  ['parent_1',['parent',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f',1,'mim::plug::mach::CFG::Block']]],
   ['parts_2',['parts',['../structmim_1_1plug_1_1ll_1_1BB.html#a6c56dd1a2e67307ee56544a626f2de71',1,'mim::plug::ll::BB']]],
   ['path_3',['path',['../classmim_1_1Driver_1_1Imports.html#ad991196f5703893cde292feaba80a8b0',1,'mim::Driver::Imports::Entry']]],
   ['pe_5ffuel_4',['pe_fuel',['../structmim_1_1Flags.html#aa8a91f3c370ec2d133aaaf5dc76548c2',1,'mim::Flags']]],
@@ -28,12 +28,13 @@ var searchData=
   ['pre_5forder_5f_25',['pre_order_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#a95b7dc5eafae8127f7e26b6daaf0b781',1,'mim::plug::ll::Emitter']]],
   ['pred_26',['pred',['../structmim_1_1plug_1_1vec_1_1PMZip.html#a6baa08fb2a017e7c681965ad4820829c',1,'mim::plug::vec::PMZip']]],
   ['predicates_27',['predicates',['../structmim_1_1plug_1_1mach_1_1Opcode.html#a7b4b72a332dfddb57225f2673bb008e0',1,'mim::plug::mach::Opcode']]],
-  ['prefix_5fpath_5fenv_28',['Prefix_Path_Env',['../namespacemim.html#a9d5014abc96f8105defb78aef102363a',1,'mim']]],
-  ['prefix_5fpath_5fkey_29',['Prefix_Path_Key',['../namespacemim.html#a6b14cb1f6d461cbc6ce3eb18b9b79807',1,'mim']]],
-  ['prefix_5fpaths_30',['prefix_paths',['../namespacemim.html#a68df1c29731f0278a2d5a583dc4fb0e6',1,'mim::Manifest']]],
-  ['priority_31',['priority',['../namespacemim_1_1plug_1_1mach.html#aad005151d9dda41924aa693d1b08477e',1,'mim::plug::mach::Alias']]],
-  ['producer_32',['producer',['../namespacemim_1_1plug_1_1mach.html#a33d83b447ae175d6d9c4221024252f92',1,'mim::plug::mach::Share::producer'],['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#ac655c00104719bdf94bf1d25a8c30c16',1,'mim::plug::gpu::phase::LowerMapReduce::Call::In::producer']]],
-  ['profile_33',['profile',['../structmim_1_1Flags.html#afc1f0ccd205ffa9e1c9a760997c9ddfc',1,'mim::Flags']]],
-  ['ptr_34',['ptr',['../namespacemim.html#acf8bf5f6405d6823faa4699fe46240ce',1,'mim::PluginSym']]],
-  ['purple_35',['Purple',['../namespacemim_1_1dot.html#a7e3f5aee18c1394ccf8f7ad6dfda08e9',1,'mim::dot']]]
+  ['preds_28',['preds',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a74bf3daa6d3f51e075dfc2c4cdfa72b0',1,'mim::plug::mach::CFG::Block']]],
+  ['prefix_5fpath_5fenv_29',['Prefix_Path_Env',['../namespacemim.html#a9d5014abc96f8105defb78aef102363a',1,'mim']]],
+  ['prefix_5fpath_5fkey_30',['Prefix_Path_Key',['../namespacemim.html#a6b14cb1f6d461cbc6ce3eb18b9b79807',1,'mim']]],
+  ['prefix_5fpaths_31',['prefix_paths',['../namespacemim.html#a68df1c29731f0278a2d5a583dc4fb0e6',1,'mim::Manifest']]],
+  ['priority_32',['priority',['../namespacemim_1_1plug_1_1mach.html#aad005151d9dda41924aa693d1b08477e',1,'mim::plug::mach::Alias']]],
+  ['producer_33',['producer',['../namespacemim_1_1plug_1_1mach.html#a33d83b447ae175d6d9c4221024252f92',1,'mim::plug::mach::Share::producer'],['../structmim_1_1plug_1_1gpu_1_1phase_1_1LowerMapReduce_1_1Call.html#ac655c00104719bdf94bf1d25a8c30c16',1,'mim::plug::gpu::phase::LowerMapReduce::Call::In::producer']]],
+  ['profile_34',['profile',['../structmim_1_1Flags.html#afc1f0ccd205ffa9e1c9a760997c9ddfc',1,'mim::Flags']]],
+  ['ptr_35',['ptr',['../namespacemim.html#acf8bf5f6405d6823faa4699fe46240ce',1,'mim::PluginSym']]],
+  ['purple_36',['Purple',['../namespacemim_1_1dot.html#a7e3f5aee18c1394ccf8f7ad6dfda08e9',1,'mim::dot']]]
 ];

@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach.html','',
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2mach"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1mach.html" title="The mach Plugin">mim::plug::mach</a></dd></dl>
 <p>The machine-independent surface of the native backends <span class="tt">x86</span> and <span class="tt">arm</span>. A backend plugin loads it and supplies its own instructions, registers, and condition codes; this plugin holds the types, pseudo-instructions, and phases they share. The phases work on the one loaded backend (<span class="tt">Driver::target</span>) and read their arguments as that backend's, e.g. <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> x86:k=&lt;n&gt;</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md481"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md482"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin mem;</div>
@@ -196,135 +196,135 @@ Dependencies</h1>
 <div class="line">plugin refly;</div>
 <div class="line">import compile;</div>
 <div class="line">import vec;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md482"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md483"></a>
 Types</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md483"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md484"></a>
 Flags</h2>
 <p>The condition flags that a comparison sets and a condition code tests.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Flags: *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md484"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md485"></a>
 Pred</h2>
 <p>A predicate of <span class="tt">n</span> lanes of <span class="tt">w</span> bits each in a vector register, all ones where it holds and zero elsewhere, as an SSE or AVX comparison yields it. With <span class="tt">w = 1</span>, it lives in a mask register, a bit per lane, as an AVX-512 comparison yields it. <span class="tt">mach.legalize</span> gives each <span class="tt">«n; Bool»</span> that a vector comparison yields the width of the compared lanes, or 1 if the Target has mask registers, and propagates it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Pred: [w: Nat] → [n: Nat] → *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md485"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md486"></a>
 Spill</h2>
 <p>A spill slot holding a value of type <span class="tt">T</span>. It is no register value; the emitter gives it a place in the stack frame.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Spill: * → *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md486"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md487"></a>
 Stk</h2>
 <p><span class="tt">size</span> bytes at a multiple of <span class="tt">align</span> that a C function takes on the stack, such as an aggregate that SysV passes in memory. It is no register value: a call passes <span class="tt">⊥</span> in its place after <span class="tt">put</span>s of its words, and the function reads it at <span class="tt">argp</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Stk: [size: Nat, align: Nat] → *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md487"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md488"></a>
 Sret</h2>
 <p>The address to which a C function writes a large result, where the C ABI passes it in a register of its own (<span class="tt">sret_reg</span>), such as AArch64's <span class="tt">x8</span>. It is an <span class="tt">I64</span> otherwise, which <span class="tt">view</span> converts from and to.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Sret: *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md488"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md489"></a>
 Registers</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md489"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md490"></a>
 in</h2>
 <p><span class="tt">in r v</span> is <span class="tt">v</span>, which lives in register <span class="tt">r</span> of the class of <span class="tt">v</span>'s type; <span class="tt">n</span> is the number of registers of the backend. Register allocation wraps every use of a value, so all uses of <span class="tt">v</span> share one <span class="tt">in r v</span>. It is no instruction: it is neither scheduled nor on the chain.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm in: {n: Nat} → [r: Idx n] → {T: *} → T → T;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md490"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md491"></a>
 zext</h2>
 <p><span class="tt">zext d v</span> is <span class="tt">v</span> zero-extended to <span class="tt">Idx d</span>, where the register of <span class="tt">v</span> holds it zero-extended already, as after a load. Like <span class="tt">in</span>, it is no instruction: uses of it are uses of <span class="tt">v</span> in the register of <span class="tt">v</span>. It folds a literal, which a backend keeps as an operand.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm zext: {s: Nat} → [d: Nat] → Idx s → Idx d, normalize_zext;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md491"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md492"></a>
 view</h2>
 <p><span class="tt">view T v</span> is the register of <span class="tt">v</span> read as a <span class="tt">T</span> of the same class: lane 0 of a vector as a scalar, a scalar as a vector whose other lanes are undefined, or an integer as a narrower one. Like <span class="tt">zext</span>, it is no instruction.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm view: {S: *} → [T: *] → S → T, normalize_view;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md492"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md493"></a>
 pbits</h2>
 <p><span class="tt">pbits p</span> has bit <span class="tt">i</span> set where lane <span class="tt">i</span> of <span class="tt">p</span> holds, like <span class="tt">vec.bits</span> (<span class="tt">movmskps</span>, <span class="tt">kmovw</span>), in an <span class="tt">I32</span> or, beyond 32 lanes, an <span class="tt">I64</span> (<span class="tt">pbsize n</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam pbsize (n: Nat): Nat = (i32, i64)#(core.ncmp.g (n, 32));</div>
 <div class="line">axm pbits: {w n: Nat} → Pred w n → Idx (pbsize n);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md493"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md494"></a>
 punbits / pwiden / pnarrow</h2>
 <p><span class="tt">punbits w n x</span> is the predicate whose lane <span class="tt">i</span> holds where bit <span class="tt">i</span> of <span class="tt">x</span> is set. <span class="tt">pwiden w m k p</span> is the lanes <span class="tt">k·m</span> to <span class="tt">k·m + m - 1</span> of <span class="tt">p</span> with <span class="tt">w</span> bits each, and <span class="tt">pnarrow w c ps</span> the lanes of the <span class="tt">c</span> predicates <span class="tt">ps</span> in order with <span class="tt">w</span> bits each.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm punbits: [w: Nat] → [n: Nat] → Idx (pbsize n) → Pred w n;</div>
 <div class="line">axm pwiden: [w: Nat] → [m: Nat] → [k: Nat] → {v n: Nat} → Pred v n → Pred w m;</div>
 <div class="line">axm pnarrow: [w: Nat] → [c: Nat] → {v n: Nat} → «c; Pred v n» → Pred w (core.nat.mul (c, n));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md494"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md495"></a>
 pcmp / pmap / pselect</h2>
 <p><span class="tt">mach.legalize</span> introduces them where a <span class="tt">vec.zip</span> or <span class="tt">vec.select</span> yields or reads a <span class="tt">Pred</span>: <span class="tt">pcmp w f (a, b)</span> compares two vectors lane-wise by <span class="tt">f</span>, a <span class="tt">math.cmp</span> or <span class="tt">core.icmp</span>, <span class="tt">pmap f (a, b)</span> applies <span class="tt">f</span> lane-wise to two predicates, and <span class="tt">pselect (p, x, y)</span> is <span class="tt">vec.select</span> by <span class="tt">p</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm pcmp: [w: Nat] → {n: Nat} → {T: *} → [f: «2; T» → Bool] → «2; «n; T»» → Pred w n;</div>
 <div class="line">axm pmap: {w n: Nat} → [f: «2; Bool» → Bool] → «2; Pred w n» → Pred w n;</div>
 <div class="line">axm pselect: {w n: Nat} → {T: *} → [Pred w n, «n; T», «n; T»] → «n; T»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md495"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md496"></a>
 vshl / vshr / vsar</h2>
 <p><span class="tt">vshl (v, c)</span> shifts each lane of <span class="tt">v</span> left by the same <span class="tt">c</span>, <span class="tt">vshr</span> logically right, and <span class="tt">vsar</span> arithmetically right. <span class="tt">mach.legalize</span> introduces them for a <span class="tt">vec.pzip</span> of a shift of integers by <span class="tt">‹n; c›</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (vshl, vshr, vsar): {n s: Nat} → [«n; Idx s», Idx s] → «n; Idx s»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md496"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md497"></a>
 vwiden</h2>
 <p><span class="tt">vwiden.ul (m, d) v</span> zero-extends the lower half of <span class="tt">v</span>, <span class="tt">m</span> lanes, to <span class="tt">Idx d</span>, which has twice the bits, and <span class="tt">vwiden.uh</span> the upper half; <span class="tt">vwiden.sl</span> and <span class="tt">vwiden.sh</span> sign-extend. <span class="tt">mach.legalize</span> introduces them for a <span class="tt">vec.pzip</span> of a widening <span class="tt">core.conv</span> whose result needs more registers than its operand.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm vwiden.(ul, uh, sl, sh): [m d: Nat] → {n s: Nat} → «n; Idx s» → «m; Idx d»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md497"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md498"></a>
 mulh</h2>
 <p><span class="tt">mulh.u (a, b)</span> is the upper half of the unsigned product of <span class="tt">a</span> and <span class="tt">b</span> at twice their width, <span class="tt">mulh.s</span> of the signed one. <span class="tt">mach.legalize</span> introduces them for a 64-bit division by a literal.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm mulh.(u, s): {s: Nat} → «2; Idx s» → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md498"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md499"></a>
 Instructions</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md499"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md500"></a>
 sched</h2>
 <p>Places the pure instruction <span class="tt">f x</span> on the <span class="tt">mem.M 0</span> chain right after <span class="tt">m</span>: <span class="tt">let (m, y) = mach.sched x86.add m (a, b)</span>. The chain token makes each placement a distinct Def, so copies, spills, and reloads at different points never merge. A placement right after the same one is that one, so a quotient and a remainder that a trapping division keeps in order share it.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm sched: {D C: *} → (D → C) → mem.M 0 → D → [mem.M 0, C], normalize_sched;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md500"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md501"></a>
 flagged</h2>
 <p><span class="tt">f x</span> and the flags it leaves, which <span class="tt">peephole</span> lets a condition read instead of those of a later <span class="tt">cmp</span> or <span class="tt">test</span>. <span class="tt">schedule</span> wraps every instruction that clobbers the flags into it, so a clobber is a <span class="tt">Flags</span> def that nothing reads. An isel rule reads the flags of one before <span class="tt">schedule</span> (<span class="tt">x86_isel.icmp_sub</span>), which places it as the <span class="tt">f x</span> of the program in the reader's continuation, or else as <span class="tt">Target::flags_setter</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm flagged: {D C: *} → (D → C) → D → [C, Flags];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md501"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md502"></a>
 slot</h2>
 <p>Reserves <span class="tt">n</span> bytes in the stack frame and yields their address.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm slot: [n: Nat] → mem.M 0 → [mem.M 0, I64];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md502"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md503"></a>
 load</h2>
 <p>Loads a <span class="tt">T</span> from the address <span class="tt">p</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm load: [T: *] → [mem.M 0, p: I64] → [mem.M 0, T];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md503"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md504"></a>
 store</h2>
 <p>Stores <span class="tt">x</span> to the address <span class="tt">p</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm store: {T: *} → [mem.M 0, p: I64, x: T] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md504"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md505"></a>
 gather, scatter</h2>
 <p><span class="tt">gather s k (m, b, i, p)</span> loads an <span class="tt">Idx s</span> from <span class="tt">b + (i#j &lt;&lt; k)</span> in each lane <span class="tt">j</span> where the predicate <span class="tt">p</span> holds, with <span class="tt">i</span> sign-extended; the other lanes are undefined. <span class="tt">scatter k (m, b, i, p, x)</span> stores <span class="tt">x</span> likewise, one lane after another. <span class="tt">mach.libcall</span> makes them of a <span class="tt">vec.pmzip</span> of <span class="tt">mem.load</span> or <span class="tt">mem.store</span> if the table <span class="tt">gathers</span> says that it pays off, and <span class="tt">mach.legalize</span> turns <span class="tt">p</span> from Booleans into a <span class="tt">mach.Pred</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm gather:  [s: Nat] → [k: Nat] → {n d: Nat} → {P: *} → [mem.M 0, b: I64, i: «n; Idx d», p: P] → [mem.M 0, «n; Idx s»];</div>
 <div class="line">axm scatter: [k: Nat] → {n d s: Nat} → {P: *} → [mem.M 0, b: I64, i: «n; Idx d», p: P, x: «n; Idx s»] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md505"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md506"></a>
 mload, mstore</h2>
 <p><span class="tt">mload T (m, p, q)</span> loads the vector <span class="tt">T</span> from the address <span class="tt">p</span>, but only the lanes where the predicate <span class="tt">q</span> holds; the other lanes are undefined, and their memory is not accessed. <span class="tt">mstore (m, p, q, x)</span> stores <span class="tt">x</span> likewise. <span class="tt">mach.libcall</span> makes them of a <span class="tt">vec.pmzip</span> over consecutive pointers if the isel rules cover them (<span class="tt">Target::has_vop</span>), and <span class="tt">mach.legalize</span> turns <span class="tt">q</span> from Booleans into a <span class="tt">mach.Pred</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm mload:  [T: *] → {P: *} → [mem.M 0, p: I64, q: P] → [mem.M 0, T];</div>
 <div class="line">axm mstore: {T P: *} → [mem.M 0, p: I64, q: P, x: T] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md506"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md507"></a>
 spill</h2>
 <p><span class="tt">spill x</span> stores <span class="tt">x</span> into a spill slot; it is placed on the chain via <span class="tt">sched</span> like any other pure instruction.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm spill: {T: *} → T → Spill T;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md507"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md508"></a>
 reload</h2>
 <p><span class="tt">reload x</span> loads <span class="tt">x</span> from its spill slot.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm reload: {T: *} → Spill T → T;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md508"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md509"></a>
 arg</h2>
 <p><span class="tt">arg i</span> loads the <span class="tt">i</span>-th parameter of the function from the stack, where it arrives in place of a register. <span class="tt">mach.spilling</span> puts it in place of the parameters that do not fit into <span class="tt">k</span> registers at the entry; it rematerializes like a closed instruction.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm arg: {T: *} → Nat → T;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md509"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md510"></a>
 put</h2>
 <p><span class="tt">put s (m, x)</span> stores <span class="tt">x</span> as the argument in the <span class="tt">s</span>-th stack slot of the next call, which passes <span class="tt">⊥</span> in its place. <span class="tt">mach.spilling</span> puts it right after the definition of <span class="tt">x</span> in the block that ends in the call, so <span class="tt">x</span> needs no register from there on.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm put: {T: *} → Nat → [mem.M 0, T] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md510"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md511"></a>
 argp</h2>
 <p><span class="tt">argp i</span> yields the address of the <span class="tt">i</span>-th parameter of the function, a <span class="tt">Stk</span> that arrives on the stack.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm argp: [i: Nat] → mem.M 0 → [mem.M 0, I64];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md511"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md512"></a>
 put_res</h2>
 <p><span class="tt">put_res s (m, x)</span> stores <span class="tt">x</span> as the result in the <span class="tt">s</span>-th stack slot of the return, which passes <span class="tt">⊥</span> in its place. The results beyond the result registers take the stack slots below the arguments, so a function writes them into the incoming area of its caller.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm put_res: {T: *} → Nat → [mem.M 0, T] → mem.M 0;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md512"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md513"></a>
 get_res</h2>
 <p><span class="tt">get_res s m</span> loads the result in the <span class="tt">s</span>-th stack slot of the call that the block returns from. <span class="tt">mach.spilling</span> puts it in place of such a parameter at the entry of the return continuation; it reads memory, as the next call overwrites the slot.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm get_res: {T: *} → Nat → mem.M 0 → [mem.M 0, T];</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md513"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md514"></a>
 Floating-Point Formats</h1>
 <p>A backend supports <span class="tt">math.f32</span> and <span class="tt">math.f64</span> only; its float instructions check the format in their codomain.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md514"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md515"></a>
 fpe</h2>
 <p><span class="tt">math.f32</span> or <span class="tt">math.f64</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">lam is_fpe (pe: «2; Nat»): Bool =</div>
@@ -335,33 +335,33 @@ fpe</h2>
 <div class="line">    let eq64 = core.bit2.and 0 (core.ncmp.e (p, p64), core.ncmp.e (e, e64));</div>
 <div class="line">    core.bit2.or 0 (eq32, eq64);</div>
 <div class="line">anx lam fpe (pe: «2; Nat»): «2; Nat» = refly.check (is_fpe pe, pe, &quot;native backend: float type must be f32 or f64&quot;);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md515"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md516"></a>
 fok</h2>
 <p><span class="tt">x</span>, if <span class="tt">pe</span> is <span class="tt">math.f32</span> or <span class="tt">math.f64</span>: the check of <span class="tt">fpe</span> for a codomain that does not name the format, e.g. <span class="tt">Idx (fok pe 2)</span> for <span class="tt">Bool</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam fok {T: *} (pe: «2; Nat») (x: T): T = refly.check (is_fpe pe, x, &quot;native backend: float type must be f32 or f64&quot;);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md516"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md517"></a>
 lbits</h2>
 <p><span class="tt">lbits pe</span> is the width of a lane of format <span class="tt">pe</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam lbits (pe: «2; Nat»): Nat = let (p, e) = pe; core.nat.add (core.nat.add (p, e), 1);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md517"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md518"></a>
 Addresses</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md518"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md519"></a>
 Addr</h2>
 <p>A memory operand <span class="tt">disp + base + (index &lt;&lt; scale)</span>; the <span class="tt">Bool</span> states whether it has an index. It is no value and occupies no register of its own; only memory instructions and those that compute an address take one. A backend prints the forms that its instructions encode, which its rules guarantee.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm Addr: Bool → *;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md519"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
 Base</h2>
 <p>An address <span class="tt">disp + base</span> without an index.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let Base = Addr ff;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
 Index</h2>
 <p>An address <span class="tt">disp + base + (index &lt;&lt; scale)</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let Index = Addr tt;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md522"></a>
 addr</h2>
 <p><span class="tt">addr (disp, base)</span> addresses <span class="tt">disp + base</span>; a literal <span class="tt">0I64</span> as <span class="tt">base</span> means there is none.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm addr: [disp: I64, base: I64] → Base;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md522"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md523"></a>
 index</h2>
 <p><span class="tt">index a (i, scale)</span> addresses <span class="tt">a + (i &lt;&lt; scale)</span>. An address has at most one index.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm index: Base → [index: I64, scale: I2] → Index;</div>
@@ -370,18 +370,18 @@ index</h2>
 <div class="line">anx let scale_2 = 1I2;</div>
 <div class="line">anx let scale_4 = 2I2;</div>
 <div class="line">anx let scale_8 = 3I2;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md523"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md524"></a>
 Instruction Selection</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md524"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md525"></a>
 has_vec</h2>
 <p><span class="tt">has_vec b</span> reflects whether the vector registers of the Target hold <span class="tt">b</span> bits (<span class="tt">mach::Target::vec_bits</span>). It folds once the backend's plugin is loaded; <span class="tt">&lt;backend&gt;_isel.gen</span> only imports its <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span>, so the guard of an isel rule keeps it for isel to decide.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm has_vec: Nat → Bool, normalize_has_vec;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md525"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md526"></a>
 contracts, nnan</h2>
 <p><span class="tt">contracts k</span> reflects whether the mode <span class="tt">k</span> of a <span class="tt">math</span> operation has <span class="tt">math.mode.contract</span>, <span class="tt">nnan k</span> whether it has <span class="tt">math.mode.nnan</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm contracts: Nat → Bool, normalize_contracts;</div>
 <div class="line">axm nnan: Nat → Bool, normalize_nnan;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md526"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md527"></a>
 untie</h2>
 <p>How a row <span class="tt">(insn, twin, how)</span> of a backend's <span class="tt">facts.untie</span> replaces a two-address <span class="tt">insn</span> by <span class="tt">twin</span>. <span class="tt">live</span>: if operand 0 stays live, as <span class="tt">twin</span> of the same operands, which needs no tie. <span class="tt">swap</span>: if operand 1 dies, as <span class="tt">twin</span> of the same operands, which ties operand 1. <span class="tt">lit</span>: like <span class="tt">live</span>, if operand 1 is a literal. <span class="tt">inc</span>/<span class="tt">dec</span>: if the operand stays live, as <span class="tt">twin</span> of it and <span class="tt">1</span>/<span class="tt">-1</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod untie</div>
@@ -391,60 +391,60 @@ untie</h2>
 <div class="line">    anx let inc  = 3;</div>
 <div class="line">    anx let dec  = 4;</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md527"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md528"></a>
 share</h2>
 <p>The operands of the flag setter of a row of a backend's <span class="tt">facts.shares_flags</span>: those of the producer, or its result twice.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod share</div>
 <div class="line">    anx let ops = 0;</div>
 <div class="line">    anx let res = 1;</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md528"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md529"></a>
 Phases</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md529"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md530"></a>
 libcall</h2>
 <p>Turns each operation that a backend has no instruction for into a call of its C library function (see <a class="el" href="classmim_1_1plug_1_1mach_1_1LibCall.html" title="Turns each operation without a native instruction into a call of its C library function,...">mim::plug::mach::LibCall</a>). A <span class="tt">math</span> operation becomes a call of libm, e.g. <span class="tt">math.exp</span> on an <span class="tt">f32</span> of <span class="tt">expf</span>; it covers <span class="tt">exp</span>, <span class="tt">tri</span>, <span class="tt">pow</span>, <span class="tt">rt.cb</span>, <span class="tt">er</span>, <span class="tt">gamma</span>, <span class="tt">round</span>, <span class="tt">arith.rem</span>, and <span class="tt">extrema.fmin</span>/<span class="tt">fmax</span> on <span class="tt">f32</span> and <span class="tt">f64</span>. <span class="tt">mem.strlen</span>, <span class="tt">mem.malloc</span>, and <span class="tt">mem.free</span> become calls of <span class="tt">strlen</span>, <span class="tt">malloc</span>, and <span class="tt">free</span>. It runs before <span class="tt">mem.add_mem</span>, which threads the memory through the calls of the memory-free ones.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm libcall: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md530"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md531"></a>
 legalize</h2>
 <p>Turns every <span class="tt">Nat</span> value and every pointer into an <span class="tt">I64</span>, so that instruction selection only sees register types (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Legalize.html" title="Turns every Nat value and every pointer into an I64, so that instruction selection only sees register...">mim::plug::mach::Legalize</a>). <span class="tt">mem.lea</span> becomes a <span class="tt">core.wrap.add</span> of its byte offset by the layout of <span class="tt">core.trait</span>, <span class="tt">mem.load</span> and <span class="tt">mem.store</span> become <span class="tt">load</span> and <span class="tt">store</span>, <span class="tt">mem.mslot</span> of a literal size becomes <span class="tt">slot</span>, and the <span class="tt">Nat</span> operations become their <span class="tt">I64</span> counterparts. Only address space 0 is supported.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm legalize: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md531"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
 abi</h2>
 <p>Lowers the structs and arrays that a C function, an external or bodyless <span class="tt">Cn</span>, takes or returns by value to the registers of the backend's C ABI (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Abi.html" title="Lowers the structs and arrays that a C function takes or returns by value to the pieces of Target::pi...">mim::plug::mach::Abi</a>). It runs right after <span class="tt">legalize</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm abi: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md533"></a>
 short_circuit</h2>
 <p>Turns a branch on <span class="tt">core.bit2.or</span> or <span class="tt">core.bit2.and</span> into one branch per operand, so isel branches on the flags of each comparison (see <a class="el" href="classmim_1_1plug_1_1mach_1_1ShortCircuit.html" title="Short-circuits a branch on a ∨ b or a ∧ b into branches on a and b, so isel branches on their flags.">mim::plug::mach::ShortCircuit</a>). It also turns the condition <span class="tt">x &gt;&gt; k</span> of a branch or select, truncated to <span class="tt">Bool</span>, into <span class="tt">x &amp; 2^k != 0</span>, which takes one test. Every duplicated edge gets its own wrapper, and every filter becomes <span class="tt">ff</span>, so no later rewrite inlines a block into such a wrapper. It runs right before isel.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm short_circuit: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md533"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md534"></a>
 rescale</h2>
 <p>Replaces a loop parameter <span class="tt">j</span> that always equals <span class="tt">i * c + d</span>, for another parameter <span class="tt">i</span>, a scale <span class="tt">c</span> of the Target, and a literal <span class="tt">d</span>, by that sum (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Rescale.html" title="Replaces a parameter j of a loop that always equals i * c + d, for another parameter i and a scale c ...">mim::plug::mach::Rescale</a>). It undoes <span class="tt">mem.seo</span>'s strength reduction where <span class="tt">c</span> scales an index for free and every use of <span class="tt">j</span> is an address or a sum, so the loop carries one register less.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm rescale: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md534"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md535"></a>
 schedule</h2>
 <p>Makes each continuation's <span class="tt">mem.M 0</span> chain total over the instructions of the backend, in a topological order (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Schedule.html" title="Makes each continuation&#39;s mem.M 0 chain total over the instructions of the Target,...">mim::plug::mach::Schedule</a>). Memory instructions are rethreaded onto the chain; all others are wrapped in <span class="tt">sched</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm schedule: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md535"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md536"></a>
 close</h2>
 <p>Closes every join of a scheduled function over its values (see <a class="el" href="classmim_1_1plug_1_1mach_1_1Close.html" title="Closes every join of a scheduled function over its values, i.e., every block that a jump passes contr...">mim::plug::mach::Close</a>): the values it uses but does not define become parameters, which every jump passes. A branch target or a return continuation has a single predecessor and stays nested in it. The parameters of a join are sorted by register class, the <span class="tt">mem.M 0</span> first.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm close: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md536"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md537"></a>
 spilling</h2>
 <p>Spills and reloads until at most <span class="tt">k</span> values of each register class are live at every point (Braun &amp; Hack, CC 2009). It assumes the ABI at every call; <span class="tt">regalloc</span> spills with the conventions of known callees instead. <span class="tt">k</span> is the number of allocatable registers of the class by default, and <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:k=&lt;n&gt;</span> overrides it for the general-purpose one.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm spilling: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md537"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md538"></a>
 constrain</h2>
 <p>Moves the operands that an instruction needs in a fixed register, and a two-address operand that stays live, into a fresh continuation right before it. The jump is the copy, so the copies' live ranges end at the instruction and the interference graph stays chordal. The fixed operands are wrapped in <span class="tt">in</span>. Likewise, a fixed result that stays live is passed on to a fresh continuation right after its instruction.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm constrain: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md538"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md539"></a>
 regalloc</h2>
 <p>Allocates registers function by function, callees first: it spills like <span class="tt">spilling</span>, splits like <span class="tt">constrain</span>, and colors. Coloring assigns a register to every value by one PBQP per function and register class (Buchwald, Zwinkau, Bersch, CC 2011) and wraps each use of a value in <span class="tt">in</span>. Jumps, calls, and returns are parallel copies: their arguments only prefer the registers of the parameters they bind. It removes chain instructions whose results are all dead. A function that is only called or jumped to gets a convention of its own, so its callers spill and color against its actual clobbers. <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=&lt;file&gt;</span> writes the PBQP graph of each function and register class in Graphviz DOT format, with the registers of each value by their cost and the chosen one as its color.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm regalloc: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md539"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md540"></a>
 peephole</h2>
 <p>Rewrites short instruction sequences after <span class="tt">regalloc</span>, where the backend's Target allows it. A flag setter whose flags equal, for each of its readers, those of the instruction that clobbered the flags right before it goes, and its readers read the flags of that <span class="tt">flagged</span> instruction: <span class="tt">subq</span> + <span class="tt">cmpq</span> of the same operands, or <span class="tt">andq</span> + <span class="tt">testq</span> of its result.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm peephole: compile.Phase;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md540"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md541"></a>
 live</h2>
 <p>Prints the liveness of every scheduled function to stdout, or to <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:live=&lt;file&gt;</span>: per block its parameters, the live-in and live-out values, and the maximum number of live values per register class. It is not part of the default pipeline.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm live: compile.Phase;</div>

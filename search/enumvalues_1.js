@@ -6,5 +6,6 @@ var searchData=
   ['bin_3',['bin',['../namespacemim_1_1plug_1_1math.html#ac085b53e60d4fdc05fd2e75f6b4bb3edac1111bd512b29e821b120b86446026b8',1,'mim::plug::math']]],
   ['block_4',['block',['../namespacemim_1_1plug_1_1gpu.html#ad355d376d2483f0a074df86b23f7ec21a14511f2f5564650d129ca7cabc333278',1,'mim::plug::gpu::block'],['../namespacemim_1_1plug_1_1gpu.html#a5717de0e66c3d8fc03f91f1a202a52e9a14511f2f5564650d129ca7cabc333278',1,'mim::plug::gpu::block'],['../namespacemim_1_1plug_1_1gpu.html#a91f3b40562b965ed9532226050337ddba14511f2f5564650d129ca7cabc333278',1,'mim::plug::gpu::block'],['../namespacemim_1_1plug_1_1gpu.html#a6dedb58e8463b52536bc021c9112ca32a14511f2f5564650d129ca7cabc333278',1,'mim::plug::gpu::block'],['../namespacemim_1_1plug_1_1gpu.html#a6881ef84726859a900865bc8d99736c8a14511f2f5564650d129ca7cabc333278',1,'mim::plug::gpu::block']]],
   ['bot_5',['Bot',['../namespacemim.html#afb12dbffaaa27bca46f171517d96256da1448e86d90e0feb307c2894c24e87767',1,'mim']]],
-  ['bot_6',['bot',['../namespacemim_1_1plug_1_1math.html#a26324f781e8d3cc8315f74607c015d03afabcaa97871555b68aa095335975e613',1,'mim::plug::math']]]
+  ['bot_6',['bot',['../namespacemim_1_1plug_1_1math.html#a26324f781e8d3cc8315f74607c015d03afabcaa97871555b68aa095335975e613',1,'mim::plug::math']]],
+  ['branch_7',['Branch',['../classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8',1,'mim::plug::mach::CFG']]]
 ];

@@ -7,7 +7,7 @@ var searchData=
   ['parse_4',['parse',['../classmim_1_1manifest_1_1Parser.html#ad32d477cb41cb5caa6f1111703ba0477',1,'mim::manifest::Parser']]],
   ['parse_5fargs_5',['parse_args',['../namespacedeploy.html#ac2837808e674ff0116e95ebbb1524244',1,'deploy']]],
   ['parser_6',['Parser',['../classmim_1_1ast_1_1Parser.html#a3a6fc31bddc3da721fe722fb315b14f0',1,'mim::ast::Parser::Parser()'],['../classmim_1_1manifest_1_1Parser.html#a2e97fe013c9575da32ea872f2ebadb6d',1,'mim::manifest::Parser::Parser()']]],
-  ['passes_7',['passes',['../namespacemim.html#a96ecc24c002594d95fe37035fa178f65',1,'mim']]],
+  ['passes_7',['passes',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6',1,'mim::plug::mach::CFG::Block::passes()'],['../namespacemim.html#a96ecc24c002594d95fe37035fa178f65',1,'mim::passes()']]],
   ['path_8',['Path',['../classmim_1_1ast_1_1Path.html#a42233d18dde460583b4249a6aa1b8b0b',1,'mim::ast::Path']]],
   ['path_9',['path',['../classmim_1_1ast_1_1PathExpr.html#a5706e478a3bb173883e3b1821027eb69',1,'mim::ast::PathExpr::path()'],['../classmim_1_1ast_1_1UseDecl.html#aedcf51b97a722886d4b304f77cee9520',1,'mim::ast::UseDecl::path()'],['../classmim_1_1ast_1_1AliasDecl.html#aac4bef76cd10b1502a0d217872e672d2',1,'mim::ast::AliasDecl::path()']]],
   ['pathexpr_10',['PathExpr',['../classmim_1_1ast_1_1PathExpr.html#a8f03487036ac4a943d7412074d62b314',1,'mim::ast::PathExpr']]],

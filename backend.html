@@ -194,7 +194,7 @@ Design in a Nutshell</h1>
 <li><b>SSA until the very end.</b> Register allocation runs on SSA form (Hack and Braun style); SSA destruction happens only in the emitter, which turns each jump into a parallel copy.</li>
 <li><b>PBQP twice.</b> Both instruction selection and register assignment are posed as partitioned boolean quadratic problems and solved by the in-tree solver <span class="tt">libpbqp</span> (<span class="tt">src/pbqp/</span>).</li>
 <li><b>Rules are data.</b> The instruction-selection rules are written in <a class="el" href="namespaceMim.html">Mim</a>, as <span class="tt">rule</span>s in the plugins <span class="tt">x86_isel</span> and <span class="tt">arm_isel</span>, and compiled into C++ tables at build time.</li>
-<li><b>No CFG in the IR.</b> The schedule is an explicit edge in the graph: the <span class="tt">mem.M</span> chain. After <span class="tt">mach.close</span>, every join is closed over its values, so liveness is a local sweep; loops and nesting come from the <a class="el" href="classmim_1_1Nest.html" title="mim::Nest"><span class="tt">Nest</span></a>. Whatever a phase derives (liveness, next-use distances, conventions) is a side table within that phase; what a later phase needs is in the IR.</li>
+<li><b>No CFG in the IR.</b> The schedule is an explicit edge in the graph: the <span class="tt">mem.M</span> chain. After <span class="tt">mach.close</span>, every join is closed over its values, so liveness is a local sweep; loops and nesting come from the <a class="el" href="classmim_1_1Nest.html" title="mim::Nest"><span class="tt">Nest</span></a>. What the backend still needs to know about jumps between blocks is a view of the IR in one place, <span class="tt">mach::CFG</span>. Whatever a phase derives (liveness, next-use distances, conventions) is a side table within that phase; what a later phase needs is in the IR.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="backend_usage"></a>
 Usage</h1>
@@ -260,7 +260,7 @@ Code Organization</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">include/mim/target.h</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classmim_1_1Target.html" title="The machine a native backend compiles for, as far as libmim needs to know it.">mim::Target</a></span>: the name and pointer size of the loaded backend, which is all that libmim (<span class="tt">Driver::target</span>, <span class="tt">core.trait</span>) needs.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/mach/</span>, <span class="tt">include/mim/plug/mach/</span>  </td><td class="markdownTableBodyNone">Everything target-independent: the axioms (<span class="tt">mach.Flags</span>, <span class="tt">mach.Spill</span>, <span class="tt">mach.in</span>, <span class="tt">mach.sched</span>, <span class="tt">mach.slot</span>, <span class="tt">mach.load</span>/<span class="tt">store</span>, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, <span class="tt">mach.flagged</span>, the float format checks <span class="tt">fpe</span>/<span class="tt">fok</span>); the phases <span class="tt">mach::Legalize</span>, <span class="tt">mach::Schedule</span>, <span class="tt">mach::ISel</span>, <span class="tt">mach::Close</span>, <span class="tt">mach::RegAlloc</span> (with <span class="tt">mach::Spilling</span> and <span class="tt">mach::Constrain</span> as single steps), <span class="tt">mach::Peephole</span>, and <span class="tt">mach::Live</span>; <span class="tt">mach::Liveness</span>; the bases <span class="tt">mach::Emitter</span> and <span class="tt">mach::AsmEmit</span>; and <span class="tt">mach::Target</span>, the register classes, the register file and ABI per class, and fixed-register constraints.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">src/mim/plug/mach/</span>, <span class="tt">include/mim/plug/mach/</span>  </td><td class="markdownTableBodyNone">Everything target-independent: the axioms (<span class="tt">mach.Flags</span>, <span class="tt">mach.Spill</span>, <span class="tt">mach.in</span>, <span class="tt">mach.sched</span>, <span class="tt">mach.slot</span>, <span class="tt">mach.load</span>/<span class="tt">store</span>, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, <span class="tt">mach.flagged</span>, the float format checks <span class="tt">fpe</span>/<span class="tt">fok</span>); the phases <span class="tt">mach::Legalize</span>, <span class="tt">mach::Schedule</span>, <span class="tt">mach::ISel</span>, <span class="tt">mach::Close</span>, <span class="tt">mach::RegAlloc</span> (with <span class="tt">mach::Spilling</span> and <span class="tt">mach::Constrain</span> as single steps), <span class="tt">mach::Peephole</span>, and <span class="tt">mach::Live</span>; <span class="tt">mach::CFG</span> and <span class="tt">mach::Liveness</span>; the bases <span class="tt">mach::Emitter</span> and <span class="tt">mach::AsmEmit</span>; and <span class="tt">mach::Target</span>, the register classes, the register file and ABI per class, and fixed-register constraints.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">src/mim/plug/x86/</span>, <span class="tt">src/mim/plug/arm/</span>  </td><td class="markdownTableBodyNone">Registers, instructions, and condition codes as axioms; the target description (<span class="tt">target.h</span>: memory instructions, register file, ABI, constraints); the phases <span class="tt">&lt;backend&gt;.isel</span> and <span class="tt">&lt;backend&gt;.emit</span>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -530,9 +530,12 @@ Register Allocation</h1>
 <p>Allocation is SSA-based: spill until the register pressure fits, then assign registers to the still chordal interference graph, then destroy SSA while emitting.</p>
 <p><span class="tt">mach.regalloc</span> runs three steps for one function after the other, bottom-up: spilling, constraints, and coloring. So when it reaches a caller, every known callee is already colored, and both the spiller and the colorer of the caller see the callee's actual clobber set. The conventions of the known functions are a table within this one phase. The steps replace and add blocks within the function, and each <span class="tt">mach::Liveness</span> orders them by the function's late Nest as it is now, <span class="tt">Nest(fun, Nest::Place::Late)</span>. <span class="tt">mach.spilling</span> and <span class="tt">mach.constrain</span> run a single step on their own, with the ABI at every call, which is useful to inspect a step in a test.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-Liveness</h2>
-<p><span class="tt">mach::Liveness</span> is a side table over one function: its blocks with their chains and the blocks their terminators jump to, live-in and live-out sets, and the maximal pressure (MaxLive) per register class. The blocks come in pre-order of the function's late Nest as it is now, so a block comes after the block it is nested in and one backward pass is exact; there are no predecessor lists. Its loop depths and loop headers are what the spiller works with. A value's class comes from its type: <span class="tt">math.F pe</span> is floating-point, <span class="tt">mach.Spill T</span> a stack slot, <span class="tt">mach.Flags</span> the flags, everything else general-purpose. A block parameter is defined at the block's entry and a jump uses its arguments, so parameters are the φs.</p>
+Control Flow</h2>
+<p><span class="tt">mach::CFG</span> is the only place in the backend that derives control flow: the blocks of one function, what the jump at the end of each does, where control goes to and comes from, and which loops contain it. The blocks come in pre-order of the function's late Nest as it is now, so a block comes after the block it is nested in; loop depths and loop headers come from that Nest, too.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Liveness</h2>
+<p><span class="tt">mach::Liveness</span> is a side table over the <span class="tt">mach::CFG</span> of one function: the chain of each block, live-in and live-out sets, and the maximal pressure (MaxLive) per register class. One backward pass over the blocks is exact. A value's class comes from its type: <span class="tt">math.F pe</span> is floating-point, <span class="tt">mach.Spill T</span> a stack slot, <span class="tt">mach.Flags</span> the flags, everything else general-purpose. A block parameter is defined at the block's entry and a jump uses its arguments, so parameters are the φs.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Spilling</h2>
 <p>The first step of <span class="tt">mach.regalloc</span> (or <span class="tt">mach.spilling</span> alone, which assumes the ABI at every call) implements Braun &amp; Hack, <em>Register Spilling and Live-Range Splitting for SSA-Form Programs</em> (CC 2009), once per register class, starting with the flags:</p>
 <ul>
@@ -545,7 +548,7 @@ Spilling</h2>
 <li>The flags are a class with one register, which the spiller handles first and recomputes instead of reloading; see <a class="el" href="#backend_flags" title="Flags">Flags</a>.</li>
 <li>A reload is a new version of the value within its block, and a jump passes the current one, so no SSA reconstruction is needed; only a block that gets a memory φ is rebuilt.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Constraints</h2>
 <p>The second step (or <span class="tt">mach.constrain</span> alone) isolates fixed registers and two-address forms by live-range splits; AArch64 has none:</p>
 <ul>
@@ -553,7 +556,7 @@ Constraints</h2>
 <li>Right after an instruction with fixed results (<span class="tt">div</span>'s quotient in <span class="tt">rax</span> and remainder in <span class="tt">rdx</span>), the live ones go to a fresh continuation.</li>
 </ul>
 <p>So a precolored live range ends at once and the interference graph stays chordal. There is no copy instruction: a live-range split is a jump, and a jump is a parallel copy.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Coloring</h2>
 <p>The last step builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
 <ul>
@@ -569,7 +572,7 @@ Coloring</h2>
 <h1 class="doxsection"><a class="anchor" id="backend_flags"></a>
 Flags</h1>
 <p>The condition flags (<span class="tt">EFLAGS</span> on x86, <span class="tt">NZCV</span> on AArch64) are a value like any other: no phase has an implicit flags register in mind, and every reader of the flags names its setter as an operand.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 In the IR</h2>
 <ul>
 <li><p class="startli"><span class="tt">mach.Flags</span> is a type. A flag setter yields it, a flag reader takes it:</p>
@@ -582,7 +585,7 @@ In the IR</h2>
 <li>An instruction that merely clobbers the flags does not say so in its type; its one fact is <span class="tt">Constraint::clobbers_flags</span>, the negation of <span class="tt">keeps_flags</span>, which <span class="tt">gen</span> derives from the catalog's <span class="tt">Defs</span> (see <a class="el" href="#backend_facts" title="Machine Facts">Machine Facts</a>).</li>
 <li>A setter and reader that always come together are one instruction whose flags never surface: x86's <span class="tt">fcmp</span> is <span class="tt">ucomiss</span>+<span class="tt">setcc</span> and yields a <span class="tt">Bool</span>, and <span class="tt">fsel</span> is <span class="tt">test</span>+<span class="tt">jcc</span>+<span class="tt">movaps</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Through the Pipeline</h2>
 <ul>
 <li><b>Legalization</b>: <span class="tt">mach.legalize</span> turns a branch on <span class="tt">core.bit2.or</span>/<span class="tt">and</span> into one branch per operand, so each comparison's flags feed a branch directly instead of going through <span class="tt">setcc</span>/<span class="tt">or</span>/<span class="tt">test</span>.</li>
@@ -593,7 +596,7 @@ Through the Pipeline</h2>
 <li><b>Peephole</b>: after register allocation, <span class="tt">mach.peephole</span> drops a setter if its readers may read the flags that the instruction right before it left, as LLVM's <span class="tt">X86InstrInfo::optimizeCompareInstr</span> does. That instruction becomes <span class="tt">mach.sched (mach.flagged f) m x</span>, which yields <span class="tt">f x</span> and its flags, and the readers take those: <span class="tt">subq rsi, rax</span> + <span class="tt">cmpq rsi, rdi</span> lose the <span class="tt">cmpq</span> if <span class="tt">rax</span> held a copy of <span class="tt">rdi</span>, and <span class="tt">andq</span> + <span class="tt">testq</span> of its result lose the <span class="tt">testq</span>. Which readers may switch is the target's table <span class="tt">facts.shares_flags</span> (<span class="tt">Target::shares_flags</span>): after <span class="tt">and</span>/<span class="tt">or</span>/<span class="tt">xor</span> every condition (CF = OF = 0, as after <span class="tt">test</span>), after <span class="tt">add</span>/<span class="tt">sub</span>/<span class="tt">inc</span>/<span class="tt">dec</span> only those on ZF, SF, and PF, and after <span class="tt">sub (a, b)</span> every condition of <span class="tt">cmp (a, b)</span>; an 8- or 16-bit instruction is emitted at 32 bits and never shares. The phase compares operands as the values they copy, through the parameters of a block with one predecessor, and keeps the setter if nothing else reads the producer's value, since that value then has no register.</li>
 <li><b>Emission</b>: <span class="tt">mach::Emitter</span> tracks which setter the flags currently hold, keeps them into a block only if they are live into it, and rejects a reader whose flags something clobbered in between. It also lets x86 zero a register by <span class="tt">xorl</span> only where no flags are live and by <span class="tt">movl $0</span> otherwise.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Not Yet</h2>
 <ul>
 <li><span class="tt">Target::shares_flags</span> on AArch64, with <span class="tt">subs</span>/<span class="tt">adds</span>/<span class="tt">ands</span>.</li>

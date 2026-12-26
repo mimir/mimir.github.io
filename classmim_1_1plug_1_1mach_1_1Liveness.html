@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classmim_1_1pl
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table.">Liveness</a> of the values of one scheduled function, as a side table.  
+<p><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table over its CFG.">Liveness</a> of the values of one scheduled function, as a side table over its <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html" title="The control flow of one function and the only place in the native backends that derives any.">CFG</a>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="liveness_8h_source.html">mim/plug/mach/liveness.h</a>&gt;</code></p>
@@ -206,23 +206,24 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2d67b6a37a4a631952397704a03396d7" id="r_a2d67b6a37a4a631952397704a03396d7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2d67b6a37a4a631952397704a03396d7">Liveness</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, <a class="el" href="classmim_1_1Lam.html">Lam</a> *fun, bool solve=false)</td></tr>
 <tr class="memdesc:a2d67b6a37a4a631952397704a03396d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bails unless the blocks of the function <code class="param">fun</code> are closed; with <code class="param">solve</code>, it iterates to the fixed point instead.  <br /></td></tr>
+<tr class="memitem:a07fa8d4f1c38b00578995bc360bbed18" id="r_a07fa8d4f1c38b00578995bc360bbed18"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html">CFG</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a07fa8d4f1c38b00578995bc360bbed18">cfg</a> () const</td></tr>
 <tr class="memitem:a20dee2582d213b9fa57b67aea2774eaf" id="r_a20dee2582d213b9fa57b67aea2774eaf"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf">blocks</a> () const</td></tr>
-<tr class="memdesc:a20dee2582d213b9fa57b67aea2774eaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">In pre-order of the <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after the block it is nested in.  <br /></td></tr>
+<tr class="memdesc:a20dee2582d213b9fa57b67aea2774eaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">In the order of <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html#abf2698ba55b80536cc3c73d8cafd036c" title="In pre-order of the late Nest with siblings in topological order, so a block comes after its Block::p...">CFG::blocks()</a>.  <br /></td></tr>
+<tr class="memitem:aa71dfaf040fffe400f0310b6ebec4170" id="r_aa71dfaf040fffe400f0310b6ebec4170"><td class="memItemLeft">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html">Block</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa71dfaf040fffe400f0310b6ebec4170">operator[]</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">CFG::Block</a> *block) const</td></tr>
 <tr class="memitem:a26ed98527464975b14850ed36dff1797" id="r_a26ed98527464975b14850ed36dff1797"><td class="memItemLeft"><a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a26ed98527464975b14850ed36dff1797">fun</a> () const</td></tr>
-<tr class="memitem:a28ed3e10fb684ee3385707c6b7cc7485" id="r_a28ed3e10fb684ee3385707c6b7cc7485"><td class="memItemLeft">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html">Block</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a28ed3e10fb684ee3385707c6b7cc7485">block</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam) const</td></tr>
 <tr class="memitem:aecda9ce00b50818338a249e633add88c" id="r_aecda9ce00b50818338a249e633add88c"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aecda9ce00b50818338a249e633add88c">target</a> () const</td></tr>
 <tr class="memitem:aaec2829cc3ed5a51d5a0d0886e40b304" id="r_aaec2829cc3ed5a51d5a0d0886e40b304"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaec2829cc3ed5a51d5a0d0886e40b304">local</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *def) const</td></tr>
 <tr class="memdesc:aaec2829cc3ed5a51d5a0d0886e40b304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is <code class="param">def</code> a parameter of a block or a result of an instruction on a chain, or a projection thereof?  <br /></td></tr>
 <tr class="memitem:a5f76e2044a3fa778616d0aec7bb90dc2" id="r_a5f76e2044a3fa778616d0aec7bb90dc2"><td class="memItemLeft"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5f76e2044a3fa778616d0aec7bb90dc2">defs</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const</td></tr>
 <tr class="memitem:aa8ea97f01721ebec1edd3117ae09fe88" id="r_aa8ea97f01721ebec1edd3117ae09fe88"><td class="memItemLeft"><a class="el" href="namespacemim.html#a413c339cd397df7ea6a0d5913a45ee23">Defs</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa8ea97f01721ebec1edd3117ae09fe88">uses</a> (const <a class="el" href="classmim_1_1App.html">App</a> *insn) const</td></tr>
 <tr class="memitem:a17779f73c8ef06a68c6a8e3f4fea6710" id="r_a17779f73c8ef06a68c6a8e3f4fea6710"><td class="memItemLeft">fe::View&lt; <a class="el" href="#structmim_1_1plug_1_1mach_1_1Liveness_1_1Read">Read</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a17779f73c8ef06a68c6a8e3f4fea6710">readers</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *value) const</td></tr>
-<tr class="memdesc:a17779f73c8ef06a68c6a8e3f4fea6710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the value <code class="param">value</code> is read, in the order of <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In pre-order of the Nest with siblings in topological order, so a block comes after the block it is n...">blocks()</a> and their chains.  <br /></td></tr>
+<tr class="memdesc:a17779f73c8ef06a68c6a8e3f4fea6710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the value <code class="param">value</code> is read, in the order of <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In the order of CFG::blocks().">blocks()</a> and their chains.  <br /></td></tr>
 <tr class="memitem:a768e63dc1e5718161acce656657707a9" id="r_a768e63dc1e5718161acce656657707a9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a768e63dc1e5718161acce656657707a9">is_read</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *value, const <a class="el" href="namespacemim.html#aa55cde5ad8246840d0a046cc728f987d">DefSet</a> &amp;except={}) const</td></tr>
 <tr class="memdesc:a768e63dc1e5718161acce656657707a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does a terminator or an instruction other than those in <code class="param">except</code> read <code class="param">value</code>?  <br /></td></tr>
 <tr class="memitem:a9c0f40b12cb248c3341e3e29389519d1" id="r_a9c0f40b12cb248c3341e3e29389519d1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9c0f40b12cb248c3341e3e29389519d1">has</a> (<a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a2789df362ffe7057e21d108f766ef3b6">Class</a> cls) const</td></tr>
 <tr class="memdesc:a9c0f40b12cb248c3341e3e29389519d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does any block have a value of class <code class="param">cls</code>?  <br /></td></tr>
 <tr class="memitem:aa947f46c8c48a6140ff5ba06aae30217" id="r_aa947f46c8c48a6140ff5ba06aae30217"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aa947f46c8c48a6140ff5ba06aae30217">num_values</a> () const</td></tr>
-<tr class="memdesc:aa947f46c8c48a6140ff5ba06aae30217"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parameters and <a class="el" href="#a5f76e2044a3fa778616d0aec7bb90dc2">defs()</a> of all <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In pre-order of the Nest with siblings in topological order, so a block comes after the block it is n...">blocks()</a>.  <br /></td></tr>
+<tr class="memdesc:aa947f46c8c48a6140ff5ba06aae30217"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parameters and <a class="el" href="#a5f76e2044a3fa778616d0aec7bb90dc2">defs()</a> of all <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In the order of CFG::blocks().">blocks()</a>.  <br /></td></tr>
 <tr class="memitem:a4940a7461a5a68dcc5ba0262740420da" id="r_a4940a7461a5a68dcc5ba0262740420da"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a4940a7461a5a68dcc5ba0262740420da">index</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *value) const</td></tr>
 <tr class="memdesc:a4940a7461a5a68dcc5ba0262740420da"><td class="mdescLeft">&#160;</td><td class="mdescRight">The position of <code class="param">value</code> among the <a class="el" href="#aa947f46c8c48a6140ff5ba06aae30217" title="The parameters and defs() of all blocks().">num_values()</a>, which orders values by their definition.  <br /></td></tr>
 <tr class="memitem:a27740dc5a5f16db7f14cf5cc70de9b3f" id="r_a27740dc5a5f16db7f14cf5cc70de9b3f"><td class="memItemLeft"><a class="el" href="namespacemim.html#aa432220e1051080319865a2d84b1cdaf">DefVec</a>&#160;</td><td class="memItemRight"><a class="el" href="#a27740dc5a5f16db7f14cf5cc70de9b3f">sorted</a> (auto &amp;&amp;values) const</td></tr>
@@ -233,7 +234,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a6e984985766bdfc3b27d2f776fd0d3a5" id="r_a6e984985766bdfc3b27d2f776fd0d3a5"><td class="memItemLeft">static constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6e984985766bdfc3b27d2f776fd0d3a5">npos</a> = size_t(-1)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table.">Liveness</a> of the values of one scheduled function, as a side table. </p>
+<div class="textblock"><p><a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table over its CFG.">Liveness</a> of the values of one scheduled function, as a side table over its <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html" title="The control flow of one function and the only place in the native backends that derives any.">CFG</a>. </p>
 <p>A <em>value</em> is a non-memory result of an instruction on a <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mem.html#ae1c38e0bc69501922f6d575df5e5af24">mem.M</a> 0</span> chain or a non-memory parameter. A parameter is defined at the entry of its block and a jump uses its arguments, so a parameter is never live-in. A branch on a condition code uses its flags; the <span class="tt">Bool</span> is a value only if something else uses it. After <span class="tt"><a class="el" href="namespacemim_1_1plug_1_1mach.html#abc3d06bc902dc0d8a6cdbb62b481e9b3">mach.close</a></span>, only a block nested in the one block that jumps to it has live-in values. </p>
 
 <p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00024">24</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
@@ -251,7 +252,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <div class="textblock"><p>An instruction or terminator that reads a value. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00066">66</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00064">64</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
@@ -330,44 +331,15 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>Bails unless the blocks of the function <code class="param">fun</code> are closed; with <code class="param">solve</code>, it iterates to the fixed point instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00027">27</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00013">13</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="liveness_8h_source.html#l00078">block()</a>, <a class="el" href="liveness_8h_source.html#l00033">mim::plug::mach::Liveness::Block::defs</a>, <a class="el" href="liveness_8cpp_source.html#l00015">mim::plug::mach::for_each_succ()</a>, <a class="el" href="liveness_8h_source.html#l00077">fun()</a>, <a class="el" href="def_8cpp_source.html#l00338">mim::Def::is_closed()</a>, <a class="el" href="liveness_8h_source.html#l00094">is_read()</a>, <a class="el" href="liveness_8h_source.html#l00031">mim::plug::mach::Liveness::Block::lam</a>, <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Late</a>, <a class="el" href="liveness_8h_source.html#l00038">mim::plug::mach::Liveness::Block::live_out</a>, <a class="el" href="liveness_8h_source.html#l00063">npos</a>, <a class="el" href="liveness_8h_source.html#l00034">mim::plug::mach::Liveness::Block::params</a>, <a class="el" href="liveness_8h_source.html#l00083">target()</a>, <a class="el" href="liveness_8h_source.html#l00035">mim::plug::mach::Liveness::Block::targets</a>, <a class="el" href="tuple_8h_source.html#l00348">mim::Extract::tuple()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00075">blocks()</a>, <a class="el" href="liveness_8h_source.html#l00073">cfg()</a>, <a class="el" href="liveness_8h_source.html#l00077">fun()</a>, <a class="el" href="liveness_8h_source.html#l00090">is_read()</a>, <a class="el" href="liveness_8h_source.html#l00079">target()</a>, and <a class="el" href="tuple_8h_source.html#l00348">mim::Extract::tuple()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="peephole_8cpp_source.html#l00007">mim::plug::mach::Peephole::analyze()</a>, <a class="el" href="color_8cpp_source.html#l00591">mim::plug::mach::color_fun()</a>, <a class="el" href="spilling_8cpp_source.html#l00680">mim::plug::mach::spill_fun()</a>, <a class="el" href="close_8cpp_source.html#l00123">mim::plug::mach::Close::visit()</a>, <a class="el" href="constrain_8cpp_source.html#l00107">mim::plug::mach::Constrain::visit()</a>, <a class="el" href="live_8cpp_source.html#l00014">mim::plug::mach::Live::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00606">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="peephole_8cpp_source.html#l00007">mim::plug::mach::Peephole::analyze()</a>, <a class="el" href="color_8cpp_source.html#l00589">mim::plug::mach::color_fun()</a>, <a class="el" href="spilling_8cpp_source.html#l00676">mim::plug::mach::spill_fun()</a>, <a class="el" href="close_8cpp_source.html#l00121">mim::plug::mach::Close::visit()</a>, <a class="el" href="constrain_8cpp_source.html#l00106">mim::plug::mach::Constrain::visit()</a>, <a class="el" href="live_8cpp_source.html#l00014">mim::plug::mach::Live::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00604">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a28ed3e10fb684ee3385707c6b7cc7485" name="a28ed3e10fb684ee3385707c6b7cc7485"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28ed3e10fb684ee3385707c6b7cc7485">&#9670;&#160;</a></span>block()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html">Block</a> * mim::plug::mach::Liveness::block </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classmim_1_1Lam.html">Lam</a> *</td>          <td class="paramname"><span class="paramname"><em>lam</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00078">78</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00099">has()</a>, and <a class="el" href="liveness_8cpp_source.html#l00027">Liveness()</a>.</p>
-
-</div>
-</div>
 <a id="a20dee2582d213b9fa57b67aea2774eaf" name="a20dee2582d213b9fa57b67aea2774eaf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20dee2582d213b9fa57b67aea2774eaf">&#9670;&#160;</a></span>blocks()</h2>
 
@@ -391,9 +363,40 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p>In pre-order of the <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after the block it is nested in. </p>
+<p>In the order of <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html#abf2698ba55b80536cc3c73d8cafd036c" title="In pre-order of the late Nest with siblings in topological order, so a block comes after its Block::p...">CFG::blocks()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00076">76</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00075">75</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00013">Liveness()</a>.</p>
+
+</div>
+</div>
+<a id="a07fa8d4f1c38b00578995bc360bbed18" name="a07fa8d4f1c38b00578995bc360bbed18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07fa8d4f1c38b00578995bc360bbed18">&#9670;&#160;</a></span>cfg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG.html">CFG</a> &amp; mim::plug::mach::Liveness::cfg </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00073">73</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00077">fun()</a>, <a class="el" href="liveness_8cpp_source.html#l00013">Liveness()</a>, and <a class="el" href="liveness_8cpp_source.html#l00072">local()</a>.</p>
 
 </div>
 </div>
@@ -420,9 +423,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00086">86</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00082">82</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00033">mim::plug::mach::Liveness::Block::defs</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00034">mim::plug::mach::Liveness::Block::defs</a>.</p>
 
 </div>
 </div>
@@ -451,7 +454,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00077">77</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00027">Liveness()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00073">cfg()</a>, and <a class="el" href="cfg_8h_source.html#l00064">mim::plug::mach::CFG::fun()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00013">Liveness()</a>.</p>
 
 </div>
 </div>
@@ -480,9 +485,7 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>Does any block have a value of class <code class="param">cls</code>? </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00099">99</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
-
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00078">block()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00095">95</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
 </div>
 </div>
@@ -511,9 +514,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>The position of <code class="param">value</code> among the <a class="el" href="#aa947f46c8c48a6140ff5ba06aae30217" title="The parameters and defs() of all blocks().">num_values()</a>, which orders values by their definition. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00105">105</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00101">101</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00107">sorted()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00103">sorted()</a>.</p>
 
 </div>
 </div>
@@ -546,9 +549,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>Does a terminator or an instruction other than those in <code class="param">except</code> read <code class="param">value</code>? </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00094">94</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00090">90</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00027">Liveness()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00013">Liveness()</a>.</p>
 
 </div>
 </div>
@@ -569,9 +572,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>Is <code class="param">def</code> a parameter of a block or a result of an instruction on a chain, or a projection thereof? </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00115">115</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8cpp_source.html#l00072">72</a> of file <a class="el" href="liveness_8cpp_source.html">liveness.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>.</p>
+<p class="reference">References <a class="el" href="cfg_8h_source.html#l00066">mim::plug::mach::CFG::block()</a>, <a class="el" href="liveness_8h_source.html#l00073">cfg()</a>, and <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>.</p>
 
 </div>
 </div>
@@ -598,9 +601,36 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p>The parameters and <a class="el" href="#a5f76e2044a3fa778616d0aec7bb90dc2">defs()</a> of all <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In pre-order of the Nest with siblings in topological order, so a block comes after the block it is n...">blocks()</a>. </p>
+<p>The parameters and <a class="el" href="#a5f76e2044a3fa778616d0aec7bb90dc2">defs()</a> of all <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In the order of CFG::blocks().">blocks()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00103">103</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00099">99</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+
+</div>
+</div>
+<a id="aa71dfaf040fffe400f0310b6ebec4170" name="aa71dfaf040fffe400f0310b6ebec4170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa71dfaf040fffe400f0310b6ebec4170">&#9670;&#160;</a></span>operator[]()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html">Block</a> &amp; mim::plug::mach::Liveness::operator[] </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">CFG::Block</a> *</td>          <td class="paramname"><span class="paramname"><em>block</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00076">76</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
 </div>
 </div>
@@ -627,9 +657,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p>Where the value <code class="param">value</code> is read, in the order of <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In pre-order of the Nest with siblings in topological order, so a block comes after the block it is n...">blocks()</a> and their chains. </p>
+<p>Where the value <code class="param">value</code> is read, in the order of <a class="el" href="#a20dee2582d213b9fa57b67aea2774eaf" title="In the order of CFG::blocks().">blocks()</a> and their chains. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00089">89</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00085">85</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
 </div>
 </div>
@@ -658,9 +688,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 
 <p>Sorts <code class="param">values</code> by <a class="el" href="namespacemim_1_1plug_1_1mach.html#a0a1b6a10a01c2968fd4f43e2ea57c464">index()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00107">107</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00103">103</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00105">index()</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00417">mim::plug::mach::res</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00101">index()</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00417">mim::plug::mach::res</a>.</p>
 
 </div>
 </div>
@@ -687,9 +717,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00083">83</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00079">79</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00027">Liveness()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00013">Liveness()</a>.</p>
 
 </div>
 </div>
@@ -716,9 +746,9 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00087">87</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00083">83</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00033">mim::plug::mach::Liveness::Block::uses</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00034">mim::plug::mach::Liveness::Block::uses</a>.</p>
 
 </div>
 </div>
@@ -743,9 +773,7 @@ Its position in the block's chain, or <span class="tt"><a class="el" href="#a6e9
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00063">63</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00027">Liveness()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00061">61</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
 </div>
 </div>

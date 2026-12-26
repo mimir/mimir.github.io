@@ -1,0 +1,308 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: src/mim/plug/mach/cfg.cpp Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="src/mim/plug/mach/cfg.cpp Source File"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.7-dev</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('cfg_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">cfg.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="cfg_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="cfg_8h.html">mim/plug/mach/cfg.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;fe/worklist.h&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="tuple_8h.html">mim/tuple.h</a>&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;<a class="code" href="world_8h.html">mim/world.h</a>&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="plug_2mach_2target_8h.html">mim/plug/mach/target.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="}">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">   12</a></span><a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">CFG::CFG</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a>&amp; target, <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>)</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    : nest_(<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>, <a class="code hl_class" href="classmim_1_1Nest.html">Nest</a>::Place::Late) {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>-&gt;<a class="code hl_function" href="classmim_1_1Def.html#aec7aa74467c589b28b16a9630eb96a69">is_closed</a>()) <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>-&gt;<a class="code hl_function" href="classmim_1_1Def.html#a9e1e3b97e1c54f80e0d4256d5a041947">blame</a>(<span class="stringliteral">&quot;{} backend: `{}` is no closed function&quot;</span>, target.<a class="code hl_function" href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">name</a>(), <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>).bail();</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">auto</span> reach = <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>();</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">auto</span> todo  = fe::DFSWorklist&lt;LamSet&amp;&gt;(reach);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">for</span> (todo.push(<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>); !todo.empty();) {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">auto</span> lam = todo.pop();</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">if</span> (!lam-&gt;body()-&gt;isa&lt;<a class="code hl_class" href="classmim_1_1App.html">App</a>&gt;()) lam-&gt;blame(<span class="stringliteral">&quot;{} backend: `{}` does not end in a jump&quot;</span>, target.<a class="code hl_function" href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">name</a>(), lam).bail();</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> mut : lam-&gt;body()-&gt;local_muts())</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>            <span class="keywordflow">if</span> (<span class="keyword">auto</span> bb = <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(mut); bb &amp;&amp; !bb-&gt;is_closed()) todo.push(bb);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    blocks_.reserve(reach.size());</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    order(nest_[<a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>], reach, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    assert(blocks_.size() == reach.size());</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">block</a> : blocks_)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        link(target, <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">block</a>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> CFG::order(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a>* node, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>&amp; reach, <span class="keyword">const</span> Block* parent) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span> lam = node-&gt;<a class="code hl_function" href="classmim_1_1Nest_1_1Node.html#a73f5b9658f4d8830f9dda6717377aadf">mut</a>()-&gt;isa&lt;<a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>&gt;(); lam &amp;&amp; reach.contains(lam)) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        lam2block_.emplace(lam, blocks_.size());</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        parent = &amp;blocks_.emplace_back(blocks_.size(), lam, parent, node);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; scc : node-&gt;<a class="code hl_function" href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43">topo</a>())</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> n : *scc)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            order(n, reach, parent);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">void</span> CFG::link(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Target.html">Target</a>&amp; target, Block&amp; b) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">auto</span> term  = b.term();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">auto</span> local = [&amp;](<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Def.html">Def</a>* def) -&gt; <span class="keyword">const</span> Block* {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">auto</span> bb  = <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(def);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">auto</span> res = bb ? <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">block</a>(bb) : nullptr;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">return</span> res != <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">entry</a>() ? res : <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    };</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">auto</span> add = [&amp;](<span class="keyword">const</span> Block* s) { b.succs.emplace_back(s), blocks_[s-&gt;index].preds.emplace_back(&amp;b); };</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span> dispatch = <a class="code hl_function" href="classmim_1_1Dispatch.html#a64ec0fe80990bcdb673d16ea7a64100f">Dispatch</a>(term)) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.end = <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8">Branch</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0, n = dispatch.num_targets(); i != n; ++i)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            <span class="keywordflow">if</span> (<span class="keyword">auto</span> s = local(dispatch.target(i)))</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1arm.html#a4423e94fd0d6b98198a9e16411e47ac2">add</a>(s);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.lam-&gt;blame(<span class="stringliteral">&quot;{} backend: `{}` branches to something other than blocks&quot;</span>, target.<a class="code hl_function" href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">name</a>(), <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.lam).bail();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> mut : term-&gt;local_muts())</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> s = local(mut)) <a class="code hl_enumeration" href="namespacemim_1_1plug_1_1arm.html#a4423e94fd0d6b98198a9e16411e47ac2">add</a>(s);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (term-&gt;callee() == <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>()-&gt;ret_var()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> ((<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.target = local(term-&gt;callee()))) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.end = <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1">Jump</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.callee = <a class="code hl_function" href="classmim_1_1Lam.html#adab8c4822338fe32fb4a7711b7d479c0">Lam::isa_mut_cn</a>(term-&gt;callee()))) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.end = <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.callee-&gt;ret_pi() ? <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab">Call</a> : <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">Tail</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.end == <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">Tail</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keyword">auto</span> n = term-&gt;num_args();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">auto</span> k = term-&gt;arg(n, n - 1);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.cont = local(k);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">if</span> (!<a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.cont &amp;&amp; <a class="code hl_function" href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">Lam::isa_mut_basicblock</a>(k))</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.lam-&gt;blame(<span class="stringliteral">&quot;{} backend: `{}` returns from a call to something other than a block&quot;</span>, target.<a class="code hl_function" href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">name</a>(), <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.lam)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                .bail();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <a class="code hl_enumvalue" href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">b</a>.lam-&gt;blame(<span class="stringliteral">&quot;{} backend: cannot emit the jump to `{}`&quot;</span>, target.<a class="code hl_function" href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">name</a>(), term-&gt;callee()).bail();</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6">   79</a></span>fe::Vector&lt;std::pair&lt;const Def*, const Def*&gt;&gt; <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6">CFG::Block::passes</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">target</a>) <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">auto</span> n = <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">target</a>-&gt;lam-&gt;num_vars();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">return</span> fe::Vector&lt;std::pair&lt;const Def*, const Def*&gt;&gt;(</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        n, [&amp;](<span class="keywordtype">size_t</span> i) { <span class="keywordflow">return</span> std::pair(<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">target</a>-&gt;lam-&gt;var(n, i), <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a33d9f5444657b93ae030b81f9d5c0321">term</a>()-&gt;<a class="code hl_enumeration" href="namespacemim_1_1plug_1_1mach.html#a829bc06ab754e80c16291f191b874e7c">arg</a>(n, i)); });</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>} <span class="comment">// namespace mim::plug::mach</span></div>
+<div class="ttc" id="acfg_8h_html"><div class="ttname"><a href="cfg_8h.html">cfg.h</a></div></div>
+<div class="ttc" id="aclassmim_1_1App_html"><div class="ttname"><a href="classmim_1_1App.html">mim::App</a></div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00255">lam.h:255</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html"><div class="ttname"><a href="classmim_1_1Def.html">mim::Def</a></div><div class="ttdoc">Base class for all Defs.</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00249">def.h:249</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html_a9e1e3b97e1c54f80e0d4256d5a041947"><div class="ttname"><a href="classmim_1_1Def.html#a9e1e3b97e1c54f80e0d4256d5a041947">mim::Def::blame</a></div><div class="ttdeci">fe::Error &amp; blame(fe::cite_string&lt; Args... &gt; s, Args &amp;&amp;... args) const</div><div class="ttdoc">Reports an error that blames this; chain Error::n for Notes and Error::bail to throw.</div><div class="ttdef"><b>Definition</b> <a href="def_8h_source.html#l00292">def.h:292</a></div></div>
+<div class="ttc" id="aclassmim_1_1Def_html_aec7aa74467c589b28b16a9630eb96a69"><div class="ttname"><a href="classmim_1_1Def.html#aec7aa74467c589b28b16a9630eb96a69">mim::Def::is_closed</a></div><div class="ttdeci">bool is_closed() const</div><div class="ttdoc">Same as !has_free_vars().</div><div class="ttdef"><b>Definition</b> <a href="def_8cpp_source.html#l00338">def.cpp:338</a></div></div>
+<div class="ttc" id="aclassmim_1_1Dispatch_html_a64ec0fe80990bcdb673d16ea7a64100f"><div class="ttname"><a href="classmim_1_1Dispatch.html#a64ec0fe80990bcdb673d16ea7a64100f">mim::Dispatch::Dispatch</a></div><div class="ttdeci">Dispatch(const Def *)</div><div class="ttdef"><b>Definition</b> <a href="tuple_8cpp_source.html#l00102">tuple.cpp:102</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html"><div class="ttname"><a href="classmim_1_1Lam.html">mim::Lam</a></div><div class="ttdoc">A function.</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00094">lam.h:94</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html_a4868f1bfe7fb5cbc7d453c0f83009dbe"><div class="ttname"><a href="classmim_1_1Lam.html#a4868f1bfe7fb5cbc7d453c0f83009dbe">mim::Lam::isa_mut_basicblock</a></div><div class="ttdeci">static Lam * isa_mut_basicblock(const Def *d)</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00144">lam.h:144</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html_adab8c4822338fe32fb4a7711b7d479c0"><div class="ttname"><a href="classmim_1_1Lam.html#adab8c4822338fe32fb4a7711b7d479c0">mim::Lam::isa_mut_cn</a></div><div class="ttdeci">static Lam * isa_mut_cn(const Def *d)</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00142">lam.h:142</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_1_1Node_html"><div class="ttname"><a href="classmim_1_1Nest_1_1Node.html">mim::Nest::Node</a></div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00022">nest.h:22</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_1_1Node_html_a63554c39d5f4d4ae0a1b498965d78d43"><div class="ttname"><a href="classmim_1_1Nest_1_1Node.html#a63554c39d5f4d4ae0a1b498965d78d43">mim::Nest::Node::topo</a></div><div class="ttdeci">auto topo() const</div><div class="ttdoc">The SCCs of the children() in topological order: an SCC comes before the ones it depends on.</div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00067">nest.h:67</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_1_1Node_html_a73f5b9658f4d8830f9dda6717377aadf"><div class="ttname"><a href="classmim_1_1Nest_1_1Node.html#a73f5b9658f4d8830f9dda6717377aadf">mim::Nest::Node::mut</a></div><div class="ttdeci">Def * mut() const</div><div class="ttdoc">The mutable capsulated in this Node or nullptr, if it&#39;s a virtual root comprising several Nodes.</div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00031">nest.h:31</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_html"><div class="ttname"><a href="classmim_1_1Nest.html">mim::Nest</a></div><div class="ttdoc">Builds a nesting tree for all mutables/binders.</div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00018">nest.h:18</a></div></div>
+<div class="ttc" id="aclassmim_1_1Target_html"><div class="ttname"><a href="classmim_1_1Target.html">mim::Target</a></div><div class="ttdoc">The machine a native backend compiles for, as far as libmim needs to know it.</div><div class="ttdef"><b>Definition</b> <a href="target_8h_source.html#l00011">target.h:11</a></div></div>
+<div class="ttc" id="aclassmim_1_1Target_html_a24f25d57f8adb0362802f5ad51759c18"><div class="ttname"><a href="classmim_1_1Target.html#a24f25d57f8adb0362802f5ad51759c18">mim::Target::name</a></div><div class="ttdeci">std::string_view name() const</div><div class="ttdoc">The plugin name, used as the prefix of diagnostics.</div><div class="ttdef"><b>Definition</b> <a href="target_8h_source.html#l00018">target.h:18</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a33d9f5444657b93ae030b81f9d5c0321"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a33d9f5444657b93ae030b81f9d5c0321">mim::plug::mach::CFG::Block::term</a></div><div class="ttdeci">const App * term() const</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00044">cfg.h:44</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a8b51431ce06dcc1c321c68bf018fdcde"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">mim::plug::mach::CFG::Block::target</a></div><div class="ttdeci">const Block * target</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00039">cfg.h:39</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_abb3fdc2279eefe71e0a268d5644a03a6"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6">mim::plug::mach::CFG::Block::passes</a></div><div class="ttdeci">fe::Vector&lt; std::pair&lt; const Def *, const Def * &gt; &gt; passes() const</div><div class="ttdoc">The parameters of its target, each with the argument that it receives.</div><div class="ttdef"><b>Definition</b> <a href="#l00079">cfg.cpp:79</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_a208df5cf96a5db372d60f7972593b8cb"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">mim::plug::mach::CFG::fun</a></div><div class="ttdeci">Lam * fun() const</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00064">cfg.h:64</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">mim::plug::mach::CFG::Tail</a></div><div class="ttdeci">@ Tail</div><div class="ttdoc">Jumps to Block::callee: another function, a bodyless continuation, or this function itself.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00022">cfg.h:22</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1">mim::plug::mach::CFG::Jump</a></div><div class="ttdeci">@ Jump</div><div class="ttdoc">Passes arguments to the parameters of Block::target.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00019">cfg.h:19</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab">mim::plug::mach::CFG::Call</a></div><div class="ttdeci">@ Call</div><div class="ttdoc">Calls Block::callee, which returns to Block::cont or, without one, to the caller of this function.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00021">cfg.h:21</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8">mim::plug::mach::CFG::Branch</a></div><div class="ttdeci">@ Branch</div><div class="ttdoc">Goes to one of the Block::succs, which are its targets in order: the else target comes first.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00020">cfg.h:20</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ad48a1367c3238bdea89c7e813c7fe57f"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">mim::plug::mach::CFG::CFG</a></div><div class="ttdeci">CFG(const Target &amp;, Lam *fun)</div><div class="ttdef"><b>Definition</b> <a href="#l00012">cfg.cpp:12</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ad8c1c4791dd61da2c6e3a3b06985c568"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">mim::plug::mach::CFG::block</a></div><div class="ttdeci">const Block * block(Lam *lam) const</div><div class="ttdoc">The block lam or nullptr.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00066">cfg.h:66</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_affea1b0fce413c8769fa56816a7c87ff"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">mim::plug::mach::CFG::entry</a></div><div class="ttdeci">const Block * entry() const</div><div class="ttdef"><b>Definition</b> <a href="cfg_8h_source.html#l00063">cfg.h:63</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Target_html"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Target.html">mim::plug::mach::Target</a></div><div class="ttdoc">The machine facts of a native backend that the phases of mach need.</div><div class="ttdef"><b>Definition</b> <a href="plug_2mach_2target_8h_source.html#l00208">target.h:208</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1arm_html_a4423e94fd0d6b98198a9e16411e47ac2"><div class="ttname"><a href="namespacemim_1_1plug_1_1arm.html#a4423e94fd0d6b98198a9e16411e47ac2">mim::plug::arm::add</a></div><div class="ttdeci">add</div><div class="ttdef"><b>Definition</b> <a href="arm_2autogen_8h_source.html#l00145">autogen.h:145</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></div><div class="ttdoc">The mach Plugin</div><div class="ttdef"><b>Definition</b> <a href="mach_2abi_8h_source.html#l00010">abi.h:10</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html_a829bc06ab754e80c16291f191b874e7c"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html#a829bc06ab754e80c16291f191b874e7c">mim::plug::mach::arg</a></div><div class="ttdeci">arg</div><div class="ttdef"><b>Definition</b> <a href="mach_2autogen_8h_source.html#l00257">autogen.h:257</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1x86_html_ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f"><div class="ttname"><a href="namespacemim_1_1plug_1_1x86.html#ac28dafdad42970dc6ac615c983676f38a92eb5ffee6ae2fec3ad71c777531578f">mim::plug::x86::cc::b</a></div><div class="ttdeci">@ b</div><div class="ttdef"><b>Definition</b> <a href="x86_2autogen_8h_source.html#l00361">autogen.h:361</a></div></div>
+<div class="ttc" id="anamespacemim_html_a26a0e9df92d9733ba607a78d19edbbe9"><div class="ttname"><a href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">mim::LamSet</a></div><div class="ttdeci">GIDSet&lt; Lam * &gt; LamSet</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00250">lam.h:250</a></div></div>
+<div class="ttc" id="aplug_2mach_2target_8h_html"><div class="ttname"><a href="plug_2mach_2target_8h.html">target.h</a></div></div>
+<div class="ttc" id="atuple_8h_html"><div class="ttname"><a href="tuple_8h.html">tuple.h</a></div></div>
+<div class="ttc" id="aworld_8h_html"><div class="ttname"><a href="world_8h.html">world.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_3f6d0e947440f9d0b42426d30577ffdc.html">mim</a></li><li class="navelem"><a href="dir_07110a8747d2517ee97007224f1d2994.html">plug</a></li><li class="navelem"><a href="dir_d6b2f13be54e44741d74f0a9c57c7bda.html">mach</a></li><li class="navelem"><a href="cfg_8cpp.html">cfg.cpp</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

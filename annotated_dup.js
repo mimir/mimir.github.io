@@ -166,6 +166,7 @@ var annotated_dup =
           [ "Assign", "classmim_1_1plug_1_1mach_1_1Assign.html", "classmim_1_1plug_1_1mach_1_1Assign" ],
           [ "BlockRewriter", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html", "classmim_1_1plug_1_1mach_1_1BlockRewriter" ],
           [ "Caps", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Caps", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Caps_dup" ],
+          [ "CFG", "classmim_1_1plug_1_1mach_1_1CFG.html", "classmim_1_1plug_1_1mach_1_1CFG" ],
           [ "Close", "classmim_1_1plug_1_1mach_1_1Close.html", "classmim_1_1plug_1_1mach_1_1Close" ],
           [ "Constrain", "classmim_1_1plug_1_1mach_1_1Constrain.html", "classmim_1_1plug_1_1mach_1_1Constrain" ],
           [ "Constraint", "namespacemim_1_1plug_1_1mach.html#structmim_1_1plug_1_1mach_1_1Constraint", "namespacemim_1_1plug_1_1mach_structmim_1_1plug_1_1mach_1_1Constraint_dup" ],

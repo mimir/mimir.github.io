@@ -41,9 +41,10 @@ var searchData=
   ['sub_5fbits_38',['Sub_Bits',['../structmim_1_1Annex.html#ab90450f73685f5efbe7802882fa77164',1,'mim::Annex']]],
   ['subs_39',['subs',['../structmim_1_1ast_1_1AnnexInfo.html#afbf00ed72fef69f6ea539e5ed98214f4',1,'mim::ast::AnnexInfo']]],
   ['substs_40',['substs',['../structmim_1_1World_1_1Move_1_1_0fstruct_0e_8arena.html#ae4e66f284acb74c8e6d843bc8cd83db4',1,'mim::World::Move::[struct].arena']]],
-  ['suffix_41',['suffix',['../structmim_1_1Version.html#adab4afd7dcbeb498f4d5631dbf65dcc3',1,'mim::Version']]],
-  ['swaps_42',['swaps',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa',1,'mim::plug::mach::rules::Rewrite']]],
-  ['sym_43',['sym',['../structmim_1_1ast_1_1AnnexInfo.html#a45a305128bb709bfbf50dcb5a8e7943c',1,'mim::ast::AnnexInfo::sym'],['../classmim_1_1Driver_1_1Imports.html#a6beeb2c9520722f067b2697d6de8fa94',1,'mim::Driver::Imports::Entry::sym'],['../classmim_1_1World_1_1Annexes.html#a33c4fb5a895f0c15bae4743eb3b41fb6',1,'mim::World::Annexes::Entry::sym']]],
-  ['syms_44',['syms',['../structmim_1_1Plugin.html#a9694d18d0c739a254a97cf3091cecb28',1,'mim::Plugin']]],
-  ['syntax_45',['syntax',['../namespacemim.html#ad53acf95ce5df3f7045361671860b6fa',1,'mim::PluginArg']]]
+  ['succs_41',['succs',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357',1,'mim::plug::mach::CFG::Block']]],
+  ['suffix_42',['suffix',['../structmim_1_1Version.html#adab4afd7dcbeb498f4d5631dbf65dcc3',1,'mim::Version']]],
+  ['swaps_43',['swaps',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a5132ac0b14c01fe3a5d9afd87e98b4aa',1,'mim::plug::mach::rules::Rewrite']]],
+  ['sym_44',['sym',['../structmim_1_1ast_1_1AnnexInfo.html#a45a305128bb709bfbf50dcb5a8e7943c',1,'mim::ast::AnnexInfo::sym'],['../classmim_1_1Driver_1_1Imports.html#a6beeb2c9520722f067b2697d6de8fa94',1,'mim::Driver::Imports::Entry::sym'],['../classmim_1_1World_1_1Annexes.html#a33c4fb5a895f0c15bae4743eb3b41fb6',1,'mim::World::Annexes::Entry::sym']]],
+  ['syms_45',['syms',['../structmim_1_1Plugin.html#a9694d18d0c739a254a97cf3091cecb28',1,'mim::Plugin']]],
+  ['syntax_46',['syntax',['../namespacemim.html#ad53acf95ce5df3f7045361671860b6fa',1,'mim::PluginArg']]]
 ];

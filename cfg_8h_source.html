@@ -1,0 +1,312 @@
+<!-- HTML header for doxygen 1.9.3-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MimIR: include/mim/plug/mach/cfg.h Source File</title>
+<meta name="description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="MimIR"/>
+<meta property="og:title" content="include/mim/plug/mach/cfg.h Source File"/>
+<meta property="og:description" content="A pure, graph-based, higher-order intermediate representation rooted in the Calculus of Constructions."/>
+<meta property="og:image" content="https://mimir.github.io/logo-1280x640.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="640"/>
+<meta property="og:image:alt" content="MimIR is my Intermediate Representation"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="logo.svg" type="image/svg+xml"/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+// Doxygen no longer ships jQuery, but doxygen-awesome's extensions still expect it.
+window.$ = (() => {
+    const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
+    return target => typeof target === 'function' ? ready(target) : {ready, resize: fn => window.addEventListener('resize', fn)};
+})();
+</script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="code.js"></script>
+<script type="text/javascript" src="ebnf.js"></script>
+<script type="text/javascript" src="llvm.js"></script>
+<script type="text/javascript" src="asm.js"></script>
+<script type="text/javascript" src="share-link.js"></script>
+<script type="text/javascript" src="mim.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+    Code.init()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="theme.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
+<link href="dotgraph.css" rel="stylesheet" type="text/css"/>
+<link href="fences.css" rel="stylesheet" type="text/css"/>
+<link href="button.css" rel="stylesheet" type="text/css"/>
+<link href="landing.css" rel="stylesheet" type="text/css"/>
+<link href="code.css" rel="stylesheet" type="text/css"/>
+<link href="ebnf.css" rel="stylesheet" type="text/css"/>
+<link href="mim.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- https://tholman.com/github-corners/ -->
+<a href="https://github.com/mimir/mimir" class="github-corner" title="View source on GitHub">
+    <svg viewBox="0 0 250 250" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://mimir.github.io"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">MimIR
+    <div id="projectnumber" class="version-switcher" data-manifest="versions.json">
+     <button class="version-switcher__button" type="button" aria-expanded="false" aria-haspopup="true">0.7-dev</button>
+     <div class="version-switcher__menu" hidden></div>
+    </div>
+    <script type="text/javascript" src="version-switcher.js"></script>
+    </div>
+   <div id="projectbrief">MimIR is my Intermediate Representation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('cfg_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">cfg.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="cfg_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="lam_8h.html">mim/lam.h</a>&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;<a class="code" href="nest_8h.html">mim/nest.h</a>&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">class </span><a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a>;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"></span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">/// The control flow of one function and the only place in the native backends that derives any.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/// A phase asks a Block what its jump does, where control goes and comes from, and which loops contain it.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/// The blocks are the function itself and all open Lam%s that its jumps reach; a closed one is a function of its own.</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html">   15</a></span><span class="keyword">class </span><a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">CFG</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">public</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">    /// What the jump at the end of a Block does.</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500">   18</a></span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500">End</a> : <a class="code hl_typedef" href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">u8</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1">   19</a></span>        <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1">Jump</a>,   <span class="comment">///&lt; Passes arguments to the parameters of Block::target.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8">   20</a></span>        <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8">Branch</a>, <span class="comment">///&lt; Goes to one of the Block::succs, which are its targets in order: the else target comes first.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab">   21</a></span>        <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab">Call</a>,   <span class="comment">///&lt; Calls Block::callee, which returns to Block::cont or, without one, to the caller of this function.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">   22</a></span>        <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">Tail</a>,   <span class="comment">///&lt; Jumps to Block::callee: another function, a bodyless continuation, or this function itself.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927">   23</a></span>        <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927">Return</a>, <span class="comment">///&lt; Returns from the function.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    };</div>
+</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">   26</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a> {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">   28</a></span>        <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>(<span class="keywordtype">size_t</span> <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">index</a>, <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>, <span class="keyword">const</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">parent</a>, <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a>* node)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            : <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">index</a>(<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">index</a>)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            , <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>(<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            , <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">parent</a>(<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">parent</a>)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            , node_(node) {}</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">   34</a></span>        <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">index</a>; <span class="comment">///&lt; Its position in blocks().</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">   35</a></span>        <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">   36</a></span>        <span class="keyword">const</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">parent</a>; <span class="comment">///&lt; The block it is nested in; none for the entry.</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a56c4f1b4b50da3b9fd702874a49f9f77">   37</a></span>        <a class="code hl_enumeration" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500">End</a> <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a56c4f1b4b50da3b9fd702874a49f9f77">end</a>             = <a class="code hl_enumvalue" href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927">Return</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a02cf84d12df63a79838b59c055264e0d">   38</a></span>        <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a02cf84d12df63a79838b59c055264e0d">callee</a>         = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">   39</a></span>        <span class="keyword">const</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">target</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a0074d09b686849e54975971f83b03d3d">   40</a></span>        <span class="keyword">const</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>* <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a0074d09b686849e54975971f83b03d3d">cont</a>   = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357">   41</a></span>        fe::Vector&lt;const Block*&gt; <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357">succs</a>; <span class="comment">///&lt; The blocks that its jump mentions, but never the entry.</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a74bf3daa6d3f51e075dfc2c4cdfa72b0">   42</a></span>        fe::Vector&lt;const Block*&gt; <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a74bf3daa6d3f51e075dfc2c4cdfa72b0">preds</a>; <span class="comment">///&lt; The blocks it is one of the #succs of, in the order of blocks().</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a33d9f5444657b93ae030b81f9d5c0321">   44</a></span>        <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1App.html">App</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a33d9f5444657b93ae030b81f9d5c0321">term</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>-&gt;<a class="code hl_function" href="classmim_1_1Lam.html#aca3affe9def9af98032c560f4f7a06ec">body</a>()-&gt;as&lt;<a class="code hl_class" href="classmim_1_1App.html">App</a>&gt;(); }<span class="comment"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">        /// The parameters of its #target, each with the argument that it receives.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        fe::Vector&lt;std::pair&lt;const Def*, const Def*&gt;&gt; <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6">passes</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"></span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">        /// @name Loops</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">        ///@{</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ad0d42bcf629488b819e0b9f8a438c388">   50</a></span>        uint32_t <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ad0d42bcf629488b819e0b9f8a438c388">loop_depth</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> node_-&gt;loop_depth(); }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a9271d5da5387b53be44a77b4f1df030d">   51</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a9271d5da5387b53be44a77b4f1df030d">is_loop_header</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> node_-&gt;is_recursive(); }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a304ac10e7ccdcc592a3e7b2d605346ab">   52</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a304ac10e7ccdcc592a3e7b2d605346ab">in_loop</a>(<span class="keyword">const</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">Block</a>* header)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> node_-&gt;in_loop(header-&gt;node_); }<span class="comment"></span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">        ///@}</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a>* node_; <span class="comment">///&lt; In the late Nest of the function.</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    };</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">CFG</a>(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a>&amp;, <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"></span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">    /// In pre-order of the late Nest with siblings in topological order, so a block comes after its Block::parent.</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#abf2698ba55b80536cc3c73d8cafd036c">   62</a></span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#abf2698ba55b80536cc3c73d8cafd036c">blocks</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> blocks_; }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">   63</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">entry</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> &amp;blocks_.front(); }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">   64</a></span>    <a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">fun</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">entry</a>()-&gt;<a class="code hl_variable" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">lam</a>; }<span class="comment"></span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">    /// The block @p lam or `nullptr`.</span></div>
+<div class="foldopen" id="foldopen00066" data-start="{" data-end="}">
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">   66</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a>* <a class="code hl_function" href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">block</a>(<a class="code hl_class" href="classmim_1_1Lam.html">Lam</a>* lam)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">auto</span> i = fe::lookup(lam2block_, lam);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">return</span> i ? &amp;blocks_[*i] : <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">void</span> order(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1Nest_1_1Node.html">Nest::Node</a>*, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">LamSet</a>&amp; reach, <span class="keyword">const</span> Block* parent);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> link(<span class="keyword">const</span> <a class="code hl_class" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a>&amp;, Block&amp;);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_class" href="classmim_1_1Nest.html">Nest</a> nest_;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    fe::Vector&lt;Block&gt; blocks_; <span class="comment">///&lt; Never grows once blocks point to each other.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_typedef" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap&lt;size_t&gt;</a> lam2block_;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>};</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>} <span class="comment">// namespace mim::plug::mach</span></div>
+<div class="ttc" id="aclassmim_1_1App_html"><div class="ttname"><a href="classmim_1_1App.html">mim::App</a></div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00255">lam.h:255</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html"><div class="ttname"><a href="classmim_1_1Lam.html">mim::Lam</a></div><div class="ttdoc">A function.</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00094">lam.h:94</a></div></div>
+<div class="ttc" id="aclassmim_1_1Lam_html_aca3affe9def9af98032c560f4f7a06ec"><div class="ttname"><a href="classmim_1_1Lam.html#aca3affe9def9af98032c560f4f7a06ec">mim::Lam::body</a></div><div class="ttdeci">const Def * body() const</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00107">lam.h:107</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_1_1Node_html"><div class="ttname"><a href="classmim_1_1Nest_1_1Node.html">mim::Nest::Node</a></div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00022">nest.h:22</a></div></div>
+<div class="ttc" id="aclassmim_1_1Nest_html"><div class="ttname"><a href="classmim_1_1Nest.html">mim::Nest</a></div><div class="ttdoc">Builds a nesting tree for all mutables/binders.</div><div class="ttdef"><b>Definition</b> <a href="nest_8h_source.html#l00018">nest.h:18</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">mim::plug::mach::CFG::Block</a></div><div class="ttdef"><b>Definition</b> <a href="#l00026">cfg.h:26</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a0074d09b686849e54975971f83b03d3d"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a0074d09b686849e54975971f83b03d3d">mim::plug::mach::CFG::Block::cont</a></div><div class="ttdeci">const Block * cont</div><div class="ttdef"><b>Definition</b> <a href="#l00040">cfg.h:40</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a02cf84d12df63a79838b59c055264e0d"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a02cf84d12df63a79838b59c055264e0d">mim::plug::mach::CFG::Block::callee</a></div><div class="ttdeci">Lam * callee</div><div class="ttdef"><b>Definition</b> <a href="#l00038">cfg.h:38</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a304ac10e7ccdcc592a3e7b2d605346ab"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a304ac10e7ccdcc592a3e7b2d605346ab">mim::plug::mach::CFG::Block::in_loop</a></div><div class="ttdeci">bool in_loop(const Block *header) const</div><div class="ttdef"><b>Definition</b> <a href="#l00052">cfg.h:52</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a33d9f5444657b93ae030b81f9d5c0321"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a33d9f5444657b93ae030b81f9d5c0321">mim::plug::mach::CFG::Block::term</a></div><div class="ttdeci">const App * term() const</div><div class="ttdef"><b>Definition</b> <a href="#l00044">cfg.h:44</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a3d032a8e74dd50a8b523eb3068648eb0"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a3d032a8e74dd50a8b523eb3068648eb0">mim::plug::mach::CFG::Block::Block</a></div><div class="ttdeci">Block(size_t index, Lam *lam, const Block *parent, const Nest::Node *node)</div><div class="ttdef"><b>Definition</b> <a href="#l00028">cfg.h:28</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a56c4f1b4b50da3b9fd702874a49f9f77"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a56c4f1b4b50da3b9fd702874a49f9f77">mim::plug::mach::CFG::Block::end</a></div><div class="ttdeci">End end</div><div class="ttdef"><b>Definition</b> <a href="#l00037">cfg.h:37</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a74bf3daa6d3f51e075dfc2c4cdfa72b0"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a74bf3daa6d3f51e075dfc2c4cdfa72b0">mim::plug::mach::CFG::Block::preds</a></div><div class="ttdeci">fe::Vector&lt; const Block * &gt; preds</div><div class="ttdoc">The blocks it is one of the succs of, in the order of blocks().</div><div class="ttdef"><b>Definition</b> <a href="#l00042">cfg.h:42</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a8b51431ce06dcc1c321c68bf018fdcde"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">mim::plug::mach::CFG::Block::target</a></div><div class="ttdeci">const Block * target</div><div class="ttdef"><b>Definition</b> <a href="#l00039">cfg.h:39</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a8f1f9e1cf3570e1759bc85b2b5d5a357"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357">mim::plug::mach::CFG::Block::succs</a></div><div class="ttdeci">fe::Vector&lt; const Block * &gt; succs</div><div class="ttdoc">The blocks that its jump mentions, but never the entry.</div><div class="ttdef"><b>Definition</b> <a href="#l00041">cfg.h:41</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_a9271d5da5387b53be44a77b4f1df030d"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a9271d5da5387b53be44a77b4f1df030d">mim::plug::mach::CFG::Block::is_loop_header</a></div><div class="ttdeci">bool is_loop_header() const</div><div class="ttdef"><b>Definition</b> <a href="#l00051">cfg.h:51</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_abb3fdc2279eefe71e0a268d5644a03a6"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#abb3fdc2279eefe71e0a268d5644a03a6">mim::plug::mach::CFG::Block::passes</a></div><div class="ttdeci">fe::Vector&lt; std::pair&lt; const Def *, const Def * &gt; &gt; passes() const</div><div class="ttdoc">The parameters of its target, each with the argument that it receives.</div><div class="ttdef"><b>Definition</b> <a href="cfg_8cpp_source.html#l00079">cfg.cpp:79</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_ac4805a96ce08b37cb4a742410da7f813"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813">mim::plug::mach::CFG::Block::lam</a></div><div class="ttdeci">Lam * lam</div><div class="ttdef"><b>Definition</b> <a href="#l00035">cfg.h:35</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_ad0d42bcf629488b819e0b9f8a438c388"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ad0d42bcf629488b819e0b9f8a438c388">mim::plug::mach::CFG::Block::loop_depth</a></div><div class="ttdeci">uint32_t loop_depth() const</div><div class="ttdef"><b>Definition</b> <a href="#l00050">cfg.h:50</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_aea035c1d388230c347076a4ea72c283c"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aea035c1d388230c347076a4ea72c283c">mim::plug::mach::CFG::Block::index</a></div><div class="ttdeci">size_t index</div><div class="ttdoc">Its position in blocks().</div><div class="ttdef"><b>Definition</b> <a href="#l00034">cfg.h:34</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_1_1Block_html_aecb628f6204a2286787262ccf788df8f"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f">mim::plug::mach::CFG::Block::parent</a></div><div class="ttdeci">const Block * parent</div><div class="ttdoc">The block it is nested in; none for the entry.</div><div class="ttdef"><b>Definition</b> <a href="#l00036">cfg.h:36</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_a208df5cf96a5db372d60f7972593b8cb"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#a208df5cf96a5db372d60f7972593b8cb">mim::plug::mach::CFG::fun</a></div><div class="ttdeci">Lam * fun() const</div><div class="ttdef"><b>Definition</b> <a href="#l00064">cfg.h:64</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500">mim::plug::mach::CFG::End</a></div><div class="ttdeci">End</div><div class="ttdoc">What the jump at the end of a Block does.</div><div class="ttdef"><b>Definition</b> <a href="#l00018">cfg.h:18</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e">mim::plug::mach::CFG::Tail</a></div><div class="ttdeci">@ Tail</div><div class="ttdoc">Jumps to Block::callee: another function, a bodyless continuation, or this function itself.</div><div class="ttdef"><b>Definition</b> <a href="#l00022">cfg.h:22</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1">mim::plug::mach::CFG::Jump</a></div><div class="ttdeci">@ Jump</div><div class="ttdoc">Passes arguments to the parameters of Block::target.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">cfg.h:19</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab">mim::plug::mach::CFG::Call</a></div><div class="ttdeci">@ Call</div><div class="ttdoc">Calls Block::callee, which returns to Block::cont or, without one, to the caller of this function.</div><div class="ttdef"><b>Definition</b> <a href="#l00021">cfg.h:21</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927">mim::plug::mach::CFG::Return</a></div><div class="ttdeci">@ Return</div><div class="ttdoc">Returns from the function.</div><div class="ttdef"><b>Definition</b> <a href="#l00023">cfg.h:23</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8">mim::plug::mach::CFG::Branch</a></div><div class="ttdeci">@ Branch</div><div class="ttdoc">Goes to one of the Block::succs, which are its targets in order: the else target comes first.</div><div class="ttdef"><b>Definition</b> <a href="#l00020">cfg.h:20</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_abf2698ba55b80536cc3c73d8cafd036c"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#abf2698ba55b80536cc3c73d8cafd036c">mim::plug::mach::CFG::blocks</a></div><div class="ttdeci">const auto &amp; blocks() const</div><div class="ttdoc">In pre-order of the late Nest with siblings in topological order, so a block comes after its Block::p...</div><div class="ttdef"><b>Definition</b> <a href="#l00062">cfg.h:62</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ad48a1367c3238bdea89c7e813c7fe57f"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ad48a1367c3238bdea89c7e813c7fe57f">mim::plug::mach::CFG::CFG</a></div><div class="ttdeci">CFG(const Target &amp;, Lam *fun)</div><div class="ttdef"><b>Definition</b> <a href="cfg_8cpp_source.html#l00012">cfg.cpp:12</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_ad8c1c4791dd61da2c6e3a3b06985c568"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#ad8c1c4791dd61da2c6e3a3b06985c568">mim::plug::mach::CFG::block</a></div><div class="ttdeci">const Block * block(Lam *lam) const</div><div class="ttdoc">The block lam or nullptr.</div><div class="ttdef"><b>Definition</b> <a href="#l00066">cfg.h:66</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1CFG_html_affea1b0fce413c8769fa56816a7c87ff"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1CFG.html#affea1b0fce413c8769fa56816a7c87ff">mim::plug::mach::CFG::entry</a></div><div class="ttdeci">const Block * entry() const</div><div class="ttdef"><b>Definition</b> <a href="#l00063">cfg.h:63</a></div></div>
+<div class="ttc" id="aclassmim_1_1plug_1_1mach_1_1Target_html"><div class="ttname"><a href="classmim_1_1plug_1_1mach_1_1Target.html">mim::plug::mach::Target</a></div><div class="ttdoc">The machine facts of a native backend that the phases of mach need.</div><div class="ttdef"><b>Definition</b> <a href="plug_2mach_2target_8h_source.html#l00208">target.h:208</a></div></div>
+<div class="ttc" id="alam_8h_html"><div class="ttname"><a href="lam_8h.html">lam.h</a></div></div>
+<div class="ttc" id="anamespacemim_1_1plug_1_1mach_html"><div class="ttname"><a href="namespacemim_1_1plug_1_1mach.html">mim::plug::mach</a></div><div class="ttdoc">The mach Plugin</div><div class="ttdef"><b>Definition</b> <a href="mach_2abi_8h_source.html#l00010">abi.h:10</a></div></div>
+<div class="ttc" id="anamespacemim_html_a26a0e9df92d9733ba607a78d19edbbe9"><div class="ttname"><a href="namespacemim.html#a26a0e9df92d9733ba607a78d19edbbe9">mim::LamSet</a></div><div class="ttdeci">GIDSet&lt; Lam * &gt; LamSet</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00250">lam.h:250</a></div></div>
+<div class="ttc" id="anamespacemim_html_a9b9b3ca7beeb379f7bb5dd8999a77034"><div class="ttname"><a href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">mim::LamMap</a></div><div class="ttdeci">GIDMap&lt; Lam *, To &gt; LamMap</div><div class="ttdef"><b>Definition</b> <a href="lam_8h_source.html#l00249">lam.h:249</a></div></div>
+<div class="ttc" id="anamespacemim_html_aef2afb7040e6345a0b89b209ae7560c7"><div class="ttname"><a href="namespacemim.html#aef2afb7040e6345a0b89b209ae7560c7">mim::u8</a></div><div class="ttdeci">uint8_t u8</div><div class="ttdef"><b>Definition</b> <a href="types_8h_source.html#l00028">types.h:28</a></div></div>
+<div class="ttc" id="anest_8h_html"><div class="ttname"><a href="nest_8h.html">nest.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_4c100286d577d9b034a54bf80a8d92ed.html">mim</a></li><li class="navelem"><a href="dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html">plug</a></li><li class="navelem"><a href="dir_48ac836d35dfc7283652fe223055f975.html">mach</a></li><li class="navelem"><a href="cfg_8h.html">cfg.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

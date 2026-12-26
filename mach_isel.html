@@ -188,54 +188,54 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mach_isel.html
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2mach__isel"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1mach__isel.html" title="The mach_isel Plugin">mim::plug::mach_isel</a></dd></dl>
 <p>What the instruction-selection rules of the native backends share: the markers and guards that a rule puts on its operands, and rule families that take the backend's instructions. Its C++ half, <span class="tt"><a class="el" href="classmim_1_1plug_1_1mach__isel_1_1Gen.html" title="Writes the closed rules among the annexes of a backend&#39;s isel plugin as the C++ matchers and builders...">mim::plug::mach_isel::Gen</a></span>, turns the rules and the machine facts of <span class="tt">x86_isel</span> or <span class="tt">arm_isel</span> into C++, so the compiler itself never loads this plugin.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md541"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md542"></a>
 Dependencies</h1>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">plugin core;</div>
 <div class="line">plugin math;</div>
 <div class="line">plugin mach;</div>
 <div class="line">import vec;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md542"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md543"></a>
 Guards and Markers</h1>
 <p>Only the generator knows what they mean.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub mod mark</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md543"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md544"></a>
 imm, lit</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The guard <span class="tt">imm x</span> holds if <span class="tt">x</span> is a literal that fits an immediate (<span class="tt">Target::fits_imm</span>), <span class="tt">lit x</span> if it is any literal.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm imm: {s: Nat} → Idx s → Bool;</div>
 <div class="line">axm lit: {T: *} → T → Bool;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md544"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md545"></a>
 reg_imm, reg_mask, reg_sh</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The operand <span class="tt">x</span> in a register or, if it is a literal, as an immediate: <span class="tt">reg_imm</span> if it fits one, <span class="tt">reg_mask</span> if it fits a bitmask immediate (<span class="tt">Target::fits_mask</span>), and <span class="tt">reg_sh</span> for a shift count.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md545"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md546"></a>
 log2</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The base-2 logarithm of <span class="tt">x</span> as an immediate shift count, if <span class="tt">x</span> is a literal power of two.</p>
-<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md546"></a>
+<div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md547"></a>
 zx</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p><span class="tt">x</span> in a register that holds it zero-extended, which <span class="tt">mach.zext</span> reads as a wider value; a rhs <span class="tt">zx e</span> yields one.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm (reg_imm, reg_mask, reg_sh, log2, zx): {s: Nat} → Idx s → Idx s;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md547"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md548"></a>
 addr</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The address <span class="tt">p</span> as an address operand.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>isel picks its form, <span class="tt">mach.Base</span> or <span class="tt">mach.Index</span>, and the builder infers which.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm addr: I64 → mach.Base;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md548"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md549"></a>
 scaled</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><p>The <span class="tt">I64</span> <span class="tt">i</span> as an index with its scale.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"></div><!-- fragment --></div><div class="mim-code"></div><div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">    axm scaled: I64 → [I64, I2];</div>
 <div class="line">end</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md549"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md550"></a>
 Operations and Sizes</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md550"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md551"></a>
 commutes</h2>
 <p>The operations whose two operands a rule also matches swapped.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let commutes = (core.wrap.add, core.wrap.mul, math.arith.add, math.arith.mul, core.bit2.and, core.bit2.or, core.bit2.xor, core.bit2.nand, core.bit2.nor, core.bit2.nxor);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md551"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md552"></a>
 sizes</h2>
 <p>The values of a family's <span class="tt">{s: Nat}</span>: the register sizes that <span class="tt">mach.legalize</span> leaves. Those of its <span class="tt">{pe: «2; Nat»}</span> are the <span class="tt">formats</span> of the backend's isel plugin.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx let sizes = (i1, i8, i16, i32, i64);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md552"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
 Rule Families</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md554"></a>
 Float Rule Types</h2>
 <p>The types of <span class="tt">math</span>'s float operations and of a backend's float instructions, as the parameters of rule families.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub let FOp1   = Nat → {pe: «2; Nat»} → math.F pe → math.F pe;</div>
@@ -245,13 +245,13 @@ Float Rule Types</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub lam VInsn1 (v: [Nat, «2; Nat»] → Nat): * = {n: Nat} → {pe: «2; Nat»} → «n; math.F pe» → «v (n, pe); math.F (mach.fpe pe)»;</div>
 <div class="line">pub lam VInsn2 (v: [Nat, «2; Nat»] → Nat): * = {n: Nat} → {pe: «2; Nat»} → «2; «n; math.F pe»» → «v (n, pe); math.F (mach.fpe pe)»;</div>
 <div class="line">pub lam VInsn3 (v: [Nat, «2; Nat»] → Nat): * = {n: Nat} → {pe: «2; Nat»} → «3; «n; math.F pe»» → «v (n, pe); math.F (mach.fpe pe)»;</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md554"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md555"></a>
 fills</h2>
 <p><span class="tt">fills b (n, pe)</span> holds if <span class="tt">n</span> lanes of format <span class="tt">pe</span> have 32 or 64 bits each and <span class="tt">b</span> bits together.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">anx lam fills (b: Nat) (n: Nat, pe: «2; Nat»): Bool =</div>
 <div class="line">    let w = mach.lbits pe;</div>
 <div class="line">    core.bit2.and 0 (core.ncmp.e (core.nat.mul (n, w), b), core.bit2.or 0 (core.ncmp.e (w, 32), core.ncmp.e (w, 64)));</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md555"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md556"></a>
 Float Rules</h2>
 <p><span class="tt">farith v</span> maps a scalar <span class="tt">math</span> operation <span class="tt">op</span> onto a backend's instruction <span class="tt">insn</span> at one lane, <span class="tt">vfarith (v, ok) n</span> a <span class="tt">vec.pzip</span> of it over <span class="tt">n</span> lanes where <span class="tt">ok (n, pe)</span> holds; <span class="tt">funary</span> and <span class="tt">vfunary</span> are the same for a unary one. A lane outside the mask is undefined, so the unmasked instruction serves any mask. <span class="tt">farith_nnan</span> and <span class="tt">vfarith_nnan</span> are the same for an extrema operation that the instruction matches exactly only under <span class="tt">math.mode.nnan</span> (the guard <span class="tt">mach.nnan k</span>).</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">rule farith (v: [Nat, «2; Nat»] → Nat) (op: FOp2, insn: VInsn2 v) {pe: «2; Nat»} (k: Nat, a b: math.F pe): op k (a, b) =&gt; insn (a, b);</div>
@@ -272,7 +272,7 @@ Float Rules</h2>
 <div class="line">    vec.pzip (math.arith.add k @pe) m1 (vec.pzip (math.arith.mul l @pe) m2 (a, b), c) when core.bit2.and 0 (ok (n, pe), contract2 (k, l)) =&gt; insn (c, a, b);</div>
 <div class="line">rule vffma_r (v: [Nat, «2; Nat»] → Nat, ok: [Nat, «2; Nat»] → Bool) (n: Nat) (insn: VInsn3 v) {pe: «2; Nat»} (k l: Nat, m1 m2: «n; Bool», a b c: «n; math.F pe»):</div>
 <div class="line">    vec.pzip (math.arith.add k @pe) m1 (c, vec.pzip (math.arith.mul l @pe) m2 (a, b)) when core.bit2.and 0 (ok (n, pe), contract2 (k, l)) =&gt; insn (c, a, b);</div>
-</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md556"></a>
+</div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md557"></a>
 Integer Rules</h2>
 <p><span class="tt">IInsn2 iv</span> is a binary instruction on <span class="tt">n</span> lanes of <span class="tt">Idx s</span>, whose codomain checks them with the backend's <span class="tt">iv</span>, such as <span class="tt">x86.ivec</span>.</p>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">pub let IOp2 = Nat → {s: Nat} → «2; Idx s» → Idx s;</div>

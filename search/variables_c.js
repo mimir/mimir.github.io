@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['lam_0',['lam',['../structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html#a2d88581a76aa8abf12e6f13d6cc40c05',1,'mim::plug::mach::Liveness::Block']]],
+  ['lam_0',['lam',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ac4805a96ce08b37cb4a742410da7f813',1,'mim::plug::mach::CFG::Block::lam'],['../structmim_1_1plug_1_1mach_1_1Liveness_1_1Block.html#a2d88581a76aa8abf12e6f13d6cc40c05',1,'mim::plug::mach::Liveness::Block::lam']]],
   ['lam2bb_5f_1',['lam2bb_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa633591addd9905309e2e7233a10553e',1,'mim::plug::ll::Emitter']]],
   ['lanes_2',['lanes',['../namespacemim_1_1plug_1_1mach.html#a231eb1dc80c4d6e9a0eddea0216abd72',1,'mim::plug::mach::VOp']]],
   ['lang_3',['LANG',['../namespacefences.html#a2c3126b55594aad2cfd6a9aad2ddd041',1,'fences']]],
