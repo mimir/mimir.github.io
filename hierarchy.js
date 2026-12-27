@@ -58,6 +58,7 @@ var hierarchy =
     [ "pbqp::Graph::Ends", "classpbqp_1_1Graph.html#structpbqp_1_1Graph_1_1Ends", null ],
     [ "mim::Driver::Imports::Entry", "classmim_1_1Driver_1_1Imports.html#structmim_1_1Driver_1_1Imports_1_1Entry", null ],
     [ "mim::World::Annexes::Entry", "classmim_1_1World_1_1Annexes.html#structmim_1_1World_1_1Annexes_1_1Entry", null ],
+    [ "mim::plug::mach::Escape", "classmim_1_1plug_1_1mach_1_1Escape.html", null ],
     [ "mim::plug::clos::EXAnalysis", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html", null ],
     [ "mim::World::Externals", "classmim_1_1World_1_1Externals.html", null ],
     [ "mim::plug::mach::Facts", "structmim_1_1plug_1_1mach_1_1Facts.html", null ],
@@ -197,6 +198,11 @@ var hierarchy =
         [ "mim::plug::mach::Abi", "classmim_1_1plug_1_1mach_1_1Abi.html", null ],
         [ "mim::plug::mach::ISel", "classmim_1_1plug_1_1mach_1_1ISel.html", null ],
         [ "mim::plug::mach::Legalize", "classmim_1_1plug_1_1mach_1_1Legalize.html", null ],
+        [ "mim::plug::mach::Lifter", "classmim_1_1plug_1_1mach_1_1Lifter.html", [
+          [ "mim::plug::mach::Heap", "classmim_1_1plug_1_1mach_1_1Heap.html", null ],
+          [ "mim::plug::mach::Lift", "classmim_1_1plug_1_1mach_1_1Lift.html", null ],
+          [ "mim::plug::mach::Reify", "classmim_1_1plug_1_1mach_1_1Reify.html", null ]
+        ] ],
         [ "mim::plug::mach::Peephole", "classmim_1_1plug_1_1mach_1_1Peephole.html", null ],
         [ "mim::plug::mach::Rescale", "classmim_1_1plug_1_1mach_1_1Rescale.html", null ],
         [ "mim::plug::mach::Schedule", "classmim_1_1plug_1_1mach_1_1Schedule.html", null ],

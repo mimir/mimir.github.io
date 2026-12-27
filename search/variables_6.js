@@ -1,7 +1,7 @@
 var searchData=
 [
   ['f_0',['f',['../structmim_1_1plug_1_1vec_1_1PMZip.html#adc2fd54ea49509052ad82abac4554cc2',1,'mim::plug::vec::PMZip']]],
-  ['facts_1',['facts',['../namespacemim_1_1plug_1_1mach.html#a93ca19743f5d7d1e53ee7243bddf77fe',1,'mim::plug::mach::Tables::facts'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#aa399db7b8fb8972034fc6b9177acee62',1,'mim::plug::arm::insn::facts'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a0f3e696da6e010eea252d977d83f105b',1,'mim::plug::x86::insn::facts']]],
+  ['facts_1',['facts',['../namespacemim_1_1plug_1_1mach.html#a93ca19743f5d7d1e53ee7243bddf77fe',1,'mim::plug::mach::Tables::facts'],['../namespacemim_1_1plug_1_1arm_1_1insn.html#ac65866dd03f202961af0d3e08dde83ff',1,'mim::plug::arm::insn::facts'],['../namespacemim_1_1plug_1_1x86_1_1insn.html#a5419de44bf0d6a4f6a15990bc67fcd0d',1,'mim::plug::x86::insn::facts']]],
   ['facts_5fsubs_2',['facts_subs',['../namespacemim_1_1plug_1_1arm__isel.html#ac8c14b3e356575df98313b606f9648fc',1,'mim::plug::arm_isel::facts_subs'],['../namespacemim_1_1plug_1_1x86__isel.html#a9a66f862ec75ef5b7a09ab9d8db468f4',1,'mim::plug::x86_isel::facts_subs']]],
   ['fcmp_5fsubs_3',['fcmp_subs',['../namespacemim_1_1plug_1_1x86.html#afbec9c0c51037bbade56babe5a7015df',1,'mim::plug::x86']]],
   ['fcsel_5fsubs_4',['fcsel_subs',['../namespacemim_1_1plug_1_1arm.html#ae23006e09be82dcedf4bd04e589b8699',1,'mim::plug::arm']]],
@@ -21,11 +21,12 @@ var searchData=
   ['format_18',['format',['../structmim_1_1plug_1_1mach_1_1Opcodes.html#a745b43b2eeb43150e525439d2ac502de',1,'mim::plug::mach::Opcodes::format'],['../classmim_1_1plug_1_1mach__isel_1_1Gen.html#aa391ff574cb2fd8e4d3c6d4abf3038fd',1,'mim::plug::mach_isel::Gen::OpcodeRow::format']]],
   ['forward_19',['forward',['../structmim_1_1plug_1_1mach_1_1Layout.html#a624114ba778713681dc629f76bf8da90',1,'mim::plug::mach::Layout']]],
   ['fpr_5fsubs_20',['fpr_subs',['../namespacemim_1_1plug_1_1arm.html#afcdfa4b3716149aead5615e2fb5e025e',1,'mim::plug::arm']]],
-  ['free_5fsubs_21',['free_subs',['../namespacemim_1_1plug_1_1gpu.html#a5aeceb4737b95bbc1b28c85ff36e601d',1,'mim::plug::gpu']]],
-  ['fresh_22',['fresh',['../structmim_1_1ast_1_1AnnexInfo.html#a48446c60c76575b7b3e6e7bb5cc54162',1,'mim::ast::AnnexInfo']]],
-  ['from_23',['from',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd',1,'mim::plug::mach::rules::Conversion']]],
-  ['frozen_24',['frozen',['../classmim_1_1World.html#a04557d78fbbc6168cc517f9765773ce4',1,'mim::World::State']]],
-  ['fsel_5fsubs_25',['fsel_subs',['../namespacemim_1_1plug_1_1x86.html#af4b684aa9802d0b0b70e0cafb8e869af',1,'mim::plug::x86']]],
-  ['func_5fdecls_5f_26',['func_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa27e43c7bfe8e0e3284eadf1fd17060a',1,'mim::plug::ll::Emitter']]],
-  ['func_5fimpls_5f_27',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]]
+  ['free_5f_21',['free_',['../classmim_1_1plug_1_1mach_1_1Lifter.html#a93c33a33d2371c4a73c1dccd5424c52c',1,'mim::plug::mach::Lifter']]],
+  ['free_5fsubs_22',['free_subs',['../namespacemim_1_1plug_1_1gpu.html#a5aeceb4737b95bbc1b28c85ff36e601d',1,'mim::plug::gpu']]],
+  ['fresh_23',['fresh',['../structmim_1_1ast_1_1AnnexInfo.html#a48446c60c76575b7b3e6e7bb5cc54162',1,'mim::ast::AnnexInfo']]],
+  ['from_24',['from',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a26f847e77c743e36a4dd2ec0320c11bd',1,'mim::plug::mach::rules::Conversion']]],
+  ['frozen_25',['frozen',['../classmim_1_1World.html#a04557d78fbbc6168cc517f9765773ce4',1,'mim::World::State']]],
+  ['fsel_5fsubs_26',['fsel_subs',['../namespacemim_1_1plug_1_1x86.html#af4b684aa9802d0b0b70e0cafb8e869af',1,'mim::plug::x86']]],
+  ['func_5fdecls_5f_27',['func_decls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#aa27e43c7bfe8e0e3284eadf1fd17060a',1,'mim::plug::ll::Emitter']]],
+  ['func_5fimpls_5f_28',['func_impls_',['../classmim_1_1plug_1_1ll_1_1Emitter.html#ab31bbfcaecd5d6fc4d1e54e1d19716be',1,'mim::plug::ll::Emitter']]]
 ];

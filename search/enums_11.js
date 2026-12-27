@@ -8,7 +8,7 @@ var searchData=
   ['reflect_5',['reflect',['../namespacemim_1_1plug_1_1refly.html#adcf53978486c128b011cd3effa273984',1,'mim::plug::refly']]],
   ['reg_6',['reg',['../namespacemim_1_1plug_1_1arm.html#a35eed2ce49ea1de693f44d50fc6dd8ff',1,'mim::plug::arm::reg'],['../namespacemim_1_1plug_1_1x86.html#a9ed1fe6cc68c8bb63e7a2a139eb2ba78',1,'mim::plug::x86::reg']]],
   ['regalloc_7',['regalloc',['../namespacemim_1_1plug_1_1mach.html#a05d31170f4372c9b82da0b3b1d9fc3d8',1,'mim::plug::mach']]],
-  ['reify_8',['reify',['../namespacemim_1_1plug_1_1refly.html#ab13ef22a5b163ce3bdc2f8c219c57d76',1,'mim::plug::refly']]],
+  ['reify_8',['reify',['../namespacemim_1_1plug_1_1mach.html#abf62a529832f04b08cad5b1c90af44e5',1,'mim::plug::mach::reify'],['../namespacemim_1_1plug_1_1refly.html#ab13ef22a5b163ce3bdc2f8c219c57d76',1,'mim::plug::refly::reify']]],
   ['reload_9',['reload',['../namespacemim_1_1plug_1_1mach.html#a3f1cd14537ad5d5741c792f5d67c57f0',1,'mim::plug::mach']]],
   ['remainder_10',['remainder',['../namespacemim_1_1plug_1_1arm__isel.html#a8daa8129bf8bc96537b30666433144f8',1,'mim::plug::arm_isel']]],
   ['remove_5fdbg_5frepl_11',['remove_dbg_repl',['../namespacemim_1_1plug_1_1refly.html#adbebb5ee28cf4533a665f6e91d6ba2ef',1,'mim::plug::refly']]],

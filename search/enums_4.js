@@ -3,7 +3,7 @@ var searchData=
   ['emit_0',['emit',['../namespacemim_1_1plug_1_1arm.html#a116d4e8b950e56c1ac18d1fe282c3067',1,'mim::plug::arm::emit'],['../namespacemim_1_1plug_1_1ll.html#a5b5a6ccc443002a3f340d1581d8eeee4',1,'mim::plug::ll::emit'],['../namespacemim_1_1plug_1_1nvptx.html#aee783dc5beb5b1593604be534c6a54ae',1,'mim::plug::nvptx::emit'],['../namespacemim_1_1plug_1_1x86.html#ad09952a1997b8c9f9d7a790ff1f5828d',1,'mim::plug::x86::emit']]],
   ['empty_1',['empty',['../namespacemim_1_1plug_1_1regex.html#a8280f0b4c549bca1ba5dca12f3c86ea3',1,'mim::plug::regex']]],
   ['end_2',['End',['../classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500',1,'mim::plug::mach::CFG']]],
-  ['env_3',['Env',['../namespacemim_1_1plug_1_1clos.html#ac16e57bfa2fc0bdf01c5d90107bcb5eb',1,'mim::plug::clos']]],
+  ['env_3',['Env',['../namespacemim_1_1plug_1_1clos.html#ac16e57bfa2fc0bdf01c5d90107bcb5eb',1,'mim::plug::clos::Env'],['../namespacemim_1_1plug_1_1mach.html#aa95b4652414ee2565e08b3351ee7738f',1,'mim::plug::mach::Env']]],
   ['eon_4',['eon',['../namespacemim_1_1plug_1_1arm.html#a7d643790203d11352a4efcc86dea4ed8',1,'mim::plug::arm']]],
   ['er_5',['er',['../namespacemim_1_1plug_1_1math.html#a609eaf88365a3e8e00dc5c3469baecfa',1,'mim::plug::math']]],
   ['error_6',['error',['../namespacemim_1_1plug_1_1refly.html#aac54cf3924f4da0f16d5e3b2b1d15a45',1,'mim::plug::refly']]],

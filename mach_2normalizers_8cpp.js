@@ -1,5 +1,6 @@
 var mach_2normalizers_8cpp =
 [
+    [ "mim::plug::mach::normalize_code", "namespacemim_1_1plug_1_1mach.html#aa0f514af468a1e43520f076716c6cd86", null ],
     [ "mim::plug::mach::normalize_contracts", "namespacemim_1_1plug_1_1mach.html#ab9944dcffa13d294c450c2a033c007a1", null ],
     [ "mim::plug::mach::normalize_has_vec", "namespacemim_1_1plug_1_1mach.html#ad2cbbadda497e698fa0cde07b30d0495", null ],
     [ "mim::plug::mach::normalize_nnan", "namespacemim_1_1plug_1_1mach.html#a9583877e12fcb31a00434a982c877873", null ],

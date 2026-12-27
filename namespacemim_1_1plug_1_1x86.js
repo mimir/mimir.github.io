@@ -7,7 +7,7 @@ var namespacemim_1_1plug_1_1x86 =
       [ "catalog", "namespacemim_1_1plug_1_1x86_1_1insn.html#ad7675775f9d0b19daf0e3fd6b4e84dcf", null ],
       [ "copies", "namespacemim_1_1plug_1_1x86_1_1insn.html#a2bb3131434a19bc4632a16b4ac47730b", null ],
       [ "costs", "namespacemim_1_1plug_1_1x86_1_1insn.html#af7aa2a351bb54d2bd4675dbbeec19788", null ],
-      [ "facts", "namespacemim_1_1plug_1_1x86_1_1insn.html#a0f3e696da6e010eea252d977d83f105b", null ],
+      [ "facts", "namespacemim_1_1plug_1_1x86_1_1insn.html#a5419de44bf0d6a4f6a15990bc67fcd0d", null ],
       [ "fixed", "namespacemim_1_1plug_1_1x86_1_1insn.html#a285f257d87cb2bcc3fd8cfa4cb9991ed", null ],
       [ "gathers", "namespacemim_1_1plug_1_1x86_1_1insn.html#a2aabda46625ce70c9c82943cbefc2f56", null ],
       [ "kinds", "namespacemim_1_1plug_1_1x86_1_1insn.html#a31cdf655fd49008464a5a5decd74cbfb", null ],

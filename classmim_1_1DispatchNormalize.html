@@ -359,9 +359,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Normalizes <a class="el" href="classmim_1_1Dispatch.html" title="Matches (target_0, target_1, ...)#index arg.">Dispatch</a>es: η-expands non-Lam targets so that every target of a <span class="tt">(t_0, ..., t_n)#index</span> jump table is a <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a>, as later phases and the backends expect. </p>
-<p>Each occurrence of a target gets its own wrapper, so no target is reached twice from the same block. Its wrappers are η-redexes, so it runs after the last <a class="el" href="classmim_1_1EtaConv.html" title="Combined η-normalization: folds η-reduction and η-expansion into a single, idempotent phase.">mim::EtaConv</a>, which would reduce them again. </p>
+<p>Each occurrence of a target gets its own wrapper, so no target is reached twice from the same block. It also η-expands a <a class="el" href="classmim_1_1Switch.html" title="Matches a jump table (target_0, target_1, ...)#index where index is a non-Literal Idx n and n the ari...">Switch</a> that is the return continuation of a call, so that its <a class="el" href="classmim_1_1Dispatch.html" title="Matches (target_0, target_1, ...)#index arg.">Dispatch</a> ends a <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a> of its own. Its wrappers are η-redexes, so it runs after the last <a class="el" href="classmim_1_1EtaConv.html" title="Combined η-normalization: folds η-reduction and η-expansion into a single, idempotent phase.">mim::EtaConv</a>, which would reduce them again. </p>
 
-<p class="definition">Definition at line <a class="el" href="dispatch__normalize_8h_source.html#l00012">12</a> of file <a class="el" href="dispatch__normalize_8h_source.html">dispatch_normalize.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dispatch__normalize_8h_source.html#l00013">13</a> of file <a class="el" href="dispatch__normalize_8h_source.html">dispatch_normalize.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a6284cc235327cf89f2c191652029a754" name="a6284cc235327cf89f2c191652029a754"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6284cc235327cf89f2c191652029a754">&#9670;&#160;</a></span>rewrite_filter_body()</h2>
@@ -397,7 +397,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="dispatch__normalize_8cpp_source.html#l00007">7</a> of file <a class="el" href="dispatch__normalize_8cpp_source.html">dispatch_normalize.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="tuple_8cpp_source.html#l00102">mim::Dispatch::Dispatch()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, and <a class="el" href="phase_8h_source.html#l00432">mim::RWPhase::rewrite_filter_body()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="tuple_8cpp_source.html#l00102">mim::Dispatch::Dispatch()</a>, <a class="el" href="lam_8h_source.html#l00055">mim::Pi::isa_returning()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="phase_8h_source.html#l00432">mim::RWPhase::rewrite_filter_body()</a>, and <a class="el" href="tuple_8cpp_source.html#l00084">mim::Switch::Switch()</a>.</p>
 
 </div>
 </div>

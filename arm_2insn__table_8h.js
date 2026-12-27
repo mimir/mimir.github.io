@@ -6,7 +6,7 @@ var arm_2insn__table_8h =
     [ "mim::plug::arm::insn::catalog", "namespacemim_1_1plug_1_1arm_1_1insn.html#a977a1d3db4c25db16028d3dd91c20591", null ],
     [ "mim::plug::arm::insn::copies", "namespacemim_1_1plug_1_1arm_1_1insn.html#a3f2f925167b6febc932ad867f7f68639", null ],
     [ "mim::plug::arm::insn::costs", "namespacemim_1_1plug_1_1arm_1_1insn.html#a80b226b1d6cb38d8552971b21afa1473", null ],
-    [ "mim::plug::arm::insn::facts", "namespacemim_1_1plug_1_1arm_1_1insn.html#aa399db7b8fb8972034fc6b9177acee62", null ],
+    [ "mim::plug::arm::insn::facts", "namespacemim_1_1plug_1_1arm_1_1insn.html#ac65866dd03f202961af0d3e08dde83ff", null ],
     [ "mim::plug::arm::insn::fixed", "namespacemim_1_1plug_1_1arm_1_1insn.html#a7c7e6ffa1f5f4a1f5b2996ac6750ecc0", null ],
     [ "mim::plug::arm::insn::gathers", "namespacemim_1_1plug_1_1arm_1_1insn.html#a463abc549b0432e8127869c31fa4b089", null ],
     [ "mim::plug::arm::insn::kinds", "namespacemim_1_1plug_1_1arm_1_1insn.html#aa838effd4d0dfb5fa7c162c432eeb6ae", null ],

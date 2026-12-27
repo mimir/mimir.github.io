@@ -3,6 +3,7 @@ var seo_8cpp =
     [ "mim::plug::mem::phase::depends", "namespacemim_1_1plug_1_1mem_1_1phase.html#aa0f4945b4bcfa4d6e28bf7f46c43719d", null ],
     [ "mim::plug::mem::phase::elem", "namespacemim_1_1plug_1_1mem_1_1phase.html#a3a112d0036ad3fd5aee79537f51c7436", null ],
     [ "mim::plug::mem::phase::has_proxy", "namespacemim_1_1plug_1_1mem_1_1phase.html#a96b73db283e6e68f599f014ccbfbc8b9", null ],
+    [ "mim::plug::mem::phase::holds_cn", "namespacemim_1_1plug_1_1mem_1_1phase.html#a11c6df270b6d446e8dbc5aa7816f130f", null ],
     [ "mim::plug::mem::phase::idx_of", "namespacemim_1_1plug_1_1mem_1_1phase.html#aeea0dcbb2cf333344a31d37243ad3f83", null ],
     [ "mim::plug::mem::phase::innermost", "namespacemim_1_1plug_1_1mem_1_1phase.html#a2fc98e418b2a3db3ef8d7f8433beb462", null ],
     [ "mim::plug::mem::phase::is_affine", "namespacemim_1_1plug_1_1mem_1_1phase.html#a9b67ee9ef4880f0c540ee6a498e06ad9", null ],

@@ -215,7 +215,7 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad48a1367c3238bdea89c7e813c7fe57f" id="r_ad48a1367c3238bdea89c7e813c7fe57f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad48a1367c3238bdea89c7e813c7fe57f">CFG</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;, <a class="el" href="classmim_1_1Lam.html">Lam</a> *fun)</td></tr>
 <tr class="memitem:abf2698ba55b80536cc3c73d8cafd036c" id="r_abf2698ba55b80536cc3c73d8cafd036c"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abf2698ba55b80536cc3c73d8cafd036c">blocks</a> () const</td></tr>
-<tr class="memdesc:abf2698ba55b80536cc3c73d8cafd036c"><td class="mdescLeft">&#160;</td><td class="mdescRight">In pre-order of the late <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after its <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f" title="The block it is nested in; none for the entry.">Block::parent</a>.  <br /></td></tr>
+<tr class="memdesc:abf2698ba55b80536cc3c73d8cafd036c"><td class="mdescLeft">&#160;</td><td class="mdescRight">In pre-order of the late <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after the one around it.  <br /></td></tr>
 <tr class="memitem:affea1b0fce413c8769fa56816a7c87ff" id="r_affea1b0fce413c8769fa56816a7c87ff"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a> *&#160;</td><td class="memItemRight"><a class="el" href="#affea1b0fce413c8769fa56816a7c87ff">entry</a> () const</td></tr>
 <tr class="memitem:a208df5cf96a5db372d60f7972593b8cb" id="r_a208df5cf96a5db372d60f7972593b8cb"><td class="memItemLeft"><a class="el" href="classmim_1_1Lam.html">Lam</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a208df5cf96a5db372d60f7972593b8cb">fun</a> () const</td></tr>
 <tr class="memitem:ad8c1c4791dd61da2c6e3a3b06985c568" id="r_ad8c1c4791dd61da2c6e3a3b06985c568"><td class="memItemLeft">const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad8c1c4791dd61da2c6e3a3b06985c568">block</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *lam) const</td></tr>
@@ -223,9 +223,9 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The control flow of one function and the only place in the native backends that derives any. </p>
-<p>A phase asks a <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a> what its jump does, where control goes and comes from, and which loops contain it. The blocks are the function itself and all open <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a>s that its jumps reach; a closed one is a function of its own. </p>
+<p>A phase asks a <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">Block</a> what its jump does, where control goes and comes from, and which loops contain it. The blocks are the function itself, all <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a>s nested in it, and the closed ones of <a class="el" href="namespacemim_1_1plug_1_1mach.html#ad444247c2c927940e761ca56efdd686b" title="Calls f for each Lam that the jump term names as a branch target or as a return continuation,...">for_each_cont()</a>, each with those nested in it; any other closed <a class="el" href="classmim_1_1Lam.html" title="A function.">Lam</a> is a function of its own. </p>
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00015">15</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00035">35</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="ab71b1cd6b204c05f575ad0ea07313500" name="ab71b1cd6b204c05f575ad0ea07313500"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab71b1cd6b204c05f575ad0ea07313500">&#9670;&#160;</a></span>End</h2>
@@ -243,17 +243,17 @@ Public Member Functions</h2></td></tr>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1" name="ab71b1cd6b204c05f575ad0ea07313500ac79cbd4904f133a9a597e2607b75ebd1"></a>Jump&#160;</td><td class="fielddoc"><p>Passes arguments to the parameters of <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8b51431ce06dcc1c321c68bf018fdcde">Block::target</a>. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8" name="ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8"></a>Branch&#160;</td><td class="fielddoc"><p>Goes to one of the <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357" title="The blocks that its jump mentions, but never the entry.">Block::succs</a>, which are its targets in order: the else target comes first. </p>
+<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8" name="ab71b1cd6b204c05f575ad0ea07313500ae8ddbbafa71ca08e315e26dc17c390b8"></a>Branch&#160;</td><td class="fielddoc"><p>Goes to one of the <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a8f1f9e1cf3570e1759bc85b2b5d5a357" title="The targets of a Branch, or else its target or cont, if any.">Block::succs</a>, which are its targets in order: the else target comes first. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab" name="ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab"></a>Call&#160;</td><td class="fielddoc"><p>Calls <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a02cf84d12df63a79838b59c055264e0d">Block::callee</a>, which returns to <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a0074d09b686849e54975971f83b03d3d">Block::cont</a> or, without one, to the caller of this function. </p>
+<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab" name="ab71b1cd6b204c05f575ad0ea07313500adbee8cef54c0006ed3b6bc1659a5ebab"></a>Call&#160;</td><td class="fielddoc"><p>Calls a function, which returns to <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a0074d09b686849e54975971f83b03d3d">Block::cont</a> or, without one, to the caller of this function. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e" name="ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e"></a>Tail&#160;</td><td class="fielddoc"><p>Jumps to <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a02cf84d12df63a79838b59c055264e0d">Block::callee</a>: another function, a bodyless continuation, or this function itself. </p>
+<tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e" name="ab71b1cd6b204c05f575ad0ea07313500aaf84e582032f08290493ebc8f176175e"></a>Tail&#160;</td><td class="fielddoc"><p>Jumps to a function that never returns: another one, a bodyless one, or this function itself. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927" name="ab71b1cd6b204c05f575ad0ea07313500ae6e61d23d8b1d8015c27aca91d8a7927"></a>Return&#160;</td><td class="fielddoc"><p>Returns from the function. </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00018">18</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00038">38</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 
 </div>
 </div>
@@ -277,9 +277,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cfg_8cpp_source.html#l00012">12</a> of file <a class="el" href="cfg_8cpp_source.html">cfg.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8cpp_source.html#l00013">13</a> of file <a class="el" href="cfg_8cpp_source.html">cfg.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="cfg_8h_source.html#l00066">block()</a>, <a class="el" href="cfg_8h_source.html#l00064">fun()</a>, <a class="el" href="def_8cpp_source.html#l00338">mim::Def::is_closed()</a>, <a class="el" href="lam_8h_source.html#l00144">mim::Lam::isa_mut_basicblock()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="cfg_8h_source.html#l00086">block()</a>, <a class="el" href="cfg_8h_source.html#l00084">fun()</a>, <a class="el" href="def_8cpp_source.html#l00338">mim::Def::is_closed()</a>, and <a class="el" href="target_8h_source.html#l00018">mim::Target::name()</a>.</p>
 
 </div>
 </div>
@@ -309,9 +309,9 @@ Public Member Functions</h2></td></tr>
 
 <p>The block <code class="param">lam</code> or <span class="tt">nullptr</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00066">66</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00086">86</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cfg_8cpp_source.html#l00012">CFG()</a>, and <a class="el" href="liveness_8cpp_source.html#l00072">mim::plug::mach::Liveness::local()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cfg_8cpp_source.html#l00013">CFG()</a>, and <a class="el" href="liveness_8cpp_source.html#l00077">mim::plug::mach::Liveness::local()</a>.</p>
 
 </div>
 </div>
@@ -338,9 +338,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>In pre-order of the late <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after its <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#aecb628f6204a2286787262ccf788df8f" title="The block it is nested in; none for the entry.">Block::parent</a>. </p>
+<p>In pre-order of the late <a class="el" href="classmim_1_1Nest.html" title="Builds a nesting tree for all mutables/binders.">Nest</a> with siblings in topological order, so a block comes after the one around it. </p>
+<p>The closed blocks that a jump names come right after its block. </p>
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00062">62</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00082">82</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 
 </div>
 </div>
@@ -367,9 +368,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00063">63</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00083">83</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cfg_8h_source.html#l00064">fun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cfg_8h_source.html#l00084">fun()</a>.</p>
 
 </div>
 </div>
@@ -396,11 +397,11 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00064">64</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cfg_8h_source.html#l00084">84</a> of file <a class="el" href="cfg_8h_source.html">cfg.h</a>.</p>
 
-<p class="reference">References <a class="el" href="cfg_8h_source.html#l00063">entry()</a>, and <a class="el" href="cfg_8h_source.html#l00035">mim::plug::mach::CFG::Block::lam</a>.</p>
+<p class="reference">References <a class="el" href="cfg_8h_source.html#l00083">entry()</a>, and <a class="el" href="cfg_8h_source.html#l00051">mim::plug::mach::CFG::Block::lam</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cfg_8cpp_source.html#l00012">CFG()</a>, and <a class="el" href="liveness_8h_source.html#l00077">mim::plug::mach::Liveness::fun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cfg_8cpp_source.html#l00013">CFG()</a>, and <a class="el" href="liveness_8h_source.html#l00077">mim::plug::mach::Liveness::fun()</a>.</p>
 
 </div>
 </div>

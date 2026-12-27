@@ -12,5 +12,6 @@ var classmim_1_1plug_1_1mach_1_1Legalize =
     [ "rewrite_imm_Pack", "classmim_1_1plug_1_1mach_1_1Legalize.html#a4c44337075c3c4ef9c4ace3793f1e70a", null ],
     [ "rewrite_imm_Pi", "classmim_1_1plug_1_1mach_1_1Legalize.html#abcacfe13e1a2df374437484d99e6717f", null ],
     [ "rewrite_imm_Tuple", "classmim_1_1plug_1_1mach_1_1Legalize.html#ac5d80ab6f53610bfef5b2e0a183146d9", null ],
-    [ "rewrite_mut_Lam", "classmim_1_1plug_1_1mach_1_1Legalize.html#a0e8402080cabf98a7f162ab8d3dd73d4", null ]
+    [ "rewrite_mut_Lam", "classmim_1_1plug_1_1mach_1_1Legalize.html#a0e8402080cabf98a7f162ab8d3dd73d4", null ],
+    [ "rewrite_mut_Pi", "classmim_1_1plug_1_1mach_1_1Legalize.html#aea142e5469da340405acc07234da7cf2", null ]
 ];
