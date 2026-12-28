@@ -1,5 +1,11 @@
 var NAVTREEINDEX24 =
 {
+"classmim_1_1plug_1_1x86_1_1Target.html#af26179db543c5a3989bfa594cbe2c66e":[4,0,1,3,20,3,1],
+"classmim_1_1plug_1_1x86__isel_1_1Gen.html":[2,0,5,4,27,1],
+"classmim_1_1plug_1_1x86__isel_1_1Gen.html":[4,0,1,3,21,0],
+"classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2ad68b159f572196552c0c6946ce9928":[2,0,5,4,27,1,0],
+"classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2ad68b159f572196552c0c6946ce9928":[4,0,1,3,21,0,0],
+"classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2da96f6e292384981444803e82d8202d":[2,0,5,4,27,1,2],
 "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a2da96f6e292384981444803e82d8202d":[4,0,1,3,21,0,2],
 "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a409d47a87c639437f484e94f75e63776":[2,0,5,4,27,1,3],
 "classmim_1_1plug_1_1x86__isel_1_1Gen.html#a409d47a87c639437f484e94f75e63776":[4,0,1,3,21,0,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX24 =
 "demo_2autogen_8h.html#a1ba8774a500268cb4745a2d4400ea419":[5,0,0,1,0,0,10,0,0],
 "demo_2autogen_8h_source.html":[5,0,0,1,0,0,10,0],
 "demo_2normalizers_8cpp.html":[5,0,4,1,3,10,1],
-"demo_2normalizers_8cpp_source.html":[5,0,4,1,3,10,1],
-"demo_8cpp.html":[5,0,4,1,3,10,0],
-"demo_8cpp.html#a96c09c96bd9adca28a5c84aa34e392c0":[5,0,4,1,3,10,0,0],
-"demo_8cpp_source.html":[5,0,4,1,3,10,0],
-"demo_8h.html":[5,0,3,1,2,10,0],
-"demo_8h_source.html":[5,0,3,1,2,10,0],
-"deploy_8py.html":[5,0,2,0]
+"demo_2normalizers_8cpp_source.html":[5,0,4,1,3,10,1]
 };

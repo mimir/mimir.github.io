@@ -28,6 +28,8 @@ var namespacemim_1_1plug_1_1clos =
     [ "closure_pack", "namespacemim_1_1plug_1_1clos.html#ab538f0e8a9c0dae59cbd2f7b958fefbe", null ],
     [ "closure_type", "namespacemim_1_1plug_1_1clos.html#a547de7261c73cd8c432b04f3c215d3c2", null ],
     [ "is_memop_res", "namespacemim_1_1plug_1_1clos.html#a500fa671b9571698761e23e24e35d166", null ],
+    [ "isa_closure_call", "namespacemim_1_1plug_1_1clos.html#a20c0d8dc3e546e17fee124aecccb1d47", null ],
+    [ "isa_closure_packing", "namespacemim_1_1plug_1_1clos.html#aff42b3b71100a53550a1844a4335dd4e", null ],
     [ "isa_closure_type", "namespacemim_1_1plug_1_1clos.html#aa5fb3873ae08191e201b531c906f6e56", null ],
     [ "normalize_anno", "namespacemim_1_1plug_1_1clos.html#aa9f21cd60fa4b55c4a6cd6e45290d20d", null ],
     [ "procedure_arg_type", "namespacemim_1_1plug_1_1clos.html#a75061576664fb8a08b36b843dc7eef40", null ],

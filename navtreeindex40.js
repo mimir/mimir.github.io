@@ -1,5 +1,13 @@
 var NAVTREEINDEX40 =
 {
+"namespacemim_1_1plug_1_1nvptx.html":[2,0,5,4,17],
+"namespacemim_1_1plug_1_1nvptx.html#a03189fa35420664484ba82a7921e65ca":[2,0,5,4,17,19],
+"namespacemim_1_1plug_1_1nvptx.html#a063545a2aa4613822ca6f7513a4dc787":[2,0,5,4,17,20],
+"namespacemim_1_1plug_1_1nvptx.html#a0646dfb38900716ace15e2ff54f8df4e":[2,0,5,4,17,24],
+"namespacemim_1_1plug_1_1nvptx.html#a08e942c03727b7c051996fa7b39aab27":[2,0,5,4,17,28],
+"namespacemim_1_1plug_1_1nvptx.html#a0fe34415e4ab37a360ba208c782eecac":[2,0,5,4,17,11],
+"namespacemim_1_1plug_1_1nvptx.html#a1afbca9e399b6a0847470874ca7e5015":[2,0,5,4,17,5],
+"namespacemim_1_1plug_1_1nvptx.html#a1bb9365366693b0cdd1cd751506e35cb":[2,0,5,4,17,27],
 "namespacemim_1_1plug_1_1nvptx.html#a269afeae09c91e4081c9fa7c94906909":[2,0,5,4,17,17],
 "namespacemim_1_1plug_1_1nvptx.html#a28b8fd22e24e45462f0ab8efd63061bb":[2,0,5,4,17,16],
 "namespacemim_1_1plug_1_1nvptx.html#a294a8aa78df5e7a8c715439c45c73606":[2,0,5,4,17,12],
@@ -241,13 +249,5 @@ var NAVTREEINDEX40 =
 "namespacemim_1_1plug_1_1tensor.html#ad3f8654fc44515c98400629e1688adfc":[2,0,5,4,23,24],
 "namespacemim_1_1plug_1_1tensor.html#ad8bf099fee4869fc51f29c8574f2db65":[2,0,5,4,23,92],
 "namespacemim_1_1plug_1_1tensor.html#ad91696208b676ad8251cabb7aab14940":[2,0,5,4,23,59],
-"namespacemim_1_1plug_1_1tensor.html#adc8f9433dd5468923e7f4d8974fcc7bc":[2,0,5,4,23,49],
-"namespacemim_1_1plug_1_1tensor.html#ae0b98c61ec801e789b072abf237391ef":[2,0,5,4,23,3],
-"namespacemim_1_1plug_1_1tensor.html#ae294588fca865aeff2104b6d8c430f72":[2,0,5,4,23,45],
-"namespacemim_1_1plug_1_1tensor.html#ae3747da6828015c62b86029cec111f46":[2,0,5,4,23,9],
-"namespacemim_1_1plug_1_1tensor.html#ae4086c6d6921242ca704bfff9d42dac0":[2,0,5,4,23,87],
-"namespacemim_1_1plug_1_1tensor.html#ae62381b1406dd11144ebdf097f064114":[2,0,5,4,23,23],
-"namespacemim_1_1plug_1_1tensor.html#aea55dd05173d6b2219863da71ce7c300":[2,0,5,4,23,66],
-"namespacemim_1_1plug_1_1tensor.html#aeacadd94295ef3f5375055616ed27e2e":[2,0,5,4,23,58],
-"namespacemim_1_1plug_1_1tensor.html#af43414cf1720a788c0bb73aecf598319":[2,0,5,4,23,32]
+"namespacemim_1_1plug_1_1tensor.html#adc8f9433dd5468923e7f4d8974fcc7bc":[2,0,5,4,23,49]
 };

@@ -1,5 +1,13 @@
 var NAVTREEINDEX61 =
 {
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0":[4,0,1,3,11,21,0],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0a6c78f373f2f340290f27360beb1f993a":[2,0,5,4,13,21,0,2],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0a6c78f373f2f340290f27360beb1f993a":[4,0,1,3,11,21,0,2],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0aae3d36e716dd1a27c5f507ee7fb45f5a":[2,0,5,4,13,21,0,0],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0aae3d36e716dd1a27c5f507ee7fb45f5a":[4,0,1,3,11,21,0,0],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0ad55b2cc935e70bf73852887da62de6cf":[2,0,5,4,13,21,0,1],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0ad55b2cc935e70bf73852887da62de6cf":[4,0,1,3,11,21,0,1],
+"structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43":[2,0,5,4,13,21,3],
 "structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43":[4,0,1,3,11,21,3],
 "structmim_1_1plug_1_1mach_1_1FrameLoc.html":[2,0,5,4,13,22],
 "structmim_1_1plug_1_1mach_1_1FrameLoc.html":[4,0,1,3,11,22],
@@ -241,13 +249,5 @@ var NAVTREEINDEX61 =
 "structmim_1_1plug_1_1vec_1_1PMZip.html#adc2fd54ea49509052ad82abac4554cc2":[4,0,1,3,19,2,5],
 "structmim_1_1plug_1_1vec_1_1PMZip.html#af1e990c73b2fa4ed2089bd156c78d287":[2,0,5,4,25,2,7],
 "structmim_1_1plug_1_1vec_1_1PMZip.html#af1e990c73b2fa4ed2089bd156c78d287":[4,0,1,3,19,2,7],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html":[2,0,5,4,26,2],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html":[4,0,1,3,20,0],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1ca":[2,0,5,4,26,2,0],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1ca":[4,0,1,3,20,0,0],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa269768fb53ae05442e521c8dcf5f0030":[2,0,5,4,26,2,0,0],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa269768fb53ae05442e521c8dcf5f0030":[4,0,1,3,20,0,0,0],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa46df3307a07c94e8970be3e5c81cd50a":[2,0,5,4,26,2,0,1],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa46df3307a07c94e8970be3e5c81cd50a":[4,0,1,3,20,0,0,1],
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3":[2,0,5,4,26,2,0,2]
+"structmim_1_1plug_1_1x86_1_1FrameLoc.html":[2,0,5,4,26,2]
 };
