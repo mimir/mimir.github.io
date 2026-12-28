@@ -69,14 +69,15 @@ var menudata={children:[
 {text:"opt",url:"opt.html"}]},
 {text:"Backends",url:"usergroup9.html",children:[
 {text:"arm",url:"arm.html"},
-{text:"arm_isel 🔨",url:"arm_isel.html"},
 {text:"ll",url:"ll.html"},
 {text:"mach",url:"mach.html"},
-{text:"mach_isel 🔨",url:"mach_isel.html"},
 {text:"nvptx",url:"nvptx.html"},
-{text:"x86",url:"x86.html"},
-{text:"x86_isel 🔨",url:"x86_isel.html"}]},
-{text:"Examples",url:"usergroup10.html",children:[
+{text:"x86",url:"x86.html"}]},
+{text:"Bootstrapping",url:"usergroup10.html",children:[
+{text:"arm_isel",url:"arm_isel.html"},
+{text:"mach_isel",url:"mach_isel.html"},
+{text:"x86_isel",url:"x86_isel.html"}]},
+{text:"Examples",url:"usergroup11.html",children:[
 {text:"demo",url:"demo.html"}]}]},
 {text:"📦 Namespaces",url:"namespaces.html",children:[
 {text:"Namespace List",url:"namespaces.html"},

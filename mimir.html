@@ -443,6 +443,21 @@ The MimIR graph of `Vec` and `zeros` with type edges shown (type edges are dashe
 <div class="caption">
 The MimIR graph of `Vec` and `zeros` with type edges shown (type edges are dashed)</div></div>
 <p>The same variable node <span class="tt">n</span> feeds both the array <b>type</b> <span class="tt">«n; Nat»</span> and the array <b>value</b> <span class="tt">‹n; 0›</span> — a type pointing straight at a term. Types are not an earlier, separate phase that has been erased before the IR begins; they are ordinary nodes, hash-consed, normalized, and partially evaluated alongside everything else. This is the foundation the <a class="el" href="tensor.html" title="The tensor Plugin"><span class="tt">tensor</span></a> plugin builds on: array shapes live in the types and are checked — and optimized — by the very same normalization you have already seen.</p>
+<h1 class="doxsection"><a class="anchor" id="mimir_guarantees"></a>
+Type Checker Guarantees</h1>
+<p>MimIR checks types while it builds the graph: an ill-typed application, tuple, or function body is an error right where it is constructed. This also holds for the program that a phase rebuilds; only the intermediate rounds of an <a class="el" href="classmim_1_1Analysis.html" title="mim::Analysis"><span class="tt">Analysis</span></a> may be ill-typed, and their result is checked again by the final rewrite (see <a class="el" href="phases.html#phases_invariants" title="Invariants">Invariants</a>).</p>
+<p><b>Types are compared up to normalization and α-equivalence, not up to provable equality.</b> So <span class="tt">«n + 0; Nat»</span> and <span class="tt">«n; Nat»</span> are the same type, whereas <span class="tt">«n * (m + 1); Nat»</span> and <span class="tt">«n * m + n; Nat»</span> are not, although both arities always agree.</p>
+<p><b>MimIR is a compiler IR and not a proof assistant.</b> Functions may be recursive, and <span class="tt">⊥:T</span> inhabits every type <span class="tt">T</span>. Hence, a term of some type is no proof of the proposition that this type may stand for.</p>
+<p><b>Partial evaluation is bounded.</b> A <a class="el" href="classmim_1_1Lam.html#a077994a2dbd8255456a1b9dbbdde4521" title="mim::Lam::filter">filter</a> that keeps unfolding a recursive function does not hang the compiler but runs out of fuel, which is an error; <span class="tt">--pe-fuel</span> sets the maximum nesting depth. This limits the depth and not the total amount of work.</p>
+<p><b>The following is trusted</b>, so a mistake there can go unnoticed:</p>
+<ul>
+<li>the C++ core of MimIR itself;</li>
+<li>the type of each <a class="el" href="#mimir_plugins" title="Plugins">axiom</a> and what a backend makes of it;</li>
+<li><a class="el" href="#mimir_plugins" title="Plugins">normalizers</a>: MimIR uses the result as is and checks neither its meaning nor its type;</li>
+<li>phases: the result must be well-typed but not equivalent to the original program;</li>
+<li><a class="el" href="langref.html#rules" title="Rewrite Rules">rules</a>: nothing checks that the right-hand side means the same as the left-hand side.</li>
+</ul>
+<p><b>Some operations are unchecked by design.</b> For example, <span class="tt">core.bitcast</span> reinterprets a pointer as one to any other type, so well-typed programs may still violate memory safety.</p>
 <div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>

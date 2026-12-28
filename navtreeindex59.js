@@ -1,5 +1,6 @@
 var NAVTREEINDEX59 =
 {
+"split__apply_8cpp_source.html":[5,0,4,1,3,11,0,3],
 "split__apply_8h.html":[5,0,3,1,2,11,0,3],
 "split__apply_8h_source.html":[5,0,3,1,2,11,0,3],
 "split__off__kernels_8cpp.html":[5,0,4,1,3,11,0,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX59 =
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a08e495ad1e9e90b5b5e273f616e4513b":[4,0,1,3,4,1,13],
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a09ac203b8a946d2910b8678bf9c637ac":[2,0,5,4,4,1,5],
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a09ac203b8a946d2910b8678bf9c637ac":[4,0,1,3,4,1,5],
-"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a15b73cfa873fba94500d5cced33c7299":[2,0,5,4,4,1,21],
-"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a15b73cfa873fba94500d5cced33c7299":[4,0,1,3,4,1,21]
+"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a15b73cfa873fba94500d5cced33c7299":[2,0,5,4,4,1,21]
 };

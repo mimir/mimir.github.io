@@ -78,15 +78,17 @@ var NAVTREE =
       ] ],
       [ "Backends", "usergroup9.html", [
         [ "arm", "arm.html", null ],
-        [ "arm_isel 🔨", "arm_isel.html", null ],
         [ "ll", "ll.html", null ],
         [ "mach", "mach.html", null ],
-        [ "mach_isel 🔨", "mach_isel.html", null ],
         [ "nvptx", "nvptx.html", null ],
-        [ "x86", "x86.html", null ],
-        [ "x86_isel 🔨", "x86_isel.html", null ]
+        [ "x86", "x86.html", null ]
       ] ],
-      [ "Examples", "usergroup10.html", [
+      [ "Bootstrapping", "usergroup10.html", [
+        [ "arm_isel", "arm_isel.html", null ],
+        [ "mach_isel", "mach_isel.html", null ],
+        [ "x86_isel", "x86_isel.html", null ]
+      ] ],
+      [ "Examples", "usergroup11.html", [
         [ "demo", "demo.html", null ]
       ] ]
     ] ],
@@ -190,10 +192,10 @@ var NAVTREEINDEX =
 "namespacemim_1_1plug_1_1x86_1_1rules.html#aede969461e980652e01924a9ddc02d6b",
 "namespacemim_1_1plug_1_1x86__isel.html#a106cacddd555066254897d38fb9e0572",
 "namespaceplugin__overview.html",
-"split__apply_8h.html",
-"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a38c6de1142387ae532b00e6039199a5c",
-"structmim_1_1plug_1_1mach_1_1FrameLoc.html",
-"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a9c0066047253c92b92c163fdde856c12"
+"split__apply_8cpp_source.html",
+"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a15b73cfa873fba94500d5cced33c7299",
+"structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43",
+"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

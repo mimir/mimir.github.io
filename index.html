@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <div class="card"><a href="mimir.html#mimir_scopeless"><b>🪾 SSA without dominance</b><span>Free-variable nesting replaces the CFG and the dominator tree, even for higher-order code (PLDI'26).</span></a></div>
 <div class="card"><a href="plugins.html"><b>🧩 Plugins</b><span>New types, operations, normalizers, and phases come from one <code>.mim</code> file and a C++ library.</span></a></div>
 <div class="card"><a href="backend.html"><b>🔩 Backends in the IR</b><span>The x86 and ARM backends are plugins: every stage down to assembly is a phase on the same graph.</span></a></div>
-<div class="card"><a href="#index_pubs"><b>⚡ Fast</b><span>Through LLVM, 0.73× the CPU run time of an upstream MLIR pipeline on 33 KernelBench models, at less than half its compile time (CGO'27).</span></a></div>
+<div class="card"><a href="https://doi.org/10.5281/zenodo.24303581"><b>⚡ Fast</b><span>Through LLVM, 0.73× the CPU run time of an upstream MLIR pipeline on 33 KernelBench models, at less than half its compile time (CGO'27 artifact).</span></a></div>
 </div>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 💡 Why MimIR?</h1>
@@ -271,8 +271,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
  (dialects, lowering)  </td><td class="markdownTableBodyNone">⬆️ High (<a href="https://en.wikipedia.org/wiki/Calculus_of_constructions">CC</a>, <a href="https://en.wikipedia.org/wiki/Partial_evaluation">partial evaluation</a>, typed axioms, normalizers, lowering)  </td></tr>
 </table>
 <dl class="section note"><dt>Note</dt><dd>The table compares native IR-level support and representation, not what can be emulated via custom IR extensions, closure conversion, lowering, or external analyses.</dd></dl>
+<p>All of this takes little code: the core IR, including type checking, normalization, and partial evaluation, is about 6,000 lines of C++.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
-✨ What Happened to <span class="tt">sq</span>?</h1>
+✨ The Example Explained</h1>
 <p>In the example at the top of this page, <span class="tt">sq</span> squares an <span class="tt">x</span> of <b>any</b> type <span class="tt">T</span>, given a multiplication on <span class="tt">T</span>. Yet neither the graph nor the assembly mentions <span class="tt">sq</span>:</p>
 <ol type="1">
 <li><b>Infer.</b> <span class="tt">f</span> just writes <span class="tt">sq nat.mul</span>: <span class="tt">T</span> sits in <span class="tt">{}</span> and is thus implicit, so MimIR infers <span class="tt">T = Nat</span> from the type of <span class="tt">nat.mul</span>.</li>

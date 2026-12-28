@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__overvi
 <a href="plugin__overview_8py.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespaceplugin__overview.html">    1</a></span><span class="comment">#!/usr/bin/env python3</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral">&quot;&quot;&quot;Write the plugin overview page: one table per group, each plugin summarized by the first line of prose of its `.mim` docs.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">Usage: plugin_overview.py OUT GROUP=TITLE... -- PLUGIN:GROUP:BOOTSTRAP:MIM...</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">Usage: plugin_overview.py OUT GROUP=TITLE... -- PLUGIN:GROUP:MIM...</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> sys</div>
@@ -201,36 +201,51 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__overvi
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
 </div>
 <div class="foldopen" id="foldopen00030" data-start="" data-end="">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">   30</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    out, *args = sys.argv[1:]</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    sep = args.index(<span class="stringliteral">&#39;--&#39;</span>)</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    titles = dict(arg.split(<span class="stringliteral">&#39;=&#39;</span>, 1) <span class="keywordflow">for</span> arg <span class="keywordflow">in</span> args[:sep])</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    plugins = [arg.split(<span class="stringliteral">&#39;:&#39;</span>, 3) <span class="keywordflow">for</span> arg <span class="keywordflow">in</span> args[sep + 1:]]</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    lines = [</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="stringliteral">&#39;# Plugin Overview {#plugin_overview}&#39;</span>,</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="stringliteral">&#39;&#39;</span>,</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="stringliteral">&#39;Every plugin pairs a `.mim` file of annexes with a C++ library; see [Writing Plugins](@ref plugins).&#39;</span>,</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="stringliteral">&#39;Plugins marked 🔨 are build-only: the build loads them, but they are not installed.&#39;</span>,</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    ]</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">for</span> group, title <span class="keywordflow">in</span> titles.items():</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        members = [p <span class="keywordflow">for</span> p <span class="keywordflow">in</span> plugins <span class="keywordflow">if</span> p[1] == group]</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> members:</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            <span class="keywordflow">continue</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        lines += [<span class="stringliteral">&#39;&#39;</span>, f<span class="stringliteral">&#39;## {title}&#39;</span>, <span class="stringliteral">&#39;&#39;</span>, <span class="stringliteral">&#39;| Plugin | Summary |&#39;</span>, <span class="stringliteral">&#39;| ------ | ------- |&#39;</span>]</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">for</span> name, _, bootstrap, mim <span class="keywordflow">in</span> members:</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            mark = <span class="stringliteral">&#39; 🔨&#39;</span> <span class="keywordflow">if</span> bootstrap == <span class="stringliteral">&#39;1&#39;</span> <span class="keywordflow">else</span> <span class="stringliteral">&#39;&#39;</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            lines.append(f<span class="stringliteral">&#39;| [{name}](@ref {name}){mark} | {brief(mim)} |&#39;</span>)</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">with</span> open(out, <span class="stringliteral">&#39;w&#39;</span>, encoding=<span class="stringliteral">&#39;utf-8&#39;</span>) <span class="keyword">as</span> f:</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        f.write(<span class="stringliteral">&#39;\n&#39;</span>.join(lines) + <span class="stringliteral">&#39;\n&#39;</span>)</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespaceplugin__overview.html#a7663ae800ac384bcf2e5c4f5d3f65bdf">   30</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplugin__overview.html#a7663ae800ac384bcf2e5c4f5d3f65bdf">is_wip</a>(mim):</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="stringliteral">&quot;&quot;&quot;Does a `@warning` before the first section of the `.mim` docs say WIP?&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keyword">with</span> open(mim, encoding=<span class="stringliteral">&#39;utf-8&#39;</span>) <span class="keyword">as</span> f:</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">for</span> line <span class="keywordflow">in</span> f:</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <span class="keywordflow">if</span> line.startswith(<span class="stringliteral">&#39;/// ##&#39;</span>):</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                <span class="keywordflow">break</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <span class="keywordflow">if</span> line.startswith(<span class="stringliteral">&#39;/// @warning&#39;</span>) <span class="keywordflow">and</span> <span class="stringliteral">&#39;WIP&#39;</span> <span class="keywordflow">in</span> line:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                <span class="keywordflow">return</span> <span class="keyword">True</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> <span class="keyword">False</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
 </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&#39;__main__&#39;</span>:</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_function" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">main</a>()</div>
+<div class="foldopen" id="foldopen00041" data-start="" data-end="">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">   41</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    out, *args = sys.argv[1:]</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    sep = args.index(<span class="stringliteral">&#39;--&#39;</span>)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    titles = dict(arg.split(<span class="stringliteral">&#39;=&#39;</span>, 1) <span class="keywordflow">for</span> arg <span class="keywordflow">in</span> args[:sep])</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    plugins = [arg.split(<span class="stringliteral">&#39;:&#39;</span>, 2) <span class="keywordflow">for</span> arg <span class="keywordflow">in</span> args[sep + 1:]]</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    lines = [</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="stringliteral">&#39;# Plugin Overview {#plugin_overview}&#39;</span>,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="stringliteral">&#39;&#39;</span>,</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="stringliteral">&#39;Every plugin pairs a `.mim` file of annexes with a C++ library; see [Writing Plugins](@ref plugins).&#39;</span>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="stringliteral">&#39;[Bootstrapping](@ref bootstrap_plugins) plugins are loaded while building MimIR, but they are not installed.&#39;</span>,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="stringliteral">&#39;Plugins marked 🚧 are work in progress.&#39;</span>,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    ]</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">for</span> group, title <span class="keywordflow">in</span> titles.items():</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        members = [p <span class="keywordflow">for</span> p <span class="keywordflow">in</span> plugins <span class="keywordflow">if</span> p[1] == group]</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">if</span> <span class="keywordflow">not</span> members:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <span class="keywordflow">continue</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        lines += [<span class="stringliteral">&#39;&#39;</span>, f<span class="stringliteral">&#39;## {title}&#39;</span>, <span class="stringliteral">&#39;&#39;</span>, <span class="stringliteral">&#39;| Plugin | Summary |&#39;</span>, <span class="stringliteral">&#39;| ------ | ------- |&#39;</span>]</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">for</span> name, _, mim <span class="keywordflow">in</span> members:</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            mark = <span class="stringliteral">&#39; 🚧&#39;</span> <span class="keywordflow">if</span> <a class="code hl_function" href="namespaceplugin__overview.html#a7663ae800ac384bcf2e5c4f5d3f65bdf">is_wip</a>(mim) <span class="keywordflow">else</span> <span class="stringliteral">&#39;&#39;</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            lines.append(f<span class="stringliteral">&#39;| [{name}](@ref {name}){mark} | {brief(mim)} |&#39;</span>)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">with</span> open(out, <span class="stringliteral">&#39;w&#39;</span>, encoding=<span class="stringliteral">&#39;utf-8&#39;</span>) <span class="keyword">as</span> f:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        f.write(<span class="stringliteral">&#39;\n&#39;</span>.join(lines) + <span class="stringliteral">&#39;\n&#39;</span>)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&#39;__main__&#39;</span>:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_function" href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">main</a>()</div>
 <div class="ttc" id="anamespaceplugin__overview_html_a0dc74d4caabc9af503c9947fc622e942"><div class="ttname"><a href="namespaceplugin__overview.html#a0dc74d4caabc9af503c9947fc622e942">plugin_overview.brief</a></div><div class="ttdeci">brief(mim)</div><div class="ttdef"><b>Definition</b> <a href="#l00010">plugin_overview.py:10</a></div></div>
-<div class="ttc" id="anamespaceplugin__overview_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">plugin_overview.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Definition</b> <a href="#l00030">plugin_overview.py:30</a></div></div>
+<div class="ttc" id="anamespaceplugin__overview_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f">plugin_overview.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Definition</b> <a href="#l00041">plugin_overview.py:41</a></div></div>
+<div class="ttc" id="anamespaceplugin__overview_html_a7663ae800ac384bcf2e5c4f5d3f65bdf"><div class="ttname"><a href="namespaceplugin__overview.html#a7663ae800ac384bcf2e5c4f5d3f65bdf">plugin_overview.is_wip</a></div><div class="ttdeci">is_wip(mim)</div><div class="ttdef"><b>Definition</b> <a href="#l00030">plugin_overview.py:30</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

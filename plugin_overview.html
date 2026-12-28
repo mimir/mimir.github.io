@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin_overvie
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plugin-overview"></a></p>
-<p>Every plugin pairs a <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> file of annexes with a C++ library; see <a class="el" href="plugins.html" title="Plugins">Writing Plugins</a>. Plugins marked 🔨 are build-only: the build loads them, but they are not installed.</p>
+<p>Every plugin pairs a <span class="tt">.<a class="el" href="namespacemim.html">mim</a></span> file of annexes with a C++ library; see <a class="el" href="plugins.html" title="Plugins">Writing Plugins</a>. <a class="el" href="plugins.html#bootstrap_plugins" title="Bootstrapping Plugins">Bootstrapping</a> plugins are loaded while building MimIR, but they are not installed. Plugins marked 🚧 are work in progress.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md206"></a>
 Basics</h1>
 <table class="markdownTable">
@@ -203,7 +203,7 @@ Basics</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="option.html" title="The option Plugin">option</a>  </td><td class="markdownTableBodyNone">An optional value type: either a value of type <span class="tt">T</span> or nothing.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="ord.html" title="The ord Plugin">ord</a>  </td><td class="markdownTableBodyNone">Ordered Set and Map.  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="ord.html" title="The ord Plugin">ord</a> 🚧  </td><td class="markdownTableBodyNone">Ordered Set and Map.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="refly.html" title="The refly Plugin">refly</a>  </td><td class="markdownTableBodyNone">The refly plugin allows you to <a href="https://en.wikipedia.org/wiki/Reification_(computer_science)">reify</a> and <a href="https://en.wikipedia.org/wiki/Reflective_programming">reflect</a> MimIR's own representation.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -251,21 +251,27 @@ Backends</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="arm.html" title="The ARM Plugin">arm</a>  </td><td class="markdownTableBodyNone">The native AArch64 backend.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="arm_isel.html" title="The arm_isel Plugin">arm_isel</a> 🔨  </td><td class="markdownTableBodyNone">The instruction-selection rules of the <span class="tt">arm</span> backend.  </td></tr>
-<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="ll.html" title="The ll Plugin">ll</a>  </td><td class="markdownTableBodyNone">The LLVM backend.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="mach.html" title="The mach Plugin">mach</a>  </td><td class="markdownTableBodyNone">The machine-independent surface of the native backends <span class="tt">x86</span> and <span class="tt">arm</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="mach_isel.html" title="The mach_isel Plugin">mach_isel</a> 🔨  </td><td class="markdownTableBodyNone">What the instruction-selection rules of the native backends share: the markers and guards that a rule puts on its operands, and rule families that take the backend's instructions.  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="mach.html" title="The mach Plugin">mach</a>  </td><td class="markdownTableBodyNone">The machine-independent surface of the native backends <span class="tt">x86</span> and <span class="tt">arm</span>.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="nvptx.html" title="The nvptx Plugin">nvptx</a>  </td><td class="markdownTableBodyNone">An LLVM backend that targets NVIDIA GPUs.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="x86.html" title="The x86 Plugin">x86</a>  </td><td class="markdownTableBodyNone">The native x86-64 backend.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="x86_isel.html" title="The x86_isel Plugin">x86_isel</a> 🔨  </td><td class="markdownTableBodyNone">The instruction-selection rules of the <span class="tt">x86</span> backend.  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md210"></a>
+Bootstrapping</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Plugin  </th><th class="markdownTableHeadNone">Summary  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="arm_isel.html" title="The arm_isel Plugin">arm_isel</a>  </td><td class="markdownTableBodyNone">The instruction-selection rules of the <span class="tt">arm</span> backend.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="mach_isel.html" title="The mach_isel Plugin">mach_isel</a>  </td><td class="markdownTableBodyNone">What the instruction-selection rules of the native backends share: the markers and guards that a rule puts on its operands, and rule families that take the backend's instructions.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="x86_isel.html" title="The x86_isel Plugin">x86_isel</a>  </td><td class="markdownTableBodyNone">The instruction-selection rules of the <span class="tt">x86</span> backend.  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md211"></a>
 Examples</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">

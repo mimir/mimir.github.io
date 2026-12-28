@@ -2,7 +2,8 @@ var NAVTREEINDEX58 =
 {
 "namespaceplugin__overview.html":[2,0,7],
 "namespaceplugin__overview.html#a0dc74d4caabc9af503c9947fc622e942":[2,0,7,0],
-"namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f":[2,0,7,1],
+"namespaceplugin__overview.html#a51af30a60f9f02777c6396b8247e356f":[2,0,7,2],
+"namespaceplugin__overview.html#a7663ae800ac384bcf2e5c4f5d3f65bdf":[2,0,7,1],
 "namespacerun-logged.html":[2,0,8],
 "namespaces.html":[2,0],
 "namespacesvg-color-scheme.html":[2,0,9],
@@ -24,7 +25,7 @@ var NAVTREEINDEX58 =
 "nom__erasure_8cpp_source.html":[5,0,4,1,2,6],
 "nom__erasure_8h.html":[5,0,3,1,1,6],
 "nom__erasure_8h_source.html":[5,0,3,1,1,6],
-"nvptx.html":[1,4,5],
+"nvptx.html":[1,4,3],
 "nvptx_2autogen_8h.html":[5,0,0,1,0,0,17,0],
 "nvptx_2autogen_8h_source.html":[5,0,0,1,0,0,17,0],
 "nvptx_8cpp.html":[5,0,4,1,3,17,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX58 =
 "solver_8h_source.html":[5,0,3,2,1],
 "spilling_8cpp.html":[5,0,4,1,3,13,22],
 "spilling_8cpp_source.html":[5,0,4,1,3,13,22],
-"split__apply_8cpp.html":[5,0,4,1,3,11,0,3],
-"split__apply_8cpp_source.html":[5,0,4,1,3,11,0,3]
+"split__apply_8cpp.html":[5,0,4,1,3,11,0,3]
 };

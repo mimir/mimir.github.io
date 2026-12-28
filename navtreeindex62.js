@@ -1,5 +1,6 @@
 var NAVTREEINDEX62 =
 {
+"structmim_1_1plug_1_1x86_1_1FrameLoc.html#a910c87a15214dc8f6171e1fd4ae3e1caa78cad53557714392a0b48b613dfa45f3":[4,0,1,3,20,0,0,2],
 "structmim_1_1plug_1_1x86_1_1FrameLoc.html#a9c0066047253c92b92c163fdde856c12":[2,0,5,4,26,2,2],
 "structmim_1_1plug_1_1x86_1_1FrameLoc.html#a9c0066047253c92b92c163fdde856c12":[4,0,1,3,20,0,2],
 "structmim_1_1plug_1_1x86_1_1FrameLoc.html#ae9908c2f1e959cd01c20be9a6d5da487":[2,0,5,4,26,2,1],
@@ -95,6 +96,7 @@ var NAVTREEINDEX62 =
 "usergroup0.html":[0],
 "usergroup1.html":[0,0],
 "usergroup10.html":[1,5],
+"usergroup11.html":[1,6],
 "usergroup2.html":[0,1],
 "usergroup3.html":[0,2],
 "usergroup4.html":[0,3],
@@ -120,7 +122,7 @@ var NAVTREEINDEX62 =
 "world_8cpp_source.html":[5,0,4,1,21],
 "world_8h.html":[5,0,3,1,25],
 "world_8h_source.html":[5,0,3,1,25],
-"x86.html":[1,4,6],
+"x86.html":[1,4,4],
 "x86_2autogen_8h.html":[5,0,0,1,0,0,26,0],
 "x86_2autogen_8h.html#a19a86b196b37696e5da02168e7dca607":[5,0,0,1,0,0,26,0,0],
 "x86_2autogen_8h_source.html":[5,0,0,1,0,0,26,0],
@@ -154,5 +156,5 @@ var NAVTREEINDEX62 =
 "x86__isel_8cpp_source.html":[5,0,4,1,3,27,1],
 "x86__isel_8h.html":[5,0,3,1,2,27,2],
 "x86__isel_8h_source.html":[5,0,3,1,2,27,2],
-"x86_isel.html":[1,4,7]
+"x86_isel.html":[1,5,2]
 };

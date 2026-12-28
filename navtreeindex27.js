@@ -6,7 +6,7 @@ var NAVTREEINDEX27 =
 "mach__isel_8cpp_source.html":[5,0,4,1,3,14,1],
 "mach__isel_8h.html":[5,0,3,1,2,14,1],
 "mach__isel_8h_source.html":[5,0,3,1,2,14,1],
-"mach_isel.html":[1,4,4],
+"mach_isel.html":[1,5,1],
 "main_8cpp.html":[5,0,4,1,1,0],
 "main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627":[5,0,4,1,1,0,0],
 "main_8cpp_source.html":[5,0,4,1,1,0],

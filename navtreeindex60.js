@@ -1,5 +1,6 @@
 var NAVTREEINDEX60 =
 {
+"structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a15b73cfa873fba94500d5cced33c7299":[4,0,1,3,4,1,21],
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a38c6de1142387ae532b00e6039199a5c":[2,0,5,4,4,1,30],
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a38c6de1142387ae532b00e6039199a5c":[4,0,1,3,4,1,30],
 "structmim_1_1plug_1_1btensor_1_1MapRedPost.html#a451d41708f9b050018cb69353d92b54a":[2,0,5,4,4,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX60 =
 "structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0aae3d36e716dd1a27c5f507ee7fb45f5a":[4,0,1,3,11,21,0,0],
 "structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0ad55b2cc935e70bf73852887da62de6cf":[2,0,5,4,13,21,0,1],
 "structmim_1_1plug_1_1mach_1_1Fixed.html#a929711018482407f3e9a5f67897cdbb0ad55b2cc935e70bf73852887da62de6cf":[4,0,1,3,11,21,0,1],
-"structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43":[2,0,5,4,13,21,3],
-"structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43":[4,0,1,3,11,21,3]
+"structmim_1_1plug_1_1mach_1_1Fixed.html#ab1d4badcb6ff48477e32281c3c52ba43":[2,0,5,4,13,21,3]
 };

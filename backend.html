@@ -187,6 +187,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('backend.html',
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2backend"></a></p>
 <p>MimIR has two native backends besides the LLVM-emitting <a class="el" href="ll.html" title="The ll Plugin"><span class="tt">ll</span></a>: <a class="el" href="x86.html" title="The x86 Plugin"><span class="tt">x86</span></a> for x86-64 and <a class="el" href="arm.html" title="The ARM Plugin"><span class="tt">arm</span></a> for AArch64. Both translate a MimIR program directly into GNU assembler text, which <span class="tt">clang</span> or <span class="tt">as</span> assembles. This page explains how they work; the living design notes and status of each backend are <span class="tt">src/mim/plug/x86/AGENTS.md</span> and <span class="tt">src/mim/plug/arm/AGENTS.md</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="backend_motivation"></a>
+Motivation</h1>
+<p><a class="el" href="ll.html" title="The ll Plugin"><span class="tt">ll</span></a> reaches every target that LLVM supports; the native backends exist for three other reasons:</p>
+<ul>
+<li><b>One IR all the way down.</b> The native backends show that a single IR can take a program from a high-level DSL down to assembly.</li>
+<li><b>Higher-order code.</b> LLVM is built around C-like functions, calls, and stack frames, so a language that works differently has to encode its continuations and calling conventions in these terms. In MimIR, a return point is a continuation like any other, and the backend decides how to pass its arguments. This part is young: the design aims at closures and continuations, but we have not measured yet how much they gain.</li>
+<li><b>Vector code.</b> Masks, gathers, and scatters are typed operations down to instruction selection, so if a vectorized program ends up as poor assembly, we can fix the rule or phase at fault.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="backend_design"></a>
 Design in a Nutshell</h1>
 <ul>
