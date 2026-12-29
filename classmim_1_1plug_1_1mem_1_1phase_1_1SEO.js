@@ -14,8 +14,10 @@ var classmim_1_1plug_1_1mem_1_1phase_1_1SEO =
       [ "mul", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a9ce19f775b90bb1f9fe27c3edcf12617a353942263d1bedfbe06b7bfa78226253", null ]
     ] ],
     [ "SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ad748469d44b2e3dbe8a54f3f4e4b06ae", null ],
-    [ "analyze", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a45e297dc91e42baebdd17a424dfb42be", null ],
+    [ "build_args", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ac08357b8ded52b3f62a1c9230cb9886d", null ],
+    [ "build_lam", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a14cc86255bfd37dc9555fe79371c8737", null ],
+    [ "has_version", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ad368efa7c25d9dde645295fb4416a592", null ],
+    [ "prepare", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a706aed4ab0e99c61da11b51d99e47250", null ],
     [ "rewrite_imm_App", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a575e45a09ce4e151cc3af736555c36f3", null ],
-    [ "rewrite_imm_Var", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a46f55e9d7a19c274951db7c7b3c7a7c2", null ],
-    [ "rewrite_mut_Lam", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ab101779f40aff6013df0e0395cb67a0e", null ]
+    [ "var_of", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a3be9967b5bc70bde9ef8c6288b0eda19", null ]
 ];

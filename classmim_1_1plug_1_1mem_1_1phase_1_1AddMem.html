@@ -220,6 +220,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a43d0eb019d289eff002c9274f9ae095b pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348" title="Lookup old_def by searching in reverse through the stack of maps.">RWPhase::lookup</a>, but a scope hides the mappings further out for everything that depends on its old <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s.  <br /></td></tr>
 <tr class="memitem:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase" id="r_a9eb9d38d7bc749d3db47367471e79536"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536">retype</a> (const <a class="el" href="classmim_1_1Axm.html">Axm</a> *axm)</td></tr>
 <tr class="memdesc:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does this phase rewrite the type of the <a class="el" href="classmim_1_1World_1_1Annexes.html#acb5187860e5335065b6e3c3518b07c2e" title="Like flags() but only for an Axm or a non-Lam mutable - whose identity phases must preserve.">World::Annexes::opaque()</a> <a class="el" href="classmim_1_1Axm.html">Axm</a> <code class="param">axm</code>?  <br /></td></tr>
+<tr class="memitem:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase" id="r_acd68c185564bf4b0151b5df826219ac3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#acd68c185564bf4b0151b5df826219ac3">visit_old</a> (std::invocable&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; auto f)</td></tr>
+<tr class="memdesc:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits every <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that the externals of <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> reach through <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps</a> once, breadth-first.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Phase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
 <tr class="memitem:afeae25f4ecab3e3812e9607f630a506f pub_methods_classmim_1_1Phase" id="r_afeae25f4ecab3e3812e9607f630a506f"><td class="memItemLeft"><a class="el" href="classmim_1_1World.html">World</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">world</a> ()</td></tr>
 <tr class="memitem:ab1744c9a213b3ba696051d73fadb0afc pub_methods_classmim_1_1Phase" id="r_ab1744c9a213b3ba696051d73fadb0afc"><td class="memItemLeft"><a class="el" href="classmim_1_1Driver.html">Driver</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#ab1744c9a213b3ba696051d73fadb0afc">driver</a> ()</td></tr>
@@ -308,8 +310,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a19bcfedfd70a5439b30874287021e3b1" id="r_a19bcfedfd70a5439b30874287021e3b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a19bcfedfd70a5439b30874287021e3b1">analyze</a> () final</td></tr>
-<tr class="memdesc:a19bcfedfd70a5439b30874287021e3b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins.  <br /></td></tr>
+<tr class="memitem:a0ecfca6d5ef1c039010cd685cffea1c5" id="r_a0ecfca6d5ef1c039010cd685cffea1c5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0ecfca6d5ef1c039010cd685cffea1c5">prepare</a> () final</td></tr>
+<tr class="memdesc:a0ecfca6d5ef1c039010cd685cffea1c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite.  <br /></td></tr>
 <tr class="memitem:ab56796994e4017f617ff0e6f52d53886" id="r_ab56796994e4017f617ff0e6f52d53886"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ab56796994e4017f617ff0e6f52d53886">rewrite</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *) override</td></tr>
 <tr class="memitem:abad7748a99cb8b1f0db81db03afb417c" id="r_abad7748a99cb8b1f0db81db03afb417c"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abad7748a99cb8b1f0db81db03afb417c">rewrite_mut_Lam</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *) override</td></tr>
 <tr class="memitem:ac06a948bb271bf66158a2edbca0235e5" id="r_ac06a948bb271bf66158a2edbca0235e5"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac06a948bb271bf66158a2edbca0235e5">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *) override</td></tr>
@@ -368,8 +370,8 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="add__mem_8h_source.html#l00022">22</a> of file <a class="el" href="add__mem_8h_source.html">add_mem.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a19bcfedfd70a5439b30874287021e3b1" name="a19bcfedfd70a5439b30874287021e3b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a19bcfedfd70a5439b30874287021e3b1">&#9670;&#160;</a></span>analyze()</h2>
+<a id="a0ecfca6d5ef1c039010cd685cffea1c5" name="a0ecfca6d5ef1c039010cd685cffea1c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ecfca6d5ef1c039010cd685cffea1c5">&#9670;&#160;</a></span>prepare()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -378,7 +380,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool mim::plug::mem::phase::AddMem::analyze </td>
+          <td class="memname">void mim::plug::mem::phase::AddMem::prepare </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -391,14 +393,14 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins. </p>
-<p>If there is an <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a>, this is the natural place to iterate until <a class="el" href="classmim_1_1Phase.html#ac2bba54939517aaceb9c371c02db97b8">Phase::todo()</a> becomes <span class="tt">false</span>. If no <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> is needed, simply return <span class="tt">false</span>. </p>
+<p>Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite. </p>
+<p>This is where you gather from <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> what your hooks need. </p>
 
-<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a03163daff4b06d1ab84f40886ddab811">mim::RWPhase</a>.</p>
+<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a8a50f443bb24bbd68ce1facd8c1136db">mim::RWPhase</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00028">28</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00287">mim::App::axm()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, and <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::old_world()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00287">mim::App::axm()</a>, <a class="el" href="def_8cpp_source.html#l00462">mim::Def::deps()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="def_8h_source.html#l00540">mim::Def::isa_mut()</a>, and <a class="el" href="phase_8h_source.html#l00405">mim::RWPhase::visit_old()</a>.</p>
 
 </div>
 </div>
@@ -427,11 +429,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#acd9201feaab8a6d73223308e48ff6652">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00057">57</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00046">46</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="core_8h_source.html#l00252">mim::plug::mem::has_mem_ty()</a>, <a class="el" href="def_8h_source.html#l00534">mim::Def::isa_imm()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="core_8h_source.html#l00225">mim::plug::mem::op_mem()</a>, <a class="el" href="def_8cpp_source.html#l00629">mim::Def::proj()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="add__mem_8cpp_source.html#l00179">rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00086">rewrite_imm_Pi()</a>, <a class="el" href="rewrite_8cpp_source.html#l00231">mim::Rewriter::rewrite_imm_Seq()</a>, <a class="el" href="classmim_1_1Rewriter.html#a97887c27f2110e6a2b13fac0f4cdd1a5">mim::Rewriter::rewrite_imm_Sigma()</a>, <a class="el" href="add__mem_8cpp_source.html#l00214">rewrite_imm_Tuple()</a>, <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="core_8h_source.html#l00252">mim::plug::mem::has_mem_ty()</a>, <a class="el" href="def_8h_source.html#l00534">mim::Def::isa_imm()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="core_8h_source.html#l00225">mim::plug::mem::op_mem()</a>, <a class="el" href="def_8cpp_source.html#l00629">mim::Def::proj()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="add__mem_8cpp_source.html#l00168">rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00075">rewrite_imm_Pi()</a>, <a class="el" href="rewrite_8cpp_source.html#l00231">mim::Rewriter::rewrite_imm_Seq()</a>, <a class="el" href="classmim_1_1Rewriter.html#a97887c27f2110e6a2b13fac0f4cdd1a5">mim::Rewriter::rewrite_imm_Sigma()</a>, <a class="el" href="add__mem_8cpp_source.html#l00203">rewrite_imm_Tuple()</a>, <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00179">rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00214">rewrite_imm_Tuple()</a>, and <a class="el" href="add__mem_8cpp_source.html#l00108">rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00168">rewrite_imm_App()</a>, <a class="el" href="add__mem_8cpp_source.html#l00203">rewrite_imm_Tuple()</a>, and <a class="el" href="add__mem_8cpp_source.html#l00097">rewrite_mut_Lam()</a>.</p>
 
 </div>
 </div>
@@ -460,11 +462,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00179">179</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00168">168</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00252">mim::plug::mem::has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter::rewrite_imm_App()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="core_8h_source.html#l00252">mim::plug::mem::has_mem_ty()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter::rewrite_imm_App()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>.</p>
 
 </div>
 </div>
@@ -493,11 +495,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#ab322f87732fd6f8e6546768f53eb8346">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00086">86</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00075">75</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="tuple_8cpp_source.html#l00140">mim::Def::cat()</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, and <a class="el" href="classmim_1_1Rewriter.html#ab322f87732fd6f8e6546768f53eb8346">mim::Rewriter::rewrite_imm_Pi()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>.</p>
 
 </div>
 </div>
@@ -526,11 +528,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a81d7459b8d9f80dc5dcf5b675deb81bc">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00214">214</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00203">203</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a81d7459b8d9f80dc5dcf5b675deb81bc">mim::Rewriter::rewrite_imm_Tuple()</a>, and <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a81d7459b8d9f80dc5dcf5b675deb81bc">mim::Rewriter::rewrite_imm_Tuple()</a>, and <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>.</p>
 
 </div>
 </div>
@@ -559,9 +561,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00108">108</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="add__mem_8cpp_source.html#l00097">97</a> of file <a class="el" href="add__mem_8cpp_source.html">add_mem.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00044">mim::Rewriter::bind_new()</a>, <a class="el" href="def_8h_source.html#l00577">mim::Def::dbg_key()</a>, <a class="el" href="def_8cpp_source.html#l00342">mim::Def::is_closed()</a>, <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>, <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Late</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="nest_8cpp_source.html#l00009">mim::Nest::Nest()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::num_doms()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="rewrite_8h_source.html#l00043">mim::Rewriter::pop()</a>, <a class="el" href="rewrite_8h_source.html#l00042">mim::Rewriter::push()</a>, <a class="el" href="add__mem_8cpp_source.html#l00057">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, <a class="el" href="classmim_1_1Scheduler.html#ae3d6947e30fb089dc9f4e9ac87c97dd8">mim::Scheduler::Scheduler()</a>, <a class="el" href="rewrite_8h_source.html#l00144">mim::Rewriter::scopes_</a>, <a class="el" href="def_8cpp_source.html#l00168">mim::Def::set()</a>, <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00044">mim::Rewriter::bind_new()</a>, <a class="el" href="def_8h_source.html#l00577">mim::Def::dbg_key()</a>, <a class="el" href="def_8cpp_source.html#l00342">mim::Def::is_closed()</a>, <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>, <a class="el" href="nest_8h_source.html#l00020">mim::Nest::Late</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="nest_8cpp_source.html#l00009">mim::Nest::Nest()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::num_doms()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="rewrite_8h_source.html#l00043">mim::Rewriter::pop()</a>, <a class="el" href="rewrite_8h_source.html#l00042">mim::Rewriter::push()</a>, <a class="el" href="add__mem_8cpp_source.html#l00046">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, <a class="el" href="classmim_1_1Scheduler.html#ae3d6947e30fb089dc9f4e9ac87c97dd8">mim::Scheduler::Scheduler()</a>, <a class="el" href="rewrite_8h_source.html#l00144">mim::Rewriter::scopes_</a>, <a class="el" href="def_8cpp_source.html#l00168">mim::Def::set()</a>, <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
 
 </div>
 </div>
@@ -598,7 +600,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">id</code> is a <a class="el" href="classmim_1_1Phase.html#ac3a0b91d02e7086abfa1e5e69c40260a">Phase::name</a> or a <a class="el" href="classmim_1_1Phase.html#a2f84cd002f509749f1fcfc6a9be0bfd1">Phase::annex</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="phase_8h_source.html#l00359">359</a> of file <a class="el" href="phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="phase_8h_source.html#l00360">360</a> of file <a class="el" href="phase_8h_source.html">phase.h</a>.</p>
 
 </div>
 </div>

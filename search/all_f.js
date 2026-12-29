@@ -63,7 +63,7 @@ var searchData=
   ['kand_60',['kand',['../namespacemim_1_1plug_1_1x86.html#a5a70b092ae852d4a64fd08a914fb00c3',1,'mim::plug::x86']]],
   ['kandn_61',['kandn',['../namespacemim_1_1plug_1_1x86.html#a4bb86ace60d3cefa70684b2dc3ecd6cb',1,'mim::plug::x86']]],
   ['kcmp_62',['kcmp',['../namespacemim_1_1plug_1_1x86.html#a0922af267558b4a3be1259ad5bec4e2a',1,'mim::plug::x86']]],
-  ['keep_63',['keep',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a9d9568a79751fc87a4d230ee37c8a202',1,'mim::plug::mem::phase']]],
+  ['keep_63',['keep',['../classmim_1_1DropParams.html#a27e10cd01cc5f545d6b118334df4c39d',1,'mim::DropParams::keep()'],['../classmim_1_1ADCE.html#af0f343c3126fc993f9451a7c3d89e3e4',1,'mim::ADCE::keep()'],['../classmim_1_1SCCP.html#a7fcfe1e7431689932777a0797b43193c',1,'mim::SCCP::keep()'],['../namespacemim_1_1plug_1_1mem_1_1phase.html#a9d9568a79751fc87a4d230ee37c8a202',1,'mim::plug::mem::phase::keep()']]],
   ['keep_5fflags_64',['keep_flags',['../classmim_1_1plug_1_1mach_1_1Target.html#ac48982b53fc931d854d8c5d04b3b580c',1,'mim::plug::mach::Target']]],
   ['keeps_5fflags_65',['keeps_flags',['../structmim_1_1plug_1_1mach_1_1Facts.html#a702d306af0eeb322d48fb1fdf50609f6',1,'mim::plug::mach::Facts::keeps_flags'],['../classmim_1_1plug_1_1mach_1_1Target.html#a343b44882a673404a200e6d7476a2aec',1,'mim::plug::mach::Target::keeps_flags()'],['../namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::arm_isel::keeps_flags'],['../namespacemim_1_1plug_1_1x86__isel.html#aad9ac436a6dbc7af187d20aaf54cb600ad4cee7e7c53bba412eada7a8d6c1db4f',1,'mim::plug::x86_isel::keeps_flags']]],
   ['kernel_20launch_66',['Kernel Launch',['../gpu.html#autotoc_md457',1,'']]],

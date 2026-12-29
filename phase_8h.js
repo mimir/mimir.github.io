@@ -5,6 +5,8 @@ var phase_8h =
     [ "mim::RWPhase", "classmim_1_1RWPhase.html", "classmim_1_1RWPhase" ],
     [ "mim::Repl", "classmim_1_1Repl.html", "classmim_1_1Repl" ],
     [ "mim::Cleanup", "classmim_1_1Cleanup.html", "classmim_1_1Cleanup" ],
+    [ "mim::SigPhase", "classmim_1_1SigPhase.html", "classmim_1_1SigPhase" ],
+    [ "mim::DropParams", "classmim_1_1DropParams.html", "classmim_1_1DropParams" ],
     [ "mim::PhaseMan", "classmim_1_1PhaseMan.html", "classmim_1_1PhaseMan" ],
     [ "mim::ClosedMutPhase&lt; M &gt;", "classmim_1_1ClosedMutPhase.html", "classmim_1_1ClosedMutPhase" ],
     [ "mim::NestPhase&lt; P, M &gt;", "classmim_1_1NestPhase.html", "classmim_1_1NestPhase" ],

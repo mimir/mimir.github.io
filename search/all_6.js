@@ -2299,12 +2299,14 @@ var searchData=
   ['build_5f99_2296',['build_99',['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5fa232f3a83385e909ebf6aa40e2c65c',1,'mim::plug::x86::rules']]],
   ['build_5f992_2297',['build_992',['../namespacemim_1_1plug_1_1x86_1_1rules.html#a77346c05267dff9c2843e64d65f39632',1,'mim::plug::x86::rules']]],
   ['build_5f998_2298',['build_998',['../namespacemim_1_1plug_1_1x86_1_1rules.html#ae1be9c91f8e15ca7b4f44bc0ab79c092',1,'mim::plug::x86::rules']]],
-  ['build_5fpointwise_2299',['build_pointwise',['../namespacemim_1_1plug_1_1btensor.html#a6348d0f36f7c1cf62224c9e75079fb3e',1,'mim::plug::btensor']]],
-  ['buildfn_2300',['BuildFn',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1',1,'mim::plug::mach::rules']]],
-  ['building_2301',['Building',['../playground.html#autotoc_md138',1,'']]],
-  ['builds_2302',['Standalone Third-Party Builds',['../plugins.html#autotoc_md158',1,'']]],
-  ['built_20ins_2303',['Downcasts for Built-ins',['../dev.html#cast_builtin',1,'']]],
-  ['builtin_20types_2304',['Builtin Types',['../langref.html#autotoc_md91',1,'Kinds and Builtin Types'],['../tutorial.html#autotoc_md192',1,'Kinds and Builtin Types']]],
-  ['byref_2305',['ByRef',['../namespacemim_1_1plug_1_1ll.html#af0e03e014a1062996b52d39717166f1b',1,'mim::plug::ll::ByRef'],['../ll.html#autotoc_md479',1,'ByRef']]],
-  ['byval_2306',['ByVal',['../namespacemim_1_1plug_1_1ll.html#a84c3aa8f62aef6b78a3686a754cc5be9',1,'mim::plug::ll::ByVal'],['../ll.html#autotoc_md478',1,'ByVal']]]
+  ['build_5fargs_2299',['build_args',['../classmim_1_1SigPhase.html#ae068dc9bcd45f01166508a2715834da1',1,'mim::SigPhase::build_args()'],['../classmim_1_1DropParams.html#a8a472e029f579ea43751ae8e65e3ea03',1,'mim::DropParams::build_args()'],['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ac08357b8ded52b3f62a1c9230cb9886d',1,'mim::plug::mem::phase::SEO::build_args()']]],
+  ['build_5flam_2300',['build_lam',['../classmim_1_1SigPhase.html#ac17aa746055078f2951a3f23ee509ebe',1,'mim::SigPhase::build_lam()'],['../classmim_1_1DropParams.html#a25621f00246c6877f902ea7dae58ed5d',1,'mim::DropParams::build_lam()'],['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a14cc86255bfd37dc9555fe79371c8737',1,'mim::plug::mem::phase::SEO::build_lam()']]],
+  ['build_5fpointwise_2301',['build_pointwise',['../namespacemim_1_1plug_1_1btensor.html#a6348d0f36f7c1cf62224c9e75079fb3e',1,'mim::plug::btensor']]],
+  ['buildfn_2302',['BuildFn',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a37286fe3db2edddeacaa286f9c74b9b1',1,'mim::plug::mach::rules']]],
+  ['building_2303',['Building',['../playground.html#autotoc_md138',1,'']]],
+  ['builds_2304',['Standalone Third-Party Builds',['../plugins.html#autotoc_md158',1,'']]],
+  ['built_20ins_2305',['Downcasts for Built-ins',['../dev.html#cast_builtin',1,'']]],
+  ['builtin_20types_2306',['Builtin Types',['../langref.html#autotoc_md91',1,'Kinds and Builtin Types'],['../tutorial.html#autotoc_md192',1,'Kinds and Builtin Types']]],
+  ['byref_2307',['ByRef',['../namespacemim_1_1plug_1_1ll.html#af0e03e014a1062996b52d39717166f1b',1,'mim::plug::ll::ByRef'],['../ll.html#autotoc_md479',1,'ByRef']]],
+  ['byval_2308',['ByVal',['../namespacemim_1_1plug_1_1ll.html#a84c3aa8f62aef6b78a3686a754cc5be9',1,'mim::plug::ll::ByVal'],['../ll.html#autotoc_md478',1,'ByVal']]]
 ];

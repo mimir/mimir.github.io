@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['keep_0',['keep',['../namespacemim_1_1plug_1_1mem_1_1phase.html#a9d9568a79751fc87a4d230ee37c8a202',1,'mim::plug::mem::phase']]],
+  ['keep_0',['keep',['../classmim_1_1DropParams.html#a27e10cd01cc5f545d6b118334df4c39d',1,'mim::DropParams::keep()'],['../classmim_1_1ADCE.html#af0f343c3126fc993f9451a7c3d89e3e4',1,'mim::ADCE::keep()'],['../classmim_1_1SCCP.html#a7fcfe1e7431689932777a0797b43193c',1,'mim::SCCP::keep()'],['../namespacemim_1_1plug_1_1mem_1_1phase.html#a9d9568a79751fc87a4d230ee37c8a202',1,'mim::plug::mem::phase::keep()']]],
   ['keep_5fflags_1',['keep_flags',['../classmim_1_1plug_1_1mach_1_1Target.html#ac48982b53fc931d854d8c5d04b3b580c',1,'mim::plug::mach::Target']]],
   ['keeps_5fflags_2',['keeps_flags',['../classmim_1_1plug_1_1mach_1_1Target.html#a343b44882a673404a200e6d7476a2aec',1,'mim::plug::mach::Target']]],
   ['key_3',['key',['../structmim_1_1DefKey.html#a900256219076685754e9761ac4831302',1,'mim::DefKey::key()'],['../classmim_1_1Nom.html#a3dd21fdfd4ba8ea98b06d7d6a2cdc5ce',1,'mim::Nom::key()']]],

@@ -152,7 +152,6 @@ var hierarchy =
             [ "mim::plug::mach::Spilling", "classmim_1_1plug_1_1mach_1_1Spilling.html", null ]
           ] ]
         ] ],
-        [ "mim::ADCE", "classmim_1_1ADCE.html", null ],
         [ "mim::BetaRed", "classmim_1_1BetaRed.html", null ],
         [ "mim::Cleanup", "classmim_1_1Cleanup.html", null ],
         [ "mim::DS2CPS", "classmim_1_1DS2CPS.html", [
@@ -169,7 +168,13 @@ var hierarchy =
         [ "mim::NomErasure", "classmim_1_1NomErasure.html", null ],
         [ "mim::Repl", "classmim_1_1Repl.html", null ],
         [ "mim::RetWrap", "classmim_1_1RetWrap.html", null ],
-        [ "mim::SCCP", "classmim_1_1SCCP.html", null ],
+        [ "mim::SigPhase", "classmim_1_1SigPhase.html", [
+          [ "mim::DropParams", "classmim_1_1DropParams.html", [
+            [ "mim::ADCE", "classmim_1_1ADCE.html", null ],
+            [ "mim::SCCP", "classmim_1_1SCCP.html", null ]
+          ] ],
+          [ "mim::plug::mem::phase::SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", null ]
+        ] ],
         [ "mim::SingleErasure", "classmim_1_1SingleErasure.html", null ],
         [ "mim::StaticArgOpt", "classmim_1_1StaticArgOpt.html", null ],
         [ "mim::plug::affine::phase::LowerFor", "classmim_1_1plug_1_1affine_1_1phase_1_1LowerFor.html", null ],
@@ -209,7 +214,6 @@ var hierarchy =
         [ "mim::plug::mem::phase::FreeLocals", "classmim_1_1plug_1_1mem_1_1phase_1_1FreeLocals.html", null ],
         [ "mim::plug::mem::phase::Heap2Stack", "classmim_1_1plug_1_1mem_1_1phase_1_1Heap2Stack.html", null ],
         [ "mim::plug::mem::phase::HoistSlots", "classmim_1_1plug_1_1mem_1_1phase_1_1HoistSlots.html", null ],
-        [ "mim::plug::mem::phase::SEO", "classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html", null ],
         [ "mim::plug::mem::phase::Scalarize", "classmim_1_1plug_1_1mem_1_1phase_1_1Scalarize.html", null ],
         [ "mim::plug::mem::phase::SinkArgs", "classmim_1_1plug_1_1mem_1_1phase_1_1SinkArgs.html", null ],
         [ "mim::plug::regex::LowerRegex", "classmim_1_1plug_1_1regex_1_1LowerRegex.html", null ],

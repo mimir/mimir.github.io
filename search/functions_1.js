@@ -2212,5 +2212,7 @@ var searchData=
   ['build_5f99_2209',['build_99',['../namespacemim_1_1plug_1_1x86_1_1rules.html#a5fa232f3a83385e909ebf6aa40e2c65c',1,'mim::plug::x86::rules']]],
   ['build_5f992_2210',['build_992',['../namespacemim_1_1plug_1_1x86_1_1rules.html#a77346c05267dff9c2843e64d65f39632',1,'mim::plug::x86::rules']]],
   ['build_5f998_2211',['build_998',['../namespacemim_1_1plug_1_1x86_1_1rules.html#ae1be9c91f8e15ca7b4f44bc0ab79c092',1,'mim::plug::x86::rules']]],
-  ['build_5fpointwise_2212',['build_pointwise',['../namespacemim_1_1plug_1_1btensor.html#a6348d0f36f7c1cf62224c9e75079fb3e',1,'mim::plug::btensor']]]
+  ['build_5fargs_2212',['build_args',['../classmim_1_1SigPhase.html#ae068dc9bcd45f01166508a2715834da1',1,'mim::SigPhase::build_args()'],['../classmim_1_1DropParams.html#a8a472e029f579ea43751ae8e65e3ea03',1,'mim::DropParams::build_args()'],['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#ac08357b8ded52b3f62a1c9230cb9886d',1,'mim::plug::mem::phase::SEO::build_args()']]],
+  ['build_5flam_2213',['build_lam',['../classmim_1_1SigPhase.html#ac17aa746055078f2951a3f23ee509ebe',1,'mim::SigPhase::build_lam()'],['../classmim_1_1DropParams.html#a25621f00246c6877f902ea7dae58ed5d',1,'mim::DropParams::build_lam()'],['../classmim_1_1plug_1_1mem_1_1phase_1_1SEO.html#a14cc86255bfd37dc9555fe79371c8737',1,'mim::plug::mem::phase::SEO::build_lam()']]],
+  ['build_5fpointwise_2214',['build_pointwise',['../namespacemim_1_1plug_1_1btensor.html#a6348d0f36f7c1cf62224c9e75079fb3e',1,'mim::plug::btensor']]]
 ];

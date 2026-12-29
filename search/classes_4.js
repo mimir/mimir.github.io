@@ -17,6 +17,7 @@ var searchData=
   ['dotconfig_14',['DotConfig',['../namespacemim.html#structmim_1_1DotConfig',1,'mim']]],
   ['driver_15',['Driver',['../classmim_1_1Driver.html',1,'mim']]],
   ['drophints_16',['DropHints',['../classmim_1_1plug_1_1ll_1_1DropHints.html',1,'mim::plug::ll']]],
-  ['ds2cps_17',['DS2CPS',['../classmim_1_1DS2CPS.html',1,'mim']]],
-  ['dummydecl_18',['DummyDecl',['../classmim_1_1ast_1_1DummyDecl.html',1,'mim::ast']]]
+  ['dropparams_17',['DropParams',['../classmim_1_1DropParams.html',1,'mim']]],
+  ['ds2cps_18',['DS2CPS',['../classmim_1_1DS2CPS.html',1,'mim']]],
+  ['dummydecl_19',['DummyDecl',['../classmim_1_1ast_1_1DummyDecl.html',1,'mim::ast']]]
 ];

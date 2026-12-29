@@ -220,6 +220,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a43d0eb019d289eff002c9274f9ae095b pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348" title="Lookup old_def by searching in reverse through the stack of maps.">RWPhase::lookup</a>, but a scope hides the mappings further out for everything that depends on its old <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s.  <br /></td></tr>
 <tr class="memitem:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase" id="r_a9eb9d38d7bc749d3db47367471e79536"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536">retype</a> (const <a class="el" href="classmim_1_1Axm.html">Axm</a> *axm)</td></tr>
 <tr class="memdesc:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does this phase rewrite the type of the <a class="el" href="classmim_1_1World_1_1Annexes.html#acb5187860e5335065b6e3c3518b07c2e" title="Like flags() but only for an Axm or a non-Lam mutable - whose identity phases must preserve.">World::Annexes::opaque()</a> <a class="el" href="classmim_1_1Axm.html">Axm</a> <code class="param">axm</code>?  <br /></td></tr>
+<tr class="memitem:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase" id="r_acd68c185564bf4b0151b5df826219ac3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#acd68c185564bf4b0151b5df826219ac3">visit_old</a> (std::invocable&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; auto f)</td></tr>
+<tr class="memdesc:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits every <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that the externals of <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> reach through <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps</a> once, breadth-first.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Phase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
 <tr class="memitem:afeae25f4ecab3e3812e9607f630a506f pub_methods_classmim_1_1Phase" id="r_afeae25f4ecab3e3812e9607f630a506f"><td class="memItemLeft"><a class="el" href="classmim_1_1World.html">World</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">world</a> ()</td></tr>
 <tr class="memitem:ab1744c9a213b3ba696051d73fadb0afc pub_methods_classmim_1_1Phase" id="r_ab1744c9a213b3ba696051d73fadb0afc"><td class="memItemLeft"><a class="el" href="classmim_1_1Driver.html">Driver</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#ab1744c9a213b3ba696051d73fadb0afc">driver</a> ()</td></tr>
@@ -309,8 +311,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a5d8bc420ad42747139fcc945a2c98cb1" id="r_a5d8bc420ad42747139fcc945a2c98cb1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5d8bc420ad42747139fcc945a2c98cb1">analyze</a> () final</td></tr>
-<tr class="memdesc:a5d8bc420ad42747139fcc945a2c98cb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins.  <br /></td></tr>
+<tr class="memitem:acc3afbd41bb044a209abf4af8c830ff8" id="r_acc3afbd41bb044a209abf4af8c830ff8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acc3afbd41bb044a209abf4af8c830ff8">prepare</a> () final</td></tr>
+<tr class="memdesc:acc3afbd41bb044a209abf4af8c830ff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite.  <br /></td></tr>
 <tr class="memitem:aff773dd3ac955b6026c8b1235a66997d" id="r_aff773dd3ac955b6026c8b1235a66997d"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aff773dd3ac955b6026c8b1235a66997d">lookup</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *old_def) final</td></tr>
 <tr class="memdesc:aff773dd3ac955b6026c8b1235a66997d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shadowing is needed only while lifted_dom rebinds free vars.  <br /></td></tr>
 <tr class="memitem:a7532c023543f76e4abe9e5ef12d6875b" id="r_a7532c023543f76e4abe9e5ef12d6875b"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a7532c023543f76e4abe9e5ef12d6875b">rewrite_mut_Lam</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *old_lam) final</td></tr>
@@ -397,45 +399,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00015">15</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8h_source.html#l00059">mim::Phase::annex()</a>, <a class="el" href="phase_8h_source.html#l00359">mim::RWPhase::RWPhase()</a>, and <a class="el" href="classmim_1_1RWPhase.html#ab2f627b52ee66162e8dcf2249f67ed3e">mim::RWPhase::world()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00060">mim::Phase::annex()</a>, <a class="el" href="phase_8h_source.html#l00360">mim::RWPhase::RWPhase()</a>, and <a class="el" href="classmim_1_1RWPhase.html#ab2f627b52ee66162e8dcf2249f67ed3e">mim::RWPhase::world()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a5d8bc420ad42747139fcc945a2c98cb1" name="a5d8bc420ad42747139fcc945a2c98cb1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d8bc420ad42747139fcc945a2c98cb1">&#9670;&#160;</a></span>analyze()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool mim::plug::clos::Lowering::analyze </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel private">private</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins. </p>
-<p>If there is an <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a>, this is the natural place to iterate until <a class="el" href="classmim_1_1Phase.html#ac2bba54939517aaceb9c371c02db97b8">Phase::todo()</a> becomes <span class="tt">false</span>. If no <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> is needed, simply return <span class="tt">false</span>. </p>
-
-<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a03163daff4b06d1ab84f40886ddab811">mim::RWPhase</a>.</p>
-
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00032">32</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
-
-<p class="reference">References <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::old_world()</a>.</p>
-
-</div>
-</div>
 <a id="abe34b096c3a87b30833c073e7e17f604" name="abe34b096c3a87b30833c073e7e17f604"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abe34b096c3a87b30833c073e7e17f604">&#9670;&#160;</a></span>coerce_leaf()</h2>
 
@@ -467,9 +435,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a3461c94e81478ab207e8626d695fb0bd">mim::RWPhase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00128">128</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00116">116</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00347">mim::RWPhase::coerce()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, and <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00344">mim::RWPhase::coerce()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, and <a class="el" href="world_8cpp_source.html#l00582">mim::World::tuple()</a>.</p>
 
 </div>
 </div>
@@ -500,9 +468,43 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#aed2afef37f09545f262d8a8ce5471954">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00042">42</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00030">30</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00271">mim::RWPhase::lookup()</a>, and <a class="el" href="phase_8cpp_source.html#l00284">mim::RWPhase::lookup_shadowed()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00268">mim::RWPhase::lookup()</a>, and <a class="el" href="phase_8cpp_source.html#l00281">mim::RWPhase::lookup_shadowed()</a>.</p>
+
+</div>
+</div>
+<a id="acc3afbd41bb044a209abf4af8c830ff8" name="acc3afbd41bb044a209abf4af8c830ff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc3afbd41bb044a209abf4af8c830ff8">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mim::plug::clos::Lowering::prepare </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel private">private</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite. </p>
+<p>This is where you gather from <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> what your hooks need. </p>
+
+<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a8a50f443bb24bbd68ce1facd8c1136db">mim::RWPhase</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00019">19</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+
+<p class="reference">References <a class="el" href="phase_8h_source.html#l00060">mim::Phase::annex()</a>, <a class="el" href="axm_8h_source.html#l00116">mim::Axm::isa()</a>, <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::old_world()</a>, <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>, and <a class="el" href="phase_8h_source.html#l00405">mim::RWPhase::visit_old()</a>.</p>
 
 </div>
 </div>
@@ -531,7 +533,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#ae075070aa11c3f803665f7cd97fe2b94">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00084">84</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00072">72</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
 <p class="reference">References <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="core_8h_source.html#l00225">mim::plug::mem::op_mem()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, and <a class="el" href="core_8h_source.html#l00235">mim::plug::mem::with_mem()</a>.</p>
 
@@ -562,9 +564,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a81d7459b8d9f80dc5dcf5b675deb81bc">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00076">76</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00064">64</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
-<p class="reference">References <a class="el" href="absclos__elim_8h_source.html#l00097">mim::plug::clos::isa_closure_packing()</a>, and <a class="el" href="phase_8cpp_source.html#l00319">mim::RWPhase::rewrite_imm_Tuple()</a>.</p>
+<p class="reference">References <a class="el" href="absclos__elim_8h_source.html#l00097">mim::plug::clos::isa_closure_packing()</a>, and <a class="el" href="phase_8cpp_source.html#l00316">mim::RWPhase::rewrite_imm_Tuple()</a>.</p>
 
 </div>
 </div>
@@ -593,7 +595,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00047">47</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00035">35</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
 <p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00044">mim::Rewriter::bind_new()</a>, <a class="el" href="rewrite_8cpp_source.html#l00040">mim::Rewriter::bind_old()</a>, <a class="el" href="rewrite_8h_source.html#l00132">mim::Rewriter::enter()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="world_8h_source.html#l00364">mim::World::mut_lam()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="rewrite_8h_source.html#l00043">mim::Rewriter::pop()</a>, <a class="el" href="rewrite_8h_source.html#l00042">mim::Rewriter::push()</a>, and <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>.</p>
 
@@ -624,7 +626,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a375c68f78cb83d1f6802f582ce242938">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00066">66</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lowering_8h_source.html#l00054">54</a> of file <a class="el" href="lowering_8h_source.html">lowering.h</a>.</p>
 
 <p class="reference">References <a class="el" href="absclos__elim_8h_source.html#l00024">mim::plug::clos::isa_closure_type()</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, and <a class="el" href="classmim_1_1Rewriter.html#a375c68f78cb83d1f6802f582ce242938">mim::Rewriter::rewrite_mut_Sigma()</a>.</p>
 

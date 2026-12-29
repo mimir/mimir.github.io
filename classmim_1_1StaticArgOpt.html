@@ -220,6 +220,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a43d0eb019d289eff002c9274f9ae095b pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348" title="Lookup old_def by searching in reverse through the stack of maps.">RWPhase::lookup</a>, but a scope hides the mappings further out for everything that depends on its old <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s.  <br /></td></tr>
 <tr class="memitem:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase" id="r_a9eb9d38d7bc749d3db47367471e79536"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536">retype</a> (const <a class="el" href="classmim_1_1Axm.html">Axm</a> *axm)</td></tr>
 <tr class="memdesc:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does this phase rewrite the type of the <a class="el" href="classmim_1_1World_1_1Annexes.html#acb5187860e5335065b6e3c3518b07c2e" title="Like flags() but only for an Axm or a non-Lam mutable - whose identity phases must preserve.">World::Annexes::opaque()</a> <a class="el" href="classmim_1_1Axm.html">Axm</a> <code class="param">axm</code>?  <br /></td></tr>
+<tr class="memitem:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase" id="r_acd68c185564bf4b0151b5df826219ac3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#acd68c185564bf4b0151b5df826219ac3">visit_old</a> (std::invocable&lt; const <a class="el" href="classmim_1_1Def.html">Def</a> * &gt; auto f)</td></tr>
+<tr class="memdesc:acd68c185564bf4b0151b5df826219ac3 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits every <a class="el" href="classmim_1_1Def.html" title="Base class for all Defs.">Def</a> that the externals of <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> reach through <a class="el" href="classmim_1_1Def.html#a20e9e09e55fc9b46a6f74423f2c5d35d">Def::deps</a> once, breadth-first.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Phase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
 <tr class="memitem:afeae25f4ecab3e3812e9607f630a506f pub_methods_classmim_1_1Phase" id="r_afeae25f4ecab3e3812e9607f630a506f"><td class="memItemLeft"><a class="el" href="classmim_1_1World.html">World</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#afeae25f4ecab3e3812e9607f630a506f">world</a> ()</td></tr>
 <tr class="memitem:ab1744c9a213b3ba696051d73fadb0afc pub_methods_classmim_1_1Phase" id="r_ab1744c9a213b3ba696051d73fadb0afc"><td class="memItemLeft"><a class="el" href="classmim_1_1Driver.html">Driver</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Phase.html#ab1744c9a213b3ba696051d73fadb0afc">driver</a> ()</td></tr>
@@ -310,8 +312,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:ab19f730b57dab1fe62afffc25e46deef" id="r_ab19f730b57dab1fe62afffc25e46deef"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab19f730b57dab1fe62afffc25e46deef">analyze</a> () final</td></tr>
-<tr class="memdesc:ab19f730b57dab1fe62afffc25e46deef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins.  <br /></td></tr>
+<tr class="memitem:a04cd945ac351c45266992f63ab3c5a47" id="r_a04cd945ac351c45266992f63ab3c5a47"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a04cd945ac351c45266992f63ab3c5a47">prepare</a> () final</td></tr>
+<tr class="memdesc:a04cd945ac351c45266992f63ab3c5a47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite.  <br /></td></tr>
 <tr class="memitem:af95b4c87a8229116afd9b22a9cf126e0" id="r_af95b4c87a8229116afd9b22a9cf126e0"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#af95b4c87a8229116afd9b22a9cf126e0">rewrite_imm_App</a> (const <a class="el" href="classmim_1_1App.html">App</a> *) final</td></tr>
 <tr class="memitem:a950891b9814a7ce5a5daf28b17286b3b" id="r_a950891b9814a7ce5a5daf28b17286b3b"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a950891b9814a7ce5a5daf28b17286b3b">rewrite_mut_Lam</a> (<a class="el" href="classmim_1_1Lam.html">Lam</a> *) final</td></tr>
 </table><table class="memberdecls">
@@ -365,8 +367,8 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="static__arg__opt_8h_source.html#l00016">16</a> of file <a class="el" href="static__arg__opt_8h_source.html">static_arg_opt.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ab19f730b57dab1fe62afffc25e46deef" name="ab19f730b57dab1fe62afffc25e46deef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab19f730b57dab1fe62afffc25e46deef">&#9670;&#160;</a></span>analyze()</h2>
+<a id="a04cd945ac351c45266992f63ab3c5a47" name="a04cd945ac351c45266992f63ab3c5a47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04cd945ac351c45266992f63ab3c5a47">&#9670;&#160;</a></span>prepare()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -375,7 +377,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool mim::StaticArgOpt::analyze </td>
+          <td class="memname">void mim::StaticArgOpt::prepare </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -388,16 +390,14 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Runs the optional pre-analysis on <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a>, typically to a fixed point, before rewriting begins. </p>
-<p>If there is an <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a>, this is the natural place to iterate until <a class="el" href="classmim_1_1Phase.html#ac2bba54939517aaceb9c371c02db97b8">Phase::todo()</a> becomes <span class="tt">false</span>. If no <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> is needed, simply return <span class="tt">false</span>. </p>
+<p>Run once <b>after</b> the <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a> reached its fixed point but still <b>before</b> the rewrite. </p>
+<p>This is where you gather from <a class="el" href="classmim_1_1RWPhase.html#aef58721bd5f8d89e624eea65ff51f6b3" title="Get old Defs from here.">old_world()</a> what your hooks need. </p>
 
-<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a03163daff4b06d1ab84f40886ddab811">mim::RWPhase</a>.</p>
+<p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a8a50f443bb24bbd68ce1facd8c1136db">mim::RWPhase</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="static__arg__opt_8cpp_source.html#l00005">5</a> of file <a class="el" href="static__arg__opt_8cpp_source.html">static_arg_opt.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="static__arg__opt_8cpp_source.html#l00005">analyze()</a>, and <a class="el" href="phase_8h_source.html#l00418">mim::RWPhase::old_world()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="static__arg__opt_8cpp_source.html#l00005">analyze()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00267">mim::App::callee()</a>, <a class="el" href="def_8h_source.html#l00449">mim::Def::has_var()</a>, <a class="el" href="def_8h_source.html#l00540">mim::Def::isa_mut()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::tvar()</a>, and <a class="el" href="phase_8h_source.html#l00405">mim::RWPhase::visit_old()</a>.</p>
 
 </div>
 </div>
@@ -426,9 +426,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#afc3c5c4246d09777b5bd08204db355fe">mim::RWPhase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="static__arg__opt_8cpp_source.html#l00090">90</a> of file <a class="el" href="static__arg__opt_8cpp_source.html">static_arg_opt.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="static__arg__opt_8cpp_source.html#l00080">80</a> of file <a class="el" href="static__arg__opt_8cpp_source.html">static_arg_opt.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00267">mim::App::callee()</a>, <a class="el" href="tuple_8h_source.html#l00118">mim::Sieve::Gone</a>, <a class="el" href="phase_8h_source.html#l00076">mim::Phase::invalidate()</a>, <a class="el" href="def_8h_source.html#l00540">mim::Def::isa_mut()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00297">mim::RWPhase::rewrite_imm_App()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::targ()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::targs()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::tvar()</a>.</p>
+<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="lam_8h_source.html#l00267">mim::App::callee()</a>, <a class="el" href="tuple_8h_source.html#l00118">mim::Sieve::Gone</a>, <a class="el" href="phase_8h_source.html#l00077">mim::Phase::invalidate()</a>, <a class="el" href="def_8h_source.html#l00540">mim::Def::isa_mut()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00294">mim::RWPhase::rewrite_imm_App()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::targ()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::targs()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::tvar()</a>.</p>
 
 </div>
 </div>
@@ -457,9 +457,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="static__arg__opt_8cpp_source.html#l00063">63</a> of file <a class="el" href="static__arg__opt_8cpp_source.html">static_arg_opt.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="static__arg__opt_8cpp_source.html#l00053">53</a> of file <a class="el" href="static__arg__opt_8cpp_source.html">static_arg_opt.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00117">mim::Lam::codom()</a>, <a class="el" href="def_8h_source.html#l00577">mim::Def::dbg_key()</a>, <a class="el" href="tuple_8h_source.html#l00118">mim::Sieve::Gone</a>, <a class="el" href="phase_8h_source.html#l00057">mim::Phase::log()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::num_tdoms()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8h_source.html#l00434">mim::RWPhase::rewrite_filter_body()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::tdoms()</a>, <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00117">mim::Lam::codom()</a>, <a class="el" href="def_8h_source.html#l00577">mim::Def::dbg_key()</a>, <a class="el" href="tuple_8h_source.html#l00118">mim::Sieve::Gone</a>, <a class="el" href="phase_8h_source.html#l00058">mim::Phase::log()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::num_tdoms()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, <a class="el" href="phase_8h_source.html#l00434">mim::RWPhase::rewrite_filter_body()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, <a class="el" href="lam_8h_source.html#l00120">mim::Lam::tdoms()</a>, <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
 
 </div>
 </div>
@@ -496,7 +496,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">id</code> is a <a class="el" href="classmim_1_1Phase.html#ac3a0b91d02e7086abfa1e5e69c40260a">Phase::name</a> or a <a class="el" href="classmim_1_1Phase.html#a2f84cd002f509749f1fcfc6a9be0bfd1">Phase::annex</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="phase_8h_source.html#l00359">359</a> of file <a class="el" href="phase_8h_source.html">phase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="phase_8h_source.html#l00360">360</a> of file <a class="el" href="phase_8h_source.html">phase.h</a>.</p>
 
 </div>
 </div>
