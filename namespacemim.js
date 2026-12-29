@@ -215,6 +215,7 @@ var namespacemim =
     [ "arg_bool", "namespacemim.html#ae219e373875516ae10fdaa6f229b65d8", null ],
     [ "arg_flag", "namespacemim.html#a18b9a0651a4ea8b0c2658215fd8426e3", null ],
     [ "arg_value", "namespacemim.html#af50a6cdbd067cfcee49e649ee8247a33", null ],
+    [ "captures", "namespacemim.html#a7185a796c274fd8ff35a2bce1798cb3f", null ],
     [ "collect", "namespacemim.html#ab8142f3e5112b364df22a2ee261da7e4", null ],
     [ "default_level", "namespacemim.html#af79e383fb2cb865a83f01c9f93605c8f", null ],
     [ "differ", "namespacemim.html#aeb3b81b26f7f3717320f4444ef6d3ad8", null ],

@@ -5,6 +5,7 @@ var dir_4c100286d577d9b034a54bf80a8d92ed =
     [ "plug", "dir_3b1e9a08cfbf85cfa8a1068ec81a2c37.html", "dir_3b1e9a08cfbf85cfa8a1068ec81a2c37" ],
     [ "util", "dir_ff1b7b5329a4b5bde2c45ec2ac3be82c.html", "dir_ff1b7b5329a4b5bde2c45ec2ac3be82c" ],
     [ "axm.h", "axm_8h.html", "axm_8h" ],
+    [ "capture.h", "capture_8h.html", "capture_8h" ],
     [ "check.h", "check_8h.html", "check_8h" ],
     [ "def.h", "def_8h.html", "def_8h" ],
     [ "dot.h", "dot_8h.html", "dot_8h" ],

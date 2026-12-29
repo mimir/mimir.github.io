@@ -322,6 +322,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a739188b150e7594760ac8e51e5a2e3d9 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt">!free_vars().empty()</span>.  <br /></td></tr>
 <tr class="memitem:af8f9003173d2c9cbbd4b6709d3d19f62 pub_methods_classmim_1_1Def" id="r_af8f9003173d2c9cbbd4b6709d3d19f62"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#af8f9003173d2c9cbbd4b6709d3d19f62">has_free_vars_in</a> (<a class="el" href="namespacemim.html#aaa812145285556e31140df683b2367f7">Vars</a>) const</td></tr>
 <tr class="memdesc:af8f9003173d2c9cbbd4b6709d3d19f62 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt">vars.has_intersection(free_vars())</span>.  <br /></td></tr>
+<tr class="memitem:a243c08fef96936235fcf05174f6f0a1b pub_methods_classmim_1_1Def" id="r_a243c08fef96936235fcf05174f6f0a1b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a243c08fef96936235fcf05174f6f0a1b">has_free_vars_only_in</a> (<a class="el" href="namespacemim.html#aaa812145285556e31140df683b2367f7">Vars</a>) const</td></tr>
+<tr class="memdesc:a243c08fef96936235fcf05174f6f0a1b pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt"><a class="el" href="classmim_1_1Def.html#aed49f75ef33a07d498daffbcc3d2d838" title="Global set of free Vars: extends local_vars() by transitively following mutables as well.">free_vars()</a>.subset_of(vars)</span>.  <br /></td></tr>
 <tr class="memitem:aa3519178f6136b088a41d1bfa0cab603 pub_methods_classmim_1_1Def" id="r_aa3519178f6136b088a41d1bfa0cab603"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#aa3519178f6136b088a41d1bfa0cab603">is_external</a> () const noexcept</td></tr>
 <tr class="memitem:a63ab063b609e964b0c90c5ca651ca5e0 pub_methods_classmim_1_1Def" id="r_a63ab063b609e964b0c90c5ca651ca5e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a63ab063b609e964b0c90c5ca651ca5e0">externalize</a> ()</td></tr>
 <tr class="memitem:aa73c33fa04415ff69e455ec10193244c pub_methods_classmim_1_1Def" id="r_aa73c33fa04415ff69e455ec10193244c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#aa73c33fa04415ff69e455ec10193244c">internalize</a> ()</td></tr>
@@ -460,7 +462,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Used as intermediate value during optimizatinos such as <a class="el" href="classmim_1_1Analysis.html" title="Traverses the current World using Rewriter infrastructure while staying in the same world.">Analysis</a>. </p>
 <dl class="section note"><dt>Note</dt><dd><a class="el" href="classmim_1_1Def.html#a3e96d1f2d3715f3d059a7396366af7eb">Def::ops()</a> are hashed as normal, but they only contribute to <a class="el" href="classmim_1_1Def.html#a3f5a341398bd97b516f9fd7d1d170e5b" title="Vars reachable by following immutable deps().">Def::local_vars()</a> / <a class="el" href="classmim_1_1Def.html#a8a6a0861bea1acfecbf8e2260774b212" title="Mutables reachable by following immutable deps(); mut-&gt;local_muts() is by definition the set { mut }...">Def::local_muts()</a> - and hence to <a class="el" href="classmim_1_1Def.html#a55751862df2e7aab0d76521dd77fadb9" title="As above but drives (and caches) the fixed-point iteration for mutables.">Def::free_vars()</a> - if <a class="el" href="#a9bcb004fb51c5c1e0c7f1434db655a9e">tracks_vars()</a> / <a class="el" href="#a62c89bde2bc28794ec787c7ec6e7037e">tracks_muts()</a> is set. Ops are typically meta information to memoize certain things that do not carry semantic information per se. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00998">998</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00999">999</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="af48a97ffa45904f6ccf974c0b69e6bd0" name="af48a97ffa45904f6ccf974c0b69e6bd0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af48a97ffa45904f6ccf974c0b69e6bd0">&#9670;&#160;</a></span>isa()</h2>
@@ -487,7 +489,7 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01020">1020</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01021">1021</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="seo_8cpp_source.html#l00126">mim::plug::mem::phase::isa_bundle()</a>, <a class="el" href="seo_8cpp_source.html#l00739">mim::plug::mem::phase::keep()</a>, and <a class="el" href="seo_8cpp_source.html#l00224">mim::plug::mem::phase::sloxy_path()</a>.</p>
 
@@ -516,9 +518,9 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01014">1014</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01015">1015</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00729">mim::Def::flags_</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00730">mim::Def::flags_</a>.</p>
 
 </div>
 </div>
@@ -545,9 +547,9 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01016">1016</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01017">1017</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00270">mim::Def::flags()</a>, and <a class="el" href="def_8h_source.html#l01001">Muts_Bit</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00270">mim::Def::flags()</a>, and <a class="el" href="def_8h_source.html#l01002">Muts_Bit</a>.</p>
 
 </div>
 </div>
@@ -574,9 +576,9 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01015">1015</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01016">1016</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00270">mim::Def::flags()</a>, and <a class="el" href="def_8h_source.html#l01000">Vars_Bit</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00270">mim::Def::flags()</a>, and <a class="el" href="def_8h_source.html#l01001">Vars_Bit</a>.</p>
 
 </div>
 </div>
@@ -601,11 +603,11 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01029">1029</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01030">1030</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l01029">World</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l01030">World</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l01029">World</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l01030">World</a>.</p>
 
 </div>
 </div>
@@ -630,9 +632,9 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01001">1001</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01002">1002</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00056">mim::Def::collect_locals()</a>, <a class="el" href="def_8cpp_source.html#l00029">mim::Def::Def()</a>, and <a class="el" href="def_8h_source.html#l01016">tracks_muts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00056">mim::Def::collect_locals()</a>, <a class="el" href="def_8cpp_source.html#l00029">mim::Def::Def()</a>, and <a class="el" href="def_8h_source.html#l01017">tracks_muts()</a>.</p>
 
 </div>
 </div>
@@ -656,7 +658,7 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01025">1025</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01026">1026</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
@@ -680,7 +682,7 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01026">1026</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01027">1027</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
@@ -704,9 +706,9 @@ template&lt;<a class="el" href="namespacemim.html#ac95ee7c4fe2ecc8c69781e8fb2397
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01000">1000</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l01001">1001</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00056">mim::Def::collect_locals()</a>, <a class="el" href="def_8cpp_source.html#l00029">mim::Def::Def()</a>, and <a class="el" href="def_8h_source.html#l01015">tracks_vars()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00056">mim::Def::collect_locals()</a>, <a class="el" href="def_8cpp_source.html#l00029">mim::Def::Def()</a>, and <a class="el" href="def_8h_source.html#l01016">tracks_vars()</a>.</p>
 
 </div>
 </div>

@@ -258,10 +258,7 @@ The default pipeline</h1>
 <div class="line">                compile.ret_wrap,   // after the last eta_conv, which would undo it</div>
 <div class="line">                mem.add_mem,        // clos needs a mem.M in every continuation</div>
 <div class="line">                compile.named &quot;clos.hoist_up&quot;,</div>
-<div class="line">                // the two native backends can handle captured continuations without setjmp/longjmp</div>
-<div class="line">                core.select ((core.bit2.or 0 (compile.is_loaded &quot;x86&quot;, compile.is_loaded &quot;arm&quot;)),</div>
-<div class="line">                    compile.null,</div>
-<div class="line">                    compile.named &quot;clos.absclos_to_sjlj&quot;),</div>
+<div class="line">                compile.named &quot;clos.absclos_to_sjlj&quot;,</div>
 <div class="line">                compile.named &quot;clos.absclos_elim&quot;,</div>
 <div class="line">                // TODO: this is where FCC optimizations will go, before clos.lowering turns environments into pointers</div>
 <div class="line">                compile.named &quot;clos.lowering&quot;,</div>

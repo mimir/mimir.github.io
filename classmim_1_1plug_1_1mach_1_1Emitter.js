@@ -14,6 +14,7 @@ var classmim_1_1plug_1_1mach_1_1Emitter =
     [ "copy_slots", "classmim_1_1plug_1_1mach_1_1Emitter.html#a11a899d1457a10a3d9b1fc6d8840b4f1", null ],
     [ "copy_word", "classmim_1_1plug_1_1mach_1_1Emitter.html#a29a3d33384fcd5494f33bbb301e042e5", null ],
     [ "def_reg", "classmim_1_1plug_1_1mach_1_1Emitter.html#acdbfb2180c7204005250e158e5e4a7a9", null ],
+    [ "dirty", "classmim_1_1plug_1_1mach_1_1Emitter.html#acb717b9877172c95fc9bf296415dcd55", null ],
     [ "emit", "classmim_1_1plug_1_1mach_1_1Emitter.html#a568631793ed00954d3e0e779f2435115", null ],
     [ "extern_addr", "classmim_1_1plug_1_1mach_1_1Emitter.html#a0fd1da7a1cca160f8fa6acc06b1f52fa", null ],
     [ "flags_live", "classmim_1_1plug_1_1mach_1_1Emitter.html#ab452f93d85baedd9287aa9b03b873045", null ],

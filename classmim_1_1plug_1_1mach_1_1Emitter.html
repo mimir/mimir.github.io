@@ -231,7 +231,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:ab452f93d85baedd9287aa9b03b873045"><td class="mdescLeft">&#160;</td><td class="mdescRight">Do the flags hold a value that the current instruction or a later one reads?  <br /></td></tr>
 <tr class="memitem:a2cb0c6a5dd7469fb91d404c68b52c29c" id="r_a2cb0c6a5dd7469fb91d404c68b52c29c"><td class="memItemLeft">std::ostringstream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2cb0c6a5dd7469fb91d404c68b52c29c">body</a> ()</td></tr>
 <tr class="memitem:a7861889294aba4acf6458a73843489ee" id="r_a7861889294aba4acf6458a73843489ee"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7861889294aba4acf6458a73843489ee">widest_vec</a> () const</td></tr>
-<tr class="memdesc:a7861889294aba4acf6458a73843489ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the widest value in a register of class <span class="tt">Vec</span>.  <br /></td></tr>
+<tr class="memdesc:a7861889294aba4acf6458a73843489ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the widest value in a register of class <span class="tt">Vec</span>, including what known() callees leave there.  <br /></td></tr>
 <tr class="memitem:a6c540926d0fbfe325d104a402de3b3cb" id="r_a6c540926d0fbfe325d104a402de3b3cb"><td class="memItemLeft"><a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6c540926d0fbfe325d104a402de3b3cb">widest_vec</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *type) const</td></tr>
 <tr class="memdesc:a6c540926d0fbfe325d104a402de3b3cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bits of the widest value of class <span class="tt">Vec</span> among the values of <code class="param">type</code>.  <br /></td></tr>
 <tr id="pro-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Hooks</div></td></tr>
@@ -287,6 +287,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a6f10d1b55db2166f899e9c5cda4e63a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes back the <code class="param">n</code> bytes of the frame that a callee popped.  <br /></td></tr>
 <tr class="memitem:a213655f6237cb64e44fefffb2cd2331f" id="r_a213655f6237cb64e44fefffb2cd2331f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a213655f6237cb64e44fefffb2cd2331f">to_abi</a> (<a class="el" href="namespacemim.html#ad8bae182cdb06699fc07a348105f193c">u64</a>)</td></tr>
 <tr class="memdesc:a213655f6237cb64e44fefffb2cd2331f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs right before control passes to code that only knows the ABI: a call, return, or tail jump.  <br /></td></tr>
+<tr class="memitem:acb717b9877172c95fc9bf296415dcd55" id="r_acb717b9877172c95fc9bf296415dcd55"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#acb717b9877172c95fc9bf296415dcd55">dirty</a> () const</td></tr>
+<tr class="memdesc:acb717b9877172c95fc9bf296415dcd55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Do <a class="el" href="#a7861889294aba4acf6458a73843489ee" title="The bits of the widest value in a register of class Vec, including what known() callees leave there.">widest_vec()</a> bits leave registers in a state that <a class="el" href="#a213655f6237cb64e44fefffb2cd2331f" title="Runs right before control passes to code that only knows the ABI: a call, return, or tail jump.">to_abi()</a> must clean up?  <br /></td></tr>
 <tr class="memitem:a454407db2ee3df10e2cba91fbbbe20f8" id="r_a454407db2ee3df10e2cba91fbbbe20f8"><td class="memItemLeft">virtual std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a454407db2ee3df10e2cba91fbbbe20f8">function_type</a> () const</td></tr>
 <tr class="memdesc:a454407db2ee3df10e2cba91fbbbe20f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The argument of <span class="tt">.type</span>, e.g. <span class="tt">@function</span>.  <br /></td></tr>
 <tr class="memitem:a08bde8ba41beff2cedf0d95c0994f7da" id="r_a08bde8ba41beff2cedf0d95c0994f7da"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a08bde8ba41beff2cedf0d95c0994f7da">print</a> (const <a class="el" href="structmim_1_1plug_1_1mach_1_1Opcode.html">Opcode</a> &amp;op, fe::View&lt; <a class="el" href="namespacemim_1_1plug_1_1mach.html#af2530f2780b45894bc0a3137e7cd8c09">Operand</a> &gt; ops)</td></tr>
@@ -375,9 +377,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00083">83</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00090">emit()</a>, <a class="el" href="emit_8h_source.html#l00254">fun()</a>, and <a class="el" href="emit_8h_source.html#l00252">target()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00090">emit()</a>, <a class="el" href="emit_8h_source.html#l00256">fun()</a>, and <a class="el" href="emit_8h_source.html#l00254">target()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00589">mim_mach_emit</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00591">mim_mach_print_insn</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00607">mim_mach_emit</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00609">mim_mach_print_insn</a>.</p>
 
 </div>
 </div>
@@ -458,9 +460,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00253">253</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00255">255</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00265">def_reg()</a>, <a class="el" href="emit_8h_source.html#l00259">nat()</a>, <a class="el" href="emit_8h_source.html#l00290">spill_slot()</a>, and <a class="el" href="emit_8h_source.html#l00270">use_reg()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00267">def_reg()</a>, <a class="el" href="emit_8h_source.html#l00261">nat()</a>, <a class="el" href="emit_8h_source.html#l00292">spill_slot()</a>, and <a class="el" href="emit_8h_source.html#l00272">use_reg()</a>.</p>
 
 </div>
 </div>
@@ -487,7 +489,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00319">319</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00321">321</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -516,7 +518,7 @@ Friends</h2></td></tr>
 
 <p>Does a jump copy between slots where no register is free? </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00301">301</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00303">303</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -549,7 +551,7 @@ Friends</h2></td></tr>
 
 <p>Branches to <code class="param">label</code> if the condition code <code class="param">cc</code> holds. </p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">label()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00257">label()</a>.</p>
 
 </div>
 </div>
@@ -587,7 +589,7 @@ Friends</h2></td></tr>
 
 <p>Branches to <code class="param">label</code> if the <span class="tt">Bool</span> in register <code class="param">r</code> is set, or with <code class="param">unless</code>, if it is clear. </p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">label()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00257">label()</a>.</p>
 
 </div>
 </div>
@@ -668,7 +670,7 @@ Friends</h2></td></tr>
 
 <p>Does the function call another, which needs <span class="tt">sp</span> aligned to 16 bytes there? </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00305">305</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00307">307</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -762,9 +764,38 @@ Friends</h2></td></tr>
 
 <p>The register of the result <code class="param">def</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00265">265</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00267">267</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00253">backend()</a>, and <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">backend()</a>, and <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>.</p>
+
+</div>
+</div>
+<a id="acb717b9877172c95fc9bf296415dcd55" name="acb717b9877172c95fc9bf296415dcd55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb717b9877172c95fc9bf296415dcd55">&#9670;&#160;</a></span>dirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool mim::plug::mach::Emitter::dirty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Do <a class="el" href="#a7861889294aba4acf6458a73843489ee" title="The bits of the widest value in a register of class Vec, including what known() callees leave there.">widest_vec()</a> bits leave registers in a state that <a class="el" href="#a213655f6237cb64e44fefffb2cd2331f" title="Runs right before control passes to code that only knows the ABI: a call, return, or tail jump.">to_abi()</a> must clean up? </p>
+
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00173">173</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -793,7 +824,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00090">90</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00589">mim_mach_emit</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00607">mim_mach_emit</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>.</p>
 
@@ -829,7 +860,7 @@ Friends</h2></td></tr>
 <p>Puts the address of the function <code class="param">symbol</code> from elsewhere into the general-purpose register <code class="param">dst</code>. </p>
 <p>The linker only knows it through the global offset table. </p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00256">symbol()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00258">symbol()</a>.</p>
 
 </div>
 </div>
@@ -858,7 +889,7 @@ Friends</h2></td></tr>
 
 <p>Do the flags hold a value that the current instruction or a later one reads? </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00282">282</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00284">284</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -885,7 +916,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00254">254</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00256">256</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>.</p>
 
@@ -916,7 +947,7 @@ Friends</h2></td></tr>
 
 <p>The argument of <span class="tt">.type</span>, e.g. <span class="tt">@function</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00173">173</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00175">175</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -945,7 +976,7 @@ Friends</h2></td></tr>
 
 <p>The bytes between the frame and the return address for the arguments of a tail jump to one of the <a class="el" href="classmim_1_1plug_1_1mach_1_1Funs.html#a9675c7d2a7b0939d484734fc1499bf97" title="The functions that never return and whose address nobody takes, which pop their own arguments off the...">Funs::pops</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00309">309</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00311">311</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -983,9 +1014,9 @@ Friends</h2></td></tr>
 
 <p>The literal <code class="param">lit</code> as the immediate of the kind <code class="param">kind</code> of an opcode for <code class="param">w</code> bits. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00200">200</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00202">202</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00918">mim::Lit::as()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00919">mim::Lit::as()</a>.</p>
 
 </div>
 </div>
@@ -1018,7 +1049,7 @@ Friends</h2></td></tr>
 
 <p>The text of the immediate <code class="param">n</code> as an operand of the kind <code class="param">kind</code>. </p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00175">print()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00177">print()</a>.</p>
 
 </div>
 </div>
@@ -1045,7 +1076,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">label()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00257">label()</a>.</p>
 
 </div>
 </div>
@@ -1099,11 +1130,11 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00255">255</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00257">257</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00262">mim::plug::mach::Target::local_prefix()</a>, and <a class="el" href="def_8cpp_source.html#l00611">mim::Def::unique_name()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00262">mim::plug::mach::Target::local_prefix()</a>, and <a class="el" href="def_8cpp_source.html#l00615">mim::Def::unique_name()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a9194e7c5a585dadd6e686d0dfe7b10b1">branch_cc()</a>, <a class="el" href="#a00d501684f50f672ed4ed43a2c76c0f9">branch_if()</a>, <a class="el" href="#a461370cdb46ecc2f94533cfb3c4d7a8a">jmp()</a>, <a class="el" href="#a510f94a26bb77cb096876625f55a7410">label_addr()</a>, and <a class="el" href="emit_8h_source.html#l00218">label_here()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="#a9194e7c5a585dadd6e686d0dfe7b10b1">branch_cc()</a>, <a class="el" href="#a00d501684f50f672ed4ed43a2c76c0f9">branch_if()</a>, <a class="el" href="#a461370cdb46ecc2f94533cfb3c4d7a8a">jmp()</a>, <a class="el" href="#a510f94a26bb77cb096876625f55a7410">label_addr()</a>, and <a class="el" href="emit_8h_source.html#l00220">label_here()</a>.</p>
 
 </div>
 </div>
@@ -1136,7 +1167,7 @@ Friends</h2></td></tr>
 
 <p>Puts the address of <code class="param">label</code> in this file into the general-purpose register <code class="param">dst</code>. </p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">label()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00257">label()</a>.</p>
 
 </div>
 </div>
@@ -1163,9 +1194,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00218">218</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00220">220</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">label()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00257">label()</a>.</p>
 
 </div>
 </div>
@@ -1225,9 +1256,9 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00214">214</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00216">216</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00175">print()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00177">print()</a>.</p>
 
 </div>
 </div>
@@ -1256,7 +1287,7 @@ template&lt;class... Args&gt; </div>
 
 <p>The memory operand that holds the literal <code class="param">lit</code>, if the backend has one (<a class="el" href="namespacemim_1_1plug_1_1x86.html" title="The x86 Plugin">x86</a>'s constant pool). </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00204">204</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00206">206</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -1289,9 +1320,9 @@ template&lt;class... Args&gt; </div>
 
 <p>The register that the literal <code class="param">lit</code>, the <code class="param">i-th</code> literal register operand of an instruction, goes into. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00202">202</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00204">204</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00270">use_reg()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00272">use_reg()</a>.</p>
 
 </div>
 </div>
@@ -1396,7 +1427,7 @@ template&lt;class... Args&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00098">98</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00047">mim::plug::mach::Reg::cls</a>, <a class="el" href="facts_8h_source.html#l00119">mim::plug::mach::copy_column()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00092">mim::plug::mach::lookup()</a>, <a class="el" href="emit_8h_source.html#l00046">mim::plug::mach::Reg::num</a>, <a class="el" href="mach_2catalog_8h_source.html#l00068">mim::plug::mach::Alias::opcode</a>, <a class="el" href="mach_2catalog_8h_source.html#l00135">mim::plug::mach::operands()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, <a class="el" href="emit_8h_source.html#l00175">print()</a>, and <a class="el" href="emit_8h_source.html#l00250">twin()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00047">mim::plug::mach::Reg::cls</a>, <a class="el" href="facts_8h_source.html#l00120">mim::plug::mach::copy_column()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00092">mim::plug::mach::lookup()</a>, <a class="el" href="emit_8h_source.html#l00046">mim::plug::mach::Reg::num</a>, <a class="el" href="mach_2catalog_8h_source.html#l00068">mim::plug::mach::Alias::opcode</a>, <a class="el" href="mach_2catalog_8h_source.html#l00135">mim::plug::mach::operands()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, <a class="el" href="emit_8h_source.html#l00177">print()</a>, and <a class="el" href="emit_8h_source.html#l00252">twin()</a>.</p>
 
 </div>
 </div>
@@ -1452,9 +1483,9 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00259">259</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00261">261</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00253">backend()</a>, <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, and <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">backend()</a>, <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, and <a class="el" href="def_8h_source.html#l00913">mim::Lit::isa()</a>.</p>
 
 </div>
 </div>
@@ -1483,7 +1514,7 @@ template&lt;class... Args&gt; </div>
 
 <p>The incoming stack slots for the results beyond the result registers, which come before the arguments. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00311">311</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00313">313</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -1510,7 +1541,7 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00314">314</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00316">316</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -1537,7 +1568,7 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00294">294</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00296">296</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -1573,9 +1604,9 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00246">246</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00248">248</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00223">opcodes()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00225">opcodes()</a>.</p>
 
 </div>
 </div>
@@ -1611,9 +1642,9 @@ template&lt;class... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00245">245</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00247">247</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00223">opcodes()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00225">opcodes()</a>.</p>
 
 </div>
 </div>
@@ -1653,9 +1684,9 @@ template&lt;size_t N&gt; </div>
 
 <p>The <code class="param">N</code> opcodes of <code class="param">id</code> in the form <code class="param">form</code> on operands of <code class="param">type</code>, for its lanes if <a class="el" href="namespacemim_1_1plug_1_1mach.html#a6ef63c0ffea811b0e2fe3f34e0b1d7c3" title="Is base generic in the lane count, i.e., has a row of opcodes, which are sorted by base,...">is_vinsn()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00242">242</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00244">244</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="facts_8h_source.html#l00151">mim::plug::mach::is_vinsn()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00174">mim::plug::mach::lane_format()</a>, <a class="el" href="emit_8h_source.html#l00223">opcodes()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00156">mim::plug::mach::width()</a>.</p>
+<p class="reference">References <a class="el" href="facts_8h_source.html#l00152">mim::plug::mach::is_vinsn()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00174">mim::plug::mach::lane_format()</a>, <a class="el" href="emit_8h_source.html#l00225">opcodes()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00156">mim::plug::mach::width()</a>.</p>
 
 </div>
 </div>
@@ -1700,9 +1731,9 @@ template&lt;size_t N&gt; </div>
 
 <p>The <code class="param">N</code> opcodes that the backend's <span class="tt"><a class="el" href="#add84769d5fce73b97000c3b4d77cd40f" title="The N opcodes that the backend&#39;s opcodes name for the instruction id in the form form at width w,...">opcodes</a></span> name for the instruction <code class="param">id</code> in the form <code class="param">form</code> at width <code class="param">w</code>, for lanes of format <code class="param">f</code> if it has one, each as its <a class="el" href="#a0650ff59a82de0c29b55238583cef086" title="The encoding of op that the backend prints, such as x86&#39;s VEX twin of an SSE opcode.">twin()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00223">223</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00225">225</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00246">opcode()</a>, <a class="el" href="emit_8h_source.html#l00245">opcode()</a>, and <a class="el" href="emit_8h_source.html#l00242">opcodes()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00248">opcode()</a>, <a class="el" href="emit_8h_source.html#l00247">opcode()</a>, and <a class="el" href="emit_8h_source.html#l00244">opcodes()</a>.</p>
 
 </div>
 </div>
@@ -1731,7 +1762,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The bytes at the bottom of the frame for the arguments that calls pass on the stack and their results there. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00307">307</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00309">309</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -1760,7 +1791,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The label of the constant of <code class="param">words</code> in the pool. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00258">258</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00260">260</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00127">mim::plug::mach::words()</a>.</p>
 
@@ -1795,11 +1826,11 @@ template&lt;size_t N&gt; </div>
 
 <p>Prints <code class="param">op</code> with <code class="param">ops</code>, its outputs first, through the alias that LLVM's printer prefers. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00175">175</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00177">177</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="#a2440f93c0f0866a87e4b1f59e06e509e">imm_text()</a>, <a class="el" href="emit_8h_source.html#l00214">line()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00135">mim::plug::mach::operands()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, <a class="el" href="mach_2catalog_8h_source.html#l00179">mim::plug::mach::print()</a>, and <a class="el" href="emit_8h_source.html#l00195">reg_name()</a>.</p>
+<p class="reference">References <a class="el" href="#a2440f93c0f0866a87e4b1f59e06e509e">imm_text()</a>, <a class="el" href="emit_8h_source.html#l00216">line()</a>, <a class="el" href="mach_2catalog_8h_source.html#l00135">mim::plug::mach::operands()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, <a class="el" href="mach_2catalog_8h_source.html#l00179">mim::plug::mach::print()</a>, and <a class="el" href="emit_8h_source.html#l00197">reg_name()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00098">move()</a>, and <a class="el" href="emit_8h_source.html#l00189">print()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00098">move()</a>, and <a class="el" href="emit_8h_source.html#l00191">print()</a>.</p>
 
 </div>
 </div>
@@ -1830,9 +1861,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00189">189</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00191">191</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, and <a class="el" href="emit_8h_source.html#l00175">print()</a>.</p>
+<p class="reference">References <a class="el" href="mach_2autogen_8h_source.html#l00452">mim::plug::mach::ops</a>, and <a class="el" href="emit_8h_source.html#l00177">print()</a>.</p>
 
 </div>
 </div>
@@ -1870,9 +1901,9 @@ template&lt;size_t N&gt; </div>
 
 <p>Prints the instruction <span class="tt">f x</span> with the result <code class="param">res</code> by the opcode of its form, its operands in order, and a condition code from its subtag; false if it needs more, such as a sequence or another order. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00209">209</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00211">211</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00591">mim_mach_print_insn</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00609">mim_mach_print_insn</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>.</p>
 
 </div>
 </div>
@@ -1932,11 +1963,11 @@ template&lt;size_t N&gt; </div>
 
 <p>The name of the register <code class="param">r</code> as an operand of the kind <code class="param">kind</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00195">195</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00197">197</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">References <a class="el" href="mach_2catalog_8h_source.html#l00099">mim::plug::mach::reg_name()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00175">print()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00177">print()</a>.</p>
 
 </div>
 </div>
@@ -2023,7 +2054,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The slot that keeps the register of <a class="el" href="#aa3b61797f5a166f220d8448ed544bc37" title="Does the backend borrow a register, such as in copy_slots() if borrows(), which it keeps in the save_...">saves()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00299">299</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00301">301</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -2052,7 +2083,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The callee-saved registers of class <code class="param">cls</code> that hold values. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00313">313</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00315">315</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -2170,7 +2201,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The alignment in bytes of the first slot: 8, 16 for an area or a spilled vector of 16 bytes, or the size of a wider spilled vector, which then never splits a cache line. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00297">297</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00299">299</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -2197,9 +2228,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00275">275</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00277">277</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00070">mim::plug::mach::is_lit()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00636">mim::plug::mach::Target::strip()</a>, <a class="el" href="def_8h_source.html#l01050">mim::Def::type()</a>, <a class="el" href="emit_8h_source.html#l00270">use_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00225">mim::plug::mach::Target::Vec</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00136">mim::plug::mach::vec_width()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00070">mim::plug::mach::is_lit()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00643">mim::plug::mach::Target::strip()</a>, <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>, <a class="el" href="emit_8h_source.html#l00272">use_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00225">mim::plug::mach::Target::Vec</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00136">mim::plug::mach::vec_width()</a>.</p>
 
 </div>
 </div>
@@ -2227,9 +2258,9 @@ template&lt;size_t N&gt; </div>
 </div><div class="memdoc">
 <p>The first slot of the spilled value <code class="param">def</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00290">290</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00292">292</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00253">backend()</a>, and <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">backend()</a>, and <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>.</p>
 
 </div>
 </div>
@@ -2258,7 +2289,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The registers, types, and stack positions of the parameters that the caller passes on the stack. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00303">303</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00305">305</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 </div>
 </div>
@@ -2385,7 +2416,7 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00256">256</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00258">258</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a0fd1da7a1cca160f8fa6acc06b1f52fa">extern_addr()</a>.</p>
 
@@ -2470,7 +2501,7 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00252">252</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00254">254</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>.</p>
 
@@ -2531,7 +2562,7 @@ template&lt;size_t N&gt; </div>
 
 <p>The encoding of <code class="param">op</code> that the backend prints, such as <a class="el" href="namespacemim_1_1plug_1_1x86.html" title="The x86 Plugin">x86</a>'s VEX twin of an SSE opcode. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00250">250</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00252">252</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00098">move()</a>.</p>
 
@@ -2562,11 +2593,11 @@ template&lt;size_t N&gt; </div>
 
 <p>The register of the operand <code class="param">def</code>, a <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">Target::in</a>, possibly under a <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a0140653e29b93a5d22e7c2c24a4dc20f" title="Is def a zext d v or view T v, which reads v&#39;s register?">Target::is_view</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00270">270</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00272">272</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00253">backend()</a>, <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00626">mim::plug::mach::Target::in_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00619">mim::plug::mach::Target::is_in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00070">mim::plug::mach::is_lit()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00630">mim::plug::mach::Target::unview()</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00255">backend()</a>, <a class="el" href="def_8h_source.html#l00292">mim::Def::blame()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00633">mim::plug::mach::Target::in_reg()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00626">mim::plug::mach::Target::is_in()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00070">mim::plug::mach::is_lit()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00637">mim::plug::mach::Target::unview()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00202">lit_reg()</a>, and <a class="el" href="emit_8h_source.html#l00275">source()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00204">lit_reg()</a>, and <a class="el" href="emit_8h_source.html#l00277">source()</a>.</p>
 
 </div>
 </div>
@@ -2593,11 +2624,11 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The bits of the widest value in a register of class <span class="tt">Vec</span>. </p>
+<p>The bits of the widest value in a register of class <span class="tt">Vec</span>, including what known() callees leave there. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00322">322</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00324">324</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00324">widest_vec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00326">widest_vec()</a>.</p>
 
 </div>
 </div>
@@ -2626,9 +2657,9 @@ template&lt;size_t N&gt; </div>
 
 <p>The bits of the widest value of class <span class="tt">Vec</span> among the values of <code class="param">type</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00324">324</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="emit_8h_source.html#l00326">326</a> of file <a class="el" href="emit_8h_source.html">emit.h</a>.</p>
 
-<p class="reference">References <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00136">mim::plug::mach::vec_width()</a>, and <a class="el" href="emit_8h_source.html#l00322">widest_vec()</a>.</p>
+<p class="reference">References <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00136">mim::plug::mach::vec_width()</a>, and <a class="el" href="emit_8h_source.html#l00324">widest_vec()</a>.</p>
 
 </div>
 </div>
@@ -2658,11 +2689,11 @@ template&lt;size_t N&gt; </div>
 
 <p><a class="el" href="#a568631793ed00954d3e0e779f2435115">Emitter::emit</a>, compiled once into <span class="tt">libmim_mach</span>; <a class="el" href="classmim_1_1plug_1_1mach_1_1Emitter.html" title="Writes the GNU assembler code of one function on the registers that Color assigned.">Emitter</a> reaches it via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00589">589</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00607">607</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00589">mim_mach_emit</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00607">mim_mach_emit</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00090">emit()</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00589">mim_mach_emit</a>.</p>
+<p class="reference">Referenced by <a class="el" href="emit_8h_source.html#l00090">emit()</a>, and <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00607">mim_mach_emit</a>.</p>
 
 </div>
 </div>
@@ -2705,11 +2736,11 @@ template&lt;size_t N&gt; </div>
 
 <p><a class="el" href="#aa894f790fd98548b5ab1c3ad80a08098" title="Prints the instruction f x with the result res by the opcode of its form, its operands in order,...">Emitter::print_insn</a>, likewise. </p>
 
-<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00591">591</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00609">609</a> of file <a class="el" href="plug_2mach_2emit_8cpp_source.html">emit.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>, <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00591">mim_mach_print_insn</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>.</p>
+<p class="reference">References <a class="el" href="emit_8h_source.html#l00083">Emitter()</a>, <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00609">mim_mach_print_insn</a>, and <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00591">mim_mach_print_insn</a>, and <a class="el" href="emit_8h_source.html#l00209">print_insn()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2emit_8cpp_source.html#l00609">mim_mach_print_insn</a>, and <a class="el" href="emit_8h_source.html#l00211">print_insn()</a>.</p>
 
 </div>
 </div>

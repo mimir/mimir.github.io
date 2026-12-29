@@ -52,6 +52,7 @@ var classmim_1_1Def =
     [ "has_free_var", "classmim_1_1Def.html#a82edc53afa7c661b462584696ad7cf60", null ],
     [ "has_free_vars", "classmim_1_1Def.html#a739188b150e7594760ac8e51e5a2e3d9", null ],
     [ "has_free_vars_in", "classmim_1_1Def.html#af8f9003173d2c9cbbd4b6709d3d19f62", null ],
+    [ "has_free_vars_only_in", "classmim_1_1Def.html#a243c08fef96936235fcf05174f6f0a1b", null ],
     [ "has_hole", "classmim_1_1Def.html#af8ba7a2a8ff8abf24dec7ab8c10c4c5a", null ],
     [ "has_var", "classmim_1_1Def.html#af82f20111e9f1cbdbf910d30341bd4ee", null ],
     [ "has_var", "classmim_1_1Def.html#a18f12761a17e1e15e867178e2f383dc3", null ],

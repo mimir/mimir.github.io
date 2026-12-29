@@ -10,7 +10,6 @@ var searchData=
   ['eta_5fconv_2eh_7',['eta_conv.h',['../eta__conv_8h.html',1,'']]],
   ['eval_2ecpp_8',['eval.cpp',['../eval_8cpp.html',1,'']]],
   ['eval_2eh_9',['eval.h',['../eval_8h.html',1,'']]],
-  ['ex_2eh_10',['ex.h',['../ex_8h.html',1,'']]],
-  ['excerpt_2ecmake_11',['excerpt.cmake',['../excerpt_8cmake.html',1,'']]],
-  ['exhaustive_2ecpp_12',['exhaustive.cpp',['../exhaustive_8cpp.html',1,'']]]
+  ['excerpt_2ecmake_10',['excerpt.cmake',['../excerpt_8cmake.html',1,'']]],
+  ['exhaustive_2ecpp_11',['exhaustive.cpp',['../exhaustive_8cpp.html',1,'']]]
 ];

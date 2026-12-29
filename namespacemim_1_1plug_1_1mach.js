@@ -250,7 +250,7 @@ var namespacemim_1_1plug_1_1mach =
     [ "scale", "namespacemim_1_1plug_1_1mach.html#ae446be729b0afe3881f93012e3fd6d2c", null ],
     [ "sized_by_op", "namespacemim_1_1plug_1_1mach.html#acc3192a1f08c4f2a0e2b08236b8d9aaa", null ],
     [ "spill_fun", "namespacemim_1_1plug_1_1mach.html#afbd6b4e50d016837212945cdf19e150c", null ],
-    [ "store_leaves", "namespacemim_1_1plug_1_1mach.html#aed888342d7073bfc8ad5e85e050b745c", null ],
+    [ "store_leaves", "namespacemim_1_1plug_1_1mach.html#abd7fc3b811c379374d34a027bdca5288", null ],
     [ "stored_type", "namespacemim_1_1plug_1_1mach.html#a63c6a5a95c5c0a50c0185b14893b3153", null ],
     [ "test_bit", "namespacemim_1_1plug_1_1mach.html#a144b73c0328efbd4c0ef3f4de60f0250", null ],
     [ "throw_to", "namespacemim_1_1plug_1_1mach.html#af473f36666fc43c7659b5ce5af350f79", null ],

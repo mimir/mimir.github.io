@@ -321,6 +321,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a739188b150e7594760ac8e51e5a2e3d9 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt">!free_vars().empty()</span>.  <br /></td></tr>
 <tr class="memitem:af8f9003173d2c9cbbd4b6709d3d19f62 pub_methods_classmim_1_1Def" id="r_af8f9003173d2c9cbbd4b6709d3d19f62"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#af8f9003173d2c9cbbd4b6709d3d19f62">has_free_vars_in</a> (<a class="el" href="namespacemim.html#aaa812145285556e31140df683b2367f7">Vars</a>) const</td></tr>
 <tr class="memdesc:af8f9003173d2c9cbbd4b6709d3d19f62 pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt">vars.has_intersection(free_vars())</span>.  <br /></td></tr>
+<tr class="memitem:a243c08fef96936235fcf05174f6f0a1b pub_methods_classmim_1_1Def" id="r_a243c08fef96936235fcf05174f6f0a1b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a243c08fef96936235fcf05174f6f0a1b">has_free_vars_only_in</a> (<a class="el" href="namespacemim.html#aaa812145285556e31140df683b2367f7">Vars</a>) const</td></tr>
+<tr class="memdesc:a243c08fef96936235fcf05174f6f0a1b pub_methods_classmim_1_1Def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <span class="tt"><a class="el" href="classmim_1_1Def.html#aed49f75ef33a07d498daffbcc3d2d838" title="Global set of free Vars: extends local_vars() by transitively following mutables as well.">free_vars()</a>.subset_of(vars)</span>.  <br /></td></tr>
 <tr class="memitem:aa3519178f6136b088a41d1bfa0cab603 pub_methods_classmim_1_1Def" id="r_aa3519178f6136b088a41d1bfa0cab603"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#aa3519178f6136b088a41d1bfa0cab603">is_external</a> () const noexcept</td></tr>
 <tr class="memitem:a63ab063b609e964b0c90c5ca651ca5e0 pub_methods_classmim_1_1Def" id="r_a63ab063b609e964b0c90c5ca651ca5e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#a63ab063b609e964b0c90c5ca651ca5e0">externalize</a> ()</td></tr>
 <tr class="memitem:aa73c33fa04415ff69e455ec10193244c pub_methods_classmim_1_1Def" id="r_aa73c33fa04415ff69e455ec10193244c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1Def.html#aa73c33fa04415ff69e455ec10193244c">internalize</a> ()</td></tr>
@@ -457,7 +459,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>A variable introduced by a binder (mutable). </p>
 <dl class="section note"><dt>Note</dt><dd><a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a> will keep its type_ field as <span class="tt">nullptr</span>. Instead, <a class="el" href="classmim_1_1Def.html#a9ab6cb5c35d630f631fd365cf7fa8f0c" title="Yields the &quot;raw&quot; type of this Def (maybe nullptr).">Def::type()</a> and <a class="el" href="#a42bc9b2f4d88e8d4cd8cf8f4b3d45db9">Var::type()</a> will compute the type via <a class="el" href="classmim_1_1Def.html#ae27e362495c89965b30a40f16cfd860a" title="If this is a binder, compute the type of its Variable.">Def::var_type()</a>. The reason is that the type could need a <a class="el" href="classmim_1_1Def.html#a29019dd6f96db3881b604f0b16cba29a" title="If Holes have been filled, reconstruct the program without them.">Def::zonk()</a>. But we don't want to have several <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s that belong to the same binder. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00793">793</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00794">794</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a7e86cad5b81a007f8d25825b97ec83c4" name="a7e86cad5b81a007f8d25825b97ec83c4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7e86cad5b81a007f8d25825b97ec83c4">&#9670;&#160;</a></span>binder()</h2>
@@ -485,9 +487,9 @@ Additional Inherited Members</h2></td></tr>
 <p>The binder of this <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>. </p>
 <p>It is <em>not</em> an official <a class="el" href="classmim_1_1Def.html#a67a94030742a4217fe19bb739990f73e">Def::op</a> but stored in Def::binder_, so it is out of the operand graph but still hashed. </p>
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00801">801</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00802">802</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00486">mim::Def::cmp()</a>, <a class="el" href="def_8cpp_source.html#l00374">mim::Def::in_scope()</a>, <a class="el" href="remove__double__syncs_8cpp_source.html#l00009">mim::plug::gpu::phase::RemoveDoubleSyncs::rewrite_imm_App()</a>, <a class="el" href="eta__conv_8cpp_source.html#l00093">mim::EtaConv::rewrite_imm_Var()</a>, <a class="el" href="seo_8cpp_source.html#l00926">mim::plug::mem::phase::SEO::rewrite_imm_Var()</a>, and <a class="el" href="def_8h_source.html#l00802">type()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8cpp_source.html#l00490">mim::Def::cmp()</a>, <a class="el" href="def_8cpp_source.html#l00378">mim::Def::in_scope()</a>, <a class="el" href="remove__double__syncs_8cpp_source.html#l00009">mim::plug::gpu::phase::RemoveDoubleSyncs::rewrite_imm_App()</a>, <a class="el" href="eta__conv_8cpp_source.html#l00093">mim::EtaConv::rewrite_imm_Var()</a>, <a class="el" href="seo_8cpp_source.html#l00926">mim::plug::mem::phase::SEO::rewrite_imm_Var()</a>, and <a class="el" href="def_8h_source.html#l00803">type()</a>.</p>
 
 </div>
 </div>
@@ -519,9 +521,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="def_8cpp_source.html#l00203">203</a> of file <a class="el" href="def_8cpp_source.html">def.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00912">mim::Lit::isa()</a>, <a class="el" href="def_8h_source.html#l01071">mim::Def::num_projs()</a>, <a class="el" href="def_8cpp_source.html#l00619">mim::Def::num_tprojs()</a>, <a class="el" href="def_8cpp_source.html#l00625">mim::Def::proj()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00913">mim::Lit::isa()</a>, <a class="el" href="def_8h_source.html#l01072">mim::Def::num_projs()</a>, <a class="el" href="def_8cpp_source.html#l00623">mim::Def::num_tprojs()</a>, <a class="el" href="def_8cpp_source.html#l00629">mim::Def::proj()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00029">mim::plug::mach::Funs::Funs()</a>, <a class="el" href="seo_8cpp_source.html#l00025">mim::plug::mem::phase::idx_of()</a>, <a class="el" href="cont_8h_source.html#l00048">mim::plug::mach::isa_cont_to()</a>, <a class="el" href="lam_8h_source.html#l00123">mim::Lam::isa_tvar()</a>, <a class="el" href="heap_8cpp_source.html#l00008">mim::plug::mach::maker()</a>, and <a class="el" href="escape__analysis_8cpp_source.html#l00028">mim::plug::mem::EscapeAnalysis::rewrite_imm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plug_2mach_2phase_8h_source.html#l00029">mim::plug::mach::Funs::Funs()</a>, <a class="el" href="seo_8cpp_source.html#l00025">mim::plug::mem::phase::idx_of()</a>, <a class="el" href="cont_8h_source.html#l00048">mim::plug::mach::isa_cont_to()</a>, <a class="el" href="clos_8h_source.html#l00016">mim::plug::clos::isa_ret_var()</a>, <a class="el" href="lam_8h_source.html#l00123">mim::Lam::isa_tvar()</a>, <a class="el" href="heap_8cpp_source.html#l00008">mim::plug::mach::maker()</a>, and <a class="el" href="escape__analysis_8cpp_source.html#l00028">mim::plug::mem::EscapeAnalysis::rewrite_imm()</a>.</p>
 
 </div>
 </div>
@@ -548,9 +550,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00802">802</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00803">803</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00801">binder()</a>, and <a class="el" href="def_8cpp_source.html#l00219">mim::Def::var_type()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00802">binder()</a>, and <a class="el" href="def_8cpp_source.html#l00219">mim::Def::var_type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="check_8cpp_source.html#l00591">mim::Def::check()</a>.</p>
 
@@ -577,11 +579,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00813">813</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00814">814</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00813">World</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00814">World</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00813">World</a>.</p>
+<p class="reference">Referenced by <a class="el" href="def_8h_source.html#l00814">World</a>.</p>
 
 </div>
 </div>
@@ -606,7 +608,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00809">809</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00810">810</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>
@@ -630,7 +632,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00810">810</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="def_8h_source.html#l00811">811</a> of file <a class="el" href="def_8h_source.html">def.h</a>.</p>
 
 </div>
 </div>

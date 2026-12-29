@@ -9,6 +9,7 @@ var classmim_1_1RWPhase =
     [ "is_top", "classmim_1_1RWPhase.html#a902bfad4a10e60cd70a591357648f94e", null ],
     [ "lattice", "classmim_1_1RWPhase.html#ae4f4200bf0845a3f7110813c1f19d4a0", null ],
     [ "lookup", "classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348", null ],
+    [ "lookup_shadowed", "classmim_1_1RWPhase.html#a43d0eb019d289eff002c9274f9ae095b", null ],
     [ "mentions", "classmim_1_1RWPhase.html#ab20fd6698cad275eac67db852feb79e4", null ],
     [ "mentions", "classmim_1_1RWPhase.html#a5317d6f1307c665d42f8687d55308341", null ],
     [ "new_world", "classmim_1_1RWPhase.html#a0f7249ac3c85d2f2b1d7c72455c61b19", null ],

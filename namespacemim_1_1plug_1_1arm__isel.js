@@ -47,6 +47,7 @@ var namespacemim_1_1plug_1_1arm__isel =
       [ "scales", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a8e7bb02b763a2e07d30b4ab24beb7fa1", null ],
       [ "traps_div", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2af47a06bb1ec81ed696b8f738bd383b59", null ],
       [ "big_by_reference", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a17eae2c4232ba44854b2ead1bbd193d5", null ],
+      [ "stack_takes_regs", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a3f71d05ced7ab3b4209c031e65d43bac", null ],
       [ "sret_reg", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2abdcaa6ae0e8a29d78f34e67d9d9303b1", null ],
       [ "untie", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a4c33ad0970091cd38cbb0be25ece4aaa", null ],
       [ "shares_flags", "namespacemim_1_1plug_1_1arm__isel.html#aaa83835f216b537087bf07c5bc7513b2a509eba0d6024ebaf7ae803d92873c86f", null ],
@@ -177,6 +178,6 @@ var namespacemim_1_1plug_1_1arm__isel =
     [ "widening", "namespacemim_1_1plug_1_1arm__isel.html#aaea635de80b2bab1013171069b94b983", null ],
     [ "zero", "namespacemim_1_1plug_1_1arm__isel.html#a703d40cadca61465be9fc258cb5275c8", null ],
     [ "zext", "namespacemim_1_1plug_1_1arm__isel.html#aab6897c0f1f4e4daed5220319f6f474e", null ],
-    [ "facts_subs", "namespacemim_1_1plug_1_1arm__isel.html#ac8c14b3e356575df98313b606f9648fc", null ],
+    [ "facts_subs", "namespacemim_1_1plug_1_1arm__isel.html#a70a5d14173965c5905d97b668d28da7c", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1arm__isel.html#ace1866f676c78ffeceefc70af90dd58c", null ]
 ];

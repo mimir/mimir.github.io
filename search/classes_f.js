@@ -22,8 +22,7 @@ var searchData=
   ['prefixexpr_19',['PrefixExpr',['../classmim_1_1ast_1_1PrefixExpr.html',1,'mim::ast']]],
   ['primaryexpr_20',['PrimaryExpr',['../classmim_1_1ast_1_1PrimaryExpr.html',1,'mim::ast']]],
   ['prod_21',['Prod',['../classmim_1_1Prod.html',1,'mim']]],
-  ['projs_22',['Projs',['../classmim_1_1plug_1_1clos_1_1EXAnalysis.html#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs',1,'mim::plug::clos::EXAnalysis']]],
-  ['proxy_23',['Proxy',['../classmim_1_1Proxy.html',1,'mim']]],
-  ['ptrn_24',['Ptrn',['../classmim_1_1ast_1_1Ptrn.html',1,'mim::ast']]],
-  ['pureread_25',['PureRead',['../namespacemim_1_1plug_1_1tensor.html#structmim_1_1plug_1_1tensor_1_1PureRead',1,'mim::plug::tensor']]]
+  ['proxy_22',['Proxy',['../classmim_1_1Proxy.html',1,'mim']]],
+  ['ptrn_23',['Ptrn',['../classmim_1_1ast_1_1Ptrn.html',1,'mim::ast']]],
+  ['pureread_24',['PureRead',['../namespacemim_1_1plug_1_1tensor.html#structmim_1_1plug_1_1tensor_1_1PureRead',1,'mim::plug::tensor']]]
 ];

@@ -109,7 +109,6 @@ var annotated_dup =
         [ "clos", "namespacemim_1_1plug_1_1clos.html", [
           [ "AbsClosElim", "classmim_1_1plug_1_1clos_1_1AbsClosElim.html", "classmim_1_1plug_1_1clos_1_1AbsClosElim" ],
           [ "AbsClosSjLj", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj" ],
-          [ "EXAnalysis", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html", "classmim_1_1plug_1_1clos_1_1EXAnalysis" ],
           [ "FVAnalysis", "classmim_1_1plug_1_1clos_1_1FVAnalysis.html", "classmim_1_1plug_1_1clos_1_1FVAnalysis" ],
           [ "HoistUp", "classmim_1_1plug_1_1clos_1_1HoistUp.html", "classmim_1_1plug_1_1clos_1_1HoistUp" ],
           [ "Lowering", "classmim_1_1plug_1_1clos_1_1Lowering.html", "classmim_1_1plug_1_1clos_1_1Lowering" ]

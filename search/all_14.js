@@ -220,7 +220,7 @@ var searchData=
   ['proj_5fmap_217',['proj_map',['../namespacemim_1_1plug_1_1btensor.html#af7ebaa28a296168e6ed49ba41c349136',1,'mim::plug::btensor::proj_map'],['../namespacemim_1_1plug_1_1tensor.html#a403c6433c262de7d9b92b2b069325082',1,'mim::plug::tensor::proj_map'],['../btensor.html#autotoc_md320',1,'proj_map'],['../tensor.html#autotoc_md696',1,'proj_map']]],
   ['project_20configuration_218',['Project Configuration',['../cli.html#climanifest',1,'']]],
   ['projector_219',['Projector',['../conceptmim_1_1Projector.html',1,'mim']]],
-  ['projs_220',['Projs',['../classmim_1_1plug_1_1clos_1_1EXAnalysis.html#structmim_1_1plug_1_1clos_1_1EXAnalysis_1_1Projs',1,'mim::plug::clos::EXAnalysis::Projs'],['../dev.html#autotoc_md66',1,'Projs']]],
+  ['projs_220',['Projs',['../dev.html#autotoc_md66',1,'']]],
   ['projs_221',['projs',['../classmim_1_1Def.html#aa23e4a49f79dcea1e8ddbd441b40c992',1,'mim::Def::projs(F f={}) const'],['../classmim_1_1Def.html#a396c02c7f765069354bd86aba2a5d6f1',1,'mim::Def::projs(nat_t a, F f={}) const']]],
   ['prologue_222',['prologue',['../classmim_1_1plug_1_1mach_1_1Emitter.html#a0706477513ae97326ff896d29438c750',1,'mim::plug::mach::Emitter']]],
   ['proxy_223',['Proxy',['../classmim_1_1Proxy.html',1,'mim::Proxy'],['../namespacemim.html#afb12dbffaaa27bca46f171517d96256daf56ec2ab97d604832d90f6394e3f341f',1,'mim::Proxy']]],

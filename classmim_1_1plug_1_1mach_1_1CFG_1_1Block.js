@@ -1,6 +1,7 @@
 var classmim_1_1plug_1_1mach_1_1CFG_1_1Block =
 [
     [ "Block", "classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a5360fb65a143381ec6a69f3e5a18fc6c", null ],
+    [ "forwards", "classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a7b155090f2da0ce3150eebe3c224beb0", null ],
     [ "in_loop", "classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a304ac10e7ccdcc592a3e7b2d605346ab", null ],
     [ "is_loop_header", "classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a9271d5da5387b53be44a77b4f1df030d", null ],
     [ "loop_depth", "classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#ad0d42bcf629488b819e0b9f8a438c388", null ],

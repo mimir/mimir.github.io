@@ -218,6 +218,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af324f7c09f5b26f88fbf3dad4e059b26 pub_methods_classmim_1_1RWPhase" id="r_af324f7c09f5b26f88fbf3dad4e059b26"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#af324f7c09f5b26f88fbf3dad4e059b26">rewrite_external</a> (<a class="el" href="classmim_1_1Def.html">Def</a> *)</td></tr>
 <tr class="memitem:a2b60687536b0f5c3148e1f0ea379b348 pub_methods_classmim_1_1RWPhase" id="r_a2b60687536b0f5c3148e1f0ea379b348"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348">lookup</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *) override</td></tr>
 <tr class="memdesc:a2b60687536b0f5c3148e1f0ea379b348 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup <span class="tt">old_def</span> by searching in reverse through the stack of maps.  <br /></td></tr>
+<tr class="memitem:a43d0eb019d289eff002c9274f9ae095b pub_methods_classmim_1_1RWPhase" id="r_a43d0eb019d289eff002c9274f9ae095b"><td class="memItemLeft">const <a class="el" href="classmim_1_1Def.html">Def</a> *&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a43d0eb019d289eff002c9274f9ae095b">lookup_shadowed</a> (const <a class="el" href="classmim_1_1Def.html">Def</a> *)</td></tr>
+<tr class="memdesc:a43d0eb019d289eff002c9274f9ae095b pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="classmim_1_1RWPhase.html#a2b60687536b0f5c3148e1f0ea379b348" title="Lookup old_def by searching in reverse through the stack of maps.">RWPhase::lookup</a>, but a scope hides the mappings further out for everything that depends on its old <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>s.  <br /></td></tr>
 <tr class="memitem:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase" id="r_a9eb9d38d7bc749d3db47367471e79536"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classmim_1_1RWPhase.html#a9eb9d38d7bc749d3db47367471e79536">retype</a> (const <a class="el" href="classmim_1_1Axm.html">Axm</a> *axm)</td></tr>
 <tr class="memdesc:a9eb9d38d7bc749d3db47367471e79536 pub_methods_classmim_1_1RWPhase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does this phase rewrite the type of the <a class="el" href="classmim_1_1World_1_1Annexes.html#acb5187860e5335065b6e3c3518b07c2e" title="Like flags() but only for an Axm or a non-Lam mutable - whose identity phases must preserve.">World::Annexes::opaque()</a> <a class="el" href="classmim_1_1Axm.html">Axm</a> <code class="param">axm</code>?  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmim_1_1Phase"><td colspan="2">Public Member Functions inherited from <a class="el" href="classmim_1_1Phase.html">mim::Phase</a></td></tr>
@@ -458,9 +460,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>The address of the continuation <code class="param">k</code> in the function at hand. </p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00132">132</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00114">114</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cont_8h_source.html#l00037">mim::plug::mach::cont_to()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, and <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>.</p>
+<p class="reference">References <a class="el" href="cont_8h_source.html#l00037">mim::plug::mach::cont_to()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, and <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="lift_8h_source.html#l00043">pass()</a>.</p>
 
@@ -495,11 +497,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Calls the lifted version of <code class="param">lam</code> with the rewritten <code class="param">args</code> and what it takes in addition. </p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00126">126</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00108">108</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="lift_8cpp_source.html#l00119">lifted()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8h_source.html#l00043">pass()</a>, and <a class="el" href="lift_8h_source.html#l00039">pos()</a>.</p>
+<p class="reference">References <a class="el" href="world_8cpp_source.html#l00401">mim::World::app()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="lift_8cpp_source.html#l00101">lifted()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8h_source.html#l00043">pass()</a>, and <a class="el" href="lift_8h_source.html#l00039">pos()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00094">rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00076">rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -536,7 +538,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="reference">References <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00107">rewrite_mut_Lam()</a>, and <a class="el" href="reify_8cpp_source.html#l00025">mim::plug::mach::Reify::rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00089">rewrite_mut_Lam()</a>, and <a class="el" href="reify_8cpp_source.html#l00025">mim::plug::mach::Reify::rewrite_mut_Lam()</a>.</p>
 
 </div>
 </div>
@@ -568,9 +570,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1RWPhase.html#a297eed1dd2544c1c5ee0a4b815e944e8">mim::RWPhase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00149">149</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00131">131</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="rewrite_8h_source.html#l00069">mim::Rewriter::bind()</a>, <a class="el" href="rewrite_8h_source.html#l00132">mim::Rewriter::enter()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00432">mim::RWPhase::rewrite_filter_body()</a>, <a class="el" href="phase_8cpp_source.html#l00320">mim::RWPhase::rewrite_stub()</a>, <a class="el" href="rewrite_8h_source.html#l00064">mim::Rewriter::scoped()</a>, and <a class="el" href="lift_8cpp_source.html#l00138">take()</a>.</p>
+<p class="reference">References <a class="el" href="rewrite_8h_source.html#l00069">mim::Rewriter::bind()</a>, <a class="el" href="rewrite_8h_source.html#l00132">mim::Rewriter::enter()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00434">mim::RWPhase::rewrite_filter_body()</a>, <a class="el" href="phase_8cpp_source.html#l00332">mim::RWPhase::rewrite_stub()</a>, <a class="el" href="rewrite_8h_source.html#l00064">mim::Rewriter::scoped()</a>, and <a class="el" href="lift_8cpp_source.html#l00120">take()</a>.</p>
 
 </div>
 </div>
@@ -599,11 +601,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>The new version of the lifted <code class="param">lam</code>, whose body <a class="el" href="#a8781dbee4232c8ae8cee37ab406b1748" title="Run after all roots have been walked but still before the two worlds are swapped.">finalize()</a> rewrites. </p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00119">119</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00101">101</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="def_8h_source.html#l00576">mim::Def::dbg_key()</a>, <a class="el" href="lift_8cpp_source.html#l00112">lifted_type()</a>, <a class="el" href="world_8h_source.html#l00364">mim::World::mut_lam()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>, and <a class="el" href="lam_8cpp_source.html#l00042">mim::Lam::set()</a>.</p>
+<p class="reference">References <a class="el" href="def_8h_source.html#l00577">mim::Def::dbg_key()</a>, <a class="el" href="lift_8cpp_source.html#l00094">lifted_type()</a>, <a class="el" href="world_8h_source.html#l00364">mim::World::mut_lam()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00453">mim::plug::mach::res</a>, and <a class="el" href="lam_8cpp_source.html#l00042">mim::Lam::set()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00126">call()</a>, and <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00108">call()</a>, and <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>.</p>
 
 </div>
 </div>
@@ -634,11 +636,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1mach_1_1Heap.html#a2c8ec7fab3fc7f8dd885844b8fd1146d">mim::plug::mach::Heap</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00112">112</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00094">94</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="world_8h_source.html#l00347">mim::World::cn()</a>, <a class="el" href="lam_8h_source.html#l00038">mim::Pi::doms()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="lift_8h_source.html#l00044">pass_type()</a>, <a class="el" href="lift_8h_source.html#l00039">pos()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, and <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>.</p>
+<p class="reference">References <a class="el" href="world_8h_source.html#l00347">mim::World::cn()</a>, <a class="el" href="lam_8h_source.html#l00038">mim::Pi::doms()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="lift_8h_source.html#l00044">pass_type()</a>, <a class="el" href="lift_8h_source.html#l00039">pos()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, and <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00119">lifted()</a>, and <a class="el" href="heap_8cpp_source.html#l00034">mim::plug::mach::Heap::lifted_type()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00101">lifted()</a>, and <a class="el" href="heap_8cpp_source.html#l00034">mim::plug::mach::Heap::lifted_type()</a>.</p>
 
 </div>
 </div>
@@ -669,9 +671,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lift_8h_source.html#l00043">43</a> of file <a class="el" href="lift_8h_source.html">lift.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lift_8cpp_source.html#l00132">address()</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, and <a class="el" href="def_8h_source.html#l01050">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lift_8cpp_source.html#l00114">address()</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00126">call()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, and <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00108">call()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, and <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -700,9 +702,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lift_8h_source.html#l00044">44</a> of file <a class="el" href="lift_8h_source.html">lift.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="def_8h_source.html#l01050">mim::Def::type()</a>, and <a class="el" href="world_8h_source.html#l00609">mim::World::type_i64()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>, and <a class="el" href="world_8h_source.html#l00609">mim::World::type_i64()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00112">lifted_type()</a>, and <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00094">lifted_type()</a>, and <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>.</p>
 
 </div>
 </div>
@@ -735,7 +737,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00055">mim::Pi::isa_returning()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, and <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00126">call()</a>, <a class="el" href="lift_8cpp_source.html#l00112">lifted_type()</a>, and <a class="el" href="lift_8cpp_source.html#l00138">take()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00108">call()</a>, <a class="el" href="lift_8cpp_source.html#l00094">lifted_type()</a>, and <a class="el" href="lift_8cpp_source.html#l00120">take()</a>.</p>
 
 </div>
 </div>
@@ -770,9 +772,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lift_8h_source.html#l00048">48</a> of file <a class="el" href="lift_8h_source.html">lift.h</a>.</p>
 
-<p class="reference">References <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, and <a class="el" href="def_8h_source.html#l01050">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lam_8h_source.html#l00054">mim::Pi::isa_cn()</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>, and <a class="el" href="lift_8cpp_source.html#l00138">take()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>, and <a class="el" href="lift_8cpp_source.html#l00120">take()</a>.</p>
 
 </div>
 </div>
@@ -801,11 +803,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmim_1_1Rewriter.html#acd9201feaab8a6d73223308e48ff6652">mim::Rewriter</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00085">85</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00067">67</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8cpp_source.html#l00080">mim::plug::mach::block()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="def_8h_source.html#l00539">mim::Def::isa_mut()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, and <a class="el" href="def_8h_source.html#l01050">mim::Def::type()</a>.</p>
+<p class="reference">References <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8cpp_source.html#l00062">mim::plug::mach::block()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="def_8h_source.html#l00540">mim::Def::isa_mut()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="rewrite_8cpp_source.html#l00050">mim::Rewriter::rewrite()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00132">address()</a>, <a class="el" href="heap_8cpp_source.html#l00034">mim::plug::mach::Heap::lifted_type()</a>, <a class="el" href="lift_8cpp_source.html#l00112">lifted_type()</a>, <a class="el" href="lift_8h_source.html#l00043">pass()</a>, <a class="el" href="lift_8h_source.html#l00044">pass_type()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, <a class="el" href="reify_8cpp_source.html#l00036">mim::plug::mach::Reify::rewrite_filter_body()</a>, <a class="el" href="heap_8cpp_source.html#l00078">mim::plug::mach::Heap::rewrite_imm_App()</a>, <a class="el" href="lift_8cpp_source.html#l00094">rewrite_imm_App()</a>, <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>, <a class="el" href="lift_8cpp_source.html#l00107">rewrite_mut_Lam()</a>, and <a class="el" href="reify_8cpp_source.html#l00025">mim::plug::mach::Reify::rewrite_mut_Lam()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00114">address()</a>, <a class="el" href="heap_8cpp_source.html#l00034">mim::plug::mach::Heap::lifted_type()</a>, <a class="el" href="lift_8cpp_source.html#l00094">lifted_type()</a>, <a class="el" href="lift_8h_source.html#l00043">pass()</a>, <a class="el" href="lift_8h_source.html#l00044">pass_type()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, <a class="el" href="reify_8cpp_source.html#l00036">mim::plug::mach::Reify::rewrite_filter_body()</a>, <a class="el" href="heap_8cpp_source.html#l00078">mim::plug::mach::Heap::rewrite_imm_App()</a>, <a class="el" href="lift_8cpp_source.html#l00076">rewrite_imm_App()</a>, <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>, <a class="el" href="lift_8cpp_source.html#l00089">rewrite_mut_Lam()</a>, and <a class="el" href="reify_8cpp_source.html#l00025">mim::plug::mach::Reify::rewrite_mut_Lam()</a>.</p>
 
 </div>
 </div>
@@ -836,9 +838,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1mach_1_1Reify.html#a3eba35b8e53196ebad5f366fbcc302b9">mim::plug::mach::Reify</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00094">94</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00076">76</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::args()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8cpp_source.html#l00126">call()</a>, <a class="el" href="lam_8h_source.html#l00267">mim::App::callee()</a>, <a class="el" href="tuple_8cpp_source.html#l00102">mim::Dispatch::Dispatch()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::num_args()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00285">mim::RWPhase::rewrite_imm_App()</a>, and <a class="el" href="cont_8h_source.html#l00009">mim::plug::mach::throw_to()</a>.</p>
+<p class="reference">References <a class="el" href="lam_8h_source.html#l00281">mim::App::arg()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::args()</a>, <a class="el" href="phase_8cpp_source.html#l00023">mim::Phase::args()</a>, <a class="el" href="lift_8cpp_source.html#l00108">call()</a>, <a class="el" href="lam_8h_source.html#l00267">mim::App::callee()</a>, <a class="el" href="tuple_8cpp_source.html#l00102">mim::Dispatch::Dispatch()</a>, <a class="el" href="lift_8h_source.html#l00054">exits_</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lam_8h_source.html#l00282">mim::App::num_args()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="phase_8cpp_source.html#l00297">mim::RWPhase::rewrite_imm_App()</a>, and <a class="el" href="cont_8h_source.html#l00009">mim::plug::mach::throw_to()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="heap_8cpp_source.html#l00078">mim::plug::mach::Heap::rewrite_imm_App()</a>, and <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>.</p>
 
@@ -871,9 +873,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1mach_1_1Reify.html#aee7c42223e41bfcd6e8253de0aaefddc">mim::plug::mach::Reify</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00107">107</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00089">89</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lift_8h_source.html#l00028">defer()</a>, <a class="el" href="def_8cpp_source.html#l00338">mim::Def::is_closed()</a>, <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, and <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>.</p>
+<p class="reference">References <a class="el" href="lift_8h_source.html#l00028">defer()</a>, <a class="el" href="def_8cpp_source.html#l00342">mim::Def::is_closed()</a>, <a class="el" href="def_8h_source.html#l00355">mim::Def::is_set()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="classmim_1_1Rewriter.html#a8742f1c9a062031a0c93ecad0d4504fa">mim::Rewriter::rewrite_mut_Lam()</a>, and <a class="el" href="lam_8h_source.html#l00115">mim::Lam::type()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="reify_8cpp_source.html#l00025">mim::plug::mach::Reify::rewrite_mut_Lam()</a>.</p>
 
@@ -910,11 +912,11 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classmim_1_1plug_1_1mach_1_1Heap.html#a6deb54683432c9c0f1f3c8f52fe8aaa2">mim::plug::mach::Heap</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00138">138</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lift_8cpp_source.html#l00120">120</a> of file <a class="el" href="lift_8cpp_source.html">lift.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="mach_2aggregate_8h_source.html#l00021">mim::plug::mach::at()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00417">mim::RWPhase::new_world()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="lift_8h_source.html#l00039">pos()</a>, <a class="el" href="lift_8h_source.html#l00048">receive()</a>, <a class="el" href="def_8cpp_source.html#l00168">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
+<p class="reference">References <a class="el" href="mach_2aggregate_8h_source.html#l00021">mim::plug::mach::at()</a>, <a class="el" href="lift_8h_source.html#l00053">free_</a>, <a class="el" href="rewrite_8cpp_source.html#l00029">mim::Rewriter::map()</a>, <a class="el" href="phase_8h_source.html#l00419">mim::RWPhase::new_world()</a>, <a class="el" href="def_8h_source.html#l00445">mim::Def::num_vars()</a>, <a class="el" href="lift_8h_source.html#l00039">pos()</a>, <a class="el" href="lift_8h_source.html#l00048">receive()</a>, <a class="el" href="def_8cpp_source.html#l00168">mim::Def::set()</a>, and <a class="el" href="def_8h_source.html#l00445">mim::Def::var()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00149">finalize()</a>, and <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00131">finalize()</a>, and <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>.</p>
 
 </div>
 </div>
@@ -943,7 +945,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lift_8h_source.html#l00054">54</a> of file <a class="el" href="lift_8h_source.html">lift.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00132">address()</a>, <a class="el" href="lift_8cpp_source.html#l00149">finalize()</a>, <a class="el" href="lift_8h_source.html#l00048">receive()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="reify_8cpp_source.html#l00036">mim::plug::mach::Reify::rewrite_filter_body()</a>, <a class="el" href="lift_8cpp_source.html#l00094">rewrite_imm_App()</a>, and <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00114">address()</a>, <a class="el" href="lift_8cpp_source.html#l00131">finalize()</a>, <a class="el" href="lift_8h_source.html#l00048">receive()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="reify_8cpp_source.html#l00036">mim::plug::mach::Reify::rewrite_filter_body()</a>, <a class="el" href="lift_8cpp_source.html#l00076">rewrite_imm_App()</a>, and <a class="el" href="reify_8cpp_source.html#l00013">mim::plug::mach::Reify::rewrite_imm_App()</a>.</p>
 
 </div>
 </div>
@@ -971,7 +973,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="lift_8h_source.html#l00053">53</a> of file <a class="el" href="lift_8h_source.html">lift.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00126">call()</a>, <a class="el" href="lift_8cpp_source.html#l00149">finalize()</a>, <a class="el" href="lift_8cpp_source.html#l00112">lifted_type()</a>, <a class="el" href="lift_8cpp_source.html#l00085">rewrite()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, <a class="el" href="lift_8cpp_source.html#l00094">rewrite_imm_App()</a>, <a class="el" href="heap_8cpp_source.html#l00016">mim::plug::mach::Heap::start()</a>, <a class="el" href="lift_8cpp_source.html#l00058">mim::plug::mach::Lift::start()</a>, <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>, and <a class="el" href="lift_8cpp_source.html#l00138">take()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lift_8cpp_source.html#l00108">call()</a>, <a class="el" href="lift_8cpp_source.html#l00131">finalize()</a>, <a class="el" href="lift_8cpp_source.html#l00094">lifted_type()</a>, <a class="el" href="lift_8cpp_source.html#l00067">rewrite()</a>, <a class="el" href="heap_8cpp_source.html#l00083">mim::plug::mach::Heap::rewrite_filter_body()</a>, <a class="el" href="lift_8cpp_source.html#l00076">rewrite_imm_App()</a>, <a class="el" href="heap_8cpp_source.html#l00016">mim::plug::mach::Heap::start()</a>, <a class="el" href="lift_8cpp_source.html#l00040">mim::plug::mach::Lift::start()</a>, <a class="el" href="heap_8cpp_source.html#l00058">mim::plug::mach::Heap::take()</a>, and <a class="el" href="lift_8cpp_source.html#l00120">take()</a>.</p>
 
 </div>
 </div>

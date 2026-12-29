@@ -2,7 +2,6 @@ var namespacemim_1_1plug_1_1clos =
 [
     [ "AbsClosElim", "classmim_1_1plug_1_1clos_1_1AbsClosElim.html", "classmim_1_1plug_1_1clos_1_1AbsClosElim" ],
     [ "AbsClosSjLj", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html", "classmim_1_1plug_1_1clos_1_1AbsClosSjLj" ],
-    [ "EXAnalysis", "classmim_1_1plug_1_1clos_1_1EXAnalysis.html", "classmim_1_1plug_1_1clos_1_1EXAnalysis" ],
     [ "FVAnalysis", "classmim_1_1plug_1_1clos_1_1FVAnalysis.html", "classmim_1_1plug_1_1clos_1_1FVAnalysis" ],
     [ "HoistUp", "classmim_1_1plug_1_1clos_1_1HoistUp.html", "classmim_1_1plug_1_1clos_1_1HoistUp" ],
     [ "Lowering", "classmim_1_1plug_1_1clos_1_1Lowering.html", "classmim_1_1plug_1_1clos_1_1Lowering" ],
@@ -31,9 +30,13 @@ var namespacemim_1_1plug_1_1clos =
     [ "isa_closure_call", "namespacemim_1_1plug_1_1clos.html#a20c0d8dc3e546e17fee124aecccb1d47", null ],
     [ "isa_closure_packing", "namespacemim_1_1plug_1_1clos.html#aff42b3b71100a53550a1844a4335dd4e", null ],
     [ "isa_closure_type", "namespacemim_1_1plug_1_1clos.html#aa5fb3873ae08191e201b531c906f6e56", null ],
+    [ "isa_ret_var", "namespacemim_1_1plug_1_1clos.html#a5cd613efeb820638e004c7f64a131284", null ],
+    [ "isa_root_var", "namespacemim_1_1plug_1_1clos.html#aeec0d2e2e0c1753104071e6e82c691ba", null ],
+    [ "needs_closure", "namespacemim_1_1plug_1_1clos.html#a08070091086a5711aa6d51ef08ebb6df", null ],
     [ "normalize_anno", "namespacemim_1_1plug_1_1clos.html#aa9f21cd60fa4b55c4a6cd6e45290d20d", null ],
     [ "procedure_arg_type", "namespacemim_1_1plug_1_1clos.html#a75061576664fb8a08b36b843dc7eef40", null ],
     [ "register_normalizers", "namespacemim_1_1plug_1_1clos.html#a16d3c86f0515a0b9c2d5653f412f58d0", null ],
+    [ "rewrite_slots", "namespacemim_1_1plug_1_1clos.html#a0aea4962aab00b096dc013ddcaa337ca", null ],
     [ "anno_subs", "namespacemim_1_1plug_1_1clos.html#a4325eb38efb1a94f814a6b0b847aaf22", null ],
     [ "Plugin_Id", "namespacemim_1_1plug_1_1clos.html#afb3bbdd3d8dedb19c3709d59468deb93", null ]
 ];

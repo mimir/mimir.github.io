@@ -37,6 +37,7 @@ var searchData=
   ['num_5fres_34',['num_res',['../structmim_1_1plug_1_1mach_1_1Facts.html#a16c7f1b0dc963cfe89fe404cc9e40dcb',1,'mim::plug::mach::Facts']]],
   ['num_5fsubst_35',['Num_Subst',['../namespacemim_1_1ast.html#a6b5ba7d04cb805affa9f9e4a286f0539',1,'mim::ast']]],
   ['num_5fsyms_36',['num_syms',['../structmim_1_1Plugin.html#a3409c74588ff82ce8c50662fd2ceba21',1,'mim::Plugin']]],
-  ['num_5ftys_37',['Num_Tys',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a3b6271c68f04c23d0bb62e4381523188',1,'mim::plug::mach::rules']]],
-  ['num_5fuses_38',['num_uses',['../namespacemim_1_1plug_1_1mach_1_1rules.html#ac647b651f1b231cac4bad8bbdbf92e81',1,'mim::plug::mach::rules::Matcher']]]
+  ['num_5ftaken_37',['num_taken',['../structmim_1_1plug_1_1mach_1_1Abi_1_1Pass.html#afbb88df70139d2a93725d9a8533cc3cf',1,'mim::plug::mach::Abi::Pass']]],
+  ['num_5ftys_38',['Num_Tys',['../namespacemim_1_1plug_1_1mach_1_1rules.html#a3b6271c68f04c23d0bb62e4381523188',1,'mim::plug::mach::rules']]],
+  ['num_5fuses_39',['num_uses',['../namespacemim_1_1plug_1_1mach_1_1rules.html#ac647b651f1b231cac4bad8bbdbf92e81',1,'mim::plug::mach::rules::Matcher']]]
 ];

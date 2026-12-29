@@ -263,14 +263,16 @@ Machine Facts</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">big_by_reference</span>  </td><td class="markdownTableBodyNone"><span class="tt">Bool</span>  </td><td class="markdownTableBodyNone">the C ABI passes an aggregate that it puts in memory by reference to a copy, not on the stack  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">stack_takes_regs</span>  </td><td class="markdownTableBodyNone"><span class="tt">Bool</span>  </td><td class="markdownTableBodyNone">an aggregate that the C ABI puts on the stack since the registers left do not hold it takes them nonetheless  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">sret_reg</span>  </td><td class="markdownTableBodyNone"><span class="tt">reg</span>  </td><td class="markdownTableBodyNone">the caller passes the address of such an aggregate as a result in this <span class="tt">Gpr</span>; if <span class="tt">()</span>, as the first argument, which the callee returns  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">untie</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, twin, how)</span>  </td><td class="markdownTableBodyNone"><span class="tt">mach.constrain</span> replaces <span class="tt">insn</span> by <span class="tt">twin</span> as <span class="tt">mach.untie.how</span> says; spilling takes a <span class="tt">twin</span> that <span class="tt">keeps_flags</span> where the flags stay live  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">shares_flags</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, setter, mach.share.ops/res, readers)</span>  </td><td class="markdownTableBodyNone"><span class="tt">mach.peephole</span> drops the setter after <span class="tt">insn</span> if it reads the operands or the result of <span class="tt">insn</span> and every reader of the flags is in <span class="tt">readers</span>, or <span class="tt">()</span> for any  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">imm_ops</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, i, marker)</span>  </td><td class="markdownTableBodyNone">a meta variable that a rhs uses only as operand <span class="tt">i</span> of <span class="tt">insn</span> is under <span class="tt">marker</span>, <span class="tt">reg_imm</span> or <span class="tt">reg_sh</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">shares_flags</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, setter, mach.share.ops/res, readers)</span>  </td><td class="markdownTableBodyNone"><span class="tt">mach.peephole</span> drops the setter after <span class="tt">insn</span> if it reads the operands or the result of <span class="tt">insn</span> and every reader of the flags is in <span class="tt">readers</span>, or <span class="tt">()</span> for any  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">imm_ops</span>  </td><td class="markdownTableBodyNone"><span class="tt">(insn, i, marker)</span>  </td><td class="markdownTableBodyNone">a meta variable that a rhs uses only as operand <span class="tt">i</span> of <span class="tt">insn</span> is under <span class="tt">marker</span>, <span class="tt">reg_imm</span> or <span class="tt">reg_sh</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">imm_kinds</span>  </td><td class="markdownTableBodyNone"><span class="tt">(kind, marker)</span>  </td><td class="markdownTableBodyNone">an immediate of the catalog's operand kind <span class="tt">kind</span> takes <span class="tt">marker</span> rather than <span class="tt">reg_imm</span>  </td></tr>
 </table>
 <p><span class="tt">gen</span> adds to <span class="tt">imm_ops</span> the last operand of an instruction whose forms <span class="tt">rr</span> and <span class="tt">ri</span>, or <span class="tt">mr</span> and <span class="tt">mi</span>, take it as a register and as an immediate of one opcode, so the table only lists the displacement of <span class="tt">add3</span> and the source of <span class="tt">mr</span>. The ABI is System V AMD64; <span class="tt">ret_regs</span> goes on from its <span class="tt">rax</span> and <span class="tt">rdx</span> with the other caller-saved registers, which only a function without the C ABI returns in. A row of <span class="tt">shares_flags</span> holds at a width at which the <span class="tt">rr</span> opcode of <span class="tt">insn</span> writes its whole register, as an 8- or 16-bit one that <span class="tt">x86.emit</span> widens to 32 bits sees the undefined upper bits. <span class="tt">minss</span>/<span class="tt">maxss</span> return their second operand on a NaN or a tie, so the other extrema select around them: <span class="tt">fmin</span>/<span class="tt">fmax</span> select the non-NaN operand, <span class="tt">ieee754minnumber</span>/<span class="tt">ieee754maxnumber</span> also fix up a zero tie, and <span class="tt">ieee754min</span>/<span class="tt">ieee754max</span> propagate a NaN.</p>
@@ -715,6 +717,7 @@ Machine Facts</h1>
 <div class="line">    anx let scales = (2, 4, 8);</div>
 <div class="line">    anx let traps_div = tt;</div>
 <div class="line">    anx let big_by_reference = ff;</div>
+<div class="line">    anx let stack_takes_regs = ff;</div>
 <div class="line">    anx let sret_reg = ();</div>
 <div class="line">    anx let untie = (</div>
 <div class="line">        (x86.sub,  x86.rsub,  mach.untie.swap),</div>

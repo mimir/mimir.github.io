@@ -187,11 +187,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('clos.html','',
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_build-docs_2docs_2plug_2clos"></a></p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacemim_1_1plug_1_1clos.html" title="The clos Plugin">mim::plug::clos</a></dd></dl>
-<p>This plugin performs <em>typed closure conversion</em> for MimIR's dependently typed IR. Every function that is used as a first-class value becomes a closed, top-level <em>procedure</em> plus an <em>environment</em> of the values it captured; the two are packed into a <em>closure</em>. Return continuations stay second class: they are never closed. A return continuation that a closure captures becomes a <span class="tt">setjmp</span>/<span class="tt">longjmp</span> pair for <span class="tt">ll</span>, while the native backends <span class="tt">x86</span> and <span class="tt">arm</span> jump to it directly.</p>
+<p>This plugin performs <em>typed closure conversion</em> for MimIR's dependently typed IR. Every function that is used as a first-class value becomes a closed, top-level <em>procedure</em> plus an <em>environment</em> of the values it captured; the two are packed into a <em>closure</em>. Return continuations stay second class: they are never closed. A return continuation that a closure captures becomes a <span class="tt">setjmp</span>/<span class="tt">longjmp</span> pair for <span class="tt">ll</span>.</p>
+<p>The native backends <span class="tt">x86</span> and <span class="tt">arm</span> implement a <span class="tt">Cn</span> that never returns as a first-class value themselves: it is the address of a record (<span class="tt">mach.cont</span>). If one of them is loaded, clos only converts functions that return and leaves every other <span class="tt">Cn</span>, and so every return continuation, to the backend.</p>
 <p>The conversion is split into three phases that run back to back:</p>
 <ol type="1">
 <li><a class="el" href="#clos_hoist_up" title="Phase I: Hoisting">clos.hoist_up</a> hoists every first-class function to the top level as an <em>abstract closure</em>, following the abstract closure conversion of <a href="https://doi.org/10.1145/3192366.3192372">Bowman and Ahmed, PLDI'18</a>.</li>
-<li><a class="el" href="#clos_absclos_to_sjlj" title="Phase II: Captured Return Continuations">clos.absclos_to_sjlj</a> replaces every captured return continuation by a <span class="tt">jmp_buf</span> and a payload slot; the native backends skip it.</li>
+<li><a class="el" href="#clos_absclos_to_sjlj" title="Phase II: Captured Return Continuations">clos.absclos_to_sjlj</a> replaces every captured return continuation by a <span class="tt">jmp_buf</span> and a payload slot.</li>
 <li><a class="el" href="#clos_absclos_elim" title="Phase III: Closure Representation">clos.absclos_elim</a> eliminates the abstract closures in favor of a typed closure representation in the style of FCC (<a href="https://doi.org/10.1145/3720437">Geller et al., OOPSLA'25</a>).</li>
 </ol>
 <p>A fourth phase, <a class="el" href="#clos_lowering" title="Phase IV: Lowering">clos.lowering</a>, runs last and prepares the result for the backends.</p>
@@ -210,10 +211,7 @@ Pipeline</h1>
 <div class="line">                compile.ret_wrap,   // after the last eta_conv, which would undo it</div>
 <div class="line">                mem.add_mem,        // clos needs a mem.M in every continuation</div>
 <div class="line">                compile.named &quot;clos.hoist_up&quot;,</div>
-<div class="line">                // the two native backends can handle captured continuations without setjmp/longjmp</div>
-<div class="line">                core.select ((core.bit2.or 0 (compile.is_loaded &quot;x86&quot;, compile.is_loaded &quot;arm&quot;)),</div>
-<div class="line">                    compile.null,</div>
-<div class="line">                    compile.named &quot;clos.absclos_to_sjlj&quot;),</div>
+<div class="line">                compile.named &quot;clos.absclos_to_sjlj&quot;,</div>
 <div class="line">                compile.named &quot;clos.absclos_elim&quot;,</div>
 <div class="line">                // TODO: this is where FCC optimizations will go, before clos.lowering turns environments into pointers</div>
 <div class="line">                compile.named &quot;clos.lowering&quot;,</div>
@@ -224,8 +222,7 @@ Pipeline</h1>
 <li><span class="tt">compile.eta_conv</span> makes every lam either a pure callee or a value that is used only once.</li>
 <li><span class="tt">compile.ret_wrap</span> wraps every use of a return continuation that is not a call in a fresh lam. It must run <b>after</b> the last <span class="tt">compile.eta_conv</span>, which would η-reduce these wrappers back to the bare return continuation.</li>
 <li><span class="tt">mem.add_mem</span> threads a <span class="tt">mem.M</span> through every continuation.</li>
-<li>The three <span class="tt">clos</span> phases must run in this order and without other phases in between, as later ones rely on the exact shape of the annotations earlier ones produce. <span class="tt">clos.absclos_to_sjlj</span> does nothing if no return continuation is captured.</li>
-<li><span class="tt">clos.absclos_to_sjlj</span> is skipped if <span class="tt">x86</span> or <span class="tt">arm</span> is loaded, as only <span class="tt">ll</span> implements <span class="tt">clos.setjmp</span> and <span class="tt">clos.longjmp</span>. <span class="tt">clos.absclos_elim</span> then handles the captured return continuations itself, so both places must check for the same plugins.</li>
+<li>The three <span class="tt">clos</span> phases must run in this order and without other phases in between, as later ones rely on the exact shape of the annotations earlier ones produce. <span class="tt">clos.absclos_to_sjlj</span> does nothing if no return continuation is captured. This is always so for a native backend, as <span class="tt">clos.hoist_up</span> marks none then; only <span class="tt">ll</span> implements <span class="tt">clos.setjmp</span> and <span class="tt">clos.longjmp</span>.</li>
 <li><span class="tt">clos.lowering</span> runs last. Optimizations on the closure representation are meant to run between <span class="tt">clos.absclos_elim</span> and <span class="tt">clos.lowering</span>.</li>
 </ul>
 <p><a class="el" href="#clos_assumptions" title="Assumptions">Assumptions</a> lists which phase relies on which of these preparations.</p>
@@ -264,9 +261,9 @@ Assumptions</h1>
 </li>
 <li><p class="startli"><b>Return continuations are only called.</b> Every other use (passed on, stored, captured) goes through a wrapper lam introduced by <span class="tt">compile.ret_wrap</span>.</p><ul>
 <li><span class="tt">hoist_up</span> only classifies lams, so a return continuation used as a value without a wrapper would never be closed.</li>
-<li><span class="tt">absclos_elim</span> turns every <span class="tt">Cn</span> outside a return position into a closure type, so a raw return continuation in such a position is ill-typed.</li>
+<li><span class="tt">absclos_elim</span> turns every <span class="tt">Cn</span> outside a return position into a closure type, so a raw return continuation in such a position is ill-typed. For a native backend, it is well-typed.</li>
 </ul>
-<p class="startli"><span class="tt">compile.ret_wrap</span> creates a single wrapper per return continuation. If the same return continuation is both passed as a return continuation and used as a value, that wrapper violates assumption 2 and <span class="tt">hoist_up</span> rejects it.</p>
+<p class="startli"><span class="tt">compile.ret_wrap</span> creates a single wrapper per return continuation. If the same return continuation is both passed as a return continuation and used as a value, that wrapper violates assumption 2 and <span class="tt">hoist_up</span> rejects it, unless a native backend is loaded.</p>
 </li>
 <li><b>Every continuation threads memory.</b> The payload of a captured return continuation is its domain without the <span class="tt">mem.M</span>.<ul>
 <li><span class="tt">hoist_up</span> never captures a <span class="tt">mem.M</span>: inside a procedure, a captured memory becomes the procedure's own memory, so it rejects a closure without one.</li>
@@ -290,7 +287,7 @@ Assumptions</h1>
 <li><span class="tt">hoist_up</span> never hoists an external, so an external used as a value would not be closed.</li>
 </ul>
 <dl class="section warning"><dt>Warning</dt><dd>A C function (an <span class="tt">extern</span> without a body) gets no wrapper if a single use as a value is all there is, which crashes <span class="tt">hoist_up</span>.</dd></dl>
-<p>The signature of an external is converted like any other: a <span class="tt">Cn</span> parameter other than the return continuation becomes a closure type, which changes the external's ABI.</p>
+<p>The signature of an external is converted like any other: a <span class="tt">Cn</span> parameter other than the return continuation becomes a closure type, which changes the external's ABI. With a native backend, a <span class="tt">Cn</span> parameter that never returns keeps the backend's own ABI, a pointer to its record, so the two ABIs differ.</p>
 </li>
 <li><p class="startli"><b>No function returns a block.</b> A return continuation must not receive a <span class="tt">Cn</span> that never returns as its last argument, as in <span class="tt">return: Cn [mem.M 0, Cn [mem.M 0]]</span>. This is also the type of a function without a result, so <a class="el" href="classmim_1_1Pi.html#afe493c2ca2eb3e7e1d484eceb5138356">mim::Pi::isa_returning</a> takes <span class="tt">return</span> for an ordinary parameter and the function for one that never returns.</p><ul>
 <li><span class="tt">hoist_up</span> does not classify the last argument of a call to such a function as a return continuation.</li>
@@ -307,7 +304,7 @@ Dependencies</h1>
 <div class="line">import mem;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_hoist_up"></a>
 Phase I: Hoisting</h1>
-<p><span class="tt">clos.hoist_up</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1HoistUp.html">mim::plug::clos::HoistUp</a>) closes every lam that is used as a first-class value and hoists it to the top level. Lams that are only called, and return continuations, stay where they are. A branch <span class="tt">(a, b)#i x</span> counts as a call of each of its targets, so a block that is only reached through branches stays where it is, too.</p>
+<p><span class="tt">clos.hoist_up</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1HoistUp.html">mim::plug::clos::HoistUp</a>) closes every lam that is used as a first-class value, with a native backend only one that returns, and hoists it to the top level. Lams that are only called, and return continuations, stay where they are. A branch <span class="tt">(a, b)#i x</span> counts as a call of each of its targets, so a block that is only reached through branches stays where it is, too.</p>
 <div class="fragment"><div class="line">con f (x: A) = e                                  // free variables y₀: B₀, …, yₙ: Bₙ</div>
 <div class="line">  ⇝</div>
 <div class="line">f  ↦  clos.anno.absclos (f&#39; (y₀, …, yₙ))</div>
@@ -319,7 +316,7 @@ Phase I: Hoisting</h1>
 <li>A free variable that is the whole variable of a returning lam, or that contains a <span class="tt">mem.M</span>, is split into its components, so that a captured return continuation always has its own slot.</li>
 <li>A <span class="tt">mem.M</span> is not captured; inside the procedure, its own memory takes its place.</li>
 <li>The result of a memory operation is captured as a value, since computing it again inside the procedure would repeat the effect.</li>
-<li>A captured return continuation is marked with <span class="tt">clos.anno.captured_ret</span>.</li>
+<li>For <span class="tt">ll</span>, a captured return continuation is marked with <span class="tt">clos.anno.captured_ret</span>.</li>
 <li>A procedure is created once and reused at every site. A site inside the procedure that passes its own environment is reduced by MimIR to the inner lam itself.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md355"></a>
@@ -327,7 +324,7 @@ anno</h2>
 <p>Annotations that mark the abstract closures for the following phases. Their normalizer never fires.</p>
 <ul>
 <li><span class="tt">absclos</span>: an abstract closure, i.e. a procedure applied to its environment. Removed by <span class="tt">clos.absclos_elim</span>.</li>
-<li><span class="tt">captured_ret</span>: a return continuation captured in an environment. Removed by <span class="tt">clos.absclos_to_sjlj</span>, or by <span class="tt">clos.absclos_elim</span> for the native backends.</li>
+<li><span class="tt">captured_ret</span>: a return continuation captured in an environment. Removed by <span class="tt">clos.absclos_to_sjlj</span>.</li>
 </ul>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">priv axm anno.(absclos, captured_ret): {T: *} → T → T, normalize_anno;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h2 class="doxsection"><a class="anchor" id="autotoc_md356"></a>
@@ -335,7 +332,7 @@ hoist_up</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm hoist_up: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_absclos_to_sjlj"></a>
 Phase II: Captured Return Continuations</h1>
-<p><span class="tt">clos.absclos_to_sjlj</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html">mim::plug::clos::AbsClosSjLj</a>) turns every return continuation that is captured in an environment into an escape continuation. In LLVM, a return continuation is bound to the stack frame of its binder and is no value that could be stored; instead, the binder saves its context with <span class="tt">setjmp</span>, and the closure jumps back with <span class="tt">longjmp</span>. The native backends represent such a <span class="tt">Cn</span> by an address that they can jump to, so the default pipeline skips this phase for them.</p>
+<p><span class="tt">clos.absclos_to_sjlj</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1AbsClosSjLj.html">mim::plug::clos::AbsClosSjLj</a>) turns every return continuation that is captured in an environment into an escape continuation. In LLVM, a return continuation is bound to the stack frame of its binder and is no value that could be stored; instead, the binder saves its context with <span class="tt">setjmp</span>, and the closure jumps back with <span class="tt">longjmp</span>.</p>
 <div class="fragment"><div class="line">binder g of a captured return continuation k: Cn [mem.M 0, T]:   // T: all parameters after the memory, as one tuple</div>
 <div class="line">    p        = alloc T                       // payload slot, omitted if T = []</div>
 <div class="line">    b        = alloc_jmpbuf</div>
@@ -388,10 +385,9 @@ Phase III: Closure Representation</h1>
 <div class="line">application    c a                       ⇝  c#0 (c, a)</div>
 <div class="line">branch         (…, c, …)#i a             ⇝  (…, λx. c#0 (c, x), …)#i a</div>
 <div class="line">return         f (…, c)                  ⇝  f (…, λx. c#0 (c, x))                 // f returns, c is its return continuation</div>
-<div class="line">captured ret   anno.captured_ret k       ⇝  k                                     // native backends only</div>
 </div><!-- fragment --><p><span class="tt">A'</span> is <span class="tt">A</span> with every <span class="tt">Cn</span> converted to a closure type, except for the return continuation in the last position, which stays a raw <span class="tt">Cn</span>. A branch only jumps to blocks, and a returning function returns to one: a closure in such a position is replaced by a fresh block that applies it. The code of a closure takes the closure itself as its first argument, and an application always passes the closure it was projected from. A recursive call inside a procedure reuses the closure the procedure was called with instead of building a new one.</p>
 <p>The type of a closure is derived from the type of the abstract closure, i.e. after the environment has been substituted into it. It may therefore mention free variables of the context the closure is used in; only the procedure itself is closed.</p>
-<p>For the native backends, a captured return continuation is still annotated here. It stays a raw <span class="tt">Cn</span>, and so does its slot in <span class="tt">E</span>. The type of a procedure cannot carry the annotation, so the phase collects these slots from the creation sites first.</p>
+<p>For a native backend, every <span class="tt">Cn</span> that never returns stays a raw <span class="tt">Cn</span>, wherever it occurs.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md365"></a>
 Env</h2>
 <p>The opaque type every environment is cast to, so that closures of the same function type have the same type regardless of what they captured.</p>
@@ -405,14 +401,14 @@ absclos_elim</h2>
 <div class="mim-code"></div><div class="mim-code"><div class="fragment"><div class="line">axm absclos_elim: compile.Phase;</div>
 </div><!-- fragment --></div><div class="mim-code"></div><h1 class="doxsection"><a class="anchor" id="clos_lowering"></a>
 Phase IV: Lowering</h1>
-<p><span class="tt">clos.lowering</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1Lowering.html" title="Lowers what is left of clos for the ll backend; runs last.">mim::plug::clos::Lowering</a>) prepares the converted program for the backends.</p>
+<p><span class="tt">clos.lowering</span> (<a class="el" href="classmim_1_1plug_1_1clos_1_1Lowering.html" title="Lowers what is left of clos for the backends; runs last.">mim::plug::clos::Lowering</a>) prepares the converted program for the backends.</p>
 <div class="fragment"><div class="line">closure type   rec α. [Cn [α, A&#39;], clos.Env]       ⇝  [Cn [l₀, …, lₖ₋₁, mem.Ptr0 I8, A&#39;], mem.Ptr0 I8]   // lᵢ: free vars of A&#39;</div>
 <div class="line">creation       (unsafe_cast f&#39;&#39;, unsafe_cast env)  ⇝  (f&#39;&#39;&#39;, p)   // p: env allocated and stored, ⊥ if env = []</div>
 <div class="line">procedure      f&#39;&#39;                                 ⇝  f&#39;&#39;&#39;        // loads its environment through p at entry</div>
 </div><!-- fragment --><ul>
 <li><span class="tt">clos.Env</span> becomes a void pointer (<span class="tt">mem.Ptr0 I8</span>), and every environment is allocated and stored right before the application that uses its closure. An empty environment is not allocated; its pointer is <span class="tt">⊥</span>.</li>
 <li>The free variables of a closure's argument type are lifted into extra leading parameters of the code, since the void pointer hides the environment that the types could refer to. Closure type and call site lift those of the closure type's domain, the procedure those of its own argument type; both are ordered by the same post-order walk, which pairs them by position. If a closure, or a pointer to one, meets a type that lifts other variables, the phase rejects it, e.g. <span class="tt">Two (n, n)</span> where <span class="tt">Two (a, b)</span> is expected.</li>
-<li>The code of a closure that never returns gets a dummy return continuation <span class="tt">Cn [mem.M 0]</span>, and a call passes <span class="tt">⊥</span> for it.</li>
+<li>The code of a closure that never returns gets a dummy return continuation <span class="tt">Cn [mem.M 0]</span>, and a call passes <span class="tt">⊥</span> for it; only <span class="tt">ll</span> needs and gets such closures.</li>
 <li><span class="tt">clos.JmpBuf</span>, <span class="tt">clos.alloc_jmpbuf</span>, <span class="tt">clos.setjmp</span>, <span class="tt">clos.expose</span> and <span class="tt">clos.longjmp</span> stay; <span class="tt">ll</span>, the only backend they reach, lowers them itself.</li>
 </ul>
 <p>Environments stay values until this phase, so that optimizations on the closure representation can run between <span class="tt">clos.absclos_elim</span> and <span class="tt">clos.lowering</span>.</p>
