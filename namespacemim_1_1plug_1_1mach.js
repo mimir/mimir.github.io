@@ -172,6 +172,7 @@ var namespacemim_1_1plug_1_1mach =
     [ "at", "namespacemim_1_1plug_1_1mach.html#a4d25287e7ce8d8db397d7a68ef2f8349", null ],
     [ "bit", "namespacemim_1_1plug_1_1mach.html#a86e019fa3da1eed39adaac176ae0a59c", null ],
     [ "block", "namespacemim_1_1plug_1_1mach.html#a1412bdd7940aefc4ed3ce0febf096cdd", null ],
+    [ "call_slots", "namespacemim_1_1plug_1_1mach.html#a157ac674998d3aceeee963827b3a7db7", null ],
     [ "callee_conv", "namespacemim_1_1plug_1_1mach.html#a299f1ebbc090dae481e7f65809d8e034", null ],
     [ "check_addr_space", "namespacemim_1_1plug_1_1mach.html#a1c654f91d30d0f1e138b010fd6fc25c9", null ],
     [ "clobbered", "namespacemim_1_1plug_1_1mach.html#aad334d1586226b70f1eee34f1e72eddd", null ],

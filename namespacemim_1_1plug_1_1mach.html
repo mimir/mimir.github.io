@@ -546,6 +546,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a2de5e35a4450dbb1b8a3b9f945d81a41"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a> of each of the values of type <code class="param">dom</code> that a return passes: the result registers of its class in order, then the stack slots below the arguments; none for the memory.  <br /></td></tr>
 <tr class="memitem:a0267aa15988ec6cc19510835e0d478b0" id="r_a0267aa15988ec6cc19510835e0d478b0"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0267aa15988ec6cc19510835e0d478b0">res_slots</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *callee)</td></tr>
 <tr class="memdesc:a0267aa15988ec6cc19510835e0d478b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stack slots that the results of a call of <code class="param">callee</code> take, below its stack arguments.  <br /></td></tr>
+<tr class="memitem:a157ac674998d3aceeee963827b3a7db7" id="r_a157ac674998d3aceeee963827b3a7db7"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a157ac674998d3aceeee963827b3a7db7">call_slots</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *callee, const <a class="el" href="#ab7ff686993e41f2e5265a5270dc70b48">Locs</a> &amp;locs)</td></tr>
+<tr class="memdesc:a157ac674998d3aceeee963827b3a7db7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stack slots that a call of <code class="param">callee</code> takes for its results and its arguments at <code class="param">locs</code>.  <br /></td></tr>
 <tr class="memitem:ad3c68712faa478324a02948573ab6396" id="r_ad3c68712faa478324a02948573ab6396"><td class="memItemLeft"><a class="el" href="#ab7ff686993e41f2e5265a5270dc70b48">Locs</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3c68712faa478324a02948573ab6396">ret_locs</a> (const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;target, const <a class="el" href="classmim_1_1Def.html">Def</a> *arg<a class="el" href="#a829bc06ab754e80c16291f191b874e7c">arg</a>, const <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html">Conv</a> *conv)</td></tr>
 <tr class="memdesc:ad3c68712faa478324a02948573ab6396"><td class="mdescLeft">&#160;</td><td class="mdescRight">The values of <code class="param">arg</code>, a return's argument or a return continuation's <a class="el" href="classmim_1_1Var.html" title="A variable introduced by a binder (mutable).">Var</a>, each with its <a class="el" href="#structmim_1_1plug_1_1mach_1_1ArgLoc" title="Where an argument goes: a register of its class, the first of the 8-byte stack slots it takes,...">ArgLoc</a> in <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html#a0c88fac5a846eed72f1840950419f6c8">Conv::results</a> of <code class="param">conv</code>, or its <a class="el" href="#a2de5e35a4450dbb1b8a3b9f945d81a41" title="The ArgLoc of each of the values of type dom that a return passes: the result registers of its class ...">res_locs()</a> if it is <span class="tt">nullptr</span>.  <br /></td></tr>
 <tr class="memitem:a299f1ebbc090dae481e7f65809d8e034" id="r_a299f1ebbc090dae481e7f65809d8e034"><td class="memItemLeft">const <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html">Conv</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a299f1ebbc090dae481e7f65809d8e034">callee_conv</a> (const <a class="el" href="namespacemim.html#a9b9b3ca7beeb379f7bb5dd8999a77034">LamMap</a>&lt; <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html">Conv</a> &gt; &amp;convs, const <a class="el" href="classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html">CFG::Block</a> &amp;block)</td></tr>
@@ -3741,6 +3743,48 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 
 </div>
 </div>
+<a id="a157ac674998d3aceeee963827b3a7db7" name="a157ac674998d3aceeee963827b3a7db7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a157ac674998d3aceeee963827b3a7db7">&#9670;&#160;</a></span>call_slots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t mim::plug::mach::call_slots </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html">Target</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmim_1_1Def.html">Def</a> *</td>          <td class="paramname"><span class="paramname"><em>callee</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ab7ff686993e41f2e5265a5270dc70b48">Locs</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>locs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The stack slots that a call of <code class="param">callee</code> takes for its results and its arguments at <code class="param">locs</code>. </p>
+
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00247">247</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00247">call_slots()</a>, <a class="el" href="liveness_8h_source.html#l00232">num_stack()</a>, and <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00247">call_slots()</a>.</p>
+
+</div>
+</div>
 <a id="a299f1ebbc090dae481e7f65809d8e034" name="a299f1ebbc090dae481e7f65809d8e034"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a299f1ebbc090dae481e7f65809d8e034">&#9670;&#160;</a></span>callee_conv()</h2>
 
@@ -3770,11 +3814,11 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 
 <p>The <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html" title="The convention of the known() function of live, given the registers regs that Color assigned.">Conv</a> of the callee that the call at the end of <code class="param">block</code> returns from, if it has one. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00252">252</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00256">256</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="cfg_8h_source.html#l00041">mim::plug::mach::CFG::Call</a>, and <a class="el" href="liveness_8h_source.html#l00252">callee_conv()</a>.</p>
+<p class="reference">References <a class="el" href="cfg_8h_source.html#l00041">mim::plug::mach::CFG::Call</a>, and <a class="el" href="liveness_8h_source.html#l00256">callee_conv()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00252">callee_conv()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00256">callee_conv()</a>.</p>
 
 </div>
 </div>
@@ -3859,11 +3903,11 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 
 <p>Does a call of a function with the convention <code class="param">conv</code>, or of an ABI function if there is none, clobber <code class="param">r</code> for a value of <code class="param">bits</code> bits? </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00258">258</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00262">262</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00314">mim::plug::mach::Target::caller_saved()</a>, <a class="el" href="liveness_8h_source.html#l00258">clobbered()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00317">mim::plug::mach::Target::saves_part()</a>.</p>
+<p class="reference">References <a class="el" href="plug_2mach_2target_8h_source.html#l00314">mim::plug::mach::Target::caller_saved()</a>, <a class="el" href="liveness_8h_source.html#l00262">clobbered()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00317">mim::plug::mach::Target::saves_part()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00258">clobbered()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00262">clobbered()</a>.</p>
 
 </div>
 </div>
@@ -3904,11 +3948,11 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 <p>Assigns a register to every value by one PBQP per function and register class (Buchwald, Zwinkau, Bersch, CC 2011). </p>
 <p>The result is in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#ae6139cd6264549e8267b4620a03afb33" title="The value v of class cls in register r.">Target::in</a>. Expects the output of <a class="el" href="#afbd6b4e50d016837212945cdf19e150c" title="Spills and reloads until at most k values of each register class are live at every point of a schedul...">spill_fun()</a> and <a class="el" href="#a06b29232f11addeb41564229cc2a260b" title="Copies fixed and live tied operands by a jump right before their instruction, keeping the graph chord...">constrain_fun()</a>, so the interference graph is chordal. No results of a chain instruction may all be dead, so its instruction implies the register of any unused result. A checker verifies the assignment on a fresh <a class="el" href="classmim_1_1plug_1_1mach_1_1Liveness.html" title="Liveness of the values of one scheduled function, as a side table over its CFG.">Liveness</a>. A known() function passes itself as <code class="param">known</code>, which gets a <a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html" title="The convention of the known() function of live, given the registers regs that Color assigned.">Conv</a> in <code class="param">convs</code> for its callers, colored after it. With <code class="param">own_results</code>, its results go where their values are (<a class="el" href="structmim_1_1plug_1_1mach_1_1Conv.html#a0c88fac5a846eed72f1840950419f6c8">Conv::results</a>), not in the result registers. Writes the PBQPs to <code class="param">dot</code>, if given. Returns the new version of the function of <code class="param">live</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="color_8cpp_source.html#l00593">593</a> of file <a class="el" href="color_8cpp_source.html">color.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="color_8cpp_source.html#l00604">604</a> of file <a class="el" href="color_8cpp_source.html">color.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00196">mim::plug::mach::Assign::Assign()</a>, <a class="el" href="color_8cpp_source.html#l00593">color_fun()</a>, and <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00196">mim::plug::mach::Assign::Assign()</a>, <a class="el" href="color_8cpp_source.html#l00604">color_fun()</a>, and <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00593">color_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00612">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="color_8cpp_source.html#l00604">color_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00623">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
@@ -3971,7 +4015,7 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 
 <p class="reference">References <a class="el" href="constrain_8cpp_source.html#l00066">constrain_fun()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00707">mim::plug::mach::Target::is_env()</a>, <a class="el" href="liveness_8cpp_source.html#l00339">mim::plug::mach::BlockRewriter::nest()</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00726">mim::plug::mach::Target::next_mem()</a>, <a class="el" href="mach_2autogen_8h_source.html#l00452">ops</a>, <a class="el" href="plug_2mach_2target_8h_source.html#l00690">mim::plug::mach::Target::reroot()</a>, and <a class="el" href="plug_2mach_2target_8h_source.html#l00600">mim::plug::mach::Target::result()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00066">constrain_fun()</a>, <a class="el" href="constrain_8cpp_source.html#l00143">mim::plug::mach::Constrain::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00612">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="constrain_8cpp_source.html#l00066">constrain_fun()</a>, <a class="el" href="constrain_8cpp_source.html#l00143">mim::plug::mach::Constrain::visit()</a>, and <a class="el" href="color_8cpp_source.html#l00623">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
@@ -4104,7 +4148,7 @@ The least <a class="el" href="classmim_1_1plug_1_1mach_1_1Target.html#a9483cf968
 
 <p class="reference">References <a class="el" href="dot__fun_8cpp_source.html#l00103">dot_fun()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot__fun_8cpp_source.html#l00103">dot_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00612">mim::plug::mach::RegAlloc::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot__fun_8cpp_source.html#l00103">dot_fun()</a>, and <a class="el" href="color_8cpp_source.html#l00623">mim::plug::mach::RegAlloc::visit()</a>.</p>
 
 </div>
 </div>
@@ -4409,11 +4453,11 @@ template&lt;class A&gt; </div>
 <p>Calls <code class="param">f</code> <span class="tt">(d, v)</span> for each value <span class="tt">v</span> that is live at the definition of <span class="tt">d</span> or defined along with it. </p>
 <p>Only values with a <code class="param">key</code> take part, each as a pair with its key. </p>
 
-<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00265">265</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="liveness_8h_source.html#l00269">269</a> of file <a class="el" href="liveness_8h_source.html">liveness.h</a>.</p>
 
-<p class="reference">References <a class="el" href="liveness_8h_source.html#l00265">interferences()</a>.</p>
+<p class="reference">References <a class="el" href="liveness_8h_source.html#l00269">interferences()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00265">interferences()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00269">interferences()</a>.</p>
 
 </div>
 </div>
@@ -5856,7 +5900,7 @@ template&lt;class A&gt; </div>
 
 <p class="reference">References <a class="el" href="liveness_8h_source.html#l00232">num_stack()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00272">arg_locs()</a>, <a class="el" href="liveness_8h_source.html#l00232">num_stack()</a>, <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>, and <a class="el" href="close_8cpp_source.html#l00178">mim::plug::mach::Close::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8cpp_source.html#l00272">arg_locs()</a>, <a class="el" href="liveness_8h_source.html#l00247">call_slots()</a>, <a class="el" href="liveness_8h_source.html#l00232">num_stack()</a>, <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>, and <a class="el" href="close_8cpp_source.html#l00178">mim::plug::mach::Close::visit()</a>.</p>
 
 </div>
 </div>
@@ -6386,7 +6430,7 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 
 <p class="reference">References <a class="el" href="lam_8h_source.html#l00055">mim::Pi::isa_returning()</a>, <a class="el" href="liveness_8h_source.html#l00232">num_stack()</a>, <a class="el" href="liveness_8cpp_source.html#l00295">res_locs()</a>, <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>, and <a class="el" href="def_8h_source.html#l01051">mim::Def::type()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="liveness_8h_source.html#l00247">call_slots()</a>, and <a class="el" href="liveness_8h_source.html#l00242">res_slots()</a>.</p>
 
 </div>
 </div>
@@ -6545,7 +6589,7 @@ template&lt;class Rows, class Proj, class Mem&gt; </div>
 
 <p class="reference">References <a class="el" href="liveness_8cpp_source.html#l00013">mim::plug::mach::Liveness::Liveness()</a>, and <a class="el" href="spilling_8cpp_source.html#l00718">spill_fun()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00718">spill_fun()</a>, <a class="el" href="color_8cpp_source.html#l00612">mim::plug::mach::RegAlloc::visit()</a>, and <a class="el" href="spilling_8cpp_source.html#l00737">mim::plug::mach::Spilling::visit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spilling_8cpp_source.html#l00718">spill_fun()</a>, <a class="el" href="color_8cpp_source.html#l00623">mim::plug::mach::RegAlloc::visit()</a>, and <a class="el" href="spilling_8cpp_source.html#l00737">mim::plug::mach::Spilling::visit()</a>.</p>
 
 </div>
 </div>

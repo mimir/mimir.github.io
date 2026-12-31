@@ -11,6 +11,7 @@ var liveness_8h =
     [ "mim::plug::mach::Conv", "structmim_1_1plug_1_1mach_1_1Conv.html", "structmim_1_1plug_1_1mach_1_1Conv" ],
     [ "mim::plug::mach::Locs", "namespacemim_1_1plug_1_1mach.html#ab7ff686993e41f2e5265a5270dc70b48", null ],
     [ "mim::plug::mach::arg_locs", "namespacemim_1_1plug_1_1mach.html#a9ed8588d33a1c574602e9d81f4cf4beb", null ],
+    [ "mim::plug::mach::call_slots", "namespacemim_1_1plug_1_1mach.html#a157ac674998d3aceeee963827b3a7db7", null ],
     [ "mim::plug::mach::callee_conv", "namespacemim_1_1plug_1_1mach.html#a299f1ebbc090dae481e7f65809d8e034", null ],
     [ "mim::plug::mach::clobbered", "namespacemim_1_1plug_1_1mach.html#aad334d1586226b70f1eee34f1e72eddd", null ],
     [ "mim::plug::mach::dot_fun", "namespacemim_1_1plug_1_1mach.html#a1243a8d6ec40b3270b6c6a5a9cc1cd0c", null ],

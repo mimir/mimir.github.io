@@ -1,5 +1,6 @@
 var NAVTREEINDEX61 =
 {
+"structmim_1_1plug_1_1mach_1_1Conv.html#a74b210f70d29f029950f5816247e9ee9":[2,0,5,4,13,13,5],
 "structmim_1_1plug_1_1mach_1_1Conv.html#a74b210f70d29f029950f5816247e9ee9":[4,0,1,3,11,13,5],
 "structmim_1_1plug_1_1mach_1_1Conv.html#aa771eab15d3eedd304dd4255fedf590d":[2,0,5,4,13,13,3],
 "structmim_1_1plug_1_1mach_1_1Conv.html#aa771eab15d3eedd304dd4255fedf590d":[4,0,1,3,11,13,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX61 =
 "structmim_1_1plug_1_1tensor_1_1TensorType.html#a085e06db8ef674a45ea1c19b5da8ddba":[2,0,5,4,23,1,2],
 "structmim_1_1plug_1_1tensor_1_1TensorType.html#a085e06db8ef674a45ea1c19b5da8ddba":[4,0,1,3,18,1,2],
 "structmim_1_1plug_1_1tensor_1_1TensorType.html#a36e05f7db3f8e989a30bf439ff1de570":[2,0,5,4,23,1,3],
-"structmim_1_1plug_1_1tensor_1_1TensorType.html#a36e05f7db3f8e989a30bf439ff1de570":[4,0,1,3,18,1,3],
-"structmim_1_1plug_1_1tensor_1_1TensorType.html#a83db89a1bfba1827ca79a8deb61febcd":[2,0,5,4,23,1,0]
+"structmim_1_1plug_1_1tensor_1_1TensorType.html#a36e05f7db3f8e989a30bf439ff1de570":[4,0,1,3,18,1,3]
 };
