@@ -5,6 +5,7 @@ var dir_d6b2f13be54e44741d74f0a9c57c7bda =
     [ "close.cpp", "close_8cpp.html", null ],
     [ "color.cpp", "color_8cpp.html", "color_8cpp" ],
     [ "constrain.cpp", "constrain_8cpp.html", "constrain_8cpp" ],
+    [ "dot_fun.cpp", "dot__fun_8cpp.html", "dot__fun_8cpp" ],
     [ "emit.cpp", "plug_2mach_2emit_8cpp.html", "plug_2mach_2emit_8cpp" ],
     [ "escape.cpp", "escape_8cpp.html", null ],
     [ "heap.cpp", "heap_8cpp.html", "heap_8cpp" ],

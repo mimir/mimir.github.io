@@ -18,9 +18,10 @@ var searchData=
   ['dispatch_5fnormalize_2eh_15',['dispatch_normalize.h',['../dispatch__normalize_8h.html',1,'']]],
   ['dot_2ecpp_16',['dot.cpp',['../dot_8cpp.html',1,'']]],
   ['dot_2eh_17',['dot.h',['../dot_8h.html',1,'']]],
-  ['driver_2ecpp_18',['driver.cpp',['../driver_8cpp.html',1,'']]],
-  ['driver_2eh_19',['driver.h',['../driver_8h.html',1,'']]],
-  ['ds2cps_2ecpp_20',['ds2cps.cpp',['../ds2cps_8cpp.html',1,'']]],
-  ['ds2cps_2eh_21',['ds2cps.h',['../ds2cps_8h.html',1,'']]],
-  ['dump_2ecpp_22',['dump.cpp',['../dump_8cpp.html',1,'']]]
+  ['dot_5ffun_2ecpp_18',['dot_fun.cpp',['../dot__fun_8cpp.html',1,'']]],
+  ['driver_2ecpp_19',['driver.cpp',['../driver_8cpp.html',1,'']]],
+  ['driver_2eh_20',['driver.h',['../driver_8h.html',1,'']]],
+  ['ds2cps_2ecpp_21',['ds2cps.cpp',['../ds2cps_8cpp.html',1,'']]],
+  ['ds2cps_2eh_22',['ds2cps.h',['../ds2cps_8h.html',1,'']]],
+  ['dump_2ecpp_23',['dump.cpp',['../dump_8cpp.html',1,'']]]
 ];

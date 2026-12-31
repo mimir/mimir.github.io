@@ -60,7 +60,7 @@ var searchData=
   ['end_57',['End',['../classmim_1_1plug_1_1mach_1_1CFG.html#ab71b1cd6b204c05f575ad0ea07313500',1,'mim::plug::mach::CFG']]],
   ['end_58',['end',['../classmim_1_1plug_1_1mach_1_1CFG_1_1Block.html#a56c4f1b4b50da3b9fd702874a49f9f77',1,'mim::plug::mach::CFG::Block::end'],['../classmim_1_1Driver_1_1Paths.html#aa8a0b60fc5b965277550a048088c1a1d',1,'mim::Driver::Paths::end()'],['../classpbqp_1_1BasicMatrix.html#a1ab2317924b3d43a0a406c235360aa5b',1,'pbqp::BasicMatrix::end()']]],
   ['ends_59',['Ends',['../classpbqp_1_1Graph.html#structpbqp_1_1Graph_1_1Ends',1,'pbqp::Graph']]],
-  ['enter_60',['enter',['../classmim_1_1Rewriter.html#ae09f7a8bb555ce521cf0355fd77a79af',1,'mim::Rewriter']]],
+  ['enter_60',['enter',['../classmim_1_1plug_1_1mach_1_1Subst.html#a1d6864fc3bfe7d69e3a085434ef9abbe',1,'mim::plug::mach::Subst::enter()'],['../classmim_1_1Rewriter.html#ae09f7a8bb555ce521cf0355fd77a79af',1,'mim::Rewriter::enter()']]],
   ['enter_5ffile_61',['enter_file',['../classmim_1_1ast_1_1Emitter.html#a25aaa73dff5e67dd794b78c872724e10',1,'mim::ast::Emitter']]],
   ['enter_5ftop_5fdecl_62',['enter_top_decl',['../classmim_1_1ast_1_1Scopes.html#a4fd60f39234de6ea34b79d10ead02b69',1,'mim::ast::Scopes']]],
   ['entries_63',['entries',['../classmim_1_1Driver_1_1Imports.html#a9e84e9a123ce7b573f63d61e7e7f806d',1,'mim::Driver::Imports::entries()'],['../classmim_1_1World_1_1Annexes.html#ad32a1cd71a9e82e819e218c5b6e89a1a',1,'mim::World::Annexes::entries()']]],

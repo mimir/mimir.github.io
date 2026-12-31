@@ -15,6 +15,7 @@ var classmim_1_1plug_1_1mach_1_1Liveness =
     [ "has", "classmim_1_1plug_1_1mach_1_1Liveness.html#a9c0f40b12cb248c3341e3e29389519d1", null ],
     [ "index", "classmim_1_1plug_1_1mach_1_1Liveness.html#a4940a7461a5a68dcc5ba0262740420da", null ],
     [ "is_read", "classmim_1_1plug_1_1mach_1_1Liveness.html#a768e63dc1e5718161acce656657707a9", null ],
+    [ "kept", "classmim_1_1plug_1_1mach_1_1Liveness.html#ad9d2909736649159ca0dd86a1a0adfaf", null ],
     [ "local", "classmim_1_1plug_1_1mach_1_1Liveness.html#aaec2829cc3ed5a51d5a0d0886e40b304", null ],
     [ "num_values", "classmim_1_1plug_1_1mach_1_1Liveness.html#aa947f46c8c48a6140ff5ba06aae30217", null ],
     [ "operator[]", "classmim_1_1plug_1_1mach_1_1Liveness.html#aa71dfaf040fffe400f0310b6ebec4170", null ],

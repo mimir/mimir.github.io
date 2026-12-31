@@ -400,11 +400,11 @@ Functions</h2></td></tr>
 <p>Nodes whose choice is <a class="el" href="classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395">Cost::inf</a> in their cost vector or, given the neighbour's choice, in an incident matrix. </p>
 <p>These are the candidates to spill or split when an assignment is infeasible. Requires a valid option for every node. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00466">466</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00637">637</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="solver_8cpp_source.html#l00466">conflicts()</a>, <a class="el" href="graph_8h_source.html#l00245">pbqp::Graph::edge()</a>, <a class="el" href="graph_8h_source.html#l00230">pbqp::Graph::edge_matrix()</a>, <a class="el" href="graph_8h_source.html#l00252">pbqp::Graph::edges()</a>, <a class="el" href="graph_8h_source.html#l00219">pbqp::Graph::node_costs()</a>, and <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>.</p>
+<p class="reference">References <a class="el" href="solver_8cpp_source.html#l00637">conflicts()</a>, <a class="el" href="graph_8h_source.html#l00245">pbqp::Graph::edge()</a>, <a class="el" href="graph_8h_source.html#l00230">pbqp::Graph::edge_matrix()</a>, <a class="el" href="graph_8h_source.html#l00252">pbqp::Graph::edges()</a>, <a class="el" href="graph_8h_source.html#l00219">pbqp::Graph::node_costs()</a>, and <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00466">conflicts()</a>, <a class="el" href="solver_8cpp_source.html#l00479">solve()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00637">conflicts()</a>, <a class="el" href="solver_8cpp_source.html#l00650">solve()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
 
 </div>
 </div>
@@ -438,11 +438,11 @@ Functions</h2></td></tr>
 <p>All solver functions are safe to call concurrently on a graph that nobody mutates meanwhile. </p>
 <p><a class="el" href="classpbqp_1_1Cost.html" title="A saturating cost; Cost::inf forbids an option or option pair.">Cost</a> of <span class="tt">choices</span> under <span class="tt">graph</span>; <a class="el" href="classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395">Cost::inf</a> if it picks a <a class="el" href="classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395">Cost::inf</a> entry or the total saturates. Requires a valid option for every node. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00450">450</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00621">621</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="graph_8h_source.html#l00245">pbqp::Graph::edge()</a>, <a class="el" href="graph_8h_source.html#l00230">pbqp::Graph::edge_matrix()</a>, <a class="el" href="graph_8h_source.html#l00252">pbqp::Graph::edges()</a>, <a class="el" href="solver_8cpp_source.html#l00450">evaluate()</a>, <a class="el" href="graph_8h_source.html#l00219">pbqp::Graph::node_costs()</a>, and <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>.</p>
+<p class="reference">References <a class="el" href="graph_8h_source.html#l00245">pbqp::Graph::edge()</a>, <a class="el" href="graph_8h_source.html#l00230">pbqp::Graph::edge_matrix()</a>, <a class="el" href="graph_8h_source.html#l00252">pbqp::Graph::edges()</a>, <a class="el" href="solver_8cpp_source.html#l00621">evaluate()</a>, <a class="el" href="graph_8h_source.html#l00219">pbqp::Graph::node_costs()</a>, and <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00450">evaluate()</a>, <a class="el" href="solver_8cpp_source.html#l00479">solve()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00621">evaluate()</a>, <a class="el" href="solver_8cpp_source.html#l00650">solve()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
 
 </div>
 </div>
@@ -497,13 +497,14 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Heuristic PBQP solver. </p>
-<p>Reduces degree 0, 1 (RI) and 2 (RII) nodes exactly and higher-degree nodes with the RN heuristic. Normalization keeps intermediate costs relative, so they saturate only where option costs differ by <a class="el" href="classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395">Cost::inf</a>. Short of that, the result is optimal whenever no RN step is needed, e.g. on trees. RN decides the node with the highest <span class="tt">rn_priority[n]</span> first; ties go to the highest degree, then the widest cost spread. SSA-based register allocation passes PEO positions, so coloring cannot fail (Buchwald et al. 2011). Requires <span class="tt">rn_priority</span> to be empty or to cover every node id. </p>
+<p>Reduces degree 0, 1 (RI) and 2 (RII) nodes exactly. Among nodes of a higher degree, RM first merges neighbours that lose most unless they choose matching options, such as the same register for both ends of a copy; then RN decides a node by its locally best option. Normalization keeps intermediate costs relative, so they saturate only where option costs differ by <a class="el" href="classpbqp_1_1Cost.html#a0a12b8135656c9b015010f979841f395">Cost::inf</a>. Short of that, the result is optimal whenever RI and RII suffice, e.g. on trees.</p>
+<p>RN decides the node with the highest <span class="tt">rn_priority[n]</span> first; ties go to the highest degree, then the widest cost spread. The result is feasible if no choice of its neighbours of a higher priority leaves a node without an option. So coloring cannot fail if SSA-based register allocation passes distinct PEO positions (Buchwald et al. 2011). Requires <span class="tt">rn_priority</span> to be empty or to cover every node id. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00479">479</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8cpp_source.html#l00650">650</a> of file <a class="el" href="solver_8cpp_source.html">solver.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="solver_8h_source.html#l00017">pbqp::Solution::choices</a>, <a class="el" href="solver_8cpp_source.html#l00466">conflicts()</a>, <a class="el" href="solver_8h_source.html#l00021">pbqp::Solution::conflicts</a>, <a class="el" href="solver_8h_source.html#l00019">pbqp::Solution::cost</a>, <a class="el" href="solver_8cpp_source.html#l00450">evaluate()</a>, <a class="el" href="solver_8h_source.html#l00023">pbqp::Solution::feasible()</a>, and <a class="el" href="solver_8cpp_source.html#l00479">solve()</a>.</p>
+<p class="reference">References <a class="el" href="solver_8h_source.html#l00017">pbqp::Solution::choices</a>, <a class="el" href="solver_8cpp_source.html#l00637">conflicts()</a>, <a class="el" href="solver_8h_source.html#l00021">pbqp::Solution::conflicts</a>, <a class="el" href="solver_8h_source.html#l00019">pbqp::Solution::cost</a>, <a class="el" href="solver_8cpp_source.html#l00621">evaluate()</a>, <a class="el" href="solver_8h_source.html#l00023">pbqp::Solution::feasible()</a>, and <a class="el" href="solver_8cpp_source.html#l00650">solve()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00479">solve()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solver_8cpp_source.html#l00650">solve()</a>.</p>
 
 </div>
 </div>
@@ -539,7 +540,7 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="exhaustive_8cpp_source.html#l00007">7</a> of file <a class="el" href="exhaustive_8cpp_source.html">exhaustive.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="solver_8cpp_source.html#l00466">conflicts()</a>, <a class="el" href="solver_8h_source.html#l00021">pbqp::Solution::conflicts</a>, <a class="el" href="solver_8cpp_source.html#l00450">evaluate()</a>, <a class="el" href="graph_8h_source.html#l00040">pbqp::Cost::inf()</a>, <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>, <a class="el" href="graph_8h_source.html#l00254">pbqp::Graph::num_nodes()</a>, <a class="el" href="graph_8h_source.html#l00243">pbqp::Graph::num_options()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
+<p class="reference">References <a class="el" href="solver_8cpp_source.html#l00637">conflicts()</a>, <a class="el" href="solver_8h_source.html#l00021">pbqp::Solution::conflicts</a>, <a class="el" href="solver_8cpp_source.html#l00621">evaluate()</a>, <a class="el" href="graph_8h_source.html#l00040">pbqp::Cost::inf()</a>, <a class="el" href="graph_8h_source.html#l00251">pbqp::Graph::nodes()</a>, <a class="el" href="graph_8h_source.html#l00254">pbqp::Graph::num_nodes()</a>, <a class="el" href="graph_8h_source.html#l00243">pbqp::Graph::num_options()</a>, and <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="exhaustive_8cpp_source.html#l00007">solve_exhaustive()</a>.</p>
 

@@ -13,6 +13,7 @@ var liveness_8h =
     [ "mim::plug::mach::arg_locs", "namespacemim_1_1plug_1_1mach.html#a9ed8588d33a1c574602e9d81f4cf4beb", null ],
     [ "mim::plug::mach::callee_conv", "namespacemim_1_1plug_1_1mach.html#a299f1ebbc090dae481e7f65809d8e034", null ],
     [ "mim::plug::mach::clobbered", "namespacemim_1_1plug_1_1mach.html#aad334d1586226b70f1eee34f1e72eddd", null ],
+    [ "mim::plug::mach::dot_fun", "namespacemim_1_1plug_1_1mach.html#a1243a8d6ec40b3270b6c6a5a9cc1cd0c", null ],
     [ "mim::plug::mach::interferences", "namespacemim_1_1plug_1_1mach.html#a81064aa5e0740904a4480be0bf89532c", null ],
     [ "mim::plug::mach::is_value", "namespacemim_1_1plug_1_1mach.html#a2fde9a8cd72cb8fc0a81dfff12f60ff7", null ],
     [ "mim::plug::mach::num_stack", "namespacemim_1_1plug_1_1mach.html#a28b6e389dbb094c58b19cd7faf7904c5", null ],

@@ -181,6 +181,7 @@ var namespacemim_1_1plug_1_1mach =
     [ "cont_to", "namespacemim_1_1plug_1_1mach.html#a02238b78e8be5c898a4f35b17d333f9a", null ],
     [ "copies", "namespacemim_1_1plug_1_1mach.html#a5587d40d51f3a7665680173327693946", null ],
     [ "copy_column", "namespacemim_1_1plug_1_1mach.html#add92e581fc01a6ddd5430eab9646d015", null ],
+    [ "dot_fun", "namespacemim_1_1plug_1_1mach.html#a1243a8d6ec40b3270b6c6a5a9cc1cd0c", null ],
     [ "encoding", "namespacemim_1_1plug_1_1mach.html#a3c9596d422bd4ef69675446ed10c93b2", null ],
     [ "fill", "namespacemim_1_1plug_1_1mach.html#a9943a0205c1f8a7425f87d0425e09066", null ],
     [ "first_value", "namespacemim_1_1plug_1_1mach.html#a188f6ae88e7f6bc0b895b118bfa7766d", null ],

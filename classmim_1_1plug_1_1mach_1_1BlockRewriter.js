@@ -4,6 +4,7 @@ var classmim_1_1plug_1_1mach_1_1BlockRewriter =
     [ "fresh", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a81ee364a010271ed88426db7a5614d21", null ],
     [ "fun", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#abeda1a48e3b0db682fd0e39720a6241f", null ],
     [ "live", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a4bae7d5a80a2aa556b19d9f88463651e", null ],
+    [ "nest", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a257e334e806e553d49c321b2070b5132", null ],
     [ "renew", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#af228ac2a30d3209e3c890f781fd43b2e", null ],
     [ "renew", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#ab5bcc62b68165b072198f6f1ee4901ab", null ],
     [ "renew_blocks", "classmim_1_1plug_1_1mach_1_1BlockRewriter.html#a70b339df0886b8bd33612e53147d677a", null ],

@@ -224,11 +224,13 @@ Usage</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> arm:arch=&lt;µarch&gt;</span>  </td><td class="markdownTableBodyNone">Likewise on AArch64: <span class="tt">generic</span> (default), <span class="tt">cortex-a72</span>, <span class="tt">neoverse-n1</span>, <span class="tt">neoverse-n2</span>, <span class="tt">neoverse-v2</span>, <span class="tt">apple-m1</span>, or <span class="tt">native</span>, which picks Apple's cores or the closest by the part number in <span class="tt">/proc/cpuinfo</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:live=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">Where <span class="tt">mach.live</span> prints its liveness tables.  </td></tr>
-<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The register-assignment PBQP of each function as Graphviz DOT; see <a class="el" href="#backend_testing" title="Testing and Debugging">Testing and Debugging</a>.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:isel-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The instruction-selection PBQP as Graphviz DOT; see <a class="el" href="#backend_testing" title="Testing and Debugging">Testing and Debugging</a>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:isel-in-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">The program that instruction selection gets as Graphviz DOT.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-in-dot=&lt;file&gt;</span>  </td><td class="markdownTableBodyNone">Each function right before register assignment as Graphviz DOT.  </td></tr>
 </table>
 <p>The full lists are generated from the plugins: <a class="el" href="cli.html#xarg_x86" title="@ref x86 &quot;x86&quot;"><span class="tt">-X x86:&lt;arg&gt;</span></a> and <a class="el" href="cli.html#xarg_arm" title="@ref arm &quot;arm&quot;"><span class="tt">-X arm:&lt;arg&gt;</span></a>.</p>
 <p>The backends exist whenever the build has a <span class="tt"><a class="el" href="namespacemim.html">mim</a></span> that can compile the rules (<span class="tt">MIM_NATIVE_BACKENDS</span>): its own, or a native one given by <span class="tt">MIM_NATIVE_MIM</span>. A native static build runs a dedicated <span class="tt">mim_aux</span> executable that links the build-only isel plugins without the backends they generate rules for; a cross build uses <span class="tt">MIM_NATIVE_MIM</span>.</p>
@@ -280,7 +282,7 @@ Code Organization</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">include/mim/plug/x86_isel/catalog.h</span>, <span class="tt">include/mim/plug/arm_isel/catalog.h</span>, <span class="tt">scripts/td2cpp.py</span>  </td><td class="markdownTableBodyNone">The <a class="el" href="#backend_catalog" title="The LLVM Catalog">LLVM catalogs</a> of x86 and AArch64 opcodes with their costs per µarch, and the script that generates them.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">src/pbqp/</span>  </td><td class="markdownTableBodyNone">The PBQP solver with the RN heuristic and a <span class="tt">rn_priority</span> hook.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">src/pbqp/</span>  </td><td class="markdownTableBodyNone">The PBQP solver with the RM and RN heuristics and a <span class="tt">rn_priority</span> hook.  </td></tr>
 </table>
 <p>A backend plugin is thin: it registers its <span class="tt">Target</span> via <span class="tt">Plugin::target</span> and supplies its instructions, its rules, and the textual form of its instructions; the rest is shared. Plugins never link each other, so what a backend derives from or instantiates is header-only, as with <span class="tt">ll::Emitter</span>: <span class="tt">mach::Emitter</span> reaches its control flow and <span class="tt">mach::hook_isel</span> the selector in <span class="tt">libmim_mach</span> via <span class="tt"><a class="el" href="driver_8h.html#ab004995be061e8045533148b21580ed8">GET_FUN_PTR</a></span>.</p>
 <h1 class="doxsection"><a class="anchor" id="backend_pipeline"></a>
@@ -584,6 +586,7 @@ Closed Blocks</h2>
 <li>A <em>join</em>, a block that several jumps reach or a loop header, takes every value it uses but does not define as a parameter, and every jump to it passes them.</li>
 <li>Every other block (a branch target, a return continuation, a split-off segment) has a single predecessor and stays nested in it, so its live-in values come from the end of that one block.</li>
 <li>A return continuation with live-ins forwards its parameters and live-ins to a closed block, so a value's life, and with it the restriction to registers that survive the call, ends at the call.</li>
+<li>A closed block takes no parameter that nothing reads, so a value that is ignored needs no register.</li>
 <li>A join's tuple parameters are split into values, and its parameters are sorted by register class, the <span class="tt">mem.M</span> first.</li>
 </ul>
 <p><span class="tt">mach.close</span> is the one place that computes liveness to a fixed point; afterwards, liveness is one backward sweep over each tree of nested blocks.</p>
@@ -633,16 +636,19 @@ Constraints</h2>
 <li>Right after an instruction with fixed results (<span class="tt">div</span>'s quotient in <span class="tt">rax</span> and remainder in <span class="tt">rdx</span>), the live ones go to a fresh continuation.</li>
 </ul>
 <p>So a precolored live range ends at once and the interference graph stays chordal. There is no copy instruction: a live-range split is a jump, and a jump is a parallel copy.</p>
+<p>Chordality alone does not guarantee a register, however: a value defined where only <span class="tt">rax</span> and <span class="tt">rdx</span> are free could not live across a <span class="tt">div</span>. So the jump right before an instruction that restricts the registers of a class, and one before each call that values live across, passes all live values of that class, and each of them may change its register there.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Coloring</h2>
 <p>The last step builds one PBQP per function and register class, following Buchwald, Zwinkau, Bersch, <em>SSA-based Register Allocation with PBQP</em> (CC 2011):</p>
 <ul>
 <li>Each value is a node with one option per register; reserved registers (<span class="tt">rsp</span> and <span class="tt">k0</span>; <span class="tt">x16</span>–<span class="tt">x18</span>, <span class="tt">x29</span>, <span class="tt">x30</span>, and <span class="tt">d31</span>) cost ∞, callee-saved ones a little.</li>
 <li>Interfering values get ∞ on the diagonal, a two-address result and its tied operand ∞ off it.</li>
+<li>A parameter that continues the argument of its first predecessor in the same callee-saved register gets the cost of that register back, so a live range pays it once, however often it is split.</li>
 <li>Fixed operands and results are precolored, clobbers and values live across a call cost ∞ on the affected registers.</li>
 <li>Copies are preferences: a jump argument and its parameter, an entry parameter and its ABI argument register (a known function has none), a call argument and its callee's parameter register, a returned value and the result register.</li>
 <li>A register that makes an instruction longer (<span class="tt">Target::extra_size</span>) costs one per byte, but at most 7 per value, less than a callee-saved register or a copy: on x86 <span class="tt">r8</span>–<span class="tt">r15</span> where nothing else needs a REX prefix, and any register but <span class="tt">rax</span> for an operation on a 32-bit immediate.</li>
-<li>The RN heuristic eliminates nodes in definition order of a dominator-first block order, a perfect elimination order of the chordal graph, so it never fails for unconstrained values.</li>
+<li>The solver first merges the two ends of a copy (RM), the most expensive ones first, unless that would leave some value without a register or prevent better copies; so most splits cost nothing.</li>
+<li>The RN heuristic then eliminates nodes in definition order of a dominator-first block order, the reverse of a perfect elimination order of the chordal graph. It never fails, as every restriction starts where a value is defined, and RN decides the most restricted of the values defined there first.</li>
 </ul>
 <p>The result lives in the graph: every use of a value <span class="tt">v</span> in register <span class="tt">r</span> becomes <span class="tt">mach.in r v</span>. All uses of one value share one hash-consed <span class="tt">mach.in</span>, since each value is a distinct Def. <span class="tt">mach.in</span> is no instruction and sits on no chain; literals, memory tokens, flags, and spill slots are not wrapped.</p>
 <p>A checker then recomputes <span class="tt">Liveness</span> and verifies the result: every use is wrapped with one agreeing register, simultaneously live values differ, ties and fixed registers hold, nothing live across a call is in a register the callee clobbers, and no instruction is off the chain. Then a known function gets its convention: its parameter registers and its clobber set, including what the functions it calls clobber. Any violation is an error naming the values.</p>
@@ -725,9 +731,10 @@ Testing and Debugging</h1>
 <li><span class="tt">--param qemu=arm</span> runs the native legs on <span class="tt">arm</span> under QEMU on any host; see <a class="el" href="coding.html#qemu" title="AArch64 under QEMU">AArch64 under QEMU</a>.</li>
 <li>Each stage dumps and round-trips, so <span class="tt">-o -</span> shows the IR after the backend: <span class="tt">mach.sched</span> chains, <span class="tt">mach.spill</span>/<span class="tt">reload</span>, and <span class="tt">mach.in</span> registers. To stop after a stage, write a local <span class="tt">_compile</span> with just the phases you need.</li>
 <li><span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:isel-dot=</span> and <span class="tt">-<a class="el" href="rule__table_8h.html#a0689b092184606c790794ca2140d08e9">X</a> &lt;backend&gt;:color-dot=</span> draw the PBQPs with Graphviz; <span class="tt">mach.live</span> prints liveness.<ul>
-<li><span class="tt">--dot-dark</span> adapts both to a dark backdrop; the <a class="el" href="playground.html" title="Playground">playground</a> shows them as subtabs of <b>x86</b> and <b>ARM</b>.</li>
+<li><span class="tt">--dot-dark</span> adapts them to a dark backdrop; the <a class="el" href="playground.html" title="Playground">playground</a> shows them as subtabs of <b>x86</b> and <b>ARM</b>.</li>
 <li><span class="tt">isel-dot</span> lists the matches of each operation: cost, instructions, rule, the non-terminal it yields, and the operands with what the rule wants of them. The chosen match is highlighted, and a frame groups the operations that one match covers. An edge leads from an operand to its user, labeled with the instructions that convert it; it is dotted if only other matches take it.</li>
 <li><span class="tt">color-dot</span> draws one graph per function and register class, so use <span class="tt">dot -O</span> to render them all. A value has the color of its register and lists all registers by their cost. A thin line is an interference and a thick one a tie; a copy is green if both ends share a register, red if it remains, and solid if they interfere, so nothing could save it. If the assignment fails, the edges it violates are labeled as conflicts.</li>
+<li><span class="tt">isel-in-dot</span> and <span class="tt">color-in-dot</span> draw the program that each of them works on, under the same names. <span class="tt">isel-in-dot</span> is the graph of <span class="tt">--output-dot</span> right before instruction selection. <span class="tt">color-in-dot</span> draws one graph per function, after spilling: its blocks with their parameters and instructions in execution order.</li>
 </ul>
 </li>
 <li><span class="tt">mim-pbqp-test</span> checks the solver against exhaustive search on small instances.</li>
